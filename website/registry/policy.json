@@ -1,14 +1,14 @@
 {
  "schema": "fsri-registry/policy/1",
- "status": "verbatim_reuse ACTIVE under owner decision FSRI-B19 (2026-12-04); automated flows still inactive (no mandate named)",
+ "status": "verbatim_reuse ACTIVE under FSRI-B19 (2026-12-04); automated flows vsworld-locked-forecasts and metadata-reconciliation ACTIVE under FSRI-B22 (2026-12-05); zenodo-approved-series inactive",
  "verbatim_reuse": {"active": true, "mandate": "FSRI-B19",
   "proposal": "Text the owner has already published on fieldshift.org or GitHub Pages may be re-presented word for word on the new site (verified mechanically by quotes.py)."},
  "automated_flows": {
-  "vsworld-locked-forecasts": {"category": "B", "active": false, "mandate": null,
+  "vsworld-locked-forecasts": {"category": "B", "active": true, "mandate": "FSRI-B22",
    "proposal": "Show VS-WORLD forecasts that the existing weekly run has locked, hashed and committed, with FSRI-B04 wording."},
   "zenodo-approved-series": {"category": "B", "active": false, "mandate": null,
    "proposal": "Add new versions of allowlisted Zenodo concept records; keep every earlier version listed."},
-  "metadata-reconciliation": {"category": "A", "active": false, "mandate": null,
+  "metadata-reconciliation": {"category": "A", "active": true, "mandate": "FSRI-B22",
    "proposal": "Update last_verified dates, link status and checksums."}
  },
  "never_automatic": ["new study", "new programme", "new scientific claim", "new result needing scientific judgement",
