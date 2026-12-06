@@ -14,7 +14,8 @@
    "change_category": "F",
    "source_refs": [
     "FSRI-B21",
-    "FSRI-B24"
+    "FSRI-B24",
+    "FSRI-B25"
    ],
    "last_verified": "2026-12-06",
    "modules": [
@@ -264,8 +265,8 @@
       "sv": "En planerad forskningsmodul om glappet mellan den förmåga människor eller institutioner har och den de faktiskt kan använda. Den har ännu inget protokoll, inga data och inget verktyg."
      },
      "basis": {
-      "en": "Related CapacityShift working papers on unused potential, capacity gaps and adaptation gaps. The governing source document has not been chosen yet.",
-      "sv": "Närliggande arbetsdokument i CapacityShift om outnyttjad potential, kapacitetsglapp och anpassningsglapp. Det styrande underlaget är ännu inte valt."
+      "en": "Builds on the published CapacityShift Casebook (version 2), where each case examines the gap between formal opportunity and realised capacity. No CapabilityGap protocol exists yet.",
+      "sv": "Bygger på den publicerade CapacityShift Casebook (version 2), där varje fall undersöker glappet mellan formell möjlighet och realiserad kapacitet. Något protokoll för CapabilityGap finns ännu inte."
      }
     },
     {
