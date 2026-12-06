@@ -96,11 +96,18 @@ def pages_checks(cfg):
         st, final, _, body = fetch(p["base"] + path)
         out.append(check(f"pages.{path or 'index'}", "PASS" if st == 200 and "<html" in body.lower() else "FAIL",
                          f"{p['base'] + path} -> {st}"))
+    if p.get("org_redirect"):
+        # After the DNS move the organisation's github.io address must send visitors to the domain.
+        st, _, hdr, _ = fetch(p["org_redirect"], follow=False)
+        loc = hdr.get("Location") or hdr.get("location") or ""
+        ok = st in (301, 302, 307, 308) and loc.startswith(p["base"])
+        out.append(check("pages.org_redirect", "PASS" if ok else "FAIL", f"{p['org_redirect']} -> {st} {loc[:60]}"))
     return out
 
 
 def legacy_checks(cfg):
-    lr, base, out = cfg["legacy_redirects"], cfg["pages"]["base"], []
+    lr, out = cfg["legacy_redirects"], []
+    base = lr.get("target", cfg["pages"]["base"])
     for path in lr["paths"]:
         st, _, _, body = fetch(lr["base"] + path, follow=False)
         target = base + path

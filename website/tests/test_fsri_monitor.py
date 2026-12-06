@@ -55,6 +55,15 @@ class MonitorTests(unittest.TestCase):
         with mock.patch.object(m, "fetch", return_value=(302, "x", {"Location": "https://zenodo.org/doi/1"}, "")):
             self.assertTrue(all(c["status"] == "PASS" for c in m.doi_checks(CFG)))
 
+    def test_org_address_must_redirect_to_the_domain(self):
+        def fake(url, follow=True):
+            if url == CFG["pages"]["org_redirect"]:
+                return (301, url, {"Location": "https://example.org/"}, "")
+            return (200, url, {}, "<html>")
+        with mock.patch.object(m, "fetch", side_effect=fake):
+            res = {c["check"]: c["status"] for c in m.pages_checks(CFG)}
+        self.assertEqual(res["pages.org_redirect"], "FAIL")
+
     def test_network_error_is_reported_not_raised(self):
         with mock.patch.object(m, "fetch", return_value=(None, "URLError: down", {}, "")):
             self.assertTrue(all(c["status"] == "FAIL" for c in m.pages_checks(CFG)))

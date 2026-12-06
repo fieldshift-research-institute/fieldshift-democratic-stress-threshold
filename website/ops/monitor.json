@@ -7,16 +7,19 @@
   "www": "www.fieldshift.org",
   "expected_a": ["68.65.123.195"],
   "expected_a_after_migration": ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"],
-  "dns_phase": "pre-migration",
+  "dns_phase": "post-migration",
   "min_certificate_days": 14
  },
  "pages": {
-  "base": "https://fieldshift-research-institute.github.io/fieldshift-democratic-stress-threshold/",
+  "note": "Since the DNS move on 2026-12-05 (FSRI-B19 step 7) the site is served at fieldshift.org; the organisation's github.io address redirects there (checked under org_redirect).",
+  "base": "https://fieldshift.org/",
+  "org_redirect": "https://fieldshift-research-institute.github.io/fieldshift-democratic-stress-threshold/",
   "paths": ["", "index_sv.html", "dashboard.html", "dashboard_sv.html", "voteshift.html"]
  },
  "legacy_redirects": {
   "note": "K-4: old Pages addresses under the owner's user site must point to the same path at the organisation.",
   "base": "https://thomashedlundleijon.github.io/fieldshift-democratic-stress-threshold/",
+  "target": "https://fieldshift-research-institute.github.io/fieldshift-democratic-stress-threshold/",
   "paths": ["", "dashboard.html", "index_sv.html"]
  },
  "dois": ["10.5281/zenodo.22128983", "10.5281/zenodo.22131202", "10.5281/zenodo.24530794", "10.5281/zenodo.24531159"],
