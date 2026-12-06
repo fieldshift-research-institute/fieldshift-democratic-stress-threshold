@@ -82,7 +82,8 @@
   "publications": {"title": "Publications", "description": "Archived publications, manuscripts and books of FieldShift Research Institute.",
                    "archived_heading": "Archived with a DOI", "works_heading": "Manuscripts and books"},
   "data_tools": {"title": "Data & Tools", "description": "Dashboards, research tools, datasets and replication material.",
-                 "tools_heading": "Research tools and dashboards", "data_heading": "Data and replication"},
+                 "tools_heading": "Research tools and dashboards", "data_heading": "Data and replication",
+                 "lab_link": "Laboratory: research modules and their scientific maturity"},
   "methodology": {"title": "Methodology", "description": "Methodological principles, protocols and the study lifecycle at FieldShift Research Institute.",
                   "principles_heading": "Principles", "protocols_heading": "Protocols and method documents",
                   "lifecycle_heading": "Study lifecycle", "classes_heading": "How results are labelled",
@@ -102,6 +103,83 @@
                 "country": "Election", "lock": "Locked", "winner": "Winner probabilities (VoteShift)",
                 "shares": "Vote shares with 80% interval", "outcome": "Outcome", "outcome_pending": "Not yet known",
                 "baselines": "Comparison baselines at locking", "fallback": "Fallback model: no eligible polls, previous result with doubled uncertainty.",
-                "class": "Class", "protocol": "Protocol SHA-256", "lock_sha": "Lock SHA-256", "commit": "Public commit"}
+                "class": "Class", "protocol": "Protocol SHA-256", "lock_sha": "Lock SHA-256", "commit": "Public commit"},
+  "laboratory": {
+   "title": "Laboratory",
+   "description": "FSRI's research modules, their scientific maturity and the interactive tools available today.",
+   "lead": "Each research module shows how mature the science behind it is. A working tool does not make a module scientifically finished.",
+   "static_heading": "How the laboratory runs",
+   "static_text": "All tools run in your own browser as static pages on fieldshift.org. Nothing you enter is sent to FSRI or stored. This page shows the last verified state of every module and stays available even if an interactive application is added later and is temporarily unavailable.",
+   "modules_heading": "Research modules",
+   "approved_note": "Levels approved by the institute on 5 December 2026.",
+   "future_heading": "Future modules",
+   "future_lead": "These modules have no interactive tool yet.",
+   "project": "Research track",
+   "level": "Scientific maturity",
+   "validation": "Validation",
+   "reproducibility": "Reproducibility",
+   "peer_review": "Peer review",
+   "technical": "Technical completion",
+   "tools": "Tools",
+   "last_verified": "last verified",
+   "levels": {
+    "UNASSESSED": "Not yet assessed",
+    "CONCEPT": "Concept",
+    "EXPERIMENTAL": "Experimental",
+    "PROTOTYPE": "Prototype",
+    "RESEARCH_VALIDATED": "Research-validated",
+    "REPRODUCIBLE": "Reproducible",
+    "PEER_REVIEWED": "Peer-reviewed"
+   },
+   "evidence": {
+    "DOCUMENTED": "Documented",
+    "PARTIAL": "Partly documented",
+    "PENDING": "Pending",
+    "NOT_DOCUMENTED": "Not documented",
+    "NOT_APPLICABLE": "Not applicable"
+   },
+   "grades": {
+    "NONE": "No tool yet",
+    "DOCUMENT_ONLY": "Documents only",
+    "STATIC_PAGE": "Static page",
+    "INTERACTIVE_PAGE": "Interactive page",
+    "SOFTWARE": "Software",
+    "TESTED_SOFTWARE": "Tested software"
+   },
+   "scale_heading": "How to read the levels",
+   "scale_text": "Scientific maturity, lowest first. Validation, reproducibility and peer review are reported separately, because one does not follow from another. Technical completion is reported separately and never raises the scientific level.",
+   "unassessed_text": "Not yet assessed means the evidence has not been labelled, so no level is given.",
+   "labels_heading": "Result labels",
+   "labels": [
+    [
+     "Published research result",
+     "published by FSRI with its sources"
+    ],
+    [
+     "Frozen forecast",
+     "published before the event and never changed afterwards"
+    ],
+    [
+     "Retrospective backtest",
+     "computed after the fact; not a forecast"
+    ],
+    [
+     "Experimental model",
+     "a model still under development"
+    ],
+    [
+     "User-generated simulation",
+     "your own settings; not an FSRI result"
+    ],
+    [
+     "Hypothetical scenario",
+     "an illustration, not a measurement"
+    ],
+    [
+     "Synthetic demonstration",
+     "made-up data that only shows how a tool works"
+    ]
+   ]
+  }
  }
 }

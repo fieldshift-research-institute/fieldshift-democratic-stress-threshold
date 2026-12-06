@@ -1,0 +1,256 @@
+{
+ "schema": "fsri-registry/lab/1",
+ "note": "Public summary of the FSRI lab module register (FSRI-INFRA-001 sections 25, 26 and 28). Levels and module IDs approved in FSRI-B21; the lab entrance in FSRI-B24 (A1). Technical completion never raises a scientific level.",
+ "entries": [
+  {
+   "id": "FSRI-REG-LAB",
+   "type": "lab_register",
+   "order": 10,
+   "name": {
+    "en": "FSRI lab modules",
+    "sv": "FSRI:s labbmoduler"
+   },
+   "publication_status": "OWNER_REVIEW",
+   "change_category": "F",
+   "source_refs": [
+    "FSRI-B21",
+    "FSRI-B24"
+   ],
+   "last_verified": "2026-12-06",
+   "modules": [
+    {
+     "module_id": "FSRI-LAB-FIELDSHIFT",
+     "name": {
+      "en": "FieldShift Lab",
+      "sv": "FieldShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-HL-ASYMMETRY",
+       "level": "RESEARCH_VALIDATED",
+       "validation": "PARTIAL",
+       "reproducibility": "PARTIAL",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-HL-CALC"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-CAPACITYSHIFT",
+     "name": {
+      "en": "CapacityShift Lab",
+      "sv": "CapacityShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-CAPACITYSHIFT",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      },
+      {
+       "project": "FSRI-PRJ-GIGI",
+       "level": "UNASSESSED",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-CAPACITYSHIFT",
+      "FSRI-TOOL-GIGI"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-DEMSHIFT",
+     "name": {
+      "en": "DemShift Lab",
+      "sv": "DemShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-DEMSHIFT",
+       "level": "RESEARCH_VALIDATED",
+       "validation": "PARTIAL",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-DASHBOARD"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-MOVING-MAP",
+     "name": {
+      "en": "Moving Map Lab",
+      "sv": "Moving Map Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-MOVING-MAP",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-VOTESHIFT",
+     "name": {
+      "en": "VoteShift Lab",
+      "sv": "VoteShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-VOTESHIFT",
+       "level": "RESEARCH_VALIDATED",
+       "validation": "DOCUMENTED",
+       "reproducibility": "PARTIAL",
+       "peer_review": "NOT_DOCUMENTED"
+      },
+      {
+       "project": "FSRI-PRJ-VSWORLD",
+       "level": "EXPERIMENTAL",
+       "validation": "PENDING",
+       "reproducibility": "PARTIAL",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-VOTESHIFT",
+      "FSRI-TOOL-POLLSHIFT"
+     ],
+     "technical_grade": "SOFTWARE"
+    },
+    {
+     "module_id": "FSRI-LAB-FEWS-PF",
+     "name": {
+      "en": "FEWS-PF Lab",
+      "sv": "FEWS-PF Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-FEWS-PF",
+       "level": "EXPERIMENTAL",
+       "validation": "PARTIAL",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      },
+      {
+       "project": "FSRI-PRJ-PF-INDEX",
+       "level": "UNASSESSED",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-FEWS-PF",
+      "FSRI-TOOL-PF-INDEX"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-WATER-STAIRCASE",
+     "name": {
+      "en": "Water Staircase Lab",
+      "sv": "Water Staircase Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-WATER-STAIRCASE",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-HEXAGON",
+     "name": {
+      "en": "Hexagon Lab",
+      "sv": "Hexagon Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-HEXAGON",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-ECONOSHIFT",
+     "name": {
+      "en": "EconoShift",
+      "sv": "EconoShift"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-ECONOSHIFT",
+       "level": "EXPERIMENTAL",
+       "validation": "DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-MANDATE-GAP",
+     "name": {
+      "en": "Mandate Gap",
+      "sv": "Mandate Gap"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-MANDATE-GAP",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-FRACTAL-STATE",
+     "name": {
+      "en": "Fractal State Theory",
+      "sv": "Fractal State Theory"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-FRACTAL-STATE",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    }
+   ]
+  }
+ ]
+}

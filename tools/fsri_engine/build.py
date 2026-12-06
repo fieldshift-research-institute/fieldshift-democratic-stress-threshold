@@ -310,9 +310,60 @@ class Builder:
         def ds(c, e, d):
             body = f'<p class="meta">{esc(e.get("format", ""))}</p>' if e.get("format") else ""
             return simple_card(c, e, d, body)
+        lab = (f'<p><a href="{ctx.href(ctx.page_url("laboratory/index"))}">{esc(t["lab_link"])}</a></p>'
+               if self.visible("lab") else "")
         parts = [page_head(ctx, t["title"], None, [home]),
-                 section("tools", t["tools_heading"], self.tool_cards(ctx)),
+                 section("tools", t["tools_heading"], lab + self.tool_cards(ctx)),
                  section("data", t["data_heading"], self.cards(ctx, self.visible("datasets"), ds), extra_ids=("replicate",))]
+        return t["title"], t["description"], "".join(parts)
+
+    def laboratory(self, ctx):
+        """FSRI-B24 (A1): static lab entrance and fallback presentation of the last verified module state."""
+        t = ctx.t["pages"]["laboratory"]
+        crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
+                  (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools"))]
+        parts = [page_head(ctx, t["title"], t["lead"], crumbs),
+                 section("static", t["static_heading"], f'<p>{esc(t["static_text"])}</p>')]
+        items = self.visible("lab")
+        tools = {e["id"]: (e, d) for e, d in self.visible("tools")}
+        current, future = [], []
+        for e, d in items:
+            for m in e["modules"]:
+                (current if m["tools"] else future).append((m, d))
+        heads = (t["project"], t["level"], t["validation"], t["reproducibility"], t["peer_review"])
+
+        def project_name(pid):
+            p = self.reg.get(pid)
+            return ctx.bi(p["name"]) if p and self.decide(p).publish else pid
+
+        def module_card(m, d):
+            rows = "".join(
+                f'<tr><th scope="row">{esc(project_name(p["project"]))}</th>'
+                f'<td>{esc(t["levels"][p["level"]])}</td><td>{esc(t["evidence"][p["validation"]])}</td>'
+                f'<td>{esc(t["evidence"][p["reproducibility"]])}</td><td>{esc(t["evidence"][p["peer_review"]])}</td></tr>'
+                for p in m["projects"])
+            th = "".join(f'<th scope="col">{esc(h)}</th>' for h in heads)
+            links = []
+            for tid in m["tools"]:
+                if tid in tools:
+                    te, _ = tools[tid]
+                    when = f' <span class="meta">({esc(t["last_verified"])} {esc(te["last_verified"])})</span>' if te.get("last_verified") else ""
+                    links.append(f'<li>{link(ctx, te["url"], ctx.bi(te["name"]), te.get("url_sv"))}{when}</li>')
+            tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else ""
+            cls = "card is-preview" if d.preview_only else "card"
+            return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
+                    f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["technical"])}: {esc(t["grades"][m["technical_grade"]])}</p>'
+                    f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}</article>')
+        body = '<div class="stack">' + "".join(module_card(m, d) for m, d in current) + "</div>" if current else empty(ctx)
+        parts.append(section("modules", t["modules_heading"], body, lead=t["approved_note"]))
+        fbody = '<div class="stack">' + "".join(module_card(m, d) for m, d in future) + "</div>" if future else empty(ctx)
+        parts.append(section("future", t["future_heading"], fbody, lead=t["future_lead"]))
+        scale = "".join(f"<li>{esc(t['levels'][k])}</li>" for k in
+                        ("CONCEPT", "EXPERIMENTAL", "PROTOTYPE", "RESEARCH_VALIDATED", "REPRODUCIBLE", "PEER_REVIEWED"))
+        labels = "".join(f"<li><strong>{esc(a)}</strong>: {esc(b)}</li>" for a, b in t["labels"])
+        parts.append(section("levels", t["scale_heading"],
+                             f'<p>{esc(t["scale_text"])}</p><ol class="steps">{scale}</ol><p>{esc(t["unassessed_text"])}</p>'
+                             f'<h3>{esc(t["labels_heading"])}</h3><ul class="stack">{labels}</ul>'))
         return t["title"], t["description"], "".join(parts)
 
     def methodology(self, ctx):
@@ -459,6 +510,8 @@ class Builder:
             if f"{base}.html" in kept:
                 continue
             self.page(key, base, fn)
+        if self.visible("lab"):  # FSRI-B24: no laboratory page without a publishable lab register
+            self.page("data_tools", "laboratory/index", self.laboratory)
         for e, d in self.visible("programmes"):
             self.page("research", f"programmes/{e['slug']}", self.programme_page(e, d))
         for e, d in self.visible("studies"):

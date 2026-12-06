@@ -3,7 +3,7 @@ from .schema import validate
 from .util import REGISTRY, SCHEMAS, read_json
 
 REGISTRY_FILES = ("programmes", "projects", "studies", "tools", "works", "publications", "forecasts", "datasets",
-                  "protocols", "updates", "statements")
+                  "protocols", "updates", "statements", "lab")
 TEXT_FIELDS = ("name", "summary", "caveat", "note", "status_label", "maturity_label", "subtitle", "citation",
                "version_label", "items")
 
@@ -60,6 +60,24 @@ def check(reg, schemas_root=SCHEMAS):
             errors.append(f"{e['id']}: unknown programme {e['programme']}")
         if "project" in e and e["project"] not in projects:
             errors.append(f"{e['id']}: unknown project {e['project']}")
+    # Lab register (FSRI-B21, FSRI-B24): every project and tool exists, and each project is in exactly one module.
+    tools = {e["id"] for e in reg.by_type.get("tools", [])}
+    for e in reg.by_type.get("lab", []):
+        seen_projects = {}
+        for m in e.get("modules", []):
+            for p in m.get("projects", []):
+                if p.get("project") not in projects:
+                    errors.append(f"{e['id']}: {m.get('module_id')} names unknown project {p.get('project')}")
+                if p.get("project") in seen_projects:
+                    errors.append(f"{e['id']}: project {p.get('project')} is in {seen_projects[p['project']]} and {m.get('module_id')}")
+                seen_projects[p.get("project")] = m.get("module_id")
+                if p.get("level") == "PEER_REVIEWED" and p.get("peer_review") != "DOCUMENTED":
+                    errors.append(f"{e['id']}: {p.get('project')} is PEER_REVIEWED without documented peer review")
+                if p.get("level") in ("REPRODUCIBLE", "PEER_REVIEWED") and p.get("reproducibility") != "DOCUMENTED":
+                    errors.append(f"{e['id']}: {p.get('project')} is {p.get('level')} without documented reproducibility")
+            for t in m.get("tools", []):
+                if t not in tools:
+                    errors.append(f"{e['id']}: {m.get('module_id')} names unknown tool {t}")
     xw = read_json(REGISTRY / "crosswalk.json") if (REGISTRY / "crosswalk.json").exists() else {"entries": []}
     fsri_ids = [c["fsri_id"] for c in xw["entries"]]
     legacy = [c["legacy_id"] for c in xw["entries"]]
