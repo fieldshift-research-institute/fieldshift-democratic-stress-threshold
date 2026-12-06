@@ -29,6 +29,11 @@
    "source_refs": ["repo-pollshift"], "publication_status": "PUBLISHED", "change_category": "A", "last_verified": "2026-12-04"},
   {"id": "FSRI-TOOL-SCIENCE", "type": "tool", "order": 90, "project": "FSRI-PRJ-DEMSHIFT", "url": "science.html",
    "name": {"en": "Science", "sv": "Science"}, "verbatim": ["name.en"],
-   "source_refs": ["repo-science"], "publication_status": "PUBLISHED", "change_category": "A", "last_verified": "2026-12-04"}
+   "source_refs": ["repo-science"], "publication_status": "PUBLISHED", "change_category": "A", "last_verified": "2026-12-04"},
+  {"id": "FSRI-TOOL-WATER-STAIRCASE", "type": "tool", "order": 95, "project": "FSRI-PRJ-WATER-STAIRCASE",
+   "url": "laboratory/water-staircase.html", "url_sv": "laboratory/water-staircase_sv.html",
+   "name": {"en": "Water Staircase Lab: the normal forms", "sv": "Water Staircase Lab: normalformerna"}, "verbatim": [],
+   "source_refs": [], "publication_status": "OWNER_REVIEW", "change_category": "F",
+   "last_verified": "2026-12-06"}
  ]
 }

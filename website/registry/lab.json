@@ -177,8 +177,8 @@
        "peer_review": "NOT_DOCUMENTED"
       }
      ],
-     "tools": [],
-     "technical_grade": "NONE"
+     "tools": ["FSRI-TOOL-WATER-STAIRCASE"],
+     "technical_grade": "INTERACTIVE_PAGE"
     },
     {
      "module_id": "FSRI-LAB-HEXAGON",
@@ -284,6 +284,182 @@
      "basis": {
       "en": "Builds on the institute's experiment manifest for reproducible results. The first records are planned for the FieldShift Principle, the Water Staircase model and the domain protocols. None is registered yet.",
       "sv": "Bygger på institutets experimentmanifest för reproducerbara resultat. De första posterna planeras för FieldShift-principen, vattentrappsmodellen och domänprotokollen. Ingen är registrerad ännu."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-NORMSHIFT",
+     "name": {
+      "en": "NormShift",
+      "sv": "NormShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how norms, legitimacy and social acceptance emerge, spread and change, studied as normative system states rather than as moral judgements. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur normer, legitimitet och social acceptans uppstår, sprids och förändras, studerat som normativa systemtillstånd och inte som moraliska omdömen. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-JUSTICESHIFT",
+     "name": {
+      "en": "JusticeShift",
+      "sv": "JusticeShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how legal and institutional justice states change, and how they and normative states may influence each other through feedback (a hypothesis to be tested). No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur rättsliga och institutionella rättvisetillstånd förändras, och om de och normativa tillstånd kan påverka varandra genom återkoppling (en hypotes som ska prövas). Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift; a JusticeShift testing protocol is among the institute's narrow-domain protocols (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift; ett testprotokoll för JusticeShift finns bland institutets protokoll för avgränsade domäner (version 1.0)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-TRUSTSHIFT",
+     "name": {
+      "en": "TrustShift",
+      "sv": "TrustShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how trust in institutions and in each other changes over time. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur tilliten till institutioner och till varandra förändras över tid. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift.",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-LEGITIMACYSHIFT",
+     "name": {
+      "en": "LegitimacyShift",
+      "sv": "LegitimacyShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how the perceived legitimacy of decisions and institutions shifts. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur den upplevda legitimiteten hos beslut och institutioner förskjuts. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift; related to a CapacityShift case note on legitimacy shift (version 0.1).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift; närliggande en fallanteckning i CapacityShift om legitimitetsförskjutning (version 0.1)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-RIGHTSSHIFT",
+     "name": {
+      "en": "RightsShift",
+      "sv": "RightsShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how the protection and use of rights change in practice. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur skyddet för och användningen av rättigheter förändras i praktiken. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift.",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-INFOSHIFT",
+     "name": {
+      "en": "InfoShift",
+      "sv": "InfoShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on changes in the information environment, such as information influence and changes in trust and behaviour, before their effects become visible. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om förändringar i informationsmiljön, till exempel informationspåverkan och förändrad tillit och beteenden, innan effekterna blir synliga. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026); described in the institute's research programme architecture for InfoShift (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026); beskrivs i institutets programarkitektur för InfoShift (version 1.0)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-HUMANSHIFT",
+     "name": {
+      "en": "HumanShift",
+      "sv": "HumanShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on state changes at the human and organisational level, such as wellbeing, workload and the workforce. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tillståndsförändringar på mänsklig och organisatorisk nivå, till exempel välmående, arbetsbelastning och arbetskraft. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-EDUSHIFT",
+     "name": {
+      "en": "EduShift",
+      "sv": "EduShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on state changes in education systems, such as school capacity and learning outcomes. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tillståndsförändringar i utbildningssystem, till exempel skolkapacitet och lärandeutfall. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-POLICYSHIFT",
+     "name": {
+      "en": "PolicyShift",
+      "sv": "PolicyShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how policy changes, and how policy interacts with norms, justice and the economy. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur politik förändras och hur den samspelar med normer, rättvisa och ekonomi. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026); a PolicyShift testing protocol is among the institute's narrow-domain protocols (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026); ett testprotokoll för PolicyShift finns bland institutets protokoll för avgränsade domäner (version 1.0)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-HEALTHSHIFT",
+     "name": {
+      "en": "HealthShift",
+      "sv": "HealthShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on early signs of state change in health and healthcare, such as mental health and patient deterioration. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tidiga tecken på tillståndsförändring inom hälsa och vård, till exempel psykisk hälsa och patienters försämring. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-CLIMATESHIFT",
+     "name": {
+      "en": "ClimateShift",
+      "sv": "ClimateShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on state changes and resilience in climate-related systems. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tillståndsförändringar och motståndskraft i klimatrelaterade system. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026); a ClimateShift testing protocol is among the institute's narrow-domain protocols (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026); ett testprotokoll för ClimateShift finns bland institutets protokoll för avgränsade domäner (version 1.0)."
      }
     }
    ]

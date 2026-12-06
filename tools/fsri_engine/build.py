@@ -328,8 +328,8 @@ class Builder:
         tools = {e["id"]: (e, d) for e, d in self.visible("tools")}
         current, future = [], []
         for e, d in items:
-            for m in e["modules"]:
-                (current if m["tools"] else future).append((m, d))
+            for m in e["modules"]:  # a module counts as current only when one of its tools is publishable in this build
+                (current if any(tid in tools for tid in m["tools"]) else future).append((m, d))
         heads = (t["project"], t["level"], t["validation"], t["reproducibility"], t["peer_review"])
 
         def project_name(pid):
@@ -373,6 +373,67 @@ class Builder:
         parts.append(section("levels", t["scale_heading"],
                              f'<p>{esc(t["scale_text"])}</p><ol class="steps">{scale}</ol><p>{esc(t["unassessed_text"])}</p>'
                              f'<h3>{esc(t["labels_heading"])}</h3><ul class="stack">{labels}</ul>'))
+        return t["title"], t["description"], "".join(parts)
+
+    WATER_STAIRCASE_TOOL = "FSRI-TOOL-WATER-STAIRCASE"
+
+    def water_staircase(self, ctx):
+        """FSRI-B24 (A3): Water Staircase tool page. Synthetic demonstration of the published normal forms.
+
+        The static table is rendered from lab/water-staircase/reference_results.json, so the page shows the
+        reference results even without JavaScript; the script recomputes the same functions in the browser."""
+        t = ctx.t["pages"]["water_staircase"]
+        lab_t = ctx.t["pages"]["laboratory"]
+        ref = read_json(ROOT / "lab" / "water-staircase" / "reference_results.json")
+        _, d = self.statement(self.WATER_STAIRCASE_TOOL)
+        crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
+                  (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools")),
+                  (lab_t["title"], ctx.page_url("laboratory/index"))]
+        parts = [page_head(ctx, t["title"], t["lead"], crumbs)]
+        label = (f'<p class="ws-label-box"><strong>{esc(t["result_label"])}</strong>{preview_mark(ctx, d)}</p>'
+                 f'<p>{esc(t["label_text"])}</p><p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>')
+        parts.append(section("about-tool", t["about_heading"], label))
+
+        def slider(sid, text, lo, hi, step, value):
+            return (f'<p class="ws-control"><label for="{sid}">{esc(text)}</label> '
+                    f'<input type="range" id="{sid}" min="{lo}" max="{hi}" step="{step}" value="{value}"> '
+                    f'<output id="{sid}-out" for="{sid}">{value}</output></p>')
+        texts = {k: t["js"][k] for k in sorted(t["js"])}
+        tool = (f'<div id="ws-tool" class="stack" hidden data-text="{esc(json.dumps(texts, ensure_ascii=False, sort_keys=True))}">'
+                f'<article class="card"><h3>{esc(t["saddle_heading"])}</h3><p>{esc(t["saddle_text"])}</p>'
+                + slider("ws-mu", "μ", -0.5, 1.5, 0.01, 0.25) + slider("ws-q0", "q₀", -1.5, 1.5, 0.01, 0.5)
+                + f'<svg id="ws-saddle-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-label="{esc(t["saddle_plot"])}"></svg>'
+                f'<p id="ws-saddle-result" class="meta" aria-live="polite"></p></article>'
+                f'<article class="card"><h3>{esc(t["cusp_heading"])}</h3><p>{esc(t["cusp_text"])}</p>'
+                + slider("ws-a", "a", -3, 1, 0.01, -1) + slider("ws-b", "b", -2, 2, 0.01, 0)
+                + f'<svg id="ws-cusp-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-label="{esc(t["cusp_plot"])}"></svg>'
+                f'<p id="ws-cusp-result" class="meta" aria-live="polite"></p></article>'
+                f'<p class="meta">{esc(t["ranges_note"])}</p></div>')
+        parts.append(section("tool", t["tool_heading"], tool + f'<p class="meta ws-nojs">{esc(t["nojs"])}</p>'))
+
+        def num(x):
+            if x is None:
+                return "–"
+            s = f"{x:.4f}".rstrip("0").rstrip(".")
+            s = "0" if s in ("-0", "") else s
+            return s.replace(".", ",").replace("-", "−") if ctx.lang == "sv" else s.replace("-", "−")
+
+        def stab(s):
+            return t["js"]["stable"] if s is True else (t["js"]["unstable"] if s is False else t["js"]["degenerate"])
+
+        def eqs(c):
+            return "; ".join(f'q = {num(e["q"])} ({stab(e["stable"])})' for e in c["equilibria"]) or t["js"]["no_equilibrium"]
+        th = lambda cols: "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
+        sn = "".join(f'<tr><th scope="row">{num(c["mu"])}</th><td>{esc(eqs(c))}</td><td>{num(c["recovery_time"])}</td></tr>'
+                     for c in ref["saddle_node"])
+        cu = "".join(f'<tr><th scope="row">{num(c["a"])}, {num(c["b"])}</th><td>{num(c["discriminant"])}</td><td>{esc(eqs(c))}</td></tr>'
+                     for c in ref["cusp"])
+        tables = (f'<h3>{esc(t["saddle_heading"])}</h3><div class="table-wrap"><table><thead><tr>'
+                  f'{th(("μ", t["equilibria"], t["js"]["recovery"]))}</tr></thead><tbody>{sn}</tbody></table></div>'
+                  f'<h3>{esc(t["cusp_heading"])}</h3><div class="table-wrap"><table><thead><tr>'
+                  f'{th(("a, b", "Δ", t["equilibria"]))}</tr></thead><tbody>{cu}</tbody></table></div>')
+        parts.append(section("reference", t["reference_heading"], tables, lead=t["reference_lead"]))
+        parts.append(f'<script src="{esc(ctx.root)}assets/lab-water-staircase.js" defer></script>')
         return t["title"], t["description"], "".join(parts)
 
     def methodology(self, ctx):
@@ -521,6 +582,9 @@ class Builder:
             self.page(key, base, fn)
         if self.visible("lab"):  # FSRI-B24: no laboratory page without a publishable lab register
             self.page("data_tools", "laboratory/index", self.laboratory)
+        if any(e["id"] == self.WATER_STAIRCASE_TOOL for e, _ in self.visible("tools")):  # FSRI-B24 (A3), preview until G5
+            self.page("data_tools", "laboratory/water-staircase", self.water_staircase)
+            self.emit("assets/lab-water-staircase.js", (ASSETS / "lab-water-staircase.js").read_bytes())
         for e, d in self.visible("programmes"):
             self.page("research", f"programmes/{e['slug']}", self.programme_page(e, d))
         for e, d in self.visible("studies"):
