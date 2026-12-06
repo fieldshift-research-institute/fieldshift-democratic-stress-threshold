@@ -97,7 +97,7 @@ The lockup has three rows, ranked by size. FieldShift™ is the most prominent, 
 Variants:
 - **Horizontal** (first choice in wide headers and mastheads): row 1 and row 2 share one line, written "FieldShift™ Research Institute" at size 1, with the tagline below at 0.52.
 - **Stacked dark** (footers, mobile headers, narrow places): three rows on navy.
-- **Stacked light**: the same proportions on paper, with "Field" and RESEARCH INSTITUTE in navy `#0d2247`.
+- **Stacked light**: the same proportions on paper, with "Field" and RESEARCH INSTITUTE in navy `#0d2247`. On light backgrounds "Shift" and the tagline use the dark gold `#7A5F1C` (owner decision 2026-12-05): the light gold `#e8c96e` has a contrast of only 1.6:1 against white, while `#7A5F1C` gives 6.0:1 against white and 5.5:1 against the light grey `#F3F5F6`, which meets WCAG 2.2 AA for small text. On dark backgrounds the gold stays `#e8c96e`.
 
 On the website these proportions are CSS tokens in `website/assets/fsri.css`:
 - `--lockup-size`
