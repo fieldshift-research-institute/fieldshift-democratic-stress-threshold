@@ -114,6 +114,12 @@
    "approved_note": "Levels approved by the institute on 5 December 2026.",
    "future_heading": "Future modules",
    "future_lead": "These modules have no interactive tool yet.",
+   "basis": "Basis",
+   "planned_level": "Not assessed. A planned module gets no level until the institute decides one.",
+   "kinds": {
+    "research_module": "Planned research module",
+    "infrastructure": "Planned research infrastructure"
+   },
    "project": "Research track",
    "level": "Scientific maturity",
    "validation": "Validation",

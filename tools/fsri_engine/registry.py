@@ -78,6 +78,9 @@ def check(reg, schemas_root=SCHEMAS):
             for t in m.get("tools", []):
                 if t not in tools:
                     errors.append(f"{e['id']}: {m.get('module_id')} names unknown tool {t}")
+        ids = [m.get("module_id") for m in e.get("modules", []) + e.get("planned", [])]
+        for mid in sorted({i for i in ids if ids.count(i) > 1}):
+            errors.append(f"{e['id']}: module id {mid} is used more than once")
     xw = read_json(REGISTRY / "crosswalk.json") if (REGISTRY / "crosswalk.json").exists() else {"entries": []}
     fsri_ids = [c["fsri_id"] for c in xw["entries"]]
     legacy = [c["legacy_id"] for c in xw["entries"]]

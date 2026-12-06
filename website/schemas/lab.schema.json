@@ -177,6 +177,41 @@
      "minimum": 0,
      "type": "integer"
     },
+    "planned": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "basis": {
+        "$ref": "#/$defs/bilingual"
+       },
+       "kind": {
+        "enum": [
+         "research_module",
+         "infrastructure"
+        ]
+       },
+       "module_id": {
+        "pattern": "^FSRI-LAB-[A-Z0-9-]+$",
+        "type": "string"
+       },
+       "name": {
+        "$ref": "#/$defs/bilingual"
+       },
+       "summary": {
+        "$ref": "#/$defs/bilingual"
+       }
+      },
+      "required": [
+       "module_id",
+       "name",
+       "kind",
+       "summary",
+       "basis"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
     "programme": {
      "pattern": "^FSRI-PRG-[0-9]{3}$",
      "type": "string"

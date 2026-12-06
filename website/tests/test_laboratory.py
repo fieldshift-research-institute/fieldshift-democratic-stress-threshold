@@ -19,6 +19,7 @@ from fsri_engine.util import REGISTRY, read_json  # noqa: E402
 
 LAB = read_json(REGISTRY / "lab.json")
 MODULE_IDS = [m["module_id"] for e in LAB["entries"] for m in e["modules"]]
+PLANNED_IDS = [m["module_id"] for e in LAB["entries"] for m in e.get("planned", [])]
 TMP = None
 SITE = None
 
@@ -41,6 +42,16 @@ class LaboratoryPage(unittest.TestCase):
             for mid in MODULE_IDS:
                 self.assertIn(f'id="{mid.lower()}"', html, (name, mid))
             self.assertIn('class="preview-mark"', html)
+
+    def test_planned_modules_are_future_modules_without_a_level(self):
+        self.assertIn("FSRI-LAB-CAPABILITYGAP", PLANNED_IDS)
+        self.assertIn("FSRI-LAB-PROVENANCE", PLANNED_IDS)
+        for name, word in (("laboratory/index.html", "Not assessed"), ("laboratory/index_sv.html", "Inte bedömd")):
+            html = (SITE / name).read_text(encoding="utf-8")
+            future = html[html.index('id="future"'):html.index('id="levels"')]
+            for mid in PLANNED_IDS:
+                self.assertIn(f'id="{mid.lower()}"', future, (name, mid))
+            self.assertEqual(future.count(word), len(PLANNED_IDS), name)
 
     def test_data_tools_links_to_the_laboratory(self):
         self.assertIn('href="laboratory/index.html"', (SITE / "data-tools.html").read_text(encoding="utf-8"))
@@ -90,6 +101,21 @@ class LabRegister(unittest.TestCase):
         errs = self.check(bad)
         self.assertTrue(any("unknown project" in e for e in errs))
         self.assertTrue(any("unknown tool" in e for e in errs))
+
+    def test_planned_module_id_must_be_unique(self):
+        reg = regmod.load()
+        lab = copy.deepcopy(reg.files["lab"])
+        lab["entries"][0]["planned"][0]["module_id"] = lab["entries"][0]["modules"][0]["module_id"]
+        reg.files["lab"] = lab
+        reg.by_type["lab"] = lab["entries"]
+        self.assertTrue(any("is used more than once" in e for e in regmod.check(reg)))
+
+    def test_planned_module_cannot_carry_a_level(self):
+        from fsri_engine.schema import validate
+        from fsri_engine.util import SCHEMAS
+        lab = copy.deepcopy(LAB)
+        lab["entries"][0]["planned"][0]["level"] = "CONCEPT"
+        self.assertTrue(validate(lab, read_json(SCHEMAS / "lab.schema.json")))
 
     def test_project_in_two_modules_is_rejected(self):
         def bad(mods):

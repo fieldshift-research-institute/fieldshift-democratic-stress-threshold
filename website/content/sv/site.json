@@ -114,6 +114,12 @@
    "approved_note": "Nivåerna godkändes av institutet den 5 december 2026.",
    "future_heading": "Framtida moduler",
    "future_lead": "Dessa moduler har ännu inget interaktivt verktyg.",
+   "basis": "Underlag",
+   "planned_level": "Inte bedömd. En planerad modul får ingen nivå förrän institutet har beslutat om den.",
+   "kinds": {
+    "research_module": "Planerad forskningsmodul",
+    "infrastructure": "Planerad forskningsinfrastruktur"
+   },
    "project": "Forskningsspår",
    "level": "Vetenskaplig mognad",
    "validation": "Validering",

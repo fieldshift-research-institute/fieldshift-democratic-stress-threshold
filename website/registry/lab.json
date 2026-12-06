@@ -250,6 +250,40 @@
      "tools": [],
      "technical_grade": "NONE"
     }
+   ],
+   "planned": [
+    {
+     "module_id": "FSRI-LAB-CAPABILITYGAP",
+     "name": {
+      "en": "CapabilityGap",
+      "sv": "CapabilityGap"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research module on the gap between the capabilities people or institutions have and those they can actually use. It has no protocol, data or tool yet.",
+      "sv": "En planerad forskningsmodul om glappet mellan den förmåga människor eller institutioner har och den de faktiskt kan använda. Den har ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Related CapacityShift working papers on unused potential, capacity gaps and adaptation gaps. The governing source document has not been chosen yet.",
+      "sv": "Närliggande arbetsdokument i CapacityShift om outnyttjad potential, kapacitetsglapp och anpassningsglapp. Det styrande underlaget är ännu inte valt."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-PROVENANCE",
+     "name": {
+      "en": "Priority and Provenance Documentation",
+      "sv": "Prioritets- och proveniensdokumentation"
+     },
+     "kind": "infrastructure",
+     "summary": {
+      "en": "Planned infrastructure: an auditable record for each major theoretical development, with date, version, author, hypothesis, equations, code, hash and preregistration.",
+      "sv": "Planerad infrastruktur: en granskningsbar post för varje större teoretisk utveckling, med datum, version, författare, hypotes, ekvationer, kod, hash och förregistrering."
+     },
+     "basis": {
+      "en": "Builds on the institute's experiment manifest for reproducible results. The first records are planned for the FieldShift Principle, the Water Staircase model and the domain protocols. None is registered yet.",
+      "sv": "Bygger på institutets experimentmanifest för reproducerbara resultat. De första posterna planeras för FieldShift-principen, vattentrappsmodellen och domänprotokollen. Ingen är registrerad ännu."
+     }
+    }
    ]
   }
  ]

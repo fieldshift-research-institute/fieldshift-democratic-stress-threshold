@@ -356,7 +356,16 @@ class Builder:
                     f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}</article>')
         body = '<div class="stack">' + "".join(module_card(m, d) for m, d in current) + "</div>" if current else empty(ctx)
         parts.append(section("modules", t["modules_heading"], body, lead=t["approved_note"]))
-        fbody = '<div class="stack">' + "".join(module_card(m, d) for m, d in future) + "</div>" if future else empty(ctx)
+        planned = [(m, d) for e, d in items for m in e.get("planned", [])]
+
+        def planned_card(m, d):
+            cls = "card is-preview" if d.preview_only else "card"
+            return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
+                    f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["kinds"][m["kind"]])}</p>'
+                    f'<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
+                    f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p></article>')
+        cards = [module_card(m, d) for m, d in future] + [planned_card(m, d) for m, d in planned]
+        fbody = '<div class="stack">' + "".join(cards) + "</div>" if cards else empty(ctx)
         parts.append(section("future", t["future_heading"], fbody, lead=t["future_lead"]))
         scale = "".join(f"<li>{esc(t['levels'][k])}</li>" for k in
                         ("CONCEPT", "EXPERIMENTAL", "PROTOTYPE", "RESEARCH_VALIDATED", "REPRODUCIBLE", "PEER_REVIEWED"))
