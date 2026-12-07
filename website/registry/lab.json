@@ -16,9 +16,10 @@
     "FSRI-B21",
     "FSRI-B24",
     "FSRI-B25",
-    "FSRI-B26"
+    "FSRI-B26",
+    "FSRI-B27"
    ],
-   "last_verified": "2026-12-06",
+   "last_verified": "2026-12-07",
    "modules": [
     {
      "module_id": "FSRI-LAB-FIELDSHIFT",
