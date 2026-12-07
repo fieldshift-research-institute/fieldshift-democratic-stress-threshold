@@ -319,6 +319,15 @@
   {
    "approved_by": "Thomas Hedlund Leijon",
    "change_category": "F",
+   "content_sha256": "846e25b115b4700cbbe284235ec1d21e87e6f88383505a424b530d88f7309e5f",
+   "date": "2026-12-07",
+   "entry_id": "FSRI-REG-LAB",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B31"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
    "content_sha256": "cf5333076bd20e51b819aa363b89983d49f1b612b193b2672eab873c2c969e34",
    "date": "2026-12-07",
    "entry_id": "FSRI-REG-LAB",
@@ -598,6 +607,15 @@
   {
    "approved_by": "Thomas Hedlund Leijon",
    "change_category": "F",
+   "content_sha256": "086364265f5243d2a60b30b436ab670b5b10a09e1d11b824f4ea7dcbbeb38004",
+   "date": "2026-12-07",
+   "entry_id": "FSRI-UI-EN",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B31"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
    "content_sha256": "4f6dee6f97ff72eed144540b7729c93c511c110058f528b7dd407c24480bcef7",
    "date": "2026-12-07",
    "entry_id": "FSRI-UI-EN",
@@ -621,6 +639,15 @@
    "entry_id": "FSRI-UI-SV",
    "kind": "OWNER_DECISION",
    "reference": "FSRI-B19"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
+   "content_sha256": "28fd4aa637b17cef2ae2bc54914998e94a73d248bb4fbda824e56b5a2ae89218",
+   "date": "2026-12-07",
+   "entry_id": "FSRI-UI-SV",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B31"
   },
   {
    "approved_by": "Thomas Hedlund Leijon",

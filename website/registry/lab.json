@@ -19,7 +19,8 @@
     "FSRI-B26",
     "FSRI-B27",
     "FSRI-B28",
-    "FSRI-B29"
+    "FSRI-B29",
+    "FSRI-B31"
    ],
    "last_verified": "2026-12-07",
    "modules": [
@@ -67,7 +68,9 @@
      ],
      "tools": [
       "FSRI-TOOL-CAPACITYSHIFT",
-      "FSRI-TOOL-GIGI"
+      "FSRI-TOOL-GIGI",
+      "FSRI-TOOL-POWER-INDEX",
+      "FSRI-TOOL-CONFLICT-FEEDBACK"
      ],
      "technical_grade": "INTERACTIVE_PAGE"
     },

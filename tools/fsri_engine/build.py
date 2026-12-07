@@ -436,6 +436,107 @@ class Builder:
         parts.append(f'<script src="{esc(ctx.root)}assets/lab-water-staircase.js" defer></script>')
         return t["title"], t["description"], "".join(parts)
 
+    POWER_INDEX_TOOL = "FSRI-TOOL-POWER-INDEX"
+    CONFLICT_FEEDBACK_TOOL = "FSRI-TOOL-CONFLICT-FEEDBACK"
+
+    def _ppir_page(self, ctx, key, tool_id, ref_dir, tool_html, table_html, script):
+        """FSRI-B31: shared frame of the two CapacityShift demonstration tools (preview only until G5)."""
+        t = ctx.t["pages"][key]
+        lab_t = ctx.t["pages"]["laboratory"]
+        ref = read_json(ROOT / "lab" / ref_dir / "reference_results.json")
+        _, d = self.statement(tool_id)
+        crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
+                  (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools")),
+                  (lab_t["title"], ctx.page_url("laboratory/index"))]
+        parts = [page_head(ctx, t["title"], t["lead"], crumbs)]
+        label = (f'<p class="ws-label-box"><strong>{esc(t["result_label"])}</strong>{preview_mark(ctx, d)}</p>'
+                 f'<p>{esc(t["label_text"])}</p><p>{esc(t["caveat"])}</p>'
+                 f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>')
+        parts.append(section("about-tool", t["about_heading"], label))
+        texts = {k: t["js"][k] for k in sorted(t["js"])}
+        parts.append(section("tool", t["tool_heading"],
+                             tool_html(t, esc(json.dumps(texts, ensure_ascii=False, sort_keys=True)))
+                             + f'<p class="meta ws-nojs">{esc(t["nojs"])}</p>'))
+        parts.append(section("reference", t["reference_heading"], table_html(t, ref), lead=t["reference_lead"]))
+        parts.append(f'<script src="{esc(ctx.root)}assets/{script}" defer></script>')
+        return t["title"], t["description"], "".join(parts)
+
+    @staticmethod
+    def _slider(sid, text, lo, hi, step, value):
+        return (f'<p class="ws-control"><label for="{sid}">{esc(text)}</label> '
+                f'<input type="range" id="{sid}" min="{lo}" max="{hi}" step="{step}" value="{value}"> '
+                f'<output id="{sid}-out" for="{sid}">{value}</output></p>')
+
+    def _num(self, ctx, x, digits=4):
+        if x is None:
+            return "–"
+        s = f"{x:.{digits}f}".rstrip("0").rstrip(".")
+        s = "0" if s in ("-0", "") else s
+        return s.replace(".", ",").replace("-", "−") if ctx.lang == "sv" else s.replace("-", "−")
+
+    def power_index(self, ctx):
+        names = "ABCDEF"
+        defaults = (30, 25, 15, 12, 10, 8)
+
+        def tool(t, data):
+            sliders = "".join(self._slider(f"pi-w{i}", f'{t["party"]} {names[i]}', 0, 60, 1, defaults[i]) for i in range(6))
+            pairs = "".join(f'<label class="pi-pair"><input type="checkbox" data-pair="{i}-{j}"> {names[i]}–{names[j]}</label> '
+                            for i in range(6) for j in range(i + 1, 6))
+            return (f'<div id="pi-tool" class="stack" hidden data-text="{data}"><article class="card">'
+                    f'<h3>{esc(t["weights_heading"])}</h3><p>{esc(t["weights_text"])}</p>{sliders}'
+                    + self._slider("pi-quota", t["quota"], 34, 90, 1, 51)
+                    + f'<fieldset class="pi-pairs"><legend>{esc(t["pairs_heading"])}</legend><p class="meta">{esc(t["pairs_text"])}</p>{pairs}</fieldset>'
+                    f'<svg id="pi-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-label="{esc(t["plot"])}"></svg>'
+                    f'<p class="meta">{esc(t["plot_key"])}</p>'
+                    f'<p id="pi-result" class="meta" aria-live="polite"></p></article>'
+                    f'<p class="meta">{esc(t["ranges_note"])}</p></div>')
+
+        def table(t, ref):
+            th = "".join(f'<th scope="col">{esc(c)}</th>' for c in (t["case"], t["seats"], "Banzhaf", "Shapley–Shubik"))
+            rows = []
+            for c in ref["cases"]:
+                n = len(c["weights"])
+                fb = ", ".join(f"{names[i]}–{names[j]}" for i, j in c["forbidden"])
+                head = " ".join(str(w) for w in c["weights"]) + f' · q = {self._num(ctx, c["quota"])}' + (f' · {t["forbidden"]}: {fb}' if fb else "")
+                if not c["grand_coalition_wins"]:
+                    rows.append(f'<tr><th scope="row">{esc(head)}</th><td colspan="3">{esc(t["js"]["no_majority"])}</td></tr>')
+                    continue
+                fmt = lambda xs: " · ".join(f"{names[i]} {self._num(ctx, xs[i], 3)}" for i in range(n))
+                rows.append(f'<tr><th scope="row">{esc(head)}</th><td>{esc(fmt(c["weight_share"]))}</td>'
+                            f'<td>{esc(fmt(c["banzhaf"]))}</td><td>{esc(fmt(c["shapley_shubik"]))}</td></tr>')
+            return f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        return self._ppir_page(ctx, "power_index", self.POWER_INDEX_TOOL, "power-index", tool, table, "lab-power-index.js")
+
+    def conflict_feedback(self, ctx):
+        def tool(t, data):
+            s = self._slider
+            return (f'<div id="cf-tool" class="stack" hidden data-text="{data}"><article class="card">'
+                    f'<h3>{esc(t["model_heading"])}</h3><p>{esc(t["model_text"])}</p>'
+                    + s("cf-a", t["a"], 0, 1.2, 0.01, 0.5) + s("cf-b", t["b"], -0.5, 0.8, 0.01, 0.2)
+                    + s("cf-c", t["c"], 0, 1.2, 0.01, 0.5) + s("cf-d", t["d"], -0.5, 0.8, 0.01, 0.2)
+                    + s("cf-ua", "u_A", -0.2, 0.3, 0.01, 0.05) + s("cf-ub", "u_B", -0.2, 0.3, 0.01, 0.05)
+                    + s("cf-a0", "A(0)", 0, 1, 0.01, 0.1) + s("cf-b0", "B(0)", 0, 1, 0.01, 0.1)
+                    + f'<svg id="cf-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-label="{esc(t["plot"])}"></svg>'
+                    f'<p class="meta">{esc(t["plot_key"])}</p>'
+                    f'<p id="cf-result" class="meta" aria-live="polite"></p></article>'
+                    f'<p class="meta">{esc(t["ranges_note"])}</p></div>')
+
+        def table(t, ref):
+            th = "".join(f'<th scope="col">{esc(c)}</th>' for c in ("a, b, c, d; u_A, u_B", "ρ(M)", t["fixed"], t["clipped_steps"], t["after"]))
+            rows = []
+            for c in ref["cases"]:
+                p = c["params"]
+                head = ", ".join(self._num(ctx, p[k], 2) for k in "abcd") + "; " + ", ".join(self._num(ctx, p[k], 2) for k in ("uA", "uB"))
+                fp = c["fixed_point_unclipped"]
+                fps = "–" if fp is None else f"({self._num(ctx, fp[0], 3)}, {self._num(ctx, fp[1], 3)})"
+                end = c["path_at"][str(p["steps"])]
+                rows.append(f'<tr><th scope="row">{esc(head)}</th><td>{self._num(ctx, c["spectral_radius"], 3)}</td><td>{esc(fps)}</td>'
+                            f'<td>{c["clipping"]["steps_with_clipping"]}</td>'
+                            f'<td>({self._num(ctx, end[0], 3)}, {self._num(ctx, end[1], 3)})</td></tr>')
+            return f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        return self._ppir_page(ctx, "conflict_feedback", self.CONFLICT_FEEDBACK_TOOL, "conflict-feedback", tool, table,
+                               "lab-conflict-feedback.js")
+
     def methodology(self, ctx):
         t = ctx.t["pages"]["methodology"]
         home = (ctx.t["nav"]["home"], ctx.page_url("index"))
@@ -585,6 +686,13 @@ class Builder:
         if any(e["id"] == self.WATER_STAIRCASE_TOOL for e, _ in self.visible("tools")):  # FSRI-B24 (A3), preview until G5
             self.page("data_tools", "laboratory/water-staircase", self.water_staircase)
             self.emit("assets/lab-water-staircase.js", (ASSETS / "lab-water-staircase.js").read_bytes())
+        visible_tools = {e["id"] for e, _ in self.visible("tools")}  # FSRI-B31, preview until G5
+        for tid, base, fn, asset in ((self.POWER_INDEX_TOOL, "laboratory/power-index", self.power_index, "lab-power-index.js"),
+                                     (self.CONFLICT_FEEDBACK_TOOL, "laboratory/conflict-feedback", self.conflict_feedback,
+                                      "lab-conflict-feedback.js")):
+            if tid in visible_tools:
+                self.page("data_tools", base, fn)
+                self.emit(f"assets/{asset}", (ASSETS / asset).read_bytes())
         for e, d in self.visible("programmes"):
             self.page("research", f"programmes/{e['slug']}", self.programme_page(e, d))
         for e, d in self.visible("studies"):
