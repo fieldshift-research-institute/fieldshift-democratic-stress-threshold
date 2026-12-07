@@ -74,6 +74,9 @@ listeners.push((m) => {
   if (m.method === "Runtime.exceptionThrown") errors.push({ page: current, text: m.params.exceptionDetails.text });
 });
 await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
+// The baseline is the light theme, whatever the machine's own colour setting is. The dark theme is checked below.
+const scheme = (value) => send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value }] });
+await scheme("light");
 async function load(href, width) {
   await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
   const done = new Promise((ok) => { const l = (m) => { if (m.method === "Page.loadEventFired") { listeners.splice(listeners.indexOf(l), 1); ok(); } }; listeners.push(l); });
@@ -165,6 +168,22 @@ report.keyboard.output_before = before;
 if (report.keyboard.focused !== "ws-mu" || report.keyboard.value !== "0.3" || report.keyboard.output !== "0.3")
   fail(`keyboard: arrow keys did not move the slider as expected ${JSON.stringify(report.keyboard)}`);
 if (!report.keyboard.outline) fail("keyboard: the focused slider has no visible outline");
+
+// Dark theme (device setting): the plots switch to the dark palette and keep exactly the same drawing.
+current = "dark";
+await scheme("dark");
+await load(url(PAGES.en), 1440);
+const dark = await snapshot();
+report.dark = { stroke: dark.saddle.stroke, marker_fill: dark.saddle.marker_fill,
+  background: await evalJS("getComputedStyle(document.body).backgroundColor"),
+  toggle: await evalJS("(() => { const b = document.querySelector('.theme-toggle'); return b ? { hidden: b.hidden, label: b.getAttribute('aria-label') } : null; })()") };
+if (dark.saddle.stroke !== "rgb(223, 231, 245)") fail(`dark: curve stroke is ${dark.saddle.stroke}`);
+if (report.dark.background !== "rgb(16, 21, 29)") fail(`dark: page background is ${report.dark.background}`);
+if (!report.dark.toggle || report.dark.toggle.hidden || !/Auto/.test(report.dark.toggle.label || "")) fail(`dark: theme switch ${JSON.stringify(report.dark.toggle)}`);
+await scheme("light");
+await load(url(PAGES.en), 1440);
+const light = await snapshot();
+if (dark.saddle.markup !== light.saddle.markup || dark.cusp.markup !== light.cusp.markup) fail("dark: the plots are drawn differently from the light theme");
 
 if (errors.length) fail(`${errors.length} console errors or warnings`);
 if (update) { writeFileSync(BASELINE, JSON.stringify(newBase, null, 1) + "\n"); report.baseline_written = BASELINE; }

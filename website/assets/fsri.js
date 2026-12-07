@@ -1,6 +1,7 @@
 /* FSRI site script: progressive enhancement only. The site works without JavaScript.
    1. Historical language parameters (?lang=en|sv from the former single-page site) go to the right language page,
-      keeping the #anchor. 2. Mobile menu toggle with aria-expanded. No tracking, no network requests. */
+      keeping the #anchor. 2. Mobile menu toggle with aria-expanded. 3. Colour theme switch (Auto/Light/Dark).
+   No tracking, no network requests. */
 (function () {
   "use strict";
   var doc = document.documentElement;
