@@ -78,13 +78,14 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var W = 480, H = 260, L = 44, R = 12, T = 12, B = 34;
     var xmin = xs[0], xmax = xs[xs.length - 1];
-    var ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    // Always include y = 0 so the zero line, where the equilibria lie, stays visible when the curve is entirely above or below it.
+    var ymin = Math.min(0, Math.min.apply(null, ys)), ymax = Math.max(0, Math.max.apply(null, ys));
     if (ymax - ymin < 1e-9) { ymin -= 1; ymax += 1; }
     var pad = (ymax - ymin) * 0.08; ymin -= pad; ymax += pad;
     function X(x) { return L + (x - xmin) / (xmax - xmin) * (W - L - R); }
     function Y(y) { return T + (ymax - y) / (ymax - ymin) * (H - T - B); }
     el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, "class": "ws-frame" }, svg);
-    if (ymin < 0 && ymax > 0) el("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), "class": "ws-axis" }, svg);
+    if (ymin <= 0 && ymax >= 0) el("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), "class": "ws-axis" }, svg);
     if (xmin < 0 && xmax > 0) el("line", { x1: X(0), x2: X(0), y1: T, y2: H - B, "class": "ws-axis" }, svg);
     var d = xs.map(function (x, i) { return (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(ys[i]).toFixed(1); }).join(" ");
     el("path", { d: d, "class": "ws-curve" }, svg);
