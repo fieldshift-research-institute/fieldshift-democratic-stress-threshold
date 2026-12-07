@@ -5,8 +5,9 @@ record, "" for the first) and sha256 (of the record's canonical JSON without the
 an earlier line breaks the chain, so the file can only grow. A status change is a new record for the same claim or
 hypothesis, never an edit.
 
-Evidence status (working papers v0.1, both cases): E0 reported in the provided article only, E1 primary source
-identified, E2 independently triangulated, X contradicted, NA not available. Claims start at E0 or NA.
+Evidence status (FSRI-B32, shared by all CapacityShift cases): UNKNOWN, REPORTED (secondary source or provided
+article only), PRIMARY_VERIFIED, INDEPENDENTLY_CORROBORATED, CONTRADICTED, DISPUTED, NOT_APPLICABLE. A primary source
+can verify that a statement was made; it does not by itself verify that the content of the statement is true.
 Hypothesis status: PROPOSED, PREREGISTERED, then SUPPORTED, NOT_SUPPORTED or ABSORBED (absorbed by existing measures).
 
     python -I lab/capacityshift-cases/register.py --check    # exit 1 if the register is invalid
@@ -20,9 +21,19 @@ HERE = Path(__file__).resolve().parent
 REGISTER = HERE / "register.jsonl"
 
 KINDS = {"case", "claim", "hypothesis"}
-EVIDENCE = {"E0", "E1", "E2", "X", "NA"}
-EVIDENCE_START = {"E0", "NA"}
-EVIDENCE_NEXT = {"E0": {"E1", "E2", "X", "NA"}, "NA": {"E1", "E2", "X"}, "E1": {"E2", "X"}, "E2": {"X"}, "X": set()}
+EVIDENCE = {"UNKNOWN", "REPORTED", "PRIMARY_VERIFIED", "INDEPENDENTLY_CORROBORATED", "CONTRADICTED", "DISPUTED",
+            "NOT_APPLICABLE"}
+EVIDENCE_START = {"UNKNOWN", "REPORTED", "NOT_APPLICABLE"}
+EVIDENCE_NEXT = {
+    "UNKNOWN": {"REPORTED", "PRIMARY_VERIFIED", "INDEPENDENTLY_CORROBORATED", "CONTRADICTED", "DISPUTED", "NOT_APPLICABLE"},
+    "REPORTED": {"PRIMARY_VERIFIED", "INDEPENDENTLY_CORROBORATED", "CONTRADICTED", "DISPUTED"},
+    "PRIMARY_VERIFIED": {"INDEPENDENTLY_CORROBORATED", "CONTRADICTED", "DISPUTED"},
+    "INDEPENDENTLY_CORROBORATED": {"CONTRADICTED", "DISPUTED"},
+    "DISPUTED": {"PRIMARY_VERIFIED", "INDEPENDENTLY_CORROBORATED", "CONTRADICTED"},
+    "CONTRADICTED": {"DISPUTED"},
+    "NOT_APPLICABLE": set(),
+}
+NEEDS_SOURCE = {"PRIMARY_VERIFIED", "INDEPENDENTLY_CORROBORATED", "CONTRADICTED", "DISPUTED"}
 HYPOTHESIS = {"PROPOSED", "PREREGISTERED", "SUPPORTED", "NOT_SUPPORTED", "ABSORBED"}
 HYPOTHESIS_START = {"PROPOSED"}
 HYPOTHESIS_NEXT = {"PROPOSED": {"PREREGISTERED", "ABSORBED"}, "PREREGISTERED": {"SUPPORTED", "NOT_SUPPORTED", "ABSORBED"},
@@ -69,10 +80,10 @@ def validate(records):
             if st not in EVIDENCE:
                 raise RegisterError(f"{where}: unknown evidence status {st!r}")
             if cid not in claims and st not in EVIDENCE_START:
-                raise RegisterError(f"{where}: claim {cid} must start at E0 or NA")
+                raise RegisterError(f"{where}: claim {cid} must start at UNKNOWN, REPORTED or NOT_APPLICABLE")
             if cid in claims and st not in EVIDENCE_NEXT[claims[cid]]:
                 raise RegisterError(f"{where}: {claims[cid]} -> {st} is not allowed for {cid}")
-            if st in {"E1", "E2", "X"} and not rec.get("source_ref"):
+            if st in NEEDS_SOURCE and not rec.get("source_ref"):
                 raise RegisterError(f"{where}: {st} needs a source_ref")
             claims[cid] = st
         if kind == "hypothesis":

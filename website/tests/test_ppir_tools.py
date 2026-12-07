@@ -193,12 +193,15 @@ class CaseRegister(unittest.TestCase):
 
     def test_committed_register_is_valid(self):
         state = R.validate(self.recs)
-        self.assertEqual(state["cases"], ["PROVISIONAL-IL-POWER-2026", "PROVISIONAL-SE-BUDGET-2026"])
-        self.assertTrue(all(s in ("E0", "NA") for s in state["claims"].values()), "no claim is verified yet")
+        self.assertEqual(state["cases"], ["C2026", "PROVISIONAL-IL-POWER-2026"])
+        self.assertTrue(all(s in ("REPORTED", "UNKNOWN") for s in state["claims"].values()), "no claim is verified yet")
         self.assertTrue(all(s == "PROPOSED" for s in state["hypotheses"].values()))
 
-    def test_c2026_pledge_sample_is_not_copied(self):
-        se = next(r for r in self.recs if r.get("case_id") == "PROVISIONAL-SE-BUDGET-2026" and r["kind"] == "case")
+    def test_c2026_is_registered_once_and_pledges_are_not_copied(self):
+        cases = [r for r in self.recs if r["kind"] == "case"]
+        self.assertEqual(sum(1 for r in cases if r["case_id"] == "C2026"), 1)
+        self.assertFalse(any("SE-BUDGET" in r["case_id"] for r in cases), "no second Swedish case (FSRI-B32)")
+        se = next(r for r in cases if r["case_id"] == "C2026")
         self.assertIn("not changed or copied", se["related"])
         self.assertFalse(any(r.get("promise_id") for r in self.recs))
 
@@ -214,28 +217,31 @@ class CaseRegister(unittest.TestCase):
 
     def test_allowed_transition_appends(self):
         recs = R.append(self.recs, {"kind": "claim", "case_id": "PROVISIONAL-IL-POWER-2026", "claim_id": "IL-01", "topic": "x",
-                                    "evidence_status": "E1", "primary_source_to_obtain": "x", "recorded_at": "t", "source_ref": "s"})
+                                    "evidence_status": "PRIMARY_VERIFIED", "primary_source_to_obtain": "x",
+                                    "recorded_at": "t", "source_ref": "s"})
         self.assertEqual(recs[:-1], self.recs)
 
     def test_forbidden_transitions_are_rejected(self):
         base = {"kind": "claim", "case_id": "PROVISIONAL-IL-POWER-2026", "claim_id": "IL-02", "topic": "x",
                 "primary_source_to_obtain": "x", "recorded_at": "t", "source_ref": "s"}
-        up = R.append(self.recs, dict(base, evidence_status="E2"))
-        for bad in ("E0", "E1", "NA", "E2"):  # no downgrade and no repeat after E2
-            with self.assertRaises(R.RegisterError, msg=bad):
+        up = R.append(self.recs, dict(base, evidence_status="INDEPENDENTLY_CORROBORATED"))
+        for bad in ("REPORTED", "UNKNOWN", "PRIMARY_VERIFIED", "NOT_APPLICABLE", "INDEPENDENTLY_CORROBORATED"):
+            with self.assertRaises(R.RegisterError, msg=bad):  # no downgrade, no repeat
                 R.append(up, dict(base, evidence_status=bad))
-        x = R.append(up, dict(base, evidence_status="X"))
-        with self.assertRaises(R.RegisterError):  # X is final
-            R.append(x, dict(base, evidence_status="E2"))
+        x = R.append(up, dict(base, evidence_status="CONTRADICTED"))
+        with self.assertRaises(R.RegisterError):  # a contradiction can only be reopened as disputed
+            R.append(x, dict(base, evidence_status="PRIMARY_VERIFIED"))
+        R.append(x, dict(base, evidence_status="DISPUTED"))
         with self.assertRaisesRegex(R.RegisterError, "source_ref"):
-            R.append(self.recs, dict({k: v for k, v in base.items() if k != "source_ref"}, evidence_status="E1"))
+            R.append(self.recs, dict({k: v for k, v in base.items() if k != "source_ref"}, evidence_status="PRIMARY_VERIFIED"))
         with self.assertRaisesRegex(R.RegisterError, "must start"):
-            R.append(self.recs, dict(base, claim_id="IL-99", evidence_status="E2"))
+            R.append(self.recs, dict(base, claim_id="IL-99", evidence_status="PRIMARY_VERIFIED"))
         with self.assertRaisesRegex(R.RegisterError, "not registered"):
-            R.append(self.recs, dict(base, case_id="NO-SUCH-CASE", claim_id="Z-1", evidence_status="E0"))
-        with self.assertRaisesRegex(R.RegisterError, "unknown"):
-            R.append(self.recs, dict(base, evidence_status="VERIFIED"))
-        hyp = {"kind": "hypothesis", "case_id": "PROVISIONAL-SE-BUDGET-2026", "hypothesis_id": "SE-H1", "statement": "x",
+            R.append(self.recs, dict(base, case_id="NO-SUCH-CASE", claim_id="Z-1", evidence_status="REPORTED"))
+        for old in ("E0", "E2", "VERIFIED"):  # retired scale and invented values are rejected
+            with self.assertRaisesRegex(R.RegisterError, "unknown"):
+                R.append(self.recs, dict(base, evidence_status=old))
+        hyp = {"kind": "hypothesis", "case_id": "C2026", "hypothesis_id": "SE-H1", "statement": "x",
                "rival": "x", "recorded_at": "t"}
         with self.assertRaisesRegex(R.RegisterError, "not allowed"):
             R.append(self.recs, dict(hyp, status="SUPPORTED"))  # must be preregistered first
