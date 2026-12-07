@@ -1,0 +1,35 @@
+{
+  "votering": {
+    "dokument": {
+      "hangar_id": "5303678",
+      "dok_id": "HE191130-1",
+      "rm": "2026/27",
+      "beteckning": "1130-1",
+      "typ": "votering",
+      "subtyp": "huvudvotering",
+      "doktyp": "votering",
+      "typrubrik": "Omröstning 2026/27:1130-1",
+      "dokumentnamn": "Omröstning",
+      "debattnamn": "Omröstning",
+      "tempbeteckning": "0",
+      "organ": "-",
+      "mottagare": "",
+      "nummer": "1",
+      "slutnummer": "0",
+      "datum": "2026-11-30 00:00:00",
+      "systemdatum": "2026-11-30 14:11:33",
+      "publicerad": "2026-11-30 14:11:33",
+      "titel": "Omröstning: Prövning av talmannens förslag till statsminister den 30 november",
+      "subtitel": "",
+      "status": "",
+      "htmlformat": "html",
+      "relaterat_id": "",
+      "source": "RIM-vot",
+      "sourceid": "7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC",
+      "dokument_url_text": "https://data.riksdagen.se/dokument/HE191130-1/text",
+      "dokument_url_html": "https://data.riksdagen.se/dokument/HE191130-1",
+      "dokumentstatus_url_xml": "https://data.riksdagen.se/dokumentstatus/HE191130-1",
+      "html": null
+    }
+  }
+}

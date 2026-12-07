@@ -3,3 +3,6 @@ voteshift-world/** -text
 
 # FSRI Website Engine: frozen public-source snapshots are hashed byte for byte
 website/sources/** -text
+
+# C2026 prospective baselines: raw responses and derived files are hashed byte for byte
+lab/capacityshift-cases/c2026/** -text

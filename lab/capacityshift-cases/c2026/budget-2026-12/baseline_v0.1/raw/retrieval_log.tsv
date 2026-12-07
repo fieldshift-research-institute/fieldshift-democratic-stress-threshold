@@ -1,0 +1,6 @@
+pm_vote_2026-11-30_by_party.json	2026-12-07T21:58:58Z	https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=1130-1&sz=500&utformat=json&gruppering=parti
+pm_vote_2026-11-30_members.json	2026-12-07T21:58:58Z	https://data.riksdagen.se/voteringlista/?rm=2026%2F27&bet=1130-1&sz=500&utformat=json
+pm_vote_2026-11-30_document.json	2026-12-07T21:58:59Z	https://data.riksdagen.se/votering/7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC/json
+fiu1_2026-27_dokumentlista.json	2026-12-07T21:58:59Z	https://data.riksdagen.se/dokumentlista/?rm=2026%2F27&bet=FiU1&doktyp=bet&utformat=json
+fiu1_2026-27_dokumentstatus.json	2026-12-07T21:59:00Z	https://data.riksdagen.se/dokumentstatus/HE01FiU1.json
+kammaren_kalender.json	2026-12-07T21:59:00Z	https://data.riksdagen.se/kalender/?org=kamm&utformat=json

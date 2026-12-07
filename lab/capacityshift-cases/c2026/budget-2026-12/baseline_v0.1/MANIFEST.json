@@ -1,0 +1,25 @@
+{
+ "case_id": "C2026",
+ "derived_files_sha256": {
+  "baseline.json": "9163161c1b7f9216f84421af759bd14758d3ee3a41a61ea29665b86fa0165d8b",
+  "derive.py": "0475da9d9b5395605edb70b764d0bff71d9d4854d604cd779eefe157d5f68895"
+ },
+ "note": "Raw files are byte-exact server responses (git attribute -text). Derived files are recomputed by derive.py.",
+ "raw_files_sha256": {
+  "fiu1_2026-27_dokumentlista.json": "f8f2c6fe1a9dadbaf2b421daea2b296af5b15e55c7b4668d160bd97805a5b746",
+  "fiu1_2026-27_dokumentlista.json.headers.txt": "d5bbbc92ba88bac9f96b820a99a2ee563a7cf314d83dbfc56376961bb694a575",
+  "fiu1_2026-27_dokumentstatus.json": "3e55d5d191a278d0ba560c6cca38d99905c5cada3f746269a2bf34f2295ea503",
+  "fiu1_2026-27_dokumentstatus.json.headers.txt": "79cb212be117aa31d10a429c55c6c858e8aad73e87677fcc5fd7c8f4c2ea26c0",
+  "kammaren_kalender.json": "c6c6ccbe026a19e330a2d0389e5f0f02c6e1ac41052b9b02139dd5426e8ea08b",
+  "kammaren_kalender.json.headers.txt": "57f298416c738ae8fdff6691ddda1aa891b8371080f97a1198d457c2974cd50c",
+  "pm_vote_2026-11-30_by_party.json": "9211ef5af3883bb16c0659bbd506be7c3adf9a5bbd6e567cc29755f85a2fef20",
+  "pm_vote_2026-11-30_by_party.json.headers.txt": "01fc0aed6a4e9dc9de2528e43fd89b7597e705fe3ca43333bf26130649a82a0e",
+  "pm_vote_2026-11-30_document.json": "e8b77e280f92c9ad1375b9b161da14333ae74430d0cd113a1446c1bdf2e5977d",
+  "pm_vote_2026-11-30_document.json.headers.txt": "1a7a8c2d08d390e2bbae2581827b9e9ec5c64d14ef90b7cdcf913aec896fbab6",
+  "pm_vote_2026-11-30_members.json": "66fc4e2e76d4d82c5c866025eabf3a4e6d245cf32cefa7a90c3879ad0b40dd1d",
+  "pm_vote_2026-11-30_members.json.headers.txt": "0045847e86f2d35d7c31e523da20f3ce07440a1b037996508e220f2f26b97ff9",
+  "retrieval_log.tsv": "41246585d1d792283449a6d8f83edaf4ac6a7690233e05e66dc71944cb9dd1e8"
+ },
+ "schema": "fsri-snapshot-manifest/0.1",
+ "snapshot": "baseline_v0.1"
+}

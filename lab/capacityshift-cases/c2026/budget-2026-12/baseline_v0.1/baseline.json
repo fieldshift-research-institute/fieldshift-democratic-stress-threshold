@@ -1,0 +1,484 @@
+{
+ "case_id": "C2026",
+ "data_type": "EMPIRICAL",
+ "decisions": [
+  {
+   "by_party": {
+    "C": {
+     "Avstår": 2,
+     "Frånvarande": 0,
+     "Ja": 16,
+     "Nej": 7
+    },
+    "KD": {
+     "Avstår": 0,
+     "Frånvarande": 0,
+     "Ja": 22,
+     "Nej": 0
+    },
+    "L": {
+     "Avstår": 0,
+     "Frånvarande": 0,
+     "Ja": 19,
+     "Nej": 0
+    },
+    "M": {
+     "Avstår": 0,
+     "Frånvarande": 0,
+     "Ja": 70,
+     "Nej": 0
+    },
+    "MP": {
+     "Avstår": 0,
+     "Frånvarande": 0,
+     "Ja": 0,
+     "Nej": 22
+    },
+    "S": {
+     "Avstår": 0,
+     "Frånvarande": 0,
+     "Ja": 0,
+     "Nej": 99
+    },
+    "SD": {
+     "Avstår": 61,
+     "Frånvarande": 1,
+     "Ja": 0,
+     "Nej": 0
+    },
+    "V": {
+     "Avstår": 0,
+     "Frånvarande": 0,
+     "Ja": 0,
+     "Nej": 30
+    }
+   },
+   "counterfactuals": [
+    {
+     "change": "17 SD members who abstained vote No instead; all other votes unchanged",
+     "feasible_within_group": true,
+     "id": "CF-PM-SD",
+     "no_votes": 175,
+     "rejected": true
+    },
+    {
+     "change": "all 18 C members who voted Yes or abstained vote No instead; all other votes unchanged",
+     "feasible_within_group": true,
+     "id": "CF-PM-C",
+     "no_votes": 176,
+     "rejected": true
+    }
+   ],
+   "date": "2026-11-30",
+   "decision_id": "RD-2026/27-1130-1",
+   "dok_id": "HE191130-1",
+   "evidence_status": "PRIMARY_VERIFIED",
+   "member_level_matches_party_grouping": true,
+   "not_implied": [
+    "actual influence on policy",
+    "an agreement between any parties",
+    "budget support",
+    "support or opposition to any later decision"
+   ],
+   "outcome_under_rule": "approved",
+   "published": "2026-11-30 14:11:33",
+   "rule": {
+    "members": 349,
+    "no_votes_needed_to_reject": 175,
+    "rule": "rejected if No > MEMBERS / 2",
+    "source": "Regeringsformen 6 kap. 4 §",
+    "status": "analyst reading of the constitution; legal text not archived in this snapshot"
+   },
+   "seats_by_party_in_this_vote": {
+    "C": 25,
+    "KD": 22,
+    "L": 19,
+    "M": 70,
+    "MP": 22,
+    "S": 99,
+    "SD": 62,
+    "V": 30
+   },
+   "seats_total": 349,
+   "status": "HELD",
+   "title": "Omröstning: Prövning av talmannens förslag till statsminister den 30 november",
+   "totals": {
+    "Avstår": 63,
+    "Frånvarande": 1,
+    "Ja": 127,
+    "Nej": 158
+   },
+   "votering_id": "7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC"
+  },
+  {
+   "activities": [
+    {
+     "code": "UBE",
+     "date": "2026-12-03",
+     "name": "Beredning",
+     "status": "inträffat"
+    },
+    {
+     "code": "UBE",
+     "date": "2026-12-07",
+     "name": "Beredning",
+     "status": "inträffat"
+    },
+    {
+     "code": "UBE",
+     "date": "2026-12-07",
+     "name": "Beredning",
+     "status": "planerat"
+    },
+    {
+     "code": "B",
+     "date": "2026-12-08",
+     "name": "Bordläggning",
+     "status": "planerat"
+    },
+    {
+     "code": "JUS",
+     "date": "2026-12-08",
+     "name": "Justering",
+     "status": "planerat"
+    },
+    {
+     "code": "TRY",
+     "date": "2026-12-08",
+     "name": "Trycklov",
+     "status": "planerat"
+    },
+    {
+     "code": "BEH",
+     "date": "2026-12-09",
+     "name": "Behandling",
+     "status": "planerat"
+    }
+   ],
+   "budget_motions_treated": [
+    {
+     "dok_id": "HE022924",
+     "number": "2026/27:2924",
+     "parties": [
+      "SD"
+     ],
+     "title": "Sverigedemokraternas budgetmotion 2027 - Full fart framåt"
+    },
+    {
+     "dok_id": "HE022926",
+     "number": "2026/27:2926",
+     "parties": [
+      "V"
+     ],
+     "title": "För ett mer jämlikt Sverige"
+    },
+    {
+     "dok_id": "HE022940",
+     "number": "2026/27:2940",
+     "parties": [
+      "MP"
+     ],
+     "title": "Miljöpartiets budgetmotion för 2027 - prioriteringar i en övergångstid"
+    },
+    {
+     "dok_id": "HE022942",
+     "number": "2026/27:2942",
+     "parties": [
+      "S"
+     ],
+     "title": "En budget som tar Sverige på allvar"
+    },
+    {
+     "dok_id": "HE022951",
+     "number": "2026/27:2951",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg"
+    },
+    {
+     "dok_id": "HE022952",
+     "number": "2026/27:2952",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 8 Migration"
+    },
+    {
+     "dok_id": "HE022953",
+     "number": "2026/27:2953",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 7 Internationellt bistånd"
+    },
+    {
+     "dok_id": "HE022954",
+     "number": "2026/27:2954",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 6 Försvar och samhällets krisberedskap"
+    },
+    {
+     "dok_id": "HE022955",
+     "number": "2026/27:2955",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 5 Internationell samverkan"
+    },
+    {
+     "dok_id": "HE022956",
+     "number": "2026/27:2956",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 4 Rättsväsendet"
+    },
+    {
+     "dok_id": "HE022957",
+     "number": "2026/27:2957",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 3 Skatt, tull och exekution"
+    },
+    {
+     "dok_id": "HE022958",
+     "number": "2026/27:2958",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 2 Samhällsekonomi och finansförvaltning"
+    },
+    {
+     "dok_id": "HE022959",
+     "number": "2026/27:2959",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 1 Rikets styrelse"
+    },
+    {
+     "dok_id": "HE022960",
+     "number": "2026/27:2960",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 21 Energi"
+    },
+    {
+     "dok_id": "HE022961",
+     "number": "2026/27:2961",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 24 Näringsliv"
+    },
+    {
+     "dok_id": "HE022962",
+     "number": "2026/27:2962",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel"
+    },
+    {
+     "dok_id": "HE022963",
+     "number": "2026/27:2963",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 20 Klimat, miljö och natur"
+    },
+    {
+     "dok_id": "HE022964",
+     "number": "2026/27:2964",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik"
+    },
+    {
+     "dok_id": "HE022965",
+     "number": "2026/27:2965",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid"
+    },
+    {
+     "dok_id": "HE022966",
+     "number": "2026/27:2966",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 22 Kommunikationer"
+    },
+    {
+     "dok_id": "HE022967",
+     "number": "2026/27:2967",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 16 Utbildning och universitetsforskning"
+    },
+    {
+     "dok_id": "HE022968",
+     "number": "2026/27:2968",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 15 Studiestöd"
+    },
+    {
+     "dok_id": "HE022969",
+     "number": "2026/27:2969",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 14 Arbetsmarknad och arbetsliv"
+    },
+    {
+     "dok_id": "HE022970",
+     "number": "2026/27:2970",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 13 Integration och jämställdhet"
+    },
+    {
+     "dok_id": "HE022971",
+     "number": "2026/27:2971",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom"
+    },
+    {
+     "dok_id": "HE022972",
+     "number": "2026/27:2972",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning"
+    },
+    {
+     "dok_id": "HE022977",
+     "number": "2026/27:2977",
+     "parties": [
+      "MP"
+     ],
+     "title": "Utgiftsområde 20 Klimat, miljö och natur"
+    },
+    {
+     "dok_id": "HE022981",
+     "number": "2026/27:2981",
+     "parties": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "title": "Budgetmotion 2027"
+    }
+   ],
+   "chamber_calendar_8_9_december": [
+    {
+     "calendar_id": "HEC120261208bp",
+     "last_modified": "20261207T190004",
+     "start": "20261208T130000",
+     "start_status": "",
+     "summary": "Bordläggning"
+    },
+    {
+     "calendar_id": "HEC120261209ap",
+     "last_modified": "20261207T190004",
+     "start": "20261209T090000",
+     "start_status": "",
+     "summary": "Debatt om förslag"
+    },
+    {
+     "calendar_id": "HEC120261209vo",
+     "last_modified": "20261207T190004",
+     "start": "20261209T090100",
+     "start_status": "Ingen starttid",
+     "summary": "Beslut"
+    }
+   ],
+   "decision_id": "RD-2026/27-FiU1",
+   "dok_id": "HE01FiU1",
+   "evidence_note": "The Riksdag lists the decision as planned. The outcome is unknown at the snapshot time and must not be coded here.",
+   "evidence_status": "PRIMARY_VERIFIED",
+   "justering_planned": "2026-12-08",
+   "propositions_treated": [
+    {
+     "dok_id": "HE031",
+     "title": "Budgetpropositionen för 2027"
+    }
+   ],
+   "register_status": "planerat",
+   "source_discrepancy": "The order reports that the Riksdag budget page gave 7 December for FiU1 and the matter page 8 December for adjustment and printing. This snapshot archives only the open-data records, which list adjustment, tabling and printing permission on 8 December as planned. The budget web page itself is not archived here.",
+   "status": "PLANNED",
+   "statustext": "Utskottet arbetar med ärendet",
+   "title": "Statens budget 2027 – Rambeslutet"
+  }
+ ],
+ "event_series": "budget-2026-12",
+ "frozen_pledge_sample": "Not included, not changed. The frozen sample of 48 policy pledges stays where it is.",
+ "knowledge_cutoff_utc": "2026-12-07T21:59:00Z",
+ "not_verified_in_this_snapshot": [
+  "Mandate distribution from the Election Authority (Valmyndigheten): not fetched. Seats per party are taken from the members recorded in the 30 November vote, which includes substitutes serving that day.",
+  "Centre Party national council decision of 29 November: not archived.",
+  "Change of government on 4 December: not archived.",
+  "Public statements of 6 December on budget support (news articles, posts, broadcasts): not archived; evidence status REPORTED at most.",
+  "Individual pledge identifiers (promise_id) in the frozen sample: not resolved here."
+ ],
+ "principle": "Prospective baseline: frozen before the planned budget decision of 9 December 2026. Later information goes into a new version; this snapshot is never edited.",
+ "schema": "fsri-c2026-baseline/0.1",
+ "snapshot": "baseline_v0.1"
+}

@@ -1,0 +1,469 @@
+{
+  "dokumentstatus": {
+    "dokument": {
+      "hangar_id": "5296509",
+      "dok_id": "HE01FiU1",
+      "rm": "2026/27",
+      "beteckning": "FiU1",
+      "typ": "bet",
+      "subtyp": "bet",
+      "doktyp": "bet",
+      "typrubrik": "Betänkande 2026/27:FiU1",
+      "dokumentnamn": "Betänkande",
+      "debattnamn": "Debatt om förslag",
+      "tempbeteckning": "",
+      "organ": "FiU",
+      "mottagare": "",
+      "nummer": "1",
+      "slutnummer": "0",
+      "datum": "2026-08-26 00:00:00",
+      "systemdatum": "2026-12-07 18:59:37",
+      "publicerad": "2026-08-26 13:04:53",
+      "titel": "Statens budget 2027 – Rambeslutet",
+      "subtitel": "",
+      "status": "planerat",
+      "htmlformat": "",
+      "relaterat_id": "",
+      "source": "Brus",
+      "sourceid": "2da54eae-d069-416a-8d2d-b5b0ae505302",
+      "dokument_url_text": "https://data.riksdagen.se/dokument/HE01FiU1/text",
+      "dokument_url_html": "https://data.riksdagen.se/dokument/HE01FiU1",
+      "dokumentstatus_url_xml": "https://data.riksdagen.se/dokumentstatus/HE01FiU1",
+      "utskottsforslag_url_xml": "https://data.riksdagen.se/utskottsforslag/HE01FiU1",
+      "html": "<h2>Statens budget 2027 – Rambeslutet</h2>\r\nDokumentet är inte publicerat"
+    },
+    "dokaktivitet": {
+      "aktivitet": [
+        {
+          "kod": "UBE",
+          "namn": "Beredning",
+          "datum": "2026-12-03 00:00:00",
+          "status": "inträffat",
+          "ordning": "0",
+          "process": ""
+        },
+        {
+          "kod": "UBE",
+          "namn": "Beredning",
+          "datum": "2026-12-07 00:00:00",
+          "status": "inträffat",
+          "ordning": "0",
+          "process": ""
+        },
+        {
+          "kod": "UBE",
+          "namn": "Beredning",
+          "datum": "2026-12-07 00:00:00",
+          "status": "planerat",
+          "ordning": "0",
+          "process": ""
+        },
+        {
+          "kod": "B",
+          "namn": "Bordläggning",
+          "datum": "2026-12-08 00:00:00",
+          "status": "planerat",
+          "ordning": "0",
+          "process": ""
+        },
+        {
+          "kod": "JUS",
+          "namn": "Justering",
+          "datum": "2026-12-08 00:00:00",
+          "status": "planerat",
+          "ordning": "0",
+          "process": ""
+        },
+        {
+          "kod": "TRY",
+          "namn": "Trycklov",
+          "datum": "2026-12-08 00:00:00",
+          "status": "planerat",
+          "ordning": "0",
+          "process": ""
+        },
+        {
+          "kod": "BEH",
+          "namn": "Behandling",
+          "datum": "2026-12-09 00:00:00",
+          "status": "planerat",
+          "ordning": "0",
+          "process": ""
+        }
+      ]
+    },
+    "dokuppgift": {
+      "uppgift": {
+        "kod": "statustext",
+        "namn": "statustext",
+        "text": "Utskottet arbetar med ärendet",
+        "dok_id": "HE01FiU1",
+        "systemdatum": "2026-12-03 12:06:36"
+      }
+    },
+    "dokreferens": {
+      "referens": [
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2924 Sverigedemokraternas budgetmotion 2027 - Full fart framåt",
+          "ref_dok_id": "HE022924",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2924",
+          "ref_dok_titel": "Sverigedemokraternas budgetmotion 2027 - Full fart framåt",
+          "ref_dok_subtitel": "av Jimmie Åkesson (SD)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2926 För ett mer jämlikt Sverige",
+          "ref_dok_id": "HE022926",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2926",
+          "ref_dok_titel": "För ett mer jämlikt Sverige",
+          "ref_dok_subtitel": "av Nooshi Dadgostar m.fl. (V)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2940 Miljöpartiets budgetmotion för 2027 - prioriteringar i en övergångstid",
+          "ref_dok_id": "HE022940",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2940",
+          "ref_dok_titel": "Miljöpartiets budgetmotion för 2027 - prioriteringar i en övergångstid",
+          "ref_dok_subtitel": "av Amanda Lind m.fl. (MP)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2942 En budget som tar Sverige på allvar",
+          "ref_dok_id": "HE022942",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2942",
+          "ref_dok_titel": "En budget som tar Sverige på allvar",
+          "ref_dok_subtitel": "av Magdalena Andersson m.fl. (S)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2951 Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+          "ref_dok_id": "HE022951",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2951",
+          "ref_dok_titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+          "ref_dok_subtitel": "av Thomas Ragnarsson m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2952 Utgiftsområde 8 Migration",
+          "ref_dok_id": "HE022952",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2952",
+          "ref_dok_titel": "Utgiftsområde 8 Migration",
+          "ref_dok_subtitel": "av Viktor Wärnick m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2953 Utgiftsområde 7 Internationellt bistånd",
+          "ref_dok_id": "HE022953",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2953",
+          "ref_dok_titel": "Utgiftsområde 7 Internationellt bistånd",
+          "ref_dok_subtitel": "av Fredrik Ahlstedt m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2954 Utgiftsområde 6 Försvar och samhällets krisberedskap",
+          "ref_dok_id": "HE022954",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2954",
+          "ref_dok_titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+          "ref_dok_subtitel": "av Jörgen Berglund m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2955 Utgiftsområde 5 Internationell samverkan",
+          "ref_dok_id": "HE022955",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2955",
+          "ref_dok_titel": "Utgiftsområde 5 Internationell samverkan",
+          "ref_dok_subtitel": "av Fredrik Ahlstedt m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2956 Utgiftsområde 4 Rättsväsendet",
+          "ref_dok_id": "HE022956",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2956",
+          "ref_dok_titel": "Utgiftsområde 4 Rättsväsendet",
+          "ref_dok_subtitel": "av Mikael Damsgaard m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2957 Utgiftsområde 3 Skatt, tull och exekution",
+          "ref_dok_id": "HE022957",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2957",
+          "ref_dok_titel": "Utgiftsområde 3 Skatt, tull och exekution",
+          "ref_dok_subtitel": "av Boriana Åberg m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2958 Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+          "ref_dok_id": "HE022958",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2958",
+          "ref_dok_titel": "Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+          "ref_dok_subtitel": "av Edward Riedl m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2959 Utgiftsområde 1 Rikets styrelse",
+          "ref_dok_id": "HE022959",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2959",
+          "ref_dok_titel": "Utgiftsområde 1 Rikets styrelse",
+          "ref_dok_subtitel": "av Mats Green m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2960 Utgiftsområde 21 Energi",
+          "ref_dok_id": "HE022960",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2960",
+          "ref_dok_titel": "Utgiftsområde 21 Energi",
+          "ref_dok_subtitel": "av Jesper Skalberg Karlsson m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2961 Utgiftsområde 24 Näringsliv",
+          "ref_dok_id": "HE022961",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2961",
+          "ref_dok_titel": "Utgiftsområde 24 Näringsliv",
+          "ref_dok_subtitel": "av Jesper Skalberg Karlsson m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2962 Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+          "ref_dok_id": "HE022962",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2962",
+          "ref_dok_titel": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+          "ref_dok_subtitel": "av Oskar Svärd m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2963 Utgiftsområde 20 Klimat, miljö och natur",
+          "ref_dok_id": "HE022963",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2963",
+          "ref_dok_titel": "Utgiftsområde 20 Klimat, miljö och natur",
+          "ref_dok_subtitel": "av Oskar Svärd m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2964 Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+          "ref_dok_id": "HE022964",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2964",
+          "ref_dok_titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+          "ref_dok_subtitel": "av David Josefsson m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2965 Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+          "ref_dok_id": "HE022965",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2965",
+          "ref_dok_titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+          "ref_dok_subtitel": "av Kristina Axén Olin m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2966 Utgiftsområde 22 Kommunikationer",
+          "ref_dok_id": "HE022966",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2966",
+          "ref_dok_titel": "Utgiftsområde 22 Kommunikationer",
+          "ref_dok_subtitel": "av Maria Stockhaus m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2967 Utgiftsområde 16 Utbildning och universitetsforskning",
+          "ref_dok_id": "HE022967",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2967",
+          "ref_dok_titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+          "ref_dok_subtitel": "av Josefin Malmqvist m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2968 Utgiftsområde 15 Studiestöd",
+          "ref_dok_id": "HE022968",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2968",
+          "ref_dok_titel": "Utgiftsområde 15 Studiestöd",
+          "ref_dok_subtitel": "av Josefin Malmqvist m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2969 Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+          "ref_dok_id": "HE022969",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2969",
+          "ref_dok_titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+          "ref_dok_subtitel": "av Oliver Rosengren m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2970 Utgiftsområde 13 Integration och jämställdhet",
+          "ref_dok_id": "HE022970",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2970",
+          "ref_dok_titel": "Utgiftsområde 13 Integration och jämställdhet",
+          "ref_dok_subtitel": "av Oliver Rosengren m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2971 Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+          "ref_dok_id": "HE022971",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2971",
+          "ref_dok_titel": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+          "ref_dok_subtitel": "av Viktor Wärnick m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2972 Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+          "ref_dok_id": "HE022972",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2972",
+          "ref_dok_titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+          "ref_dok_subtitel": "av Viktor Wärnick m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2977 Utgiftsområde 20 Klimat, miljö och natur",
+          "ref_dok_id": "HE022977",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2977",
+          "ref_dok_titel": "Utgiftsområde 20 Klimat, miljö och natur",
+          "ref_dok_subtitel": "av Emma Nohrén m.fl. (MP)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "motion 2026/27:2981 Budgetmotion 2027",
+          "ref_dok_id": "HE022981",
+          "ref_dok_typ": "mot",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "2981",
+          "ref_dok_titel": "Budgetmotion 2027",
+          "ref_dok_subtitel": "av Mattias Karlsson m.fl. (M, KD, L)",
+          "ref_dok_subtyp": "mot",
+          "ref_dok_dokumentnamn": "Motion"
+        },
+        {
+          "referenstyp": "behandlar",
+          "uppgift": "Proposition 2026/27:1 Budgetpropositionen för 2027",
+          "ref_dok_id": "HE031",
+          "ref_dok_typ": "prop",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "1",
+          "ref_dok_titel": "Budgetpropositionen för 2027",
+          "ref_dok_subtitel": "",
+          "ref_dok_subtyp": "prop",
+          "ref_dok_dokumentnamn": "Proposition"
+        },
+        {
+          "referenstyp": "talarlista",
+          "uppgift": "talarlista 2026/27:0 Onsdag den 9 december 2026",
+          "ref_dok_id": "HE0J20261209",
+          "ref_dok_typ": "t-lista",
+          "ref_dok_rm": "2026/27",
+          "ref_dok_bet": "0",
+          "ref_dok_titel": "Onsdag den 9 december 2026",
+          "ref_dok_subtitel": "",
+          "ref_dok_subtyp": "",
+          "ref_dok_dokumentnamn": "Talarlista"
+        }
+      ]
+    }
+  }
+}
