@@ -34,6 +34,16 @@
    "url": "laboratory/water-staircase.html", "url_sv": "laboratory/water-staircase_sv.html",
    "name": {"en": "Water Staircase Lab: the normal forms", "sv": "Water Staircase Lab: normalformerna"}, "verbatim": [],
    "source_refs": [], "publication_status": "APPROVED_FOR_PUBLICATION", "change_category": "F",
-   "last_verified": "2026-12-06"}
+   "last_verified": "2026-12-06"},
+  {"id": "FSRI-TOOL-POWER-INDEX", "type": "tool", "order": 96, "project": "FSRI-PRJ-CAPACITYSHIFT",
+   "url": "laboratory/power-index.html", "url_sv": "laboratory/power-index_sv.html",
+   "name": {"en": "Mandate vs power: power indices", "sv": "Mandat och makt: maktindex"}, "verbatim": [],
+   "source_refs": ["FSRI-B31"], "publication_status": "OWNER_REVIEW", "change_category": "F",
+   "last_verified": "2026-12-07"},
+  {"id": "FSRI-TOOL-CONFLICT-FEEDBACK", "type": "tool", "order": 97, "project": "FSRI-PRJ-CAPACITYSHIFT",
+   "url": "laboratory/conflict-feedback.html", "url_sv": "laboratory/conflict-feedback_sv.html",
+   "name": {"en": "Conflict feedback: two actors, one map", "sv": "Konfliktens återkoppling: två aktörer, en avbildning"}, "verbatim": [],
+   "source_refs": ["FSRI-B31"], "publication_status": "OWNER_REVIEW", "change_category": "F",
+   "last_verified": "2026-12-07"}
  ]
 }

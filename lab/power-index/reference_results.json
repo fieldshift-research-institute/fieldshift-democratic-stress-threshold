@@ -1,0 +1,266 @@
+{
+ "cases": [
+  {
+   "banzhaf": [
+    0.333333333333,
+    0.333333333333,
+    0.333333333333
+   ],
+   "dummies": [],
+   "forbidden": [],
+   "grand_coalition_wins": true,
+   "name": "three players, no restriction",
+   "quota": 5,
+   "shapley_shubik": [
+    0.333333333333,
+    0.333333333333,
+    0.333333333333
+   ],
+   "swings": [
+    2,
+    2,
+    2
+   ],
+   "weight_share": [
+    0.444444444444,
+    0.333333333333,
+    0.222222222222
+   ],
+   "weights": [
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "banzhaf": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "dummies": [],
+   "forbidden": [],
+   "grand_coalition_wins": true,
+   "name": "equal weights",
+   "quota": 3,
+   "shapley_shubik": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "swings": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "weight_share": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "weights": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "banzhaf": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "dummies": [
+    2
+   ],
+   "forbidden": [],
+   "grand_coalition_wins": true,
+   "name": "dummy player",
+   "quota": 9,
+   "shapley_shubik": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "swings": [
+    2,
+    2,
+    0
+   ],
+   "weight_share": [
+    0.5,
+    0.4,
+    0.1
+   ],
+   "weights": [
+    5,
+    4,
+    1
+   ]
+  },
+  {
+   "banzhaf": [
+    0.339285714286,
+    0.232142857143,
+    0.160714285714,
+    0.125,
+    0.089285714286,
+    0.053571428571
+   ],
+   "dummies": [],
+   "forbidden": [],
+   "grand_coalition_wins": true,
+   "name": "six players, no restriction",
+   "quota": 51,
+   "shapley_shubik": [
+    0.35,
+    0.25,
+    0.15,
+    0.116666666667,
+    0.083333333333,
+    0.05
+   ],
+   "swings": [
+    19,
+    13,
+    9,
+    7,
+    5,
+    3
+   ],
+   "weight_share": [
+    0.3,
+    0.25,
+    0.15,
+    0.12,
+    0.1,
+    0.08
+   ],
+   "weights": [
+    30,
+    25,
+    15,
+    12,
+    10,
+    8
+   ]
+  },
+  {
+   "banzhaf": [
+    0.22,
+    0.1,
+    0.22,
+    0.26,
+    0.18,
+    0.02
+   ],
+   "dummies": [],
+   "forbidden": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "grand_coalition_wins": true,
+   "name": "six players, two forbidden pairs",
+   "quota": 51,
+   "shapley_shubik": [
+    0.216666666667,
+    0.1,
+    0.216666666667,
+    0.266666666667,
+    0.183333333333,
+    0.016666666667
+   ],
+   "swings": [
+    11,
+    5,
+    11,
+    13,
+    9,
+    1
+   ],
+   "weight_share": [
+    0.3,
+    0.25,
+    0.15,
+    0.12,
+    0.1,
+    0.08
+   ],
+   "weights": [
+    30,
+    25,
+    15,
+    12,
+    10,
+    8
+   ]
+  },
+  {
+   "banzhaf": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dummies": [
+    0,
+    1,
+    2
+   ],
+   "forbidden": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "grand_coalition_wins": false,
+   "name": "restriction blocks every majority",
+   "quota": 51,
+   "shapley_shubik": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swings": [
+    0,
+    0,
+    0
+   ],
+   "weight_share": [
+    0.4,
+    0.4,
+    0.2
+   ],
+   "weights": [
+    40,
+    40,
+    20
+   ]
+  }
+ ],
+ "label": "Synthetic demonstration model. Parameters are illustrative and do not represent empirical estimates of real-world political actors.",
+ "model_version": "0.1.0",
+ "module_id": "FSRI-LAB-CAPACITYSHIFT",
+ "rounding_digits": 12,
+ "schema": "fsri-lab-reference/1",
+ "source": "lab/power-index/MODEL.md (FSRI-B31)",
+ "tool_id": "FSRI-TOOL-POWER-INDEX"
+}

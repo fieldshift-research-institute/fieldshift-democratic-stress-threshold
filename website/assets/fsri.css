@@ -265,3 +265,12 @@ blockquote.principle { font-family: var(--font-serif); font-style: italic; font-
 .theme-toggle:hover { background: var(--paper); color: var(--navy); }
 .theme-toggle[hidden] { display: none; }
 .theme-icon { font-family: var(--font-sans); line-height: 1; }
+
+/* CapacityShift demonstration tools (FSRI-TOOL-POWER-INDEX, FSRI-TOOL-CONFLICT-FEEDBACK, FSRI-B31) */
+.pi-pairs { border: 1px solid var(--rule); padding: 0.5rem 1rem 0.75rem; margin: 0.75rem 0; }
+.pi-pair { display: inline-block; margin: 0.15rem 0.75rem 0.15rem 0; white-space: nowrap; }
+.ws-plot .pi-bar-seat { fill: var(--slate); }
+.ws-plot .pi-bar-bz { fill: var(--navy); }
+.ws-plot .pi-bar-ss { fill: var(--gold); }
+.ws-plot .cf-line-a { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.ws-plot .cf-line-b { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 6 4; }
