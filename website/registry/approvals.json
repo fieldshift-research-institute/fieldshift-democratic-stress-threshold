@@ -100,6 +100,16 @@
    "reference": "FSRI-B19"
   },
   {
+   "approved_by": "automated flow vsworld-locked-forecasts under owner mandate FSRI-B22",
+   "change_category": "B",
+   "content_sha256": "ebebd6d8b28a380df4de505bc8fc98f212542bd445088448fadcbd97eeb84d36",
+   "date": "2026-12-07",
+   "entry_id": "FSRI-FC-2026-12-05-GMB-PRESIDENTIAL",
+   "flow": "vsworld-locked-forecasts",
+   "kind": "AUTOMATED_FLOW",
+   "reference": "FSRI-B22"
+  },
+  {
    "approved_by": "quotes.py verification under owner mandate FSRI-B19",
    "change_category": "C",
    "content_sha256": "6ca8e9ba2a828a0eae9426b9c4194385f559aa5c2338784eb2214da738e3746f",
