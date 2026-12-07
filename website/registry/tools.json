@@ -33,7 +33,7 @@
   {"id": "FSRI-TOOL-WATER-STAIRCASE", "type": "tool", "order": 95, "project": "FSRI-PRJ-WATER-STAIRCASE",
    "url": "laboratory/water-staircase.html", "url_sv": "laboratory/water-staircase_sv.html",
    "name": {"en": "Water Staircase Lab: the normal forms", "sv": "Water Staircase Lab: normalformerna"}, "verbatim": [],
-   "source_refs": [], "publication_status": "OWNER_REVIEW", "change_category": "F",
+   "source_refs": [], "publication_status": "APPROVED_FOR_PUBLICATION", "change_category": "F",
    "last_verified": "2026-12-06"}
  ]
 }

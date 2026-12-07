@@ -3,6 +3,7 @@
 Tolerance: 1e-9. The reference results are rounded to 12 decimals, and the browser port uses the same formulas in
 IEEE double precision; only the last bits of pow/acos may differ between Python and JavaScript engines.
 """
+import copy
 import json
 import shutil
 import subprocess
@@ -106,7 +107,7 @@ class ToolPage(unittest.TestCase):
                             ("laboratory/water-staircase_sv.html", "Syntetisk demonstration")):
             html = (SITE / name).read_text(encoding="utf-8")
             self.assertIn(label, html)
-            self.assertIn('class="preview-mark"', html)
+            self.assertNotIn('class="preview-mark"', html)  # tool approved (FSRI-B29)
             self.assertIn('<script src="../assets/lab-water-staircase.js" defer></script>', html)
             self.assertNotIn("<script>", html)
             self.assertIn('id="reference"', html)  # static fallback without JavaScript
@@ -118,9 +119,17 @@ class ToolPage(unittest.TestCase):
         self.assertIn('id="fsri-lab-water-staircase"', modules)
         self.assertIn('href="../laboratory/water-staircase.html"', modules)
 
+    def test_approved_tool_is_publishable_in_production(self):
+        b = Builder("production", TMP / "prod-unused")
+        self.assertTrue(any(e["id"] == "FSRI-TOOL-WATER-STAIRCASE" for e, _ in b.visible("tools")))
+
     def test_production_without_approval_has_no_tool(self):
         b = Builder("production", TMP / "prod-unused")
-        self.assertFalse(any(e["id"] == "FSRI-TOOL-WATER-STAIRCASE" for e, _ in b.visible("tools")))
+        entry = next(e for e, _ in b.visible("tools") if e["id"] == "FSRI-TOOL-WATER-STAIRCASE")
+        review = dict(copy.deepcopy(entry), publication_status="OWNER_REVIEW")
+        self.assertFalse(Builder("production", TMP / "prod-unused").decide(review).publish)
+        changed = dict(copy.deepcopy(entry), name={"en": "Changed", "sv": "Ändrad"})
+        self.assertFalse(Builder("production", TMP / "prod-unused").decide(changed).publish)
 
 
 if __name__ == "__main__":
