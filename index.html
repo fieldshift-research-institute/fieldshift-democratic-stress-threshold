@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#13202A">
+<script>/* FSRI colour theme: apply the visitor's choice (localStorage "fs-theme", shared with all FSRI pages) before the first paint. No choice: follow the device setting. */(function(){try{var t=localStorage.getItem('fs-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* FSRI-B18 logo lockup (brand book 3.6): FieldShift™ 1 : RESEARCH INSTITUTE 0.62 : tagline 0.52; ™ 0.42 of the word.
    Light pages use the stacked-light colours (navy, dark gold #7A5F1C for contrast), dark pages the stacked-dark colours. Sizes come from the tokens. */
 :root{--lockup-size:clamp(1.05rem,.95rem + .5vw,1.3rem);--lockup-ri-scale:.62;--lockup-tagline-scale:.52;--lockup-word:#0d2247;--lockup-ri-color:#0d2247;--lockup-shift:#7A5F1C;--lockup-tagline-color:#7A5F1C}
@@ -363,6 +364,11 @@ section.alt .vizbox{background:var(--bg)}
 footer .grid{align-items:start}
 </style>
 <script>/* FSRI-B20: a historical ?lang= opens the page of that language, anchor kept. */(function(){var q=new URLSearchParams(location.search).get("lang"),d=document.documentElement.dataset,sv=/index_sv\.html$/.test(location.pathname);if(q==="sv"&&!sv){location.replace(d.altSv+location.hash)}else if(q==="en"&&sv){location.replace(d.altEn+location.hash)}})();</script>
+<style>/* Theme switch (Auto -> Light -> Dark); shown only when JavaScript runs. */
+.theme-btn{font:600 .86rem var(--body);background:transparent;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px;flex:none}
+.theme-btn:hover{background:var(--surface-2);color:var(--ink)}
+.theme-btn .theme-icon{line-height:1}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#top"><span lang="en">Skip to content</span><span lang="sv">Hoppa till innehållet</span></a>
@@ -398,6 +404,7 @@ footer .grid{align-items:start}
       <button type="button" id="btn-sv" data-lang="sv" title="Läs på svenska">Svenska</button>
       <noscript><a href="index_sv.html" hreflang="sv" style="padding:7px 14px;color:var(--ink-2)">Svenska</a></noscript>
     </div>
+    <button type="button" class="theme-btn" id="btn-theme" hidden><span class="theme-icon" aria-hidden="true"></span><span class="theme-text"></span></button>
   </div>
 </header>
 
@@ -2108,6 +2115,15 @@ Upphovsperson(er) och datum:
 (function(){var a=['kontakt','fieldshift.org'].join('@');
 document.querySelectorAll('.mailto').forEach(function(s){var l=document.createElement('a');l.href='mailto:'+s.dataset.u+'@'+s.dataset.d;l.textContent=s.dataset.u+'@'+s.dataset.d;s.replaceWith(l)});
 document.querySelectorAll('.mailto-btn').forEach(function(b){b.href='mailto:'+a})})();
+</script>
+<script>/* Theme switch: Auto (device setting) -> Light -> Dark. The charts redraw through their data-theme observers. */
+(function(){var b=document.getElementById('btn-theme');if(!b)return;var root=document.documentElement;
+var T={en:{label:'Colour theme',auto:'Auto',light:'Light',dark:'Dark',hint:'follows your device setting'},sv:{label:'Färgtema',auto:'Auto',light:'Ljust',dark:'Mörkt',hint:'följer enhetens inställning'}};
+var I={auto:'◐',light:'☀',dark:'☾'},order=['auto','light','dark'];
+function cur(){var t=root.getAttribute('data-theme');return t==='light'||t==='dark'?t:'auto'}
+function show(){var t=cur(),x=T[root.lang==='sv'?'sv':'en'],l=x.label+': '+x[t]+(t==='auto'?' ('+x.hint+')':'');b.querySelector('.theme-icon').textContent=I[t];b.querySelector('.theme-text').textContent=x[t];b.setAttribute('aria-label',l);b.title=l}
+b.addEventListener('click',function(){var n=order[(order.indexOf(cur())+1)%3];if(n==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',n);try{if(n==='auto')localStorage.removeItem('fs-theme');else localStorage.setItem('fs-theme',n)}catch(e){}show()});
+new MutationObserver(show).observe(root,{attributes:true,attributeFilter:['lang']});show();b.hidden=false})();
 </script>
 </body>
 </html>
