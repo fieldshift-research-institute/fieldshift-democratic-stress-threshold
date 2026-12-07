@@ -1,0 +1,73 @@
+{
+  "voteringlista": {
+    "@grupp8": "",
+    "@grupp7": "",
+    "@grupp6": "",
+    "@grupp5": "",
+    "@grupp4": "",
+    "@grupp3": "",
+    "@grupp1": "",
+    "@grupp2": "",
+    "@gruppering": "parti",
+    "@villkor": ": rm=2026/27 : bet=1130-1 ",
+    "@antal": "8",
+    "votering": [
+      {
+        "parti": "C",
+        "Ja": "16",
+        "Nej": "7",
+        "Frånvarande": "",
+        "Avstår": "2"
+      },
+      {
+        "parti": "KD",
+        "Ja": "22",
+        "Nej": "",
+        "Frånvarande": "",
+        "Avstår": ""
+      },
+      {
+        "parti": "L",
+        "Ja": "19",
+        "Nej": "",
+        "Frånvarande": "",
+        "Avstår": ""
+      },
+      {
+        "parti": "M",
+        "Ja": "70",
+        "Nej": "",
+        "Frånvarande": "",
+        "Avstår": ""
+      },
+      {
+        "parti": "MP",
+        "Ja": "",
+        "Nej": "22",
+        "Frånvarande": "",
+        "Avstår": ""
+      },
+      {
+        "parti": "S",
+        "Ja": "",
+        "Nej": "99",
+        "Frånvarande": "",
+        "Avstår": ""
+      },
+      {
+        "parti": "SD",
+        "Ja": "",
+        "Nej": "",
+        "Frånvarande": "1",
+        "Avstår": "61"
+      },
+      {
+        "parti": "V",
+        "Ja": "",
+        "Nej": "30",
+        "Frånvarande": "",
+        "Avstår": ""
+      }
+    ]
+  }
+}
