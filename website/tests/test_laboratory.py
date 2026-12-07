@@ -41,7 +41,7 @@ class LaboratoryPage(unittest.TestCase):
             html = (SITE / name).read_text(encoding="utf-8")
             for mid in MODULE_IDS:
                 self.assertIn(f'id="{mid.lower()}"', html, (name, mid))
-            self.assertIn('class="preview-mark"', html)
+            self.assertNotIn('class="preview-mark"', html)  # register approved (FSRI-B29)
 
     def test_planned_modules_are_future_modules_without_a_level(self):
         self.assertIn("FSRI-LAB-CAPABILITYGAP", PLANNED_IDS)
@@ -62,9 +62,19 @@ class LaboratoryPage(unittest.TestCase):
         self.assertIn('href="../hl_calc.html"', html)
         self.assertIn('href="../data-tools.html"', html)
 
-    def test_no_page_without_a_publishable_register(self):
+    def test_approved_register_is_publishable_in_production(self):
         b = Builder("production", TMP / "prod-unused")
-        self.assertEqual(b.visible("lab"), [], "an unapproved lab register must not be publishable in production")
+        self.assertEqual([e["id"] for e, _ in b.visible("lab")], ["FSRI-REG-LAB"])
+
+    def test_no_page_without_a_publishable_register(self):
+        entry = LAB["entries"][0]
+        review = dict(copy.deepcopy(entry), publication_status="OWNER_REVIEW")
+        self.assertFalse(Builder("production", TMP / "prod-unused").decide(review).publish,
+                         "an unapproved lab register must not be publishable in production")
+        changed = copy.deepcopy(entry)
+        changed["name"] = {"en": "Changed", "sv": "Ändrad"}
+        self.assertFalse(Builder("production", TMP / "prod-unused").decide(changed).publish,
+                         "a changed lab register must lose its approval")
 
 
 class LabRegister(unittest.TestCase):
