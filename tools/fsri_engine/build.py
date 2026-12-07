@@ -592,6 +592,7 @@ class Builder:
         self.not_found()
         self.emit("assets/fsri.css", (ASSETS / "fsri.css").read_bytes())
         self.emit("assets/fsri.js", (ASSETS / "fsri.js").read_bytes())
+        self.emit("assets/fsri-theme.js", (ASSETS / "fsri-theme.js").read_bytes())
         self.emit("favicon.svg", FAVICON)
         generated_pages = sorted(p for p in self.files if p.endswith(".html") and p != "404.html")
         self.legacy()

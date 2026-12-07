@@ -84,8 +84,18 @@ def header(ctx, alt_path):
         f'<nav id="site-nav" class="site-nav" aria-label="{esc(t["ui"]["main_nav"])}"><ul>{"".join(items)}</ul></nav>'
         f'<p class="lang-switch"><a href="{ctx.href(alt_path)}" hreflang="{esc(other)}" lang="{esc(other)}">'
         f'{esc(t["ui"]["other_language"])}</a></p>'
+        f'{theme_button(t["ui"])}'
         '</div></header>'
     )
+
+
+def theme_button(ui):
+    """Colour theme switch: Auto (device setting), Light, Dark. Hidden until fsri.js shows it, so a visitor
+    without JavaScript never sees a button that does nothing; the page then follows the device setting."""
+    return ('<button class="theme-toggle" type="button" hidden'
+            f' data-label="{esc(ui["theme"])}" data-auto="{esc(ui["theme_auto"])}" data-light="{esc(ui["theme_light"])}"'
+            f' data-dark="{esc(ui["theme_dark"])}" data-auto-hint="{esc(ui["theme_auto_hint"])}">'
+            f'<span class="theme-icon" aria-hidden="true"></span><span class="theme-text">{esc(ui["theme_auto"])}</span></button>')
 
 
 WORDMARK = ("Field", "Shift", " Research Institute")

@@ -8,6 +8,11 @@
  "ui": {
   "skip": "Skip to content",
   "menu": "Menu",
+  "theme": "Colour theme",
+  "theme_auto": "Auto",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "theme_auto_hint": "follows your device setting",
   "language": "Language",
   "other_language": "Svenska",
   "other_language_code": "sv",

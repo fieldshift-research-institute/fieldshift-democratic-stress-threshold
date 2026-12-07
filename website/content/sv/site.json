@@ -8,6 +8,11 @@
  "ui": {
   "skip": "Hoppa till innehållet",
   "menu": "Meny",
+  "theme": "Färgtema",
+  "theme_auto": "Auto",
+  "theme_light": "Ljust",
+  "theme_dark": "Mörkt",
+  "theme_auto_hint": "följer enhetens inställning",
   "language": "Språk",
   "other_language": "English",
   "other_language_code": "en",

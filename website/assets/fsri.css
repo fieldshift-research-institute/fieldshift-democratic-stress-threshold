@@ -209,3 +209,59 @@ blockquote.principle { font-family: var(--font-serif); font-style: italic; font-
 .ws-plot .ws-degenerate { fill: #b8922a; }
 .ws-plot .ws-label { font-size: 13px; fill: currentColor; }
 .ws-label-box { font-size: 1.05em; }
+
+/* Colour themes. Light is the default palette above. Dark follows the device setting (prefers-color-scheme)
+   unless the visitor has chosen a theme with the switch in the header (data-theme on <html>, fsri.js).
+   The header, footer and hero keep their navy look in both themes. Contrast pairs: website/tests/test_theme.py. */
+:root { color-scheme: light; }
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10151d; --paper-2: #161d28; --paper-3: #26303f; --rule: #344157;
+    --ink: #ece7de; --ink-2: #c8c2b7; --ink-3: #a8a296; --white: #18202c;
+    --navy: #dfe7f5; --navy-accent: #9fbff2; --focus: #9fbff2;
+    --gold: #d4b562; --gold-text: #e3c97a;
+    --teal: #6fc7bf; --sage: #8fc497; --terracotta: #ee9f8c; --slate: #aebbc9;
+    color-scheme: dark;
+  }
+  :root:not([data-theme="light"]) .site-header, :root:not([data-theme="light"]) .site-footer, :root:not([data-theme="light"]) .hero { --paper: #f9f6f1; --white: #ffffff; --navy: #0d2247; --navy-mid: #1a3a6b; --navy-accent: #1e4a8a; --gold: #b8922a; }
+  :root:not([data-theme="light"]) .preview-banner { background: #3a3220; color: #f3e3b0; }
+  :root:not([data-theme="light"]) .preview-mark { border-color: #a8873a; color: #e3c97a; background: #2a2416; }
+  :root:not([data-theme="light"]) .badge.m-RESULT, :root:not([data-theme="light"]) .badge.m-ACTIVE, :root:not([data-theme="light"]) .badge.m-ESTABLISHED { background: #15302e; }
+  :root:not([data-theme="light"]) .badge.m-RESULT_MIXED { color: #e3c97a; background: #33290f; }
+  :root:not([data-theme="light"]) .badge.m-WORKING_HYPOTHESIS, :root:not([data-theme="light"]) .badge.m-HYPOTHESIS, :root:not([data-theme="light"]) .badge.m-IN_PREPARATION { background: #172640; }
+  :root:not([data-theme="light"]) .badge.m-NEGATIVE, :root:not([data-theme="light"]) .badge.m-PARTLY_WITHDRAWN { background: #3a1f19; }
+  :root:not([data-theme="light"]) .badge.m-OPEN_QUESTION, :root:not([data-theme="light"]) .badge.m-UNLABELLED { background: #1f262e; }
+  :root:not([data-theme="light"]) .ws-plot .ws-curve { stroke: #dfe7f5; }
+  :root:not([data-theme="light"]) .ws-plot .ws-stable { fill: #dfe7f5; }
+  :root:not([data-theme="light"]) .ws-plot .ws-unstable { fill: var(--paper); stroke: #d4b562; }
+  :root:not([data-theme="light"]) .ws-plot .ws-degenerate { fill: #d4b562; }
+}
+:root[data-theme="dark"] {
+  --paper: #10151d; --paper-2: #161d28; --paper-3: #26303f; --rule: #344157;
+  --ink: #ece7de; --ink-2: #c8c2b7; --ink-3: #a8a296; --white: #18202c;
+  --navy: #dfe7f5; --navy-accent: #9fbff2; --focus: #9fbff2;
+  --gold: #d4b562; --gold-text: #e3c97a;
+  --teal: #6fc7bf; --sage: #8fc497; --terracotta: #ee9f8c; --slate: #aebbc9;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .site-header, :root[data-theme="dark"] .site-footer, :root[data-theme="dark"] .hero { --paper: #f9f6f1; --white: #ffffff; --navy: #0d2247; --navy-mid: #1a3a6b; --navy-accent: #1e4a8a; --gold: #b8922a; }
+:root[data-theme="dark"] .preview-banner { background: #3a3220; color: #f3e3b0; }
+:root[data-theme="dark"] .preview-mark { border-color: #a8873a; color: #e3c97a; background: #2a2416; }
+:root[data-theme="dark"] .badge.m-RESULT, :root[data-theme="dark"] .badge.m-ACTIVE, :root[data-theme="dark"] .badge.m-ESTABLISHED { background: #15302e; }
+:root[data-theme="dark"] .badge.m-RESULT_MIXED { color: #e3c97a; background: #33290f; }
+:root[data-theme="dark"] .badge.m-WORKING_HYPOTHESIS, :root[data-theme="dark"] .badge.m-HYPOTHESIS, :root[data-theme="dark"] .badge.m-IN_PREPARATION { background: #172640; }
+:root[data-theme="dark"] .badge.m-NEGATIVE, :root[data-theme="dark"] .badge.m-PARTLY_WITHDRAWN { background: #3a1f19; }
+:root[data-theme="dark"] .badge.m-OPEN_QUESTION, :root[data-theme="dark"] .badge.m-UNLABELLED { background: #1f262e; }
+:root[data-theme="dark"] .ws-plot .ws-curve { stroke: #dfe7f5; }
+:root[data-theme="dark"] .ws-plot .ws-stable { fill: #dfe7f5; }
+:root[data-theme="dark"] .ws-plot .ws-unstable { fill: var(--paper); stroke: #d4b562; }
+:root[data-theme="dark"] .ws-plot .ws-degenerate { fill: #d4b562; }
+
+/* Theme switch (header) */
+.theme-toggle { display: inline-flex; align-items: center; gap: 0.35rem; background: transparent; color: var(--paper);
+  font-family: var(--font-mono); font-size: var(--step--1); border: 1px solid rgba(249,246,241,0.55);
+  padding: 0.25rem 0.6rem; cursor: pointer; min-height: 32px; }
+.theme-toggle:hover { background: var(--paper); color: var(--navy); }
+.theme-toggle[hidden] { display: none; }
+.theme-icon { font-family: var(--font-sans); line-height: 1; }
