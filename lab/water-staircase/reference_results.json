@@ -1,0 +1,280 @@
+{
+ "cusp": [
+  {
+   "a": -3.0,
+   "b": 0.0,
+   "discriminant": 108.0,
+   "equilibria": [
+    {
+     "derivative": -6.0,
+     "potential": -2.25,
+     "q": -1.732050807569,
+     "stable": true
+    },
+    {
+     "derivative": 3.0,
+     "potential": 0.0,
+     "q": 0.0,
+     "stable": false
+    },
+    {
+     "derivative": -6.0,
+     "potential": -2.25,
+     "q": 1.732050807569,
+     "stable": true
+    }
+   ]
+  },
+  {
+   "a": -3.0,
+   "b": 1.0,
+   "discriminant": 81.0,
+   "equilibria": [
+    {
+     "derivative": -7.596266658714,
+     "potential": -4.058605595857,
+     "q": -1.879385241572,
+     "stable": true
+    },
+    {
+     "derivative": 2.638155724715,
+     "potential": 0.170011197679,
+     "q": 0.347296355334,
+     "stable": false
+    },
+    {
+     "derivative": -4.041889066002,
+     "potential": -0.611405601822,
+     "q": 1.532088886238,
+     "stable": true
+    }
+   ]
+  },
+  {
+   "a": -3.0,
+   "b": 2.0,
+   "discriminant": 0.0,
+   "equilibria": [
+    {
+     "derivative": -9.0,
+     "potential": -6.0,
+     "q": -2.0,
+     "stable": true
+    },
+    {
+     "derivative": 0.0,
+     "potential": 0.75,
+     "q": 1.0,
+     "stable": null
+    }
+   ]
+  },
+  {
+   "a": -3.0,
+   "b": 3.0,
+   "discriminant": -135.0,
+   "equilibria": [
+    {
+     "derivative": -10.277966272085,
+     "potential": -8.053049224176,
+     "q": -2.103803402736,
+     "stable": true
+    }
+   ]
+  },
+  {
+   "a": -1.0,
+   "b": 0.0,
+   "discriminant": 4.0,
+   "equilibria": [
+    {
+     "derivative": -2.0,
+     "potential": -0.25,
+     "q": -1.0,
+     "stable": true
+    },
+    {
+     "derivative": 1.0,
+     "potential": 0.0,
+     "q": 0.0,
+     "stable": false
+    },
+    {
+     "derivative": -2.0,
+     "potential": -0.25,
+     "q": 1.0,
+     "stable": true
+    }
+   ]
+  },
+  {
+   "a": 1.0,
+   "b": 0.5,
+   "discriminant": -10.75,
+   "equilibria": [
+    {
+     "derivative": -1.538956128958,
+     "potential": -0.114032163905,
+     "q": -0.42385379907,
+     "stable": true
+    }
+   ]
+  },
+  {
+   "a": 0.0,
+   "b": 0.0,
+   "discriminant": 0.0,
+   "equilibria": [
+    {
+     "derivative": 0.0,
+     "potential": 0.0,
+     "q": 0.0,
+     "stable": null
+    }
+   ]
+  },
+  {
+   "a": 0.0,
+   "b": -1.0,
+   "discriminant": -27.0,
+   "equilibria": [
+    {
+     "derivative": -3.0,
+     "potential": -0.75,
+     "q": 1.0,
+     "stable": true
+    }
+   ]
+  }
+ ],
+ "fold_points": [
+  {
+   "a": -3.0,
+   "b": [
+    -2.0,
+    2.0
+   ]
+  },
+  {
+   "a": -1.0,
+   "b": [
+    -0.38490017946,
+    0.38490017946
+   ]
+  },
+  {
+   "a": 0.5,
+   "b": null
+  }
+ ],
+ "label": "Synthetic demonstration",
+ "model_version": "0.1.0",
+ "module_id": "FSRI-LAB-WATER-STAIRCASE",
+ "rounding_digits": 12,
+ "saddle_node": [
+  {
+   "equilibria": [
+    {
+     "derivative": -2.0,
+     "q": 1.0,
+     "stable": true
+    },
+    {
+     "derivative": 2.0,
+     "q": -1.0,
+     "stable": false
+    }
+   ],
+   "mu": 1.0,
+   "recovery_time": 0.5
+  },
+  {
+   "equilibria": [
+    {
+     "derivative": -1.0,
+     "q": 0.5,
+     "stable": true
+    },
+    {
+     "derivative": 1.0,
+     "q": -0.5,
+     "stable": false
+    }
+   ],
+   "mu": 0.25,
+   "recovery_time": 1.0
+  },
+  {
+   "equilibria": [
+    {
+     "derivative": -0.4,
+     "q": 0.2,
+     "stable": true
+    },
+    {
+     "derivative": 0.4,
+     "q": -0.2,
+     "stable": false
+    }
+   ],
+   "mu": 0.04,
+   "recovery_time": 2.5
+  },
+  {
+   "equilibria": [
+    {
+     "derivative": 0.0,
+     "q": 0.0,
+     "stable": null
+    }
+   ],
+   "mu": 0.0,
+   "recovery_time": null
+  },
+  {
+   "equilibria": [],
+   "mu": -0.1,
+   "recovery_time": null
+  }
+ ],
+ "saddle_paths": [
+  {
+   "dt": 0.01,
+   "mu": 0.25,
+   "q0": 0.0,
+   "q_at": {
+    "1": 0.0025,
+    "10": 0.024982200448,
+    "100": 0.231294583419
+   },
+   "q_end": 0.499999998123,
+   "steps_taken": 2000
+  },
+  {
+   "dt": 0.01,
+   "mu": 0.04,
+   "q0": 0.5,
+   "q_at": {
+    "1": 0.4979,
+    "10": 0.47990862616,
+    "100": 0.360847773859
+   },
+   "q_end": 0.200056473523,
+   "steps_taken": 2000
+  },
+  {
+   "dt": 0.01,
+   "mu": -0.1,
+   "q0": 0.5,
+   "q_at": {
+    "1": 0.4965,
+    "10": 0.466501464561,
+    "100": 0.260708500877
+   },
+   "q_end": -10.083800306244,
+   "steps_taken": 808
+  }
+ ],
+ "schema": "fsri-lab-reference/1",
+ "source": "fieldshift-principle-manuscript.html, sections 4-5; V&V v0.2 symbolic certificate"
+}

@@ -50,6 +50,16 @@ MATURITY = ["ACTIVE", "IN_PREPARATION", "ESTABLISHED", "RESULT", "RESULT_MIXED",
             "PARTLY_WITHDRAWN", "NEGATIVE", "OPEN_QUESTION", "UNLABELLED"]
 STAGES = ["DRAFT", "PILOT", "FROZEN", "PREREGISTERED", "EXECUTED", "RESULTS_REPORTED", "REPLICATED", "PEER_REVIEWED",
           "UNSTAGED"]
+# Lab register (FSRI-INFRA-001 section 26; levels approved in FSRI-B21).
+LAB_LEVELS = ["UNASSESSED", "CONCEPT", "EXPERIMENTAL", "PROTOTYPE", "RESEARCH_VALIDATED", "REPRODUCIBLE", "PEER_REVIEWED"]
+LAB_EVIDENCE = ["DOCUMENTED", "PARTIAL", "PENDING", "NOT_DOCUMENTED", "NOT_APPLICABLE"]
+LAB_GRADES = ["NONE", "DOCUMENT_ONLY", "STATIC_PAGE", "INTERACTIVE_PAGE", "SOFTWARE", "TESTED_SOFTWARE"]
+# Planned modules have no project, tool or level: a level needs an owner decision (FSRI-B21).
+LAB_PLANNED = {"type": "array", "items": {
+    "type": "object", "required": ["module_id", "name", "kind", "summary", "basis"], "additionalProperties": False,
+    "properties": {"module_id": {"type": "string", "pattern": r"^FSRI-LAB-[A-Z0-9-]+$"}, "name": {"$ref": "#/$defs/bilingual"},
+                   "kind": {"enum": ["research_module", "infrastructure"]},
+                   "summary": {"$ref": "#/$defs/bilingual"}, "basis": {"$ref": "#/$defs/bilingual"}}}}
 TYPES = {
     "programmes": ("programme", ["slug", "summary", "status_label", "maturity_code"],
                    {"slug": {"type": "string", "pattern": r"^[a-z0-9-]+$"}, "maturity_code": {"enum": MATURITY}}),
@@ -93,6 +103,17 @@ TYPES = {
     "statements": ("statement", ["summary"], {"items": {"type": "object", "required": ["en", "sv"], "additionalProperties": False,
                                                        "properties": {"en": {"type": "array", "items": {"type": "string"}},
                                                                       "sv": {"type": "array", "items": {"type": "string"}}}}}),
+    "lab": ("lab_register", ["modules"], {"modules": {"type": "array", "minItems": 1, "items": {
+        "type": "object", "required": ["module_id", "name", "projects", "tools", "technical_grade"], "additionalProperties": False,
+        "properties": {"module_id": {"type": "string", "pattern": r"^FSRI-LAB-[A-Z0-9-]+$"}, "name": {"$ref": "#/$defs/bilingual"},
+                       "tools": {"type": "array", "items": {"type": "string", "pattern": r"^FSRI-TOOL-[A-Z0-9-]+$"}, "uniqueItems": True},
+                       "technical_grade": {"enum": LAB_GRADES},
+                       "projects": {"type": "array", "minItems": 1, "items": {
+                           "type": "object", "required": ["project", "level", "validation", "reproducibility", "peer_review"],
+                           "additionalProperties": False,
+                           "properties": {"project": {"type": "string", "pattern": r"^FSRI-PRJ-[A-Z0-9-]+$"},
+                                          "level": {"enum": LAB_LEVELS}, "validation": {"enum": LAB_EVIDENCE},
+                                          "reproducibility": {"enum": LAB_EVIDENCE}, "peer_review": {"enum": LAB_EVIDENCE}}}}}}}, "planned": LAB_PLANNED}),
     "updates": ("update", ["date", "change_type", "summary", "evidence_url"],
                 {"date": {"$ref": "#/$defs/date"}, "change_type": {"type": "string"},
                  "version_ref": {"type": "string"}, "evidence_url": {"$ref": "#/$defs/relurl"}}),

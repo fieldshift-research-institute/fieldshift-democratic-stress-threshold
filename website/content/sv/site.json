@@ -82,7 +82,8 @@
   "publications": {"title": "Publikationer", "description": "Arkiverade publikationer, manuskript och böcker från FieldShift Research Institute.",
                    "archived_heading": "Arkiverade med DOI", "works_heading": "Manuskript och böcker"},
   "data_tools": {"title": "Data och verktyg", "description": "Dashboards, forskningsverktyg, datamängder och replikationsunderlag.",
-                 "tools_heading": "Forskningsverktyg och dashboards", "data_heading": "Data och replikering"},
+                 "tools_heading": "Forskningsverktyg och dashboards", "data_heading": "Data och replikering",
+                 "lab_link": "Laboratoriet: forskningsmoduler och deras vetenskapliga mognad"},
   "methodology": {"title": "Metodologi", "description": "Metodprinciper, protokoll och studiernas livscykel vid FieldShift Research Institute.",
                   "principles_heading": "Principer", "protocols_heading": "Protokoll och metoddokument",
                   "lifecycle_heading": "Studiens livscykel", "classes_heading": "Så märks resultat",
@@ -102,6 +103,122 @@
                 "country": "Val", "lock": "Låst", "winner": "Vinstsannolikheter (VoteShift)",
                 "shares": "Röstandelar med 80 %-intervall", "outcome": "Utfall", "outcome_pending": "Ännu inte känt",
                 "baselines": "Jämförelsemodeller vid låsningen", "fallback": "Reservmodell: inga giltiga mätningar, föregående resultat med dubbel osäkerhet.",
-                "class": "Klass", "protocol": "Protokollets SHA-256", "lock_sha": "Låsfilens SHA-256", "commit": "Offentlig commit"}
+                "class": "Klass", "protocol": "Protokollets SHA-256", "lock_sha": "Låsfilens SHA-256", "commit": "Offentlig commit"},
+  "water_staircase": {
+   "title": "Water Staircase Lab: normalformerna",
+   "description": "Interaktiv syntetisk demonstration av saddle-node- och cuspnormalformerna i manuskriptet om FieldShift-principen.",
+   "lead": "Flytta kontrollparametrarna och se jämvikter uppstå, byta stabilitet och försvinna. Verktyget räknar bara på de ekvationer som publicerats i manuskriptet.",
+   "about_heading": "Vad verktyget visar",
+   "result_label": "Syntetisk demonstration",
+   "label_text": "Varje resultat på sidan räknas fram ur läroboksekvationer med tal som du väljer. Inget är anpassat till data, och inget här säger något om ett verkligt land eller en verklig demokrati.",
+   "source": "Källa: manuskriptet om FieldShift-principen, avsnitt 4 och 5, och det symboliska certifikatet i V&V v0.2",
+   "model_version": "Referensimplementation",
+   "tool_heading": "Pröva modellen",
+   "saddle_heading": "Saddle-node: dq/dt = μ − q²",
+   "saddle_text": "För μ > 0 finns två jämvikter, q = ±√μ. Den övre är stabil och den undre instabil. När μ sjunker mot noll smälter de samman och försvinner: en tipping point. Återhämtningstiden nära det stabila läget är 1/(2√μ) och växer när μ närmar sig noll (kritisk avmattning). Banan startar i q₀ och räknas med explicita Eulersteg om 0,01.",
+   "saddle_plot": "Faslinje för saddle-node-normalformen med dess jämvikter",
+   "cusp_heading": "Cusp: dq/dt = −(q³ + aq + b)",
+   "cusp_text": "Kurvan är potentialen U(q) = q⁴/4 + aq²/2 + bq. När diskriminanten Δ = −4a³ − 27b² är positiv finns tre jämvikter, två stabila dalar och en instabil kam. Vikpunkterna är de värden på b där Δ = 0; mellan dem kan systemet vila i vilken dal som helst, och därför kan återhämtning kräva att man går längre tillbaka än till kollapspunkten (hysteres).",
+   "cusp_plot": "Potential för cuspnormalformen med dess jämvikter",
+   "ranges_note": "Reglagens intervall är valda för demonstration. De är inte godkända modellparametrar.",
+   "nojs": "Den interaktiva delen kräver JavaScript. Referensresultaten nedan är samma beräkning, gjord i förväg.",
+   "reference_heading": "Referensresultat",
+   "reference_lead": "Fasta fall ur referensimplementationen. Ett automatiskt test kontrollerar att webbverktyget ger samma tal.",
+   "equilibria": "Jämvikter",
+   "js": {
+    "stable": "stabil",
+    "unstable": "instabil",
+    "degenerate": "degenererad",
+    "recovery": "Återhämtningstid",
+    "no_equilibrium": "Ingen jämvikt: läget kan inte stabiliseras",
+    "path_end": "Banan efter 20 tidsenheter: q = {q}",
+    "path_left": "Banan lämnar bassängen efter {n} steg",
+    "folds": "Vikpunkter: b = {lo} och b = {hi}",
+    "no_folds": "Inga vikpunkter: bara en jämvikt för varje b"
+   }
+  },
+  "laboratory": {
+   "title": "Laboratoriet",
+   "description": "FSRI:s forskningsmoduler, deras vetenskapliga mognad och de interaktiva verktyg som finns i dag.",
+   "lead": "Varje forskningsmodul visar hur moget det vetenskapliga underlaget är. Ett fungerande verktyg gör inte en modul vetenskapligt färdig.",
+   "static_heading": "Så fungerar laboratoriet",
+   "static_text": "Alla verktyg körs i din egen webbläsare som statiska sidor på fieldshift.org. Det du matar in skickas inte till FSRI och sparas inte. Sidan visar varje moduls senast verifierade läge och finns kvar även om en interaktiv applikation läggs till senare och tillfälligt inte går att nå.",
+   "modules_heading": "Forskningsmoduler",
+   "approved_note": "Nivåerna godkändes av institutet den 5 december 2026.",
+   "future_heading": "Framtida moduler",
+   "future_lead": "Dessa moduler har ännu inget interaktivt verktyg.",
+   "basis": "Underlag",
+   "planned_level": "Inte bedömd. En planerad modul får ingen nivå förrän institutet har beslutat om den.",
+   "kinds": {
+    "research_module": "Planerad forskningsmodul",
+    "infrastructure": "Planerad forskningsinfrastruktur"
+   },
+   "project": "Forskningsspår",
+   "level": "Vetenskaplig mognad",
+   "validation": "Validering",
+   "reproducibility": "Reproducerbarhet",
+   "peer_review": "Sakkunniggranskning",
+   "technical": "Teknisk färdigställandegrad",
+   "tools": "Verktyg",
+   "last_verified": "senast kontrollerat",
+   "levels": {
+    "UNASSESSED": "Ännu inte bedömd",
+    "CONCEPT": "Koncept",
+    "EXPERIMENTAL": "Experimentell",
+    "PROTOTYPE": "Prototyp",
+    "RESEARCH_VALIDATED": "Forskningsvaliderad",
+    "REPRODUCIBLE": "Reproducerbar",
+    "PEER_REVIEWED": "Sakkunniggranskad"
+   },
+   "evidence": {
+    "DOCUMENTED": "Dokumenterad",
+    "PARTIAL": "Delvis dokumenterad",
+    "PENDING": "Pågår",
+    "NOT_DOCUMENTED": "Inte dokumenterad",
+    "NOT_APPLICABLE": "Ej tillämplig"
+   },
+   "grades": {
+    "NONE": "Inget verktyg ännu",
+    "DOCUMENT_ONLY": "Endast dokument",
+    "STATIC_PAGE": "Statisk sida",
+    "INTERACTIVE_PAGE": "Interaktiv sida",
+    "SOFTWARE": "Programvara",
+    "TESTED_SOFTWARE": "Testad programvara"
+   },
+   "scale_heading": "Så läser du nivåerna",
+   "scale_text": "Vetenskaplig mognad, lägst först. Validering, reproducerbarhet och sakkunniggranskning redovisas var för sig, eftersom den ena inte följer av den andra. Teknisk färdigställandegrad redovisas separat och höjer aldrig den vetenskapliga nivån.",
+   "unassessed_text": "Ännu inte bedömd betyder att underlaget inte är märkt, så ingen nivå anges.",
+   "labels_heading": "Märkning av resultat",
+   "labels": [
+    [
+     "Published research result",
+     "publicerat av FSRI med källor"
+    ],
+    [
+     "Frozen forecast",
+     "publicerad före händelsen och aldrig ändrad efteråt"
+    ],
+    [
+     "Retrospective backtest",
+     "beräknat i efterhand, inte en prognos"
+    ],
+    [
+     "Experimental model",
+     "en modell under utveckling"
+    ],
+    [
+     "User-generated simulation",
+     "dina egna inställningar, inte ett FSRI-resultat"
+    ],
+    [
+     "Hypothetical scenario",
+     "en illustration, inte en mätning"
+    ],
+    [
+     "Synthetic demonstration",
+     "påhittade data som bara visar hur verktyget fungerar"
+    ]
+   ]
+  }
  }
 }

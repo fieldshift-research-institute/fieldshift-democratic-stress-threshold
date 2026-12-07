@@ -1,0 +1,471 @@
+{
+ "schema": "fsri-registry/lab/1",
+ "note": "Public summary of the FSRI lab module register (FSRI-INFRA-001 sections 25, 26 and 28). Levels and module IDs approved in FSRI-B21; the lab entrance in FSRI-B24 (A1). Technical completion never raises a scientific level.",
+ "entries": [
+  {
+   "id": "FSRI-REG-LAB",
+   "type": "lab_register",
+   "order": 10,
+   "name": {
+    "en": "FSRI lab modules",
+    "sv": "FSRI:s labbmoduler"
+   },
+   "publication_status": "OWNER_REVIEW",
+   "change_category": "F",
+   "source_refs": [
+    "FSRI-B21",
+    "FSRI-B24",
+    "FSRI-B25",
+    "FSRI-B26",
+    "FSRI-B27",
+    "FSRI-B28",
+    "FSRI-B29"
+   ],
+   "last_verified": "2026-12-07",
+   "modules": [
+    {
+     "module_id": "FSRI-LAB-FIELDSHIFT",
+     "name": {
+      "en": "FieldShift Lab",
+      "sv": "FieldShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-HL-ASYMMETRY",
+       "level": "RESEARCH_VALIDATED",
+       "validation": "PARTIAL",
+       "reproducibility": "PARTIAL",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-HL-CALC"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-CAPACITYSHIFT",
+     "name": {
+      "en": "CapacityShift Lab",
+      "sv": "CapacityShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-CAPACITYSHIFT",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      },
+      {
+       "project": "FSRI-PRJ-GIGI",
+       "level": "UNASSESSED",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-CAPACITYSHIFT",
+      "FSRI-TOOL-GIGI"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-DEMSHIFT",
+     "name": {
+      "en": "DemShift Lab",
+      "sv": "DemShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-DEMSHIFT",
+       "level": "RESEARCH_VALIDATED",
+       "validation": "PARTIAL",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-DASHBOARD"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-MOVING-MAP",
+     "name": {
+      "en": "Moving Map Lab",
+      "sv": "Moving Map Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-MOVING-MAP",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-VOTESHIFT",
+     "name": {
+      "en": "VoteShift Lab",
+      "sv": "VoteShift Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-VOTESHIFT",
+       "level": "RESEARCH_VALIDATED",
+       "validation": "DOCUMENTED",
+       "reproducibility": "PARTIAL",
+       "peer_review": "NOT_DOCUMENTED"
+      },
+      {
+       "project": "FSRI-PRJ-VSWORLD",
+       "level": "EXPERIMENTAL",
+       "validation": "PENDING",
+       "reproducibility": "PARTIAL",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-VOTESHIFT",
+      "FSRI-TOOL-POLLSHIFT"
+     ],
+     "technical_grade": "SOFTWARE"
+    },
+    {
+     "module_id": "FSRI-LAB-FEWS-PF",
+     "name": {
+      "en": "FEWS-PF Lab",
+      "sv": "FEWS-PF Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-FEWS-PF",
+       "level": "EXPERIMENTAL",
+       "validation": "PARTIAL",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      },
+      {
+       "project": "FSRI-PRJ-PF-INDEX",
+       "level": "UNASSESSED",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [
+      "FSRI-TOOL-FEWS-PF",
+      "FSRI-TOOL-PF-INDEX"
+     ],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-WATER-STAIRCASE",
+     "name": {
+      "en": "Water Staircase Lab",
+      "sv": "Water Staircase Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-WATER-STAIRCASE",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": ["FSRI-TOOL-WATER-STAIRCASE"],
+     "technical_grade": "INTERACTIVE_PAGE"
+    },
+    {
+     "module_id": "FSRI-LAB-HEXAGON",
+     "name": {
+      "en": "Hexagon Lab",
+      "sv": "Hexagon Lab"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-HEXAGON",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-ECONOSHIFT",
+     "name": {
+      "en": "EconoShift",
+      "sv": "EconoShift"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-ECONOSHIFT",
+       "level": "EXPERIMENTAL",
+       "validation": "DOCUMENTED",
+       "reproducibility": "NOT_DOCUMENTED",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-MANDATE-GAP",
+     "name": {
+      "en": "Mandate Gap",
+      "sv": "Mandate Gap"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-MANDATE-GAP",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    },
+    {
+     "module_id": "FSRI-LAB-FRACTAL-STATE",
+     "name": {
+      "en": "Fractal State Theory",
+      "sv": "Fractal State Theory"
+     },
+     "projects": [
+      {
+       "project": "FSRI-PRJ-FRACTAL-STATE",
+       "level": "CONCEPT",
+       "validation": "NOT_DOCUMENTED",
+       "reproducibility": "NOT_APPLICABLE",
+       "peer_review": "NOT_DOCUMENTED"
+      }
+     ],
+     "tools": [],
+     "technical_grade": "NONE"
+    }
+   ],
+   "planned": [
+    {
+     "module_id": "FSRI-LAB-CAPABILITYGAP",
+     "name": {
+      "en": "CapabilityGap",
+      "sv": "CapabilityGap"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research module on the gap between the capabilities people or institutions have and those they can actually use. It has no protocol, data or tool yet.",
+      "sv": "En planerad forskningsmodul om glappet mellan den förmåga människor eller institutioner har och den de faktiskt kan använda. Den har ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Builds on the published CapacityShift Casebook (version 2), where each case examines the gap between formal opportunity and realised capacity. No CapabilityGap protocol exists yet.",
+      "sv": "Bygger på den publicerade CapacityShift Casebook (version 2), där varje fall undersöker glappet mellan formell möjlighet och realiserad kapacitet. Något protokoll för CapabilityGap finns ännu inte."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-PROVENANCE",
+     "name": {
+      "en": "Priority and Provenance Documentation",
+      "sv": "Prioritets- och proveniensdokumentation"
+     },
+     "kind": "infrastructure",
+     "summary": {
+      "en": "Planned infrastructure: an auditable record for each major theoretical development, with date, version, author, hypothesis, equations, code, hash and preregistration.",
+      "sv": "Planerad infrastruktur: en granskningsbar post för varje större teoretisk utveckling, med datum, version, författare, hypotes, ekvationer, kod, hash och förregistrering."
+     },
+     "basis": {
+      "en": "Builds on the institute's experiment manifest for reproducible results. The first records are planned for the FieldShift Principle, the Water Staircase model and the domain protocols. None is registered yet.",
+      "sv": "Bygger på institutets experimentmanifest för reproducerbara resultat. De första posterna planeras för FieldShift-principen, vattentrappsmodellen och domänprotokollen. Ingen är registrerad ännu."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-NORMSHIFT",
+     "name": {
+      "en": "NormShift",
+      "sv": "NormShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how norms, legitimacy and social acceptance emerge, spread and change, studied as normative system states rather than as moral judgements. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur normer, legitimitet och social acceptans uppstår, sprids och förändras, studerat som normativa systemtillstånd och inte som moraliska omdömen. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-JUSTICESHIFT",
+     "name": {
+      "en": "JusticeShift",
+      "sv": "JusticeShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how legal and institutional justice states change, and how they and normative states may influence each other through feedback (a hypothesis to be tested). No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur rättsliga och institutionella rättvisetillstånd förändras, och om de och normativa tillstånd kan påverka varandra genom återkoppling (en hypotes som ska prövas). Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift; a JusticeShift testing protocol is among the institute's narrow-domain protocols (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift; ett testprotokoll för JusticeShift finns bland institutets protokoll för avgränsade domäner (version 1.0)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-TRUSTSHIFT",
+     "name": {
+      "en": "TrustShift",
+      "sv": "TrustShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how trust in institutions and in each other changes over time. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur tilliten till institutioner och till varandra förändras över tid. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift.",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-LEGITIMACYSHIFT",
+     "name": {
+      "en": "LegitimacyShift",
+      "sv": "LegitimacyShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how the perceived legitimacy of decisions and institutions shifts. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur den upplevda legitimiteten hos beslut och institutioner förskjuts. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift; related to a CapacityShift case note on legitimacy shift (version 0.1).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift; närliggande en fallanteckning i CapacityShift om legitimitetsförskjutning (version 0.1)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-RIGHTSSHIFT",
+     "name": {
+      "en": "RightsShift",
+      "sv": "RightsShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how the protection and use of rights change in practice. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur skyddet för och användningen av rättigheter förändras i praktiken. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026) as a sub-programme of NormShift.",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026) som delprogram inom NormShift."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-INFOSHIFT",
+     "name": {
+      "en": "InfoShift",
+      "sv": "InfoShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on changes in the information environment, such as information influence and changes in trust and behaviour, before their effects become visible. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om förändringar i informationsmiljön, till exempel informationspåverkan och förändrad tillit och beteenden, innan effekterna blir synliga. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026); described in the institute's research programme architecture for InfoShift (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026); beskrivs i institutets programarkitektur för InfoShift (version 1.0)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-HUMANSHIFT",
+     "name": {
+      "en": "HumanShift",
+      "sv": "HumanShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on state changes at the human and organisational level, such as wellbeing, workload and the workforce. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tillståndsförändringar på mänsklig och organisatorisk nivå, till exempel välmående, arbetsbelastning och arbetskraft. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-EDUSHIFT",
+     "name": {
+      "en": "EduShift",
+      "sv": "EduShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on state changes in education systems, such as school capacity and learning outcomes. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tillståndsförändringar i utbildningssystem, till exempel skolkapacitet och lärandeutfall. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-POLICYSHIFT",
+     "name": {
+      "en": "PolicyShift",
+      "sv": "PolicyShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on how policy changes, and how policy interacts with norms, justice and the economy. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om hur politik förändras och hur den samspelar med normer, rättvisa och ekonomi. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026); a PolicyShift testing protocol is among the institute's narrow-domain protocols (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026); ett testprotokoll för PolicyShift finns bland institutets protokoll för avgränsade domäner (version 1.0)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-HEALTHSHIFT",
+     "name": {
+      "en": "HealthShift",
+      "sv": "HealthShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on early signs of state change in health and healthcare, such as mental health and patient deterioration. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tidiga tecken på tillståndsförändring inom hälsa och vård, till exempel psykisk hälsa och patienters försämring. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026)."
+     }
+    },
+    {
+     "module_id": "FSRI-LAB-CLIMATESHIFT",
+     "name": {
+      "en": "ClimateShift",
+      "sv": "ClimateShift"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A planned research programme on state changes and resilience in climate-related systems. No protocol, data or tool exists yet.",
+      "sv": "Ett planerat forskningsprogram om tillståndsförändringar och motståndskraft i klimatrelaterade system. Det finns ännu inget protokoll, inga data och inget verktyg."
+     },
+     "basis": {
+      "en": "Named in the institute's planning document on applications and products (December 2026); a ClimateShift testing protocol is among the institute's narrow-domain protocols (version 1.0).",
+      "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026); ett testprotokoll för ClimateShift finns bland institutets protokoll för avgränsade domäner (version 1.0)."
+     }
+    }
+   ]
+  }
+ ]
+}

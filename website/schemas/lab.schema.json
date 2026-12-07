@@ -1,0 +1,349 @@
+{
+ "$defs": {
+  "bilingual": {
+   "additionalProperties": false,
+   "properties": {
+    "en": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "sv": {
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "en",
+    "sv"
+   ],
+   "type": "object"
+  },
+  "date": {
+   "format": "date",
+   "type": "string"
+  },
+  "entry": {
+   "additionalProperties": false,
+   "properties": {
+    "canonical_url": {
+     "$ref": "#/$defs/relurl"
+    },
+    "caveat": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "change_category": {
+     "enum": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "type": "string"
+    },
+    "historical_urls": {
+     "items": {
+      "format": "uri-https",
+      "type": "string"
+     },
+     "type": "array",
+     "uniqueItems": true
+    },
+    "id": {
+     "pattern": "^(FSRI-[A-Z]+-[A-Z0-9-]+|FS-[0-9]{3}|FS-ADS-[0-9]{3})$",
+     "type": "string"
+    },
+    "last_verified": {
+     "$ref": "#/$defs/date"
+    },
+    "links": {
+     "items": {
+      "$ref": "#/$defs/link"
+     },
+     "type": "array"
+    },
+    "maturity_label": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "modules": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "module_id": {
+        "pattern": "^FSRI-LAB-[A-Z0-9-]+$",
+        "type": "string"
+       },
+       "name": {
+        "$ref": "#/$defs/bilingual"
+       },
+       "projects": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "level": {
+           "enum": [
+            "UNASSESSED",
+            "CONCEPT",
+            "EXPERIMENTAL",
+            "PROTOTYPE",
+            "RESEARCH_VALIDATED",
+            "REPRODUCIBLE",
+            "PEER_REVIEWED"
+           ]
+          },
+          "peer_review": {
+           "enum": [
+            "DOCUMENTED",
+            "PARTIAL",
+            "PENDING",
+            "NOT_DOCUMENTED",
+            "NOT_APPLICABLE"
+           ]
+          },
+          "project": {
+           "pattern": "^FSRI-PRJ-[A-Z0-9-]+$",
+           "type": "string"
+          },
+          "reproducibility": {
+           "enum": [
+            "DOCUMENTED",
+            "PARTIAL",
+            "PENDING",
+            "NOT_DOCUMENTED",
+            "NOT_APPLICABLE"
+           ]
+          },
+          "validation": {
+           "enum": [
+            "DOCUMENTED",
+            "PARTIAL",
+            "PENDING",
+            "NOT_DOCUMENTED",
+            "NOT_APPLICABLE"
+           ]
+          }
+         },
+         "required": [
+          "project",
+          "level",
+          "validation",
+          "reproducibility",
+          "peer_review"
+         ],
+         "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+       },
+       "technical_grade": {
+        "enum": [
+         "NONE",
+         "DOCUMENT_ONLY",
+         "STATIC_PAGE",
+         "INTERACTIVE_PAGE",
+         "SOFTWARE",
+         "TESTED_SOFTWARE"
+        ]
+       },
+       "tools": {
+        "items": {
+         "pattern": "^FSRI-TOOL-[A-Z0-9-]+$",
+         "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+       }
+      },
+      "required": [
+       "module_id",
+       "name",
+       "projects",
+       "tools",
+       "technical_grade"
+      ],
+      "type": "object"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "name": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "note": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "order": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "planned": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "basis": {
+        "$ref": "#/$defs/bilingual"
+       },
+       "kind": {
+        "enum": [
+         "research_module",
+         "infrastructure"
+        ]
+       },
+       "module_id": {
+        "pattern": "^FSRI-LAB-[A-Z0-9-]+$",
+        "type": "string"
+       },
+       "name": {
+        "$ref": "#/$defs/bilingual"
+       },
+       "summary": {
+        "$ref": "#/$defs/bilingual"
+       }
+      },
+      "required": [
+       "module_id",
+       "name",
+       "kind",
+       "summary",
+       "basis"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "programme": {
+     "pattern": "^FSRI-PRG-[0-9]{3}$",
+     "type": "string"
+    },
+    "project": {
+     "pattern": "^FSRI-PRJ-[A-Z0-9-]+$",
+     "type": "string"
+    },
+    "publication_status": {
+     "enum": [
+      "PRIVATE",
+      "INTERNAL_RESEARCH",
+      "DRAFT",
+      "WORKING_PAPER",
+      "OWNER_REVIEW",
+      "APPROVED_FOR_PUBLICATION",
+      "PUBLISHED",
+      "SUPERSEDED",
+      "WITHDRAWN",
+      "BLOCKED"
+     ],
+     "type": "string"
+    },
+    "source_refs": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array",
+     "uniqueItems": true
+    },
+    "status_label": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "summary": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "sync": {
+     "type": "object"
+    },
+    "type": {
+     "const": "lab_register"
+    },
+    "url": {
+     "$ref": "#/$defs/relurl"
+    },
+    "url_sv": {
+     "$ref": "#/$defs/relurl"
+    },
+    "verbatim": {
+     "items": {
+      "pattern": "^[a-z_]+\\.(en|sv)$",
+      "type": "string"
+     },
+     "type": "array",
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "name",
+    "publication_status",
+    "change_category",
+    "source_refs",
+    "last_verified",
+    "modules"
+   ],
+   "type": "object"
+  },
+  "link": {
+   "additionalProperties": false,
+   "properties": {
+    "label_key": {
+     "pattern": "^[a-z0-9_]+$",
+     "type": "string"
+    },
+    "url": {
+     "$ref": "#/$defs/relurl"
+    },
+    "url_sv": {
+     "$ref": "#/$defs/relurl"
+    }
+   },
+   "required": [
+    "label_key",
+    "url"
+   ],
+   "type": "object"
+  },
+  "relurl": {
+   "minLength": 1,
+   "pattern": "^(https://|[A-Za-z0-9_./#?=-]+$)",
+   "type": "string"
+  }
+ },
+ "$id": "https://fieldshift.org/schemas/lab.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "board": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "entries": {
+   "items": {
+    "$ref": "#/$defs/entry"
+   },
+   "type": "array"
+  },
+  "generated_by": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
+  },
+  "schema": {
+   "pattern": "^fsri-registry/lab/[0-9]+$",
+   "type": "string"
+  },
+  "source_tree": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "required": [
+  "schema",
+  "entries"
+ ],
+ "title": "FSRI registry: lab",
+ "type": "object"
+}

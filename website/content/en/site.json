@@ -82,7 +82,8 @@
   "publications": {"title": "Publications", "description": "Archived publications, manuscripts and books of FieldShift Research Institute.",
                    "archived_heading": "Archived with a DOI", "works_heading": "Manuscripts and books"},
   "data_tools": {"title": "Data & Tools", "description": "Dashboards, research tools, datasets and replication material.",
-                 "tools_heading": "Research tools and dashboards", "data_heading": "Data and replication"},
+                 "tools_heading": "Research tools and dashboards", "data_heading": "Data and replication",
+                 "lab_link": "Laboratory: research modules and their scientific maturity"},
   "methodology": {"title": "Methodology", "description": "Methodological principles, protocols and the study lifecycle at FieldShift Research Institute.",
                   "principles_heading": "Principles", "protocols_heading": "Protocols and method documents",
                   "lifecycle_heading": "Study lifecycle", "classes_heading": "How results are labelled",
@@ -102,6 +103,122 @@
                 "country": "Election", "lock": "Locked", "winner": "Winner probabilities (VoteShift)",
                 "shares": "Vote shares with 80% interval", "outcome": "Outcome", "outcome_pending": "Not yet known",
                 "baselines": "Comparison baselines at locking", "fallback": "Fallback model: no eligible polls, previous result with doubled uncertainty.",
-                "class": "Class", "protocol": "Protocol SHA-256", "lock_sha": "Lock SHA-256", "commit": "Public commit"}
+                "class": "Class", "protocol": "Protocol SHA-256", "lock_sha": "Lock SHA-256", "commit": "Public commit"},
+  "water_staircase": {
+   "title": "Water Staircase Lab: the normal forms",
+   "description": "Interactive synthetic demonstration of the saddle-node and cusp normal forms in the FieldShift Principle manuscript.",
+   "lead": "Move the control parameters and watch equilibria appear, change stability and vanish. The tool computes only the equations published in the manuscript.",
+   "about_heading": "What this tool shows",
+   "result_label": "Synthetic demonstration",
+   "label_text": "Every result on this page is computed from textbook equations with numbers you choose. Nothing is fitted to data, and nothing here says anything about a real country or a real democracy.",
+   "source": "Source: FieldShift Principle manuscript, sections 4 and 5, and the symbolic certificate of V&V v0.2",
+   "model_version": "Reference implementation",
+   "tool_heading": "Try the model",
+   "saddle_heading": "Saddle-node: dq/dt = μ − q²",
+   "saddle_text": "For μ > 0 there are two equilibria, q = ±√μ. The upper one is stable and the lower one unstable. As μ falls to zero they merge and disappear: a tipping point. The recovery time near the stable state is 1/(2√μ) and grows as μ approaches zero (critical slowing down). The path starts at q₀ and is computed with explicit Euler steps of 0.01.",
+   "saddle_plot": "Phase line of the saddle-node normal form with its equilibria",
+   "cusp_heading": "Cusp: dq/dt = −(q³ + aq + b)",
+   "cusp_text": "The curve is the potential U(q) = q⁴/4 + aq²/2 + bq. When the discriminant Δ = −4a³ − 27b² is positive there are three equilibria, two stable valleys and one unstable ridge. The fold points are the values of b where Δ = 0; between them the system can rest in either valley, which is why recovery can require going further back than the point of collapse (hysteresis).",
+   "cusp_plot": "Potential of the cusp normal form with its equilibria",
+   "ranges_note": "The slider ranges are chosen for demonstration. They are not approved model parameters.",
+   "nojs": "The interactive part needs JavaScript. The reference results below are the same calculation, done in advance.",
+   "reference_heading": "Reference results",
+   "reference_lead": "Fixed cases from the reference implementation. An automated test checks that the browser tool gives the same numbers.",
+   "equilibria": "Equilibria",
+   "js": {
+    "stable": "stable",
+    "unstable": "unstable",
+    "degenerate": "degenerate",
+    "recovery": "Recovery time",
+    "no_equilibrium": "No equilibrium: the state cannot settle",
+    "path_end": "Path after 20 time units: q = {q}",
+    "path_left": "The path leaves the basin after {n} steps",
+    "folds": "Fold points: b = {lo} and b = {hi}",
+    "no_folds": "No fold points: only one equilibrium for every b"
+   }
+  },
+  "laboratory": {
+   "title": "Laboratory",
+   "description": "FSRI's research modules, their scientific maturity and the interactive tools available today.",
+   "lead": "Each research module shows how mature the science behind it is. A working tool does not make a module scientifically finished.",
+   "static_heading": "How the laboratory runs",
+   "static_text": "All tools run in your own browser as static pages on fieldshift.org. Nothing you enter is sent to FSRI or stored. This page shows the last verified state of every module and stays available even if an interactive application is added later and is temporarily unavailable.",
+   "modules_heading": "Research modules",
+   "approved_note": "Levels approved by the institute on 5 December 2026.",
+   "future_heading": "Future modules",
+   "future_lead": "These modules have no interactive tool yet.",
+   "basis": "Basis",
+   "planned_level": "Not assessed. A planned module gets no level until the institute decides one.",
+   "kinds": {
+    "research_module": "Planned research module",
+    "infrastructure": "Planned research infrastructure"
+   },
+   "project": "Research track",
+   "level": "Scientific maturity",
+   "validation": "Validation",
+   "reproducibility": "Reproducibility",
+   "peer_review": "Peer review",
+   "technical": "Technical completion",
+   "tools": "Tools",
+   "last_verified": "last verified",
+   "levels": {
+    "UNASSESSED": "Not yet assessed",
+    "CONCEPT": "Concept",
+    "EXPERIMENTAL": "Experimental",
+    "PROTOTYPE": "Prototype",
+    "RESEARCH_VALIDATED": "Research-validated",
+    "REPRODUCIBLE": "Reproducible",
+    "PEER_REVIEWED": "Peer-reviewed"
+   },
+   "evidence": {
+    "DOCUMENTED": "Documented",
+    "PARTIAL": "Partly documented",
+    "PENDING": "Pending",
+    "NOT_DOCUMENTED": "Not documented",
+    "NOT_APPLICABLE": "Not applicable"
+   },
+   "grades": {
+    "NONE": "No tool yet",
+    "DOCUMENT_ONLY": "Documents only",
+    "STATIC_PAGE": "Static page",
+    "INTERACTIVE_PAGE": "Interactive page",
+    "SOFTWARE": "Software",
+    "TESTED_SOFTWARE": "Tested software"
+   },
+   "scale_heading": "How to read the levels",
+   "scale_text": "Scientific maturity, lowest first. Validation, reproducibility and peer review are reported separately, because one does not follow from another. Technical completion is reported separately and never raises the scientific level.",
+   "unassessed_text": "Not yet assessed means the evidence has not been labelled, so no level is given.",
+   "labels_heading": "Result labels",
+   "labels": [
+    [
+     "Published research result",
+     "published by FSRI with its sources"
+    ],
+    [
+     "Frozen forecast",
+     "published before the event and never changed afterwards"
+    ],
+    [
+     "Retrospective backtest",
+     "computed after the fact; not a forecast"
+    ],
+    [
+     "Experimental model",
+     "a model still under development"
+    ],
+    [
+     "User-generated simulation",
+     "your own settings; not an FSRI result"
+    ],
+    [
+     "Hypothetical scenario",
+     "an illustration, not a measurement"
+    ],
+    [
+     "Synthetic demonstration",
+     "made-up data that only shows how a tool works"
+    ]
+   ]
+  }
  }
 }
