@@ -229,6 +229,17 @@ class ToolPage(unittest.TestCase):
         b = Builder("production", TMP / "prod-unused")
         self.assertFalse(any(e["id"] == "FSRI-TOOL-TWO-STAGE" for e, _ in b.visible("tools")))
 
+    def test_result_page_text_is_consistent_with_the_lock(self):
+        res = json.loads((LAB / "test_results.json").read_text(encoding="utf-8"))["primary"]
+        self.assertEqual(res["DS2_H1"]["verdict"], "no_support")
+        for lang in ("en", "sv"):
+            t = read_json(ROOT / "website" / "content" / lang / "site.json")["pages"]["two_stage"]
+            text = json.dumps(t, ensure_ascii=False)
+            for n in (res["n_flagged"], res["events"]):
+                self.assertIn(str(n), text)
+            self.assertEqual(len(t["learned"]), 5)
+            self.assertIn("2025", t["nextstep"][1])  # the next hypothesis needs unseen years
+
     def test_hypothesis_board_lists_the_hypothesis(self):
         for name in ("index.html", "index_sv.html"):
             html = (ROOT / name).read_text(encoding="utf-8")

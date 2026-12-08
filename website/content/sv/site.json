@@ -289,6 +289,20 @@
     "Negativa resultat publiceras här på samma sätt som positiva."
    ],
    "prereg_link": "Läs förregistreringen (PREREGISTRATION.md, på engelska)",
+   "learned_heading": "Vad vi lärde oss",
+   "learned": [
+    "CDRS-screeningen höll: den flaggade alla 62 demokratier som bröt samman inom tre år under 2010–2019.",
+    "Den fasta poängen i steg 2 skärpte den inte. Larmen blev inte mer träffsäkra än med enbart CDRS (genomsnittlig precision 0,219 mot 0,269), och 8 av de 62 sammanbrotten (13 %) hamnade i den lägsta nivån, där planen tillät högst 5 %.",
+    "Nivån \"sammanbrottsrisk\" rymde 42 av de 62 sammanbrotten, med en träffandel på 23 % mot basfrekvensen 16 %. Det är en viss sortering, men långt från den förregistrerade ribban på dubbla basfrekvensen.",
+    "På kalibreringsåren 1996–2009 såg samma poäng klart bättre ut än CDRS. Fördelen höll inte på nya år, och det är precis vad ett låst test är till för att ta reda på.",
+    "Ingen av robusthetsvarianterna (polarisering, ansvarsutkrävande, V-Party-reglerna) ändrade bilden."
+   ],
+   "nextstep_heading": "Ett möjligt nästa steg (inte förregistrerat)",
+   "nextstep": [
+    "Enbart utforskande: före sammanbrott steg demokratiindexets varians oftare under det föregående decenniet (genomsnittlig Kendall-trend 0,23, mot 0,02 före länder som inte bröt samman). Det är en utforskande iakttagelse och bevisar ingenting.",
+    "En möjlig nästa hypotes: bland demokratier som CDRS flaggar rangordnar en stigande varians i Liberal Democracy Index de som bryter samman bättre än enbart CDRS. Den skulle behöva en egen förregistrering med alla regler fastlagda i förväg, och ett test på utfall som ingen ännu har sett, det vill säga år efter 2025 som följs i realtid.",
+    "Hypotesen som prövades här, dess förregistrering och dess lås förblir oförändrade."
+   ],
    "next_heading": "Tidslinje",
    "next": [
     [

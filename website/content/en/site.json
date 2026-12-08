@@ -289,6 +289,20 @@
     "Negative results are published here in the same way as positive ones."
    ],
    "prereg_link": "Read the preregistration (PREREGISTRATION.md)",
+   "learned_heading": "What we learned",
+   "learned": [
+    "The CDRS screen held: it flagged all 62 democracies that broke down within three years in 2010–2019.",
+    "The fixed stage-2 score did not sharpen it. Its alarms were no more precise than CDRS alone (average precision 0.219 against 0.269), and 8 of the 62 breakdowns (13 %) fell in the lowest level, where the plan allowed at most 5 %.",
+    "The level \"breakdown risk\" held 42 of the 62 breakdowns, with a hit rate of 23 % against a base rate of 16 %. That is some sorting, but well short of the preregistered bar of twice the base rate.",
+    "On the calibration years 1996–2009 the same score looked clearly better than CDRS. The advantage did not carry over to new years, which is exactly what a locked test is there to find out.",
+    "None of the robustness variants (polarisation, accountability, the V-Party rules) changed the picture."
+   ],
+   "nextstep_heading": "A possible next step (not preregistered)",
+   "nextstep": [
+    "Exploratory only: before breakdowns, the variance of the democracy index more often rose over the preceding decade (mean Kendall trend 0.23, against 0.02 before non-breakdowns). It is one exploratory look at the data and proves nothing.",
+    "A possible next hypothesis: among democracies flagged by CDRS, a rising variance of the Liberal Democracy Index ranks the ones that break down better than CDRS alone. It would need its own preregistration with every rule fixed in advance, and a test on outcomes nobody has seen yet, that is, years after 2025 followed in real time.",
+    "The hypothesis tested here, its preregistration and its locks stay unchanged."
+   ],
    "next_heading": "Timeline",
    "next": [
     [

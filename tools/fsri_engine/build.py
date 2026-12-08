@@ -769,6 +769,9 @@ class Builder:
                              + f'<div class="table-wrap"><table><caption>{esc(t["status_caption"])}</caption>'
                                f'<tbody>{status_rows}</tbody></table></div>'))
         parts.append(self.practical_value_section(ctx, self.TWO_STAGE_TOOL))
+        if t.get("learned"):  # FSRI-B38: the locked result and what it taught
+            parts.append(section("learned", t["learned_heading"], lis(t["learned"])))
+            parts.append(section("next-step", t["nextstep_heading"], paras(t["nextstep"])))
         stages = "".join(f'<article class="card"><h3>{esc(s["name"])}</h3><p>{esc(s["text"])}</p></article>' for s in t["stages"])
         parts.append(section("idea", t["idea_heading"], paras(t["idea"]) + f'<div class="stack">{stages}</div>'))
         th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["variables_cols"])
