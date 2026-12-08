@@ -83,7 +83,15 @@ class Preregistration(unittest.TestCase):
 
     def test_no_results_or_data_in_the_lab_folder(self):
         names = sorted(p.name for p in LAB.iterdir() if p.name != "__pycache__")
-        self.assertEqual(names, ["PREREGISTRATION.md", "VERSION", "model.py", "prereg.lock", "reference_results.json"])
+        self.assertEqual(names, ["PREREGISTRATION.md", "VERSION", "model.py", "prereg.lock", "reference_results.json",
+                                 "zenodo.json"])
+
+    def test_zenodo_record_matches_the_lock(self):
+        z = json.loads((LAB / "zenodo.json").read_text(encoding="utf-8"))
+        lock = json.loads((LAB / "prereg.lock").read_text(encoding="utf-8"))
+        self.assertEqual(z["sha256"], lock["sha256"])
+        self.assertEqual(z["doi"], "10.5281/zenodo.24983805")
+        self.assertNotIn("results", z)
 
 
 class ReferenceImplementation(unittest.TestCase):
