@@ -1,0 +1,129 @@
+{
+ "study": "FSRI-DEM-004",
+ "preregistration_sha256": "87932bcb947614ed760a7db87907a0f5017e8d6c57b4e48183b32f2429aee11f",
+ "deviations_sha256": "c5433d1f91695706ec2cb0a2d8b486d01d3a9c5816ebd6a52c04c2cffdb6f21e",
+ "code_sha256": "2def6ec1984bfd07178d0415749a175535fad3613b554c4d6ee49d02b81f8327",
+ "inputs_sha256": {
+  "vdem": "d65f32bacb7b358c58ca9c908424444170058fc283acb625f3a6bce74faa1994",
+  "vparty_csv": "5f15a14736aa226fab0bbd3ac63db0ea5a57fa5ef8f03f3c1e383128ce0f26b0",
+  "cdrs": "805c0fea80de1d18be808d0821e432e2451572e1454db6eb355c6923bc5892f1"
+ },
+ "years_read": [
+  1946,
+  2009
+ ],
+ "sample": {
+  "t": [
+   1996,
+   2006
+  ],
+  "h": 3,
+  "W": 0.263,
+  "population_country_years": 932,
+  "population_events": 57,
+  "flagged_country_years": 357,
+  "flagged_events": 51,
+  "flagged_countries": 63,
+  "screen_sensitivity": 0.8947368421052632,
+  "underpowered_below_10_events": false
+ },
+ "v4": {
+  "kind": "fallback_logit",
+  "split_population": {
+   "spells": 111,
+   "spells_dropped_missing_covariates": 1,
+   "events": 23,
+   "spell_years": 1145,
+   "converged": false,
+   "hessian_positive_definite": false,
+   "mean_delta": 0.7614693809650336,
+   "identified": false,
+   "gamma": [
+    1.4610397987490815,
+    -1.5342175229283534,
+    -3.4998745099654536,
+    10.527104296686499
+   ],
+   "beta0": -3.5140386458987938,
+   "neg_log_likelihood": 104.90105887898413,
+   "fallback": {
+    "country_years": 1145,
+    "events": 23,
+    "coefficients": [
+     0.9549808827135484,
+     -1.4412579222044746,
+     0.29014955580456964,
+     -0.37835385102149477
+    ]
+   }
+  }
+ },
+ "missing_replaced_by_median": {
+  "V1": 0,
+  "V2": 18,
+  "V3": 0,
+  "V4": 0
+ },
+ "medians": {
+  "V1": -0.01100000000000001,
+  "V2": 0.474,
+  "V3": -0.668,
+  "V4": 0.024370189865990086
+ },
+ "standardisation": {
+  "V1": {
+   "mean": -0.03966106442577031,
+   "sd": 0.09382035171269093
+  },
+  "V2": {
+   "mean": 0.4859813258636788,
+   "sd": 0.2661854367920224
+  },
+  "V3": {
+   "mean": -0.6615560224089636,
+   "sd": 0.1500454414273326
+  },
+  "V4": {
+   "mean": 0.03587566609225939,
+   "sd": 0.03669490892552137
+  }
+ },
+ "logit_p2": {
+  "a2": -2.083480422557803,
+  "b2": 1.5318866057244407
+ },
+ "logit_p1": {
+  "a1": -3.658667265348809,
+  "b1": 5.473352724883781
+ },
+ "tau_hi": -0.07442715872550987,
+ "tau_lo": -0.4352498549918687,
+ "in_sample": {
+  "label": "in-sample, calibration data; not a test result",
+  "base_rate_pi": 0.14285714285714285,
+  "levels": {
+   "breakdown_risk": {
+    "n": 192,
+    "events": 41,
+    "ppv": 0.21354166666666666
+   },
+   "in_decline": {
+    "n": 93,
+    "events": 8,
+    "ppv": 0.08602150537634409
+   },
+   "stressed": {
+    "n": 72,
+    "events": 2,
+    "ppv": 0.027777777777777776
+   }
+  },
+  "ppv_upper_two": 0.17192982456140352,
+  "auc_pr_s2": 0.36956242517353355,
+  "auc_pr_cdrs": 0.1957289381442923,
+  "brier_p2": 0.10663766939140397,
+  "brier_p1": 0.1211294319230828,
+  "specificity_at_tau_hi": 0.5065359477124183,
+  "specificity_at_tau_lo": 0.22875816993464052
+ }
+}

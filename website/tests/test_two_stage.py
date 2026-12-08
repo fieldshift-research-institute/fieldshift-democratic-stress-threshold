@@ -83,8 +83,23 @@ class Preregistration(unittest.TestCase):
 
     def test_no_results_or_data_in_the_lab_folder(self):
         names = sorted(p.name for p in LAB.iterdir() if p.name != "__pycache__")
-        self.assertEqual(names, ["PREREGISTRATION.md", "VERSION", "model.py", "prereg.lock", "reference_results.json",
-                                 "zenodo.json"])
+        self.assertEqual(names, ["DEVIATIONS.md", "PREREGISTRATION.md", "VERSION", "calibrate.py", "calibration.json",
+                                 "calibration.lock", "model.py", "prereg.lock", "reference_results.json", "zenodo.json"])
+
+    def test_calibration_is_locked_and_holds_no_country_values(self):
+        raw = (LAB / "calibration.json").read_bytes()
+        lock = json.loads((LAB / "calibration.lock").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), lock["sha256"])
+        cal = json.loads(raw)
+        self.assertEqual(cal["code_sha256"], lock["code_sha256"])
+        self.assertEqual(hashlib.sha256((LAB / "calibrate.py").read_bytes()).hexdigest(), cal["code_sha256"])
+        self.assertEqual(hashlib.sha256((LAB / "DEVIATIONS.md").read_bytes()).hexdigest(), cal["deviations_sha256"])
+        prereg = json.loads((LAB / "prereg.lock").read_text(encoding="utf-8"))
+        self.assertEqual(cal["preregistration_sha256"], prereg["sha256"])
+        self.assertLessEqual(cal["years_read"][1], 2009)
+        self.assertEqual(cal["sample"]["t"], [1996, 2006])
+        self.assertNotIn(b'"iso"', raw)  # §8: no stage-2 value of a real country before the test
+        self.assertNotIn(b'"rows"', raw)
 
     def test_zenodo_record_matches_the_lock(self):
         z = json.loads((LAB / "zenodo.json").read_text(encoding="utf-8"))
