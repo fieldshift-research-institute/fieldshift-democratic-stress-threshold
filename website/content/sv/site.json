@@ -111,10 +111,10 @@
                 "class": "Klass", "protocol": "Protokollets SHA-256", "lock_sha": "Låsfilens SHA-256", "commit": "Offentlig commit"},
   "two_stage": {
    "title": "Tvåstegsresiliens: en andra signal efter CDRS-screeningen",
-   "description": "En förregistrerad hypotes om hur demokratier som bryter samman kan skiljas från demokratier som är stressade men stabila. Syntetisk demonstration; inget resultat ännu.",
+   "description": "En förregistrerad hypotes om hur demokratier som bryter samman kan skiljas från demokratier som är stressade men stabila. Det bekräftande testet på 2010–2019 gav inget stöd. Verktyget är en syntetisk demonstration.",
    "lead": "CDRS-screeningen fångar de demokratier som bryter samman, men flaggar också många som håller. Den här planerade modulen frågar om en andra, fast uppsättning signaler kan sortera de flaggade länderna utan att ett enda sammanbrott går förlorat.",
-   "result_label": "Hypotes, förregistrerad. Syntetisk demonstration.",
-   "label_text": "Inget test har körts. Verktyget nedan använder bara syntetiska data och visar inget verkligt land. Inget på sidan är ett resultat av studien.",
+   "result_label": "Prövad: inget stöd. Verktyget nedan är en syntetisk demonstration.",
+   "label_text": "Det bekräftande testet kördes en gång på 2010–2019, med kalibreringen låst på 1996–2009. Det gav inget stöd: bland 388 flaggade land-år med 62 sammanbrott rangordnade de fyra variablerna i steg 2 inte de flaggade demokratierna bättre än enbart CDRS. Verktyget nedan använder bara syntetiska data och visar inget verkligt land.",
    "question_heading": "Frågan",
    "question": [
     "År 2023 var 88 länder demokratier enligt V-Dems definition och hade ett CDRS-värde. Under 2024–2025 blev 7 av dem autokratier. Alla 7 låg över CDRS-varningsgränsen W = 0,263. Det gjorde också 38 av de 81 demokratier som förblev stabila.",
@@ -128,7 +128,7 @@
     ],
     [
      "Steg på evidensstegen",
-     "Hypotes"
+     "Hypotes prövad: inget stöd"
     ],
     [
      "Förregistrering",
@@ -136,15 +136,15 @@
     ],
     [
      "Kalibrering (1996–2009)",
-     "Inte körd"
+     "Låst 8 december 2026 (calibration.lock). Split-population-modellen gick inte att identifiera, så den förregistrerade reservmodellen användes."
     ],
     [
-     "Bekräftande test (2010–2022)",
-     "Inte kört; kräver ägarens beslut om åren som är reserverade för FS-004"
+     "Bekräftande test (t = 2010–2019, utfall till 2022)",
+     "Kört en gång 8 december 2026 (beslut FSRI-B36). Inget stöd: Brier-skillnad +0,004, 95 %-intervall −0,006 till +0,015; genomsnittlig precision 0,219 för steg 2 mot 0,269 för CDRS. Låst i test_results.lock."
     ],
     [
      "Zenodo-DOI",
-     "Ingen ännu; först efter ägarens godkännande"
+     "10.5281/zenodo.24983804 (alla versioner)"
     ]
    ],
    "lock_row": "SHA-256 för PREREGISTRATION.md",
@@ -282,34 +282,30 @@
     "Allt som avgör utfallet skrevs ner och låstes innan några kalibrerings- eller testdata öppnades."
    ],
    "prereg_points": [
-    "Kalibrering endast på 1996–2009. Åren 2010–2022 är reserverade för FS-004 och används inte och granskas inte innan ägaren har beslutat.",
+    "Kalibrering endast på 1996–2009. Åren 2010–2022 var reserverade för FS-004 och öppnades bara för det bekräftande testet, efter ägarens beslut (FSRI-B36).",
     "Primärt test: skillnaden i Brier-poäng mellan steg 2 och enbart CDRS bland flaggade demokratier 2010–2022, med ett bootstrap-intervall klustrat på land. Stöd, inget stöd och negativt resultat är definierade i förväg.",
     "Redovisas också: träffandel per nivå, precision–recall och specificitet vid fast sensitivitet, jämfört med basfrekvensen.",
     "2024–2025 redovisas bara som illustration, eftersom de utfallen var kända när planen skrevs.",
     "Negativa resultat publiceras här på samma sätt som positiva."
    ],
    "prereg_link": "Läs förregistreringen (PREREGISTRATION.md, på engelska)",
-   "next_heading": "Vad som händer härnäst",
+   "next_heading": "Tidslinje",
    "next": [
     [
      "8 december 2026.",
-     "Förregistrering version 1.0.0 låst med kontrollsumma."
+     "Förregistrering version 1.0.0 låst med kontrollsumma och arkiverad på Zenodo (10.5281/zenodo.24983805)."
     ],
     [
-     "Från 14 december 2026, efter ägarens granskning.",
-     "Kalibrering endast på 1996–2009; parametrar och trösklar låses innan några testdata öppnas."
+     "8 december 2026.",
+     "Kalibreringen på 1996–2009 låst innan något testår öppnades."
     ],
     [
-     "Efter ägarens beslut om de reserverade åren.",
-     "En körning av det bekräftande testet på 2010–2022, därefter illustrationen för 2024–2025."
+     "8 december 2026.",
+     "En körning av det bekräftande testet på 2010–2019: inget stöd. Illustrationen för 2024–2025 kördes efter att det resultatet låsts."
     ],
     [
-     "Efter ägarens godkännande.",
-     "En Zenodo-DOI för förregistreringen."
-    ],
-    [
-     "När testet är klart.",
-     "Resultatet publiceras på den här sidan, vad det än visar."
+     "8 december 2026.",
+     "Resultat, kod och lås arkiverade som en ny version av Zenodo-posten (10.5281/zenodo.24983804)."
     ]
    ],
    "sources_heading": "Källor",

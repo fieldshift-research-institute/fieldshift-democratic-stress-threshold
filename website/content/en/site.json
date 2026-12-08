@@ -111,10 +111,10 @@
                 "class": "Class", "protocol": "Protocol SHA-256", "lock_sha": "Lock SHA-256", "commit": "Public commit"},
   "two_stage": {
    "title": "Two-stage resilience: a second signal after the CDRS screen",
-   "description": "A preregistered hypothesis on how to tell democracies that break down from democracies that are under stress but stay stable. Synthetic demonstration; no result yet.",
+   "description": "A preregistered hypothesis on how to tell democracies that break down from democracies that are under stress but stay stable. The confirmatory test on 2010–2019 gave no support. The tool is a synthetic demonstration.",
    "lead": "The CDRS screen catches the democracies that break down, but it also flags many that hold. This planned module asks whether a second, fixed set of signals can sort the flagged countries without losing a single breakdown.",
-   "result_label": "Hypothesis, preregistered. Synthetic demonstration.",
-   "label_text": "No test has been run. The tool below uses only synthetic data and shows no real country. Nothing on this page is a result of the study.",
+   "result_label": "Tested: no support. The tool below is a synthetic demonstration.",
+   "label_text": "The confirmatory test was run once on 2010–2019, with the calibration locked on 1996–2009. It gave no support: among 388 flagged country-years with 62 breakdowns, the four stage-2 variables did not rank the flagged democracies better than CDRS alone. The tool below uses only synthetic data and shows no real country.",
    "question_heading": "The question",
    "question": [
     "In 2023, 88 countries were democracies by the V-Dem definition and had a CDRS value. In 2024–2025, 7 of them became autocracies. All 7 were above the CDRS warning line W = 0.263. So were 38 of the 81 democracies that stayed stable.",
@@ -128,7 +128,7 @@
     ],
     [
      "Rung on the evidence ladder",
-     "Hypothesis"
+     "Hypothesis tested: no support"
     ],
     [
      "Preregistration",
@@ -136,15 +136,15 @@
     ],
     [
      "Calibration (1996–2009)",
-     "Not run"
+     "Locked 8 December 2026 (calibration.lock). The split-population model was not identified, so the preregistered fallback was used."
     ],
     [
-     "Confirmatory test (2010–2022)",
-     "Not run; needs the owner's decision on the years reserved for FS-004"
+     "Confirmatory test (t = 2010–2019, outcomes to 2022)",
+     "Run once on 8 December 2026 (decision FSRI-B36). No support: Brier difference +0.004, 95 % interval −0.006 to +0.015; average precision 0.219 for stage 2 against 0.269 for CDRS. Locked in test_results.lock."
     ],
     [
      "Zenodo DOI",
-     "None yet; only after the owner's approval"
+     "10.5281/zenodo.24983804 (all versions)"
     ]
    ],
    "lock_row": "SHA-256 of PREREGISTRATION.md",
@@ -282,34 +282,30 @@
     "Everything that decides the outcome was written down and locked before any calibration or test data were opened."
    ],
    "prereg_points": [
-    "Calibration only on 1996–2009. The years 2010–2022 are reserved for FS-004 and are neither used nor looked at before the owner decides.",
+    "Calibration only on 1996–2009. The years 2010–2022 were reserved for FS-004 and were opened only for the confirmatory test, after the owner's decision (FSRI-B36).",
     "Primary test: the difference in Brier score between stage 2 and CDRS alone among flagged democracies in 2010–2022, with a country-cluster bootstrap interval. Support, no support and a negative result are defined in advance.",
     "Also reported: hit rate per level, precision-recall, and specificity at fixed sensitivity, compared with the base rate.",
     "2024–2025 is reported only as an illustration, because those outcomes were known when the plan was written.",
     "Negative results are published here in the same way as positive ones."
    ],
    "prereg_link": "Read the preregistration (PREREGISTRATION.md)",
-   "next_heading": "What happens next",
+   "next_heading": "Timeline",
    "next": [
     [
      "8 December 2026.",
-     "Preregistration version 1.0.0 locked with a checksum."
+     "Preregistration version 1.0.0 locked with a checksum and archived on Zenodo (10.5281/zenodo.24983805)."
     ],
     [
-     "From 14 December 2026, after the owner's review.",
-     "Calibration on 1996–2009 only; the parameters and thresholds are locked before any test data are opened."
+     "8 December 2026.",
+     "Calibration on 1996–2009 locked before any test year was opened."
     ],
     [
-     "After the owner's decision on the reserved years.",
-     "One run of the confirmatory test on 2010–2022, then the 2024–2025 illustration."
+     "8 December 2026.",
+     "One run of the confirmatory test on 2010–2019: no support. The 2024–2025 illustration was run after that result was locked."
     ],
     [
-     "After the owner's approval.",
-     "A Zenodo DOI for the preregistration."
-    ],
-    [
-     "When the test is done.",
-     "The result is published on this page, whatever it shows."
+     "8 December 2026.",
+     "Result, code and locks archived as a new version of the Zenodo record (10.5281/zenodo.24983804)."
     ]
    ],
    "sources_heading": "Sources",

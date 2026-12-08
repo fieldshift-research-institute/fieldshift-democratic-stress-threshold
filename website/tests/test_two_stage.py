@@ -234,8 +234,12 @@ class ToolPage(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             board = html[html.index('<div class="lab-board">'):]
             first_col = board[:board.index('<div class="lab-col"', 30)]
-            self.assertIn("FSRI-DEM-004", first_col, name)
-            self.assertIn("not tested", first_col)
+            self.assertNotIn("FSRI-DEM-004", first_col, name)  # tested 2026-12-08: no support
+            i = board.index('<span lang="en">Not supported</span>')
+            not_supported = board[i:board.index('<div class="lab-col"', i)]
+            self.assertIn("FSRI-DEM-004", not_supported, name)
+            self.assertIn("Preregistered test on 2010–2019", not_supported)
+            self.assertEqual(html.count("FSRI-DEM-004"), 2)  # en and sv title of the one card
 
 
 class Register(unittest.TestCase):
