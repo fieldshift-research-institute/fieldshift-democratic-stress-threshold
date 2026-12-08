@@ -48,7 +48,7 @@
   {"id": "FSRI-TOOL-BRAINSHIFT", "type": "tool", "order": 98,
    "url": "laboratory/brainshift.html", "url_sv": "laboratory/brainshift_sv.html",
    "name": {"en": "BrainShift method lab: two-choice decisions", "sv": "BrainShift metodlabb: tvåvalsbeslut"}, "verbatim": [],
-   "source_refs": ["FSRI-B33"], "publication_status": "OWNER_REVIEW", "change_category": "F",
+   "source_refs": ["FSRI-B33"], "publication_status": "APPROVED_FOR_PUBLICATION", "change_category": "F",
    "last_verified": "2026-12-08"}
  ]
 }
