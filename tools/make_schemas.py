@@ -59,7 +59,9 @@ LAB_PLANNED = {"type": "array", "items": {
     "type": "object", "required": ["module_id", "name", "kind", "summary", "basis"], "additionalProperties": False,
     "properties": {"module_id": {"type": "string", "pattern": r"^FSRI-LAB-[A-Z0-9-]+$"}, "name": {"$ref": "#/$defs/bilingual"},
                    "kind": {"enum": ["research_module", "infrastructure"]},
-                   "summary": {"$ref": "#/$defs/bilingual"}, "basis": {"$ref": "#/$defs/bilingual"}}}}
+                   "summary": {"$ref": "#/$defs/bilingual"}, "basis": {"$ref": "#/$defs/bilingual"},
+                   # FSRI-B33: a planned module may name a demonstration tool (no level, no project)
+                   "tools": {"type": "array", "items": {"type": "string", "pattern": r"^FSRI-TOOL-[A-Z0-9-]+$"}, "uniqueItems": True}}}}
 TYPES = {
     "programmes": ("programme", ["slug", "summary", "status_label", "maturity_code"],
                    {"slug": {"type": "string", "pattern": r"^[a-z0-9-]+$"}, "maturity_code": {"enum": MATURITY}}),

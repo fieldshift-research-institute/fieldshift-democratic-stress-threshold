@@ -109,6 +109,413 @@
                 "shares": "Vote shares with 80% interval", "outcome": "Outcome", "outcome_pending": "Not yet known",
                 "baselines": "Comparison baselines at locking", "fallback": "Fallback model: no eligible polls, previous result with doubled uncertainty.",
                 "class": "Class", "protocol": "Protocol SHA-256", "lock_sha": "Lock SHA-256", "commit": "Public commit"},
+  "brainshift": {
+   "title": "BrainShift method lab: two-choice decisions",
+   "description": "Synthetic demonstration: a common decision process with different parameters, a leaky accumulator and a two-regime model, compared on held-out trials with parameter and model recovery.",
+   "lead": "People can meet the same information and respond differently. This lab asks, for one narrow task, how much of that can be modelled as different parameters of a common process, and when another specified model forecasts better. Everything here is simulated.",
+   "result_label": "Synthetic demonstration",
+   "label_text": "Synthetic demonstration model. Parameters are illustrative and are not estimates of real people's cognition, personality, empathy or intentions.",
+   "overview_heading": "Overview",
+   "overview": [
+    "The question: when simulated people answer the same two-choice task differently, can the difference be explained by different parameters of one shared model, or does another specified model forecast their later answers better? And within one simulated person over time: is a change in behaviour better described as stable, gradual drift or a switch between two regimes?",
+    "The task: on every trial one of two answers is given, or none within 2.5 seconds. Two conditions differ in information quality (easy and hard). The observations are the answer and the response time. A simulation shows what the model assumptions can generate. It is not evidence about human brains, and response times are not measurements of neural organisation.",
+    "Why BrainShift: BrainShift is listed on fieldshift.org as an idea about state changes. Under the principle Depth before breadth it stays an idea, so this is a planned module with a method lab only: no project, no level and no empirical data (decision FSRI-B33). Stable individual differences are not in themselves shifts.",
+    "Still open: whether any of these models describes real people, which task and sample a pilot would need, and whether a neural track can be added later as a separate protocol."
+   ],
+   "status_caption": "Scientific status and technical function are separate",
+   "status_rows": [
+    [
+     "Scientific status",
+     "Planned module without a level. No empirical data. Hypotheses BS-H1 to BS-H4 are proposals, not preregistered."
+    ],
+    [
+     "Technical function",
+     "Interactive preview: simulation, fitting, held-out comparison, recovery, export and import run in this browser."
+    ],
+    [
+     "Publication",
+     "Preview only (OWNER_REVIEW) until the owner approves the texts and G5 is met."
+    ],
+    [
+     "Data",
+     "Synthetic only, generated in the browser or by the reference implementation."
+    ]
+   ],
+   "models_heading": "Concepts and models",
+   "models_lead": "Four explicit models. None of them is a general model of the brain, and none uses personality as an explanation.",
+   "models_cols": [
+    "Model",
+    "Rule",
+    "Free parameters",
+    "Question"
+   ],
+   "models": [
+    [
+     "M0 baseline",
+     "Predicts each condition's held-out trials with the training proportions of each response-time bin. No process model.",
+     "None (read from training trials)",
+     "Is more complexity needed at all?"
+    ],
+    [
+     "M1 drift diffusion",
+     "x(t + dt) = x(t) + v·dt + √dt·z; the trial ends at a (correct) or 0 (error); RT = Ter + time.",
+     "Drift v per condition, boundary a, non-decision time Ter (σ = 1 and start a/2 fixed)",
+     "How far does one common process with individual parameters go?"
+    ],
+    [
+     "M2 leaky accumulator",
+     "x(t + dt) = x(t) + (v − λ·x)·dt + √dt·z, same bounds. With λ = 0 it is exactly M1.",
+     "As M1, plus the leak λ from {0, 2, 4, 8}",
+     "Is there reproducible support for leakage beyond M1?"
+    ],
+    [
+     "M3 regimes over time",
+     "One-step forecasts of a block series from past blocks only: stable mean, gradual line, or one change point.",
+     "Segment means or a line, estimated from past blocks only",
+     "Is a regime switch needed beyond stability and gradual drift?"
+    ]
+   ],
+   "assumptions_heading": "Assumptions",
+   "assumptions": [
+    "A1. The noise scale σ is 1. Drift, boundary and noise can be scaled together without changing any observation, so one of them must be fixed (Theorem 4 in the model description).",
+    "A2. The start point is half-way (zr = 1/2), and a and Ter are the same in both conditions; only the drift differs.",
+    "A3. Trials are independent given the parameters. The simulation uses an Euler step of 5 ms and stops at 2.5 s; a trial without a decision is an omission and stays in the data.",
+    "A4. The models say nothing about personality, empathy, care or intentions. If personality is studied later, it is measured separately with its own measurement model."
+   ],
+   "glossary_heading": "Terms",
+   "glossary": [
+    [
+     "Parameter",
+     "A number inside a model, such as the drift v. Different people can have different values in the same model."
+    ],
+    [
+     "Model rule",
+     "The equation that turns parameters and noise into behaviour. M1 and M2 have different rules."
+    ],
+    [
+     "State",
+     "The hidden accumulated evidence x during a trial, or the regime of a block in M3."
+    ],
+    [
+     "Observation",
+     "What is recorded: the answer and the response time, or none."
+    ],
+    [
+     "Identification",
+     "Whether the observations can tell parameter values or models apart. If they cannot, the honest result is “cannot be distinguished”."
+    ]
+   ],
+   "model_link": "Model description with definitions, theorems and proofs (MODEL.md)",
+   "tool_heading": "Explore, compare and reproduce",
+   "explore_heading": "Explore",
+   "explore_text": "Choose a scenario, change the parameters and run. The histogram shows correct answers above the line and errors below it, for both conditions.",
+   "scenario": "Scenario",
+   "scenarios": [
+    [
+     "s1_cautious",
+     "S1a Same process, cautious setting (a = 2.0)"
+    ],
+    [
+     "s1_fast",
+     "S1b Same process, fast setting (a = 0.9)"
+    ],
+    [
+     "s2_m1",
+     "S2a Similar data from M1"
+    ],
+    [
+     "s2_m2",
+     "S2b Similar data from M2 (leak λ = 1)"
+    ],
+    [
+     "s3_accuracy",
+     "S3a Same simulated person, accuracy instruction"
+    ],
+    [
+     "s3_speed",
+     "S3b Same simulated person, speed instruction"
+    ],
+    [
+     "s4_few",
+     "S4 Too little information (30 trials per condition)"
+    ],
+    [
+     "leak_strong",
+     "Strong leak with many trials (λ = 8, 600 per condition)"
+    ]
+   ],
+   "model": "Model",
+   "model_m1": "M1 drift diffusion",
+   "model_m2": "M2 leaky accumulator",
+   "v_easy": "Drift v, easy (1/s)",
+   "v_hard": "Drift v, hard (1/s)",
+   "a": "Boundary a",
+   "ter": "Non-decision time Ter (s)",
+   "lam": "Leak λ (1/s, M2 only)",
+   "n": "Trials per condition",
+   "seed": "Seed",
+   "run": "Run",
+   "cancel": "Cancel",
+   "reset": "Reset",
+   "progress": "Progress of the calculation",
+   "plot": "Histogram of response times: correct answers above the line, errors below, easy and hard condition side by side",
+   "plot_key": "Horizontal axis: response time in seconds, bins of 0.1 s. In each bin the left bar is the easy condition and the right, gold bar the hard condition. Bars above the centre line are correct answers, bars below are errors. Bar height is relative to the largest bin.",
+   "summary_caption": "Choices and response times of this run",
+   "summary_cols": [
+    "Condition",
+    "Trials",
+    "P(correct)",
+    "P(error)",
+    "P(omission)",
+    "RT quantiles, correct: 10, 30, 50, 70, 90 % (s)",
+    "RT quantiles, error (s)"
+   ],
+   "compare_heading": "Compare models",
+   "compare_text": [
+    "The first two thirds of the trials (in time order) train the models; the last third tests them. Response-time bins are fixed from the training trials only. M1 is fitted by a pattern search on a binned log score estimated by simulation; M2 is fitted for each leak in {2, 4, 8} with the same budget, and its λ = 0 case is M1's own fit, so it cannot win by extra search alone.",
+    "Each model is scored by its mean log score per held-out trial. A model is preferred only if it gains more than 0.01 per trial and more than two paired standard errors. Otherwise the result is “cannot be distinguished”, which is not evidence that the models are equivalent. The settings that generated the data are shown apart from what the analysis can identify.",
+    "This is a simulation-based binned score, not an exact likelihood, so no AIC, BIC or Bayes factor is shown."
+   ],
+   "compare_run": "Fit and compare M0, M1 and M2",
+   "recovery_run": "Run a small model recovery",
+   "compare_caption": "Model comparison on held-out trials",
+   "compare_cols": [
+    "Model",
+    "Fitted parameters",
+    "Evaluations",
+    "Mean held-out log score per trial (higher is better)"
+   ],
+   "recovery_caption": "Model recovery: which model the rule chose for data generated by M1 or M2 (two seeds each)",
+   "recovery_cols": [
+    "Generated by",
+    "Chose M1",
+    "Chose M2",
+    "Cannot be distinguished",
+    "Insufficient data"
+   ],
+   "m3_heading": "Stability, gradual drift or a regime switch (M3)",
+   "m3_text": [
+    "One simulated person does 30 blocks of 80 trials. Per block the lab records y, the log odds of a correct answer, which under M1 grows with the drift (Theorem 1). The drift is stable, drifts gradually, or switches once at block 15.",
+    "From block 5 on, each block is forecast from earlier blocks only: by their mean, by a straight line, or by the mean after a change point (adopted only if it halves the squared error). No later block is used for a forecast."
+   ],
+   "m3_kind": "Generated series",
+   "m3_plot": "Block series y and the regime rule's one-step forecasts",
+   "m3_plot_key": "Solid line: observed y per block. Dashed line: the regime rule's forecast from earlier blocks.",
+   "io_heading": "Export and reproduce",
+   "io_text": "The JSON export holds the whole run: versions, every setting, the seed, the generator, the data hash and any comparison. The CSV holds the trials. Importing your own JSON export runs the simulation again and checks that the data hash is the same. Files are read only in this browser; the limit is 1 MB.",
+   "export_json": "Export JSON",
+   "export_csv": "Export CSV",
+   "import": "Import a JSON export",
+   "manifest_summary": "Show the last exported manifest",
+   "ranges_note": "The slider ranges are chosen for demonstration. They are not approved model parameters.",
+   "nojs": "The interactive part needs JavaScript. The reference results below were calculated in advance by the reference implementation.",
+   "hypotheses_heading": "Hypotheses",
+   "hypotheses_lead": "Proposed hypotheses with their decision rules fixed before any analysis. None is tested on people.",
+   "hyp_fields": {
+    "statement": "Hypothesis",
+    "estimand": "Estimand",
+    "outcome": "Primary outcome",
+    "comparison": "Comparison",
+    "rule": "Decision rule",
+    "supports": "Would support",
+    "weakens": "Would weaken",
+    "undecided": "Would not decide"
+   },
+   "hypotheses": [
+    {
+     "id": "BS-H1",
+     "title": "A process model forecasts better than the baseline",
+     "statement": "M1 forecasts held-out trials better than M0.",
+     "estimand": "Mean difference in log score per held-out trial, M1 minus M0, for later trials of the same simulated person in the same conditions.",
+     "outcome": "Binned log score with bins fixed from training trials.",
+     "comparison": "M1 against M0 on the same training trials, bins and test trials.",
+     "rule": "M1 if the gain exceeds 0.01 per trial and two paired standard errors; M0 if the loss does; otherwise cannot be distinguished. Fewer than 40 training or 20 test trials per condition: insufficient data.",
+     "supports": "The verdict M1 on preregistered held-out data.",
+     "weakens": "The verdict M0.",
+     "undecided": "Cannot be distinguished or insufficient data. Neither shows that the models are equivalent."
+    },
+    {
+     "id": "BS-H2",
+     "title": "A leaky accumulator is needed",
+     "statement": "M2 forecasts better than M1 under a predefined manipulation of information quality, with complexity controlled.",
+     "estimand": "Mean difference in log score per held-out trial, M2 minus M1.",
+     "outcome": "Binned log score as in BS-H1.",
+     "comparison": "M2 (leak profile) against M1. M2 with λ = 0 is M1's own fit, so extra search alone cannot favour M2.",
+     "rule": "As in BS-H1, with M2 in place of M1 and M1 in place of M0.",
+     "supports": "The verdict M2, repeated across seeds and data sets, and model recovery that does not pick M2 for M1 data.",
+     "weakens": "The verdict M1.",
+     "undecided": "Cannot be distinguished, which is the expected result with few trials (see model recovery)."
+    },
+    {
+     "id": "BS-H3",
+     "title": "Regimes over time",
+     "statement": "M3 gives better one-step forecasts over blocks than the better of the stable and gradual references, with the same past-only information.",
+     "estimand": "Mean difference in squared one-step forecast error, reference minus regime rule.",
+     "outcome": "Squared forecast error of the block log odds.",
+     "comparison": "Regime rule against the better of the stable mean and the straight line, at the same forecast origins.",
+     "rule": "M3 if the reduction exceeds 0.05 and two paired standard errors; the reference if the increase does; otherwise cannot be distinguished. Fewer than 8 forecast origins: insufficient data.",
+     "supports": "The verdict M3 on data where a switch was not built in by the analyst after seeing the data.",
+     "weakens": "The verdict for the reference.",
+     "undecided": "Cannot be distinguished."
+    },
+    {
+     "id": "BS-H4",
+     "title": "Adaptive representation (protocol proposal only)",
+     "statement": "If a Moving Map variant is tested, an adaptive representation is compared with a strong fixed representation under the same data access, training budget and decision rule.",
+     "estimand": "Not defined yet: Moving Map has no documented model.",
+     "outcome": "Not defined yet.",
+     "comparison": "Adaptive against fixed representation, same information and budget.",
+     "rule": "To be fixed in a separate registered protocol before any tool is built.",
+     "supports": "Not applicable yet.",
+     "weakens": "Not applicable yet.",
+     "undecided": "Everything, until the model is documented and approved (decision FSRI-B33)."
+    }
+   ],
+   "protocol_heading": "Research protocol and evidence",
+   "protocol_text": [
+    "The next empirical step is described in a draft pilot protocol. It is a template that can be tried on synthetic data. No participants are recruited, no data are collected and nothing about real people is uploaded through this page."
+   ],
+   "protocol_points": [
+    "One narrow question: can M1 with individual parameters forecast later trials as well as M2 under manipulated information quality?",
+    "Task: a two-choice perceptual task with two levels of information quality and two instructions (speed and accuracy), within each person.",
+    "Repeated sessions, so that stable differences, temporary states and reliability can be separated.",
+    "Numbers of people and trials chosen by simulation (parameter and model recovery), not by a rule of thumb.",
+    "Preregistered main analysis, models, primary outcome, smallest relevant effect, exclusion and stopping rules, and held-out data.",
+    "Positive, negative and undecided outcomes defined in advance, with sensitivity analyses.",
+    "Replication plan, data dictionary and access terms; exploratory work kept apart from confirmatory tests.",
+    "An ethics review before any data on people are collected. A neural track, if any, gets its own protocol."
+   ],
+   "protocol_link": "Draft pilot protocol and analysis plan (PROTOCOL.md)",
+   "sources_heading": "Sources",
+   "sources": [
+    {
+     "text": "Ratcliff, R. and McKoon, G. (2008). The diffusion decision model: theory and data for two-choice decision tasks. Neural Computation 20(4), 873–922. doi:10.1162/neco.2008.12-06-420",
+     "status": "basis for M1; bibliographic data checked"
+    },
+    {
+     "text": "Wilson, R. C. and Collins, A. G. E. (2019). Ten simple rules for the computational modeling of behavioral data. eLife 8, e49547. doi:10.7554/eLife.49547",
+     "status": "basis for the recovery design; bibliographic data checked"
+    },
+    {
+     "text": "Busemeyer, J. R. and Townsend, J. T. (1993). Decision field theory. Psychological Review 100(3), 432–459. doi:10.1037/0033-295X.100.3.432",
+     "status": "background for leakage; bibliographic data checked, full text not yet read"
+    },
+    {
+     "text": "Usher, M. and McClelland, J. L. (2001). The time course of perceptual choice: the leaky, competing accumulator model. Psychological Review 108(3), 550–592. doi:10.1037/0033-295x.108.3.550",
+     "status": "background for leakage; bibliographic data checked, full text not yet read"
+    },
+    {
+     "text": "The M3 forecast rules and the decision rules on this page",
+     "status": "FieldShift's own demonstration rules; no external source"
+    }
+   ],
+   "open_heading": "Open questions",
+   "open_questions": [
+    "Which real task engages the processes in question well enough, and how many people and trials does it need?",
+    "Does the leak λ become identifiable with realistic trial numbers, or only in very long sessions?",
+    "How should a neural track be specified so that its states are not confused with behavioural regimes?"
+   ],
+   "history_heading": "Version history",
+   "history": [
+    "0.1.0 (8 December 2026): first version, preview only (decision FSRI-B33)."
+   ],
+   "reference_heading": "Reference results",
+   "reference_lead": "Calculated in advance by the reference implementation (Python, standard library only). An automated test checks that the browser tool gives the same numbers.",
+   "timestep_heading": "Time step and the exact solution",
+   "timestep_text": "M1 with v = 2 and a = 1.5, 2 000 simulated trials per time step, compared with the exact first-passage results (Theorems 1 and 2). The discrete step lets the path overshoot the boundary, so decision times are a little too long; the error shrinks as the step gets smaller. The lab uses 5 ms, and fitting uses the same step, so the bias is the same for data and model.",
+   "timestep_cols": [
+    "Time step (s)",
+    "P(correct)",
+    "Mean decision time (s)"
+   ],
+   "analytic": "Exact (Theorems 1–2)",
+   "m3_ref_heading": "M3: three generated series",
+   "m3_cols": [
+    "Generated series",
+    "Squared error, stable",
+    "Squared error, gradual",
+    "Squared error, regime",
+    "Verdict BS-H3"
+   ],
+   "param_heading": "Parameter recovery (M1)",
+   "param_text": "Data generated by M1 at three points, two seeds each, 200 trials per condition, then fitted by M1. Compare the estimates with the generating values: the spread between seeds shows how precisely the parameters can be recovered.",
+   "param_cols": [
+    "Generating values and seed",
+    "Estimated v (easy / hard)",
+    "Estimated a",
+    "Estimated Ter"
+   ],
+   "m3_power_heading": "M3 over 40 seeds",
+   "m3_power_text": "The same block design as above, generated with 40 different seeds per series. The counts show how often each verdict occurs. A single run, like the one in the tool, can land on either side.",
+   "m3_power_cols": ["Generated series", "M3 preferred", "Reference preferred", "Cannot be distinguished"],
+   "model_rec_heading": "Model recovery (M1 against M2)",
+   "model_rec_text": "Data generated by M1 or by M2 (leak λ = 8), two seeds each, at two data sizes, then judged by the decision rule. M1 data should not be assigned to M2. When the counts sit under “cannot be distinguished”, the leak is not identifiable at that data size: a result in its own right.",
+   "source": "Source: model description lab/brainshift/MODEL.md (decision FSRI-B33)",
+   "model_version": "Reference implementation",
+   "js": {
+    "verdicts": {
+     "M0": "M0 preferred",
+     "M1": "M1 preferred",
+     "M2": "M2 preferred",
+     "M3": "M3 preferred",
+     "STABLE": "stable reference preferred",
+     "GRADUAL": "gradual reference preferred",
+     "NOT_DISTINGUISHABLE": "cannot be distinguished",
+     "INSUFFICIENT_DATA": "insufficient data"
+    },
+    "kinds": {
+     "stable": "Stable drift",
+     "gradual": "Gradual drift",
+     "regime": "One regime switch at block 15"
+    },
+    "conditions": {
+     "easy": "Easy",
+     "hard": "Hard"
+    },
+    "axis_rt": "Response time (s)",
+    "axis_correct": "Correct",
+    "axis_error": "Error",
+    "axis_block": "Block",
+    "too_few": "fewer than 5",
+    "analytic_m1": "Exact values for M1 (Theorems 1–2, without the time-step bias):",
+    "analytic_m2": "M2 has no closed form here; the table shows the simulation only.",
+    "running": "Calculating…",
+    "cancelled": "Cancelled. Nothing was changed.",
+    "done_run": "Done: {n} simulated trials (data hash {h}…).",
+    "reset_done": "Reset to scenario S1a.",
+    "error": "Not calculated:",
+    "fitting": "Fitting M1 and M2 on the training trials…",
+    "m0_params": "none (training proportions)",
+    "diff": "gain per trial",
+    "se": "standard error",
+    "truth": "Settings that generated the data (not used by the analysis): {m}",
+    "recovery_running": "Model recovery: generating and fitting four data sets…",
+    "recovery_done": "Model recovery done with {n} trials per condition.",
+    "generated_by": "Generated by {m}",
+    "m3_result": "Mean squared forecast error: stable {s}, gradual {g}, regime {r}.",
+    "verdict": "Verdict",
+    "truth_m3": "Generated as: {k} (not used by the forecasts).",
+    "nothing_to_export": "Run a simulation first.",
+    "exported": "Exported.",
+    "import_failed": "Import refused:",
+    "read_error": "the file could not be read",
+    "reproduced": "Reproduced: the new run has the same data hash ({h}…).",
+    "mismatch": "Not reproduced: the data hash differs.",
+    "reproduced_analysis": "Reproduced, including the model comparison (scores within 1e-9, same verdicts).",
+    "mismatch_analysis": "The data were reproduced, but the comparison differs from the export.",
+    "run_first": "Run a simulation first.",
+    "scenario_notes": {
+     "s1_cautious": "Same drift as S1b, larger boundary: slower and more accurate. Same process, different parameter.",
+     "s1_fast": "Same drift as S1a, smaller boundary: faster and more errors. Same process, different parameter.",
+     "s2_m1": "M1 settings chosen so that the data resemble S2b. Compare the two runs.",
+     "s2_m2": "M2 with a leak. Similar accuracy and response times to S2a can come from a different model rule.",
+     "s3_accuracy": "One simulated person under an accuracy instruction: larger boundary.",
+     "s3_speed": "The same person under a speed instruction: smaller boundary, same drift.",
+     "s4_few": "Only 30 trials per condition: the comparison should say insufficient data.",
+     "leak_strong": "A strong leak with many trials: the case where the models are most likely to be told apart."
+    }
+   }
+  },
   "power_index": {
    "title": "Mandate vs power: power indices",
    "description": "Synthetic demonstration of how seat share and voting power differ, with Banzhaf and Shapley–Shubik indices and coalition restrictions.",
@@ -222,7 +629,7 @@
    "modules_heading": "Research modules",
    "approved_note": "Levels approved by the institute on 5 December 2026.",
    "future_heading": "Future modules",
-   "future_lead": "These modules have no interactive tool yet.",
+   "future_lead": "These modules are planned or have no published tool yet.",
    "basis": "Basis",
    "planned_level": "Not assessed. A planned module gets no level until the institute decides one.",
    "kinds": {

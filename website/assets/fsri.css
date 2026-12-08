@@ -274,3 +274,18 @@ blockquote.principle { font-family: var(--font-serif); font-style: italic; font-
 .ws-plot .pi-bar-ss { fill: var(--gold); }
 .ws-plot .cf-line-a { fill: none; stroke: var(--navy); stroke-width: 2.5; }
 .ws-plot .cf-line-b { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 6 4; }
+
+/* BrainShift method lab (FSRI-B33); colours follow the theme variables, so light and dark need no overrides */
+#bs-tool .button { font: inherit; font-weight: 600; padding: 0.4rem 0.9rem; border: 2px solid var(--navy); border-radius: 4px;
+  background: var(--navy); color: var(--paper); cursor: pointer; }
+#bs-tool .button.secondary { background: transparent; color: var(--navy); }
+#bs-tool .button:disabled { opacity: 0.45; cursor: not-allowed; }
+#bs-tool .button:focus-visible, #bs-tool select:focus-visible, #bs-tool input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#bs-tool select, #bs-tool input[type="number"] { font: inherit; padding: 0.2rem 0.4rem; color: var(--ink); background: var(--white); border: 1px solid var(--rule); }
+.bs-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.ws-plot .bs-bar-easy { fill: var(--navy); }
+.ws-plot .bs-bar-hard { fill: var(--gold); }
+.bs-glossary dt { font-weight: 600; margin-top: 0.5rem; }
+.bs-glossary dd { margin: 0 0 0 1rem; }
+.bs-manifest { max-height: 20rem; overflow: auto; font-size: var(--step--1); white-space: pre-wrap; word-break: break-all; }
+#bs-tool select { max-width: 100%; }

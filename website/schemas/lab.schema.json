@@ -199,6 +199,14 @@
        },
        "summary": {
         "$ref": "#/$defs/bilingual"
+       },
+       "tools": {
+        "items": {
+         "pattern": "^FSRI-TOOL-[A-Z0-9-]+$",
+         "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
        }
       },
       "required": [

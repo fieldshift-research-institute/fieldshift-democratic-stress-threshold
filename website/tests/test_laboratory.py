@@ -41,7 +41,9 @@ class LaboratoryPage(unittest.TestCase):
             html = (SITE / name).read_text(encoding="utf-8")
             for mid in MODULE_IDS:
                 self.assertIn(f'id="{mid.lower()}"', html, (name, mid))
-            self.assertNotIn('class="preview-mark"', html)  # register approved (FSRI-B29)
+            self.assertNotIn("is-preview", html)  # register approved (FSRI-B29)
+            # FSRI-B33: the only preview marks left belong to tool links still in owner review
+            self.assertEqual(html.count('class="preview-mark"'), html.count('</a> <span class="preview-mark"'), name)
 
     def test_planned_modules_are_future_modules_without_a_level(self):
         self.assertIn("FSRI-LAB-CAPABILITYGAP", PLANNED_IDS)

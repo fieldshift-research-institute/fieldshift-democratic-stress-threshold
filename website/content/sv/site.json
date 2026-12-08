@@ -109,6 +109,413 @@
                 "shares": "Röstandelar med 80 %-intervall", "outcome": "Utfall", "outcome_pending": "Ännu inte känt",
                 "baselines": "Jämförelsemodeller vid låsningen", "fallback": "Reservmodell: inga giltiga mätningar, föregående resultat med dubbel osäkerhet.",
                 "class": "Klass", "protocol": "Protokollets SHA-256", "lock_sha": "Låsfilens SHA-256", "commit": "Offentlig commit"},
+  "brainshift": {
+   "title": "BrainShift metodlabb: tvåvalsbeslut",
+   "description": "Syntetisk demonstration: en gemensam beslutsprocess med olika parametrar, en läckande ackumulator och en tvåregimmodell, jämförda på hållna försök med parameter- och modellåtervinning.",
+   "lead": "Människor kan möta samma information och svara olika. Labbet frågar, för en enda avgränsad uppgift, hur mycket av det som kan modelleras som olika parametrar i en gemensam process, och när en annan specificerad modell förutsäger bättre. Allt här är simulerat.",
+   "result_label": "Syntetisk demonstration",
+   "label_text": "Syntetisk demonstrationsmodell. Parametrarna är illustrativa och utgör inte skattningar av verkliga människors kognition, personlighet, empati eller avsikter.",
+   "overview_heading": "Översikt",
+   "overview": [
+    "Frågan: när simulerade personer svarar olika på samma tvåvalsuppgift, kan skillnaden förklaras med olika parametrar i en gemensam modell, eller förutsäger en annan specificerad modell deras senare svar bättre? Och inom en simulerad person över tid: beskrivs en förändring bäst som stabilitet, gradvis drift eller ett skifte mellan två regimer?",
+    "Uppgiften: i varje försök ges ett av två svar, eller inget inom 2,5 sekunder. Två betingelser skiljer sig i informationskvalitet (lätt och svår). Observationerna är svaret och svarstiden. En simulation visar vad modellantagandena kan generera. Den är inte belägg för något om mänskliga hjärnor, och svarstider är inte mätningar av neuronal organisation.",
+    "Varför BrainShift: BrainShift står på fieldshift.org som en idé om tillståndsförändringar. Enligt principen Fördjupning före breddning förblir den en idé, så detta är en planerad modul med bara ett metodlabb: inget projekt, ingen nivå och inga empiriska data (beslut FSRI-B33). Stabila individuella skillnader är inte i sig skiften.",
+    "Fortfarande öppet: om någon av modellerna beskriver verkliga människor, vilken uppgift och vilket urval en pilot skulle behöva, och om ett neuralt spår kan läggas till senare som ett eget protokoll."
+   ],
+   "status_caption": "Vetenskaplig status och teknisk funktion redovisas var för sig",
+   "status_rows": [
+    [
+     "Vetenskaplig status",
+     "Planerad modul utan nivå. Inga empiriska data. Hypoteserna BS-H1 till BS-H4 är förslag och inte förregistrerade."
+    ],
+    [
+     "Teknisk funktion",
+     "Interaktiv förhandsversion: simulering, anpassning, jämförelse på hållna försök, återvinning, export och import körs i den här webbläsaren."
+    ],
+    [
+     "Publicering",
+     "Bara förhandsversion (OWNER_REVIEW) tills ägaren har godkänt texterna och G5 är uppfyllt."
+    ],
+    [
+     "Data",
+     "Bara syntetiska, genererade i webbläsaren eller av referensimplementationen."
+    ]
+   ],
+   "models_heading": "Begrepp och modeller",
+   "models_lead": "Fyra uttryckliga modeller. Ingen av dem är en allmän modell av hjärnan, och ingen använder personlighet som förklaring.",
+   "models_cols": [
+    "Modell",
+    "Regel",
+    "Fria parametrar",
+    "Fråga"
+   ],
+   "models": [
+    [
+     "M0 baslinje",
+     "Förutsäger varje betingelses hållna försök med träningsandelen i varje svarstidsintervall. Ingen processmodell.",
+     "Inga (läses ur träningsförsöken)",
+     "Behövs mer komplexitet alls?"
+    ],
+    [
+     "M1 drift-diffusion",
+     "x(t + dt) = x(t) + v·dt + √dt·z; försöket slutar vid a (rätt) eller 0 (fel); svarstid = Ter + tiden.",
+     "Drift v per betingelse, gräns a, icke-beslutstid Ter (σ = 1 och start a/2 fasta)",
+     "Hur långt räcker en gemensam process med individuella parametrar?"
+    ],
+    [
+     "M2 läckande ackumulator",
+     "x(t + dt) = x(t) + (v − λ·x)·dt + √dt·z, samma gränser. Med λ = 0 är den exakt M1.",
+     "Som M1, plus läckaget λ ur {0, 2, 4, 8}",
+     "Finns reproducerbart stöd för läckage utöver M1?"
+    ],
+    [
+     "M3 regimer över tid",
+     "Prognoser ett steg framåt för en blockserie, bara från tidigare block: stabilt medelvärde, gradvis linje eller en brytpunkt.",
+     "Segmentmedelvärden eller en linje, skattade bara från tidigare block",
+     "Behövs ett regimskifte utöver stabilitet och gradvis drift?"
+    ]
+   ],
+   "assumptions_heading": "Antaganden",
+   "assumptions": [
+    "A1. Brusets skala σ är 1. Drift, gräns och brus kan skalas tillsammans utan att någon observation ändras, så en av dem måste låsas (Sats 4 i modellbeskrivningen).",
+    "A2. Startpunkten ligger mitt emellan (zr = 1/2), och a och Ter är desamma i båda betingelserna; bara driften skiljer sig.",
+    "A3. Försöken är oberoende givet parametrarna. Simuleringen använder ett Eulersteg på 5 ms och stannar vid 2,5 s; ett försök utan beslut är ett uteblivet svar och stannar kvar i data.",
+    "A4. Modellerna säger inget om personlighet, empati, omsorg eller avsikter. Om personlighet studeras senare mäts den separat med en egen mätmodell."
+   ],
+   "glossary_heading": "Begrepp",
+   "glossary": [
+    [
+     "Parameter",
+     "Ett tal i en modell, till exempel driften v. Olika personer kan ha olika värden i samma modell."
+    ],
+    [
+     "Modellregel",
+     "Ekvationen som gör parametrar och brus till beteende. M1 och M2 har olika regler."
+    ],
+    [
+     "Tillstånd",
+     "Den dolda ackumulerade evidensen x under ett försök, eller ett blocks regim i M3."
+    ],
+    [
+     "Observation",
+     "Det som registreras: svaret och svarstiden, eller inget svar."
+    ],
+    [
+     "Identifikation",
+     "Om observationerna kan skilja parametervärden eller modeller åt. Om de inte kan det är det ärliga resultatet ”kan inte särskiljas”."
+    ]
+   ],
+   "model_link": "Modellbeskrivning med definitioner, satser och bevis (MODEL.md)",
+   "tool_heading": "Utforska, jämför och reproducera",
+   "explore_heading": "Utforska",
+   "explore_text": "Välj ett scenario, ändra parametrarna och kör. Histogrammet visar rätta svar ovanför linjen och fel under den, för båda betingelserna.",
+   "scenario": "Scenario",
+   "scenarios": [
+    [
+     "s1_cautious",
+     "S1a Samma process, försiktig inställning (a = 2,0)"
+    ],
+    [
+     "s1_fast",
+     "S1b Samma process, snabb inställning (a = 0,9)"
+    ],
+    [
+     "s2_m1",
+     "S2a Liknande data från M1"
+    ],
+    [
+     "s2_m2",
+     "S2b Liknande data från M2 (läckage λ = 1)"
+    ],
+    [
+     "s3_accuracy",
+     "S3a Samma simulerade person, instruktion om noggrannhet"
+    ],
+    [
+     "s3_speed",
+     "S3b Samma simulerade person, instruktion om snabbhet"
+    ],
+    [
+     "s4_few",
+     "S4 För lite information (30 försök per betingelse)"
+    ],
+    [
+     "leak_strong",
+     "Starkt läckage med många försök (λ = 8, 600 per betingelse)"
+    ]
+   ],
+   "model": "Modell",
+   "model_m1": "M1 drift-diffusion",
+   "model_m2": "M2 läckande ackumulator",
+   "v_easy": "Drift v, lätt (1/s)",
+   "v_hard": "Drift v, svår (1/s)",
+   "a": "Gräns a",
+   "ter": "Icke-beslutstid Ter (s)",
+   "lam": "Läckage λ (1/s, bara M2)",
+   "n": "Försök per betingelse",
+   "seed": "Frö",
+   "run": "Kör",
+   "cancel": "Avbryt",
+   "reset": "Återställ",
+   "progress": "Beräkningens förlopp",
+   "plot": "Histogram över svarstider: rätta svar ovanför linjen, fel under, lätt och svår betingelse bredvid varandra",
+   "plot_key": "Vågrät axel: svarstid i sekunder, intervall om 0,1 s. I varje intervall är den vänstra stapeln den lätta betingelsen och den högra, guldfärgade stapeln den svåra. Staplar ovanför mittlinjen är rätta svar, staplar under är fel. Staplarnas höjd är relativ till det största intervallet.",
+   "summary_caption": "Val och svarstider i den här körningen",
+   "summary_cols": [
+    "Betingelse",
+    "Försök",
+    "P(rätt)",
+    "P(fel)",
+    "P(uteblivet)",
+    "Svarstidskvantiler, rätt: 10, 30, 50, 70, 90 % (s)",
+    "Svarstidskvantiler, fel (s)"
+   ],
+   "compare_heading": "Jämför modeller",
+   "compare_text": [
+    "De första två tredjedelarna av försöken (i tidsordning) tränar modellerna; den sista tredjedelen prövar dem. Svarstidsintervallen bestäms bara av träningsförsöken. M1 anpassas med en mönstersökning på en intervallindelad log-poäng som skattas genom simulering; M2 anpassas för varje läckage i {2, 4, 8} med samma budget, och fallet λ = 0 är M1:s egen anpassning, så M2 kan inte vinna enbart genom mer sökning.",
+    "Varje modell bedöms efter sin genomsnittliga log-poäng per hållet försök. En modell föredras bara om den vinner mer än 0,01 per försök och mer än två parade standardfel. Annars blir resultatet ”kan inte särskiljas”, vilket inte är belägg för att modellerna är likvärdiga. Inställningarna som genererade data visas skilda från det analysen kan identifiera.",
+    "Det här är en simuleringsbaserad intervallpoäng, inte en exakt likelihood, så ingen AIC, BIC eller Bayesfaktor visas."
+   ],
+   "compare_run": "Anpassa och jämför M0, M1 och M2",
+   "recovery_run": "Kör en liten modellåtervinning",
+   "compare_caption": "Modelljämförelse på hållna försök",
+   "compare_cols": [
+    "Modell",
+    "Anpassade parametrar",
+    "Beräkningar",
+    "Genomsnittlig log-poäng per hållet försök (högre är bättre)"
+   ],
+   "recovery_caption": "Modellåtervinning: vilken modell regeln valde för data genererade av M1 eller M2 (två frön vardera)",
+   "recovery_cols": [
+    "Genererad av",
+    "Valde M1",
+    "Valde M2",
+    "Kan inte särskiljas",
+    "Otillräckligt underlag"
+   ],
+   "m3_heading": "Stabilitet, gradvis drift eller regimskifte (M3)",
+   "m3_text": [
+    "En simulerad person gör 30 block om 80 försök. För varje block registrerar labbet y, logoddset för ett rätt svar, som enligt M1 växer med driften (Sats 1). Driften är stabil, glider gradvis eller skiftar en gång vid block 15.",
+    "Från block 5 förutsägs varje block bara från tidigare block: med deras medelvärde, med en rät linje eller med medelvärdet efter en brytpunkt (som bara antas om den halverar det kvadrerade felet). Inget senare block används i en prognos."
+   ],
+   "m3_kind": "Genererad serie",
+   "m3_plot": "Blockserien y och regimregelns prognoser ett steg framåt",
+   "m3_plot_key": "Heldragen linje: observerat y per block. Streckad linje: regimregelns prognos från tidigare block.",
+   "io_heading": "Exportera och reproducera",
+   "io_text": "JSON-exporten innehåller hela körningen: versioner, alla inställningar, fröet, slumpgeneratorn, datahashen och en eventuell jämförelse. CSV-filen innehåller försöken. När du importerar din egen JSON-export körs simuleringen igen och datahashen kontrolleras. Filer läses bara i den här webbläsaren; gränsen är 1 MB.",
+   "export_json": "Exportera JSON",
+   "export_csv": "Exportera CSV",
+   "import": "Importera en JSON-export",
+   "manifest_summary": "Visa det senast exporterade manifestet",
+   "ranges_note": "Reglagens intervall är valda för demonstration. De är inte godkända modellparametrar.",
+   "nojs": "Den interaktiva delen kräver JavaScript. Referensresultaten nedan har beräknats i förväg av referensimplementationen.",
+   "hypotheses_heading": "Hypoteser",
+   "hypotheses_lead": "Föreslagna hypoteser med beslutsregler som är bestämda före all analys. Ingen är prövad på människor.",
+   "hyp_fields": {
+    "statement": "Hypotes",
+    "estimand": "Estimand",
+    "outcome": "Primärt utfall",
+    "comparison": "Jämförelse",
+    "rule": "Beslutsregel",
+    "supports": "Skulle stödja",
+    "weakens": "Skulle försvaga",
+    "undecided": "Skulle inte avgöra"
+   },
+   "hypotheses": [
+    {
+     "id": "BS-H1",
+     "title": "En processmodell förutsäger bättre än baslinjen",
+     "statement": "M1 förutsäger hållna försök bättre än M0.",
+     "estimand": "Genomsnittlig skillnad i log-poäng per hållet försök, M1 minus M0, för senare försök hos samma simulerade person i samma betingelser.",
+     "outcome": "Intervallindelad log-poäng med intervall bestämda av träningsförsöken.",
+     "comparison": "M1 mot M0 på samma träningsförsök, intervall och testförsök.",
+     "rule": "M1 om vinsten överstiger 0,01 per försök och två parade standardfel; M0 om förlusten gör det; annars kan inte särskiljas. Färre än 40 tränings- eller 20 testförsök per betingelse: otillräckligt underlag.",
+     "supports": "Utslaget M1 på förregistrerade hållna data.",
+     "weakens": "Utslaget M0.",
+     "undecided": "Kan inte särskiljas eller otillräckligt underlag. Inget av dem visar att modellerna är likvärdiga."
+    },
+    {
+     "id": "BS-H2",
+     "title": "En läckande ackumulator behövs",
+     "statement": "M2 förutsäger bättre än M1 under en fördefinierad manipulation av informationskvalitet, med kontroll av komplexitet.",
+     "estimand": "Genomsnittlig skillnad i log-poäng per hållet försök, M2 minus M1.",
+     "outcome": "Intervallindelad log-poäng som i BS-H1.",
+     "comparison": "M2 (läckageprofil) mot M1. M2 med λ = 0 är M1:s egen anpassning, så enbart mer sökning kan inte gynna M2.",
+     "rule": "Som i BS-H1, med M2 i stället för M1 och M1 i stället för M0.",
+     "supports": "Utslaget M2, upprepat över frön och datamängder, och en modellåtervinning som inte väljer M2 för M1-data.",
+     "weakens": "Utslaget M1.",
+     "undecided": "Kan inte särskiljas, vilket är det väntade resultatet med få försök (se modellåtervinningen)."
+    },
+    {
+     "id": "BS-H3",
+     "title": "Regimer över tid",
+     "statement": "M3 ger bättre prognoser ett steg framåt över block än den bättre av de stabila och gradvisa referenserna, med samma information om det förflutna.",
+     "estimand": "Genomsnittlig skillnad i kvadrerat prognosfel ett steg framåt, referens minus regimregel.",
+     "outcome": "Kvadrerat prognosfel för blockens logodds.",
+     "comparison": "Regimregeln mot den bättre av stabilt medelvärde och rät linje, vid samma prognostidpunkter.",
+     "rule": "M3 om minskningen överstiger 0,05 och två parade standardfel; referensen om ökningen gör det; annars kan inte särskiljas. Färre än 8 prognostidpunkter: otillräckligt underlag.",
+     "supports": "Utslaget M3 på data där skiftet inte har lagts in av analytikern efter att data setts.",
+     "weakens": "Utslaget för referensen.",
+     "undecided": "Kan inte särskiljas."
+    },
+    {
+     "id": "BS-H4",
+     "title": "Adaptiv representation (bara protokollförslag)",
+     "statement": "Om en Moving Map-variant prövas jämförs en adaptiv representation med en stark fast representation under samma dataåtkomst, träningsbudget och beslutsregel.",
+     "estimand": "Inte definierad ännu: Moving Map har ingen dokumenterad modell.",
+     "outcome": "Inte definierat ännu.",
+     "comparison": "Adaptiv mot fast representation, samma information och budget.",
+     "rule": "Bestäms i ett eget registrerat protokoll innan något verktyg byggs.",
+     "supports": "Ej tillämpligt ännu.",
+     "weakens": "Ej tillämpligt ännu.",
+     "undecided": "Allt, tills modellen är dokumenterad och godkänd (beslut FSRI-B33)."
+    }
+   ],
+   "protocol_heading": "Forskningsprotokoll och evidens",
+   "protocol_text": [
+    "Nästa empiriska steg beskrivs i ett utkast till pilotprotokoll. Det är en mall som kan provas på syntetiska data. Inga deltagare rekryteras, inga data samlas in och inget om verkliga människor laddas upp via den här sidan."
+   ],
+   "protocol_points": [
+    "En avgränsad fråga: kan M1 med individuella parametrar förutsäga senare försök lika bra som M2 när informationskvaliteten manipuleras?",
+    "Uppgift: en perceptuell tvåvalsuppgift med två nivåer av informationskvalitet och två instruktioner (snabbhet och noggrannhet), inom varje person.",
+    "Upprepade sessioner, så att stabila skillnader, tillfälliga tillstånd och tillförlitlighet kan skiljas åt.",
+    "Antal personer och försök väljs genom simulering (parameter- och modellåtervinning), inte efter en tumregel.",
+    "Förregistrerad huvudanalys, modeller, primärt utfall, minsta relevanta effekt, regler för bortfall och stopp samt hållna data.",
+    "Positiva, negativa och oavgjorda utfall bestämda i förväg, med känslighetsanalyser.",
+    "Replikationsplan, datadictionary och åtkomstvillkor; explorativt arbete hålls skilt från bekräftande prövning.",
+    "Etikprövning innan några data om människor samlas in. Ett eventuellt neuralt spår får ett eget protokoll."
+   ],
+   "protocol_link": "Utkast till pilotprotokoll och analysplan (PROTOCOL.md)",
+   "sources_heading": "Källor",
+   "sources": [
+    {
+     "text": "Ratcliff, R. och McKoon, G. (2008). The diffusion decision model: theory and data for two-choice decision tasks. Neural Computation 20(4), 873–922. doi:10.1162/neco.2008.12-06-420",
+     "status": "underlag för M1; bibliografiska uppgifter kontrollerade"
+    },
+    {
+     "text": "Wilson, R. C. och Collins, A. G. E. (2019). Ten simple rules for the computational modeling of behavioral data. eLife 8, e49547. doi:10.7554/eLife.49547",
+     "status": "underlag för återvinningsdesignen; bibliografiska uppgifter kontrollerade"
+    },
+    {
+     "text": "Busemeyer, J. R. och Townsend, J. T. (1993). Decision field theory. Psychological Review 100(3), 432–459. doi:10.1037/0033-295X.100.3.432",
+     "status": "bakgrund om läckage; bibliografiska uppgifter kontrollerade, fulltexten ännu inte läst"
+    },
+    {
+     "text": "Usher, M. och McClelland, J. L. (2001). The time course of perceptual choice: the leaky, competing accumulator model. Psychological Review 108(3), 550–592. doi:10.1037/0033-295x.108.3.550",
+     "status": "bakgrund om läckage; bibliografiska uppgifter kontrollerade, fulltexten ännu inte läst"
+    },
+    {
+     "text": "Prognosreglerna för M3 och beslutsreglerna på den här sidan",
+     "status": "FieldShifts egna demonstrationsregler; ingen extern källa"
+    }
+   ],
+   "open_heading": "Öppna frågor",
+   "open_questions": [
+    "Vilken verklig uppgift engagerar de aktuella processerna tillräckligt väl, och hur många personer och försök behövs?",
+    "Blir läckaget λ identifierbart med realistiska försöksantal, eller bara i mycket långa sessioner?",
+    "Hur ska ett neuralt spår specificeras så att dess tillstånd inte förväxlas med beteendemässiga regimer?"
+   ],
+   "history_heading": "Versionshistorik",
+   "history": [
+    "0.1.0 (8 december 2026): första versionen, bara förhandsversion (beslut FSRI-B33)."
+   ],
+   "reference_heading": "Referensresultat",
+   "reference_lead": "Beräknade i förväg av referensimplementationen (Python, bara standardbiblioteket). Ett automatiskt test kontrollerar att webbverktyget ger samma tal.",
+   "timestep_heading": "Tidssteg och den exakta lösningen",
+   "timestep_text": "M1 med v = 2 och a = 1,5, 2 000 simulerade försök per tidssteg, jämfört med de exakta resultaten för första passage (Sats 1 och 2). Det diskreta steget låter banan skjuta över gränsen, så beslutstiderna blir något för långa; felet minskar när steget blir mindre. Labbet använder 5 ms, och anpassningen använder samma steg, så felet är detsamma för data och modell.",
+   "timestep_cols": [
+    "Tidssteg (s)",
+    "P(rätt)",
+    "Genomsnittlig beslutstid (s)"
+   ],
+   "analytic": "Exakt (Sats 1–2)",
+   "m3_ref_heading": "M3: tre genererade serier",
+   "m3_cols": [
+    "Genererad serie",
+    "Kvadrerat fel, stabil",
+    "Kvadrerat fel, gradvis",
+    "Kvadrerat fel, regim",
+    "Utslag BS-H3"
+   ],
+   "param_heading": "Parameteråtervinning (M1)",
+   "param_text": "Data genererade av M1 i tre punkter, två frön vardera, 200 försök per betingelse, och sedan anpassade med M1. Jämför skattningarna med de genererande värdena: spridningen mellan frön visar hur noggrant parametrarna går att återvinna.",
+   "param_cols": [
+    "Genererande värden och frö",
+    "Skattat v (lätt / svår)",
+    "Skattat a",
+    "Skattat Ter"
+   ],
+   "m3_power_heading": "M3 över 40 frön",
+   "m3_power_text": "Samma blockupplägg som ovan, genererat med 40 olika frön per serie. Antalen visar hur ofta varje utslag förekommer. En enskild körning, som den i verktyget, kan hamna på vilken sida som helst.",
+   "m3_power_cols": ["Genererad serie", "M3 föredras", "Referensen föredras", "Kan inte särskiljas"],
+   "model_rec_heading": "Modellåtervinning (M1 mot M2)",
+   "model_rec_text": "Data genererade av M1 eller av M2 (läckage λ = 8), två frön vardera, i två datastorlekar, och sedan bedömda med beslutsregeln. M1-data ska inte tillskrivas M2. När utfallen hamnar under ”kan inte särskiljas” går läckaget inte att identifiera vid den datastorleken: ett resultat i sig.",
+   "source": "Källa: modellbeskrivningen lab/brainshift/MODEL.md (beslut FSRI-B33)",
+   "model_version": "Referensimplementation",
+   "js": {
+    "verdicts": {
+     "M0": "M0 föredras",
+     "M1": "M1 föredras",
+     "M2": "M2 föredras",
+     "M3": "M3 föredras",
+     "STABLE": "den stabila referensen föredras",
+     "GRADUAL": "den gradvisa referensen föredras",
+     "NOT_DISTINGUISHABLE": "kan inte särskiljas",
+     "INSUFFICIENT_DATA": "otillräckligt underlag"
+    },
+    "kinds": {
+     "stable": "Stabil drift",
+     "gradual": "Gradvis drift",
+     "regime": "Ett regimskifte vid block 15"
+    },
+    "conditions": {
+     "easy": "Lätt",
+     "hard": "Svår"
+    },
+    "axis_rt": "Svarstid (s)",
+    "axis_correct": "Rätt",
+    "axis_error": "Fel",
+    "axis_block": "Block",
+    "too_few": "färre än 5",
+    "analytic_m1": "Exakta värden för M1 (Sats 1–2, utan tidsstegets fel):",
+    "analytic_m2": "M2 saknar sluten form här; tabellen visar bara simuleringen.",
+    "running": "Beräknar …",
+    "cancelled": "Avbrutet. Inget ändrades.",
+    "done_run": "Klart: {n} simulerade försök (datahash {h}…).",
+    "reset_done": "Återställt till scenario S1a.",
+    "error": "Inte beräknat:",
+    "fitting": "Anpassar M1 och M2 till träningsförsöken …",
+    "m0_params": "inga (träningsandelar)",
+    "diff": "vinst per försök",
+    "se": "standardfel",
+    "truth": "Inställningar som genererade data (används inte av analysen): {m}",
+    "recovery_running": "Modellåtervinning: genererar och anpassar fyra datamängder …",
+    "recovery_done": "Modellåtervinningen är klar med {n} försök per betingelse.",
+    "generated_by": "Genererad av {m}",
+    "m3_result": "Genomsnittligt kvadrerat prognosfel: stabil {s}, gradvis {g}, regim {r}.",
+    "verdict": "Utslag",
+    "truth_m3": "Genererad som: {k} (används inte av prognoserna).",
+    "nothing_to_export": "Kör en simulering först.",
+    "exported": "Exporterat.",
+    "import_failed": "Importen avvisades:",
+    "read_error": "filen kunde inte läsas",
+    "reproduced": "Reproducerat: den nya körningen har samma datahash ({h}…).",
+    "mismatch": "Inte reproducerat: datahashen skiljer sig.",
+    "reproduced_analysis": "Reproducerat, inklusive modelljämförelsen (poäng inom 1e-9, samma utslag).",
+    "mismatch_analysis": "Data reproducerades, men jämförelsen skiljer sig från exporten.",
+    "run_first": "Kör en simulering först.",
+    "scenario_notes": {
+     "s1_cautious": "Samma drift som S1b, större gräns: långsammare och mer korrekt. Samma process, annan parameter.",
+     "s1_fast": "Samma drift som S1a, mindre gräns: snabbare och fler fel. Samma process, annan parameter.",
+     "s2_m1": "M1-inställningar valda så att data liknar S2b. Jämför de två körningarna.",
+     "s2_m2": "M2 med läckage. Liknande andel rätt och svarstider som S2a kan komma från en annan modellregel.",
+     "s3_accuracy": "En simulerad person med instruktion om noggrannhet: större gräns.",
+     "s3_speed": "Samma person med instruktion om snabbhet: mindre gräns, samma drift.",
+     "s4_few": "Bara 30 försök per betingelse: jämförelsen ska säga otillräckligt underlag.",
+     "leak_strong": "Starkt läckage med många försök: det fall där modellerna mest sannolikt kan skiljas åt."
+    }
+   }
+  },
   "power_index": {
    "title": "Mandat och makt: maktindex",
    "description": "Syntetisk demonstration av skillnaden mellan mandatandel och röstmakt, med Banzhaf- och Shapley–Shubik-index och koalitionsrestriktioner.",
@@ -222,7 +629,7 @@
    "modules_heading": "Forskningsmoduler",
    "approved_note": "Nivåerna godkändes av institutet den 5 december 2026.",
    "future_heading": "Framtida moduler",
-   "future_lead": "Dessa moduler har ännu inget interaktivt verktyg.",
+   "future_lead": "Dessa moduler är planerade eller har ännu inget publicerat verktyg.",
    "basis": "Underlag",
    "planned_level": "Inte bedömd. En planerad modul får ingen nivå förrän institutet har beslutat om den.",
    "kinds": {
