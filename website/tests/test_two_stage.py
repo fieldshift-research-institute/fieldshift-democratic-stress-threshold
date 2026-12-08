@@ -83,8 +83,31 @@ class Preregistration(unittest.TestCase):
 
     def test_no_results_or_data_in_the_lab_folder(self):
         names = sorted(p.name for p in LAB.iterdir() if p.name != "__pycache__")
-        self.assertEqual(names, ["DEVIATIONS.md", "PREREGISTRATION.md", "VERSION", "calibrate.py", "calibration.json",
-                                 "calibration.lock", "model.py", "prereg.lock", "reference_results.json", "zenodo.json"])
+        self.assertEqual(names, ["DEVIATIONS.md", "DEVIATIONS_TEST.md", "PREREGISTRATION.md", "VERSION", "calibrate.py", "calibration.json",
+                                 "calibration.lock", "h3_results.json", "h3_results.lock", "model.py", "prereg.lock",
+                                 "reference_results.json", "test.py", "test_results.json", "test_results.lock",
+                                 "zenodo.json"])
+
+    def test_confirmatory_result_is_locked_and_aggregate_only(self):
+        cal_sha = json.loads((LAB / "calibration.lock").read_text(encoding="utf-8"))["sha256"]
+        code_sha = hashlib.sha256((LAB / "test.py").read_bytes()).hexdigest()
+        dev_sha = hashlib.sha256((LAB / "DEVIATIONS_TEST.md").read_bytes()).hexdigest()
+        for name in ("test_results", "h3_results"):
+            raw = (LAB / f"{name}.json").read_bytes()
+            lock = json.loads((LAB / f"{name}.lock").read_text(encoding="utf-8"))
+            res = json.loads(raw.decode("utf-8"))
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), lock["sha256"])
+            self.assertEqual(res["code_sha256"], code_sha)
+            self.assertEqual(lock["code_sha256"], code_sha)
+            self.assertEqual(res["calibration_sha256"], cal_sha)
+            self.assertEqual(res["deviations_test_sha256"], dev_sha)
+        res = json.loads((LAB / "test_results.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["years_read"], [1946, 2022])
+        self.assertEqual(res["sample"]["t"], [2010, 2019])
+        self.assertNotIn('"iso"', (LAB / "test_results.json").read_text(encoding="utf-8"))
+        self.assertIn(res["primary"]["DS2_H1"]["verdict"], ("support", "no_support", "negative"))
+        self.assertLess(json.loads((LAB / "test_results.lock").read_text())["locked_utc"],
+                        json.loads((LAB / "h3_results.lock").read_text())["locked_utc"])
 
     def test_calibration_is_locked_and_holds_no_country_values(self):
         raw = (LAB / "calibration.json").read_bytes()
