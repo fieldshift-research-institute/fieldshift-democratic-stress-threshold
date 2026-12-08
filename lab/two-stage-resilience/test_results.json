@@ -1,0 +1,466 @@
+{
+ "study": "FSRI-DEM-004",
+ "preregistration_sha256": "87932bcb947614ed760a7db87907a0f5017e8d6c57b4e48183b32f2429aee11f",
+ "calibration_sha256": "17322eda24ec7f8306d99a46eadf3629addd76e3a3142d94b85a05cde9c69f4e",
+ "deviations_test_sha256": "9cd1e61045e9ee2900160629d0df0a10676c1c580d84785ff858b37ac144ebe6",
+ "code_sha256": "744cfd1507a9d5775c96514100a7eb7f854fa25199d5f0854676b6754c02e438",
+ "inputs_sha256": {
+  "vdem": "d65f32bacb7b358c58ca9c908424444170058fc283acb625f3a6bce74faa1994",
+  "vparty_csv": "5f15a14736aa226fab0bbd3ac63db0ea5a57fa5ef8f03f3c1e383128ce0f26b0",
+  "cdrs": "805c0fea80de1d18be808d0821e432e2451572e1454db6eb355c6923bc5892f1",
+  "fh": "b17283b2b9e96d2aa02fa4d32ff3f9184a50e38292b1891a3448b3ecf91936be",
+  "fh_reader": "95804595ed08bfb672fa38a889e3fa1b452e44871b48eb791603223632633c06"
+ },
+ "years_read": [
+  1946,
+  2022
+ ],
+ "mode": "confirm",
+ "label": "confirmatory test, t = 2010-2019, h = 3, run once (§7)",
+ "sample": {
+  "t": [
+   2010,
+   2019
+  ],
+  "h": 3,
+  "W": 0.263
+ },
+ "primary": {
+  "n_flagged": 388,
+  "events": 62,
+  "countries": 62,
+  "base_rate_pi": 0.15979381443298968,
+  "levels": {
+   "breakdown_risk": {
+    "n": 186,
+    "events": 42,
+    "ppv": 0.22580645161290322
+   },
+   "in_decline": {
+    "n": 108,
+    "events": 12,
+    "ppv": 0.1111111111111111
+   },
+   "stressed": {
+    "n": 94,
+    "events": 8,
+    "ppv": 0.0851063829787234
+   }
+  },
+  "ppv_upper_two": 0.1836734693877551,
+  "auc_pr_s2": 0.21862646683600653,
+  "auc_pr_cdrs": 0.26917059491922246,
+  "brier_p2": 0.13590505634984237,
+  "brier_p1": 0.13192827411017635,
+  "specificity_at_tau_hi": 0.558282208588957,
+  "specificity_at_tau_lo": 0.26380368098159507,
+  "sensitivity_at_tau_hi": 0.6774193548387096,
+  "sensitivity_at_tau_lo": 0.8709677419354839,
+  "delta_brier": 0.003976782239666021,
+  "delta_brier_ci95": [
+   -0.005931935148766457,
+   0.014644560938407436
+  ],
+  "DS2_H1": {
+   "verdict": "no_support",
+   "underpowered": false,
+   "ci_upper_below_0": false,
+   "ci_lower_above_0": false,
+   "auc_pr_s2_gt_cdrs": false
+  },
+  "DS2_H2": {
+   "ppv_breakdown_risk_ge_2pi": false,
+   "ppv_stressed_lt_pi": true,
+   "stressed_events_share_le_5pct": false,
+   "stressed_events_share": 0.12903225806451613
+  },
+  "missing_replaced_by_calibration_median": {
+   "V1": 0,
+   "V2": 18,
+   "V3": 0,
+   "V4": 0
+  },
+  "population_country_years": 902,
+  "population_events": 62,
+  "screen_sensitivity": 1.0
+ },
+ "robustness": {
+  "R3_polarisation": {
+   "calibration": {
+    "n": 357,
+    "events": 51,
+    "a2": -2.034891099907609,
+    "b2": 1.5051671711304007,
+    "tau_hi": -0.11166410831782739,
+    "tau_lo": -0.40758573217526833,
+    "replaced": {
+     "V1": 0,
+     "V2": 18,
+     "V3": 0,
+     "V4": 0,
+     "V5": 0
+    }
+   },
+   "test": {
+    "n_flagged": 388,
+    "events": 62,
+    "countries": 62,
+    "base_rate_pi": 0.15979381443298968,
+    "levels": {
+     "breakdown_risk": {
+      "n": 218,
+      "events": 47,
+      "ppv": 0.21559633027522937
+     },
+     "in_decline": {
+      "n": 97,
+      "events": 9,
+      "ppv": 0.09278350515463918
+     },
+     "stressed": {
+      "n": 73,
+      "events": 6,
+      "ppv": 0.0821917808219178
+     }
+    },
+    "ppv_upper_two": 0.17777777777777778,
+    "auc_pr_s2": 0.23030972952486614,
+    "auc_pr_cdrs": 0.26917059491922246,
+    "brier_p2": 0.1361960076938783,
+    "brier_p1": 0.13192827411017635,
+    "specificity_at_tau_hi": 0.4754601226993865,
+    "specificity_at_tau_lo": 0.20552147239263804,
+    "sensitivity_at_tau_hi": 0.7580645161290323,
+    "sensitivity_at_tau_lo": 0.9032258064516129,
+    "delta_brier": 0.004267733583701944,
+    "delta_brier_ci95": [
+     -0.014462087724673695,
+     0.025166112244880412
+    ],
+    "DS2_H1": {
+     "verdict": "no_support",
+     "underpowered": false,
+     "ci_upper_below_0": false,
+     "ci_lower_above_0": false,
+     "auc_pr_s2_gt_cdrs": false
+    },
+    "DS2_H2": {
+     "ppv_breakdown_risk_ge_2pi": false,
+     "ppv_stressed_lt_pi": true,
+     "stressed_events_share_le_5pct": false,
+     "stressed_events_share": 0.0967741935483871
+    },
+    "missing_replaced": {
+     "V1": 0,
+     "V2": 18,
+     "V3": 0,
+     "V4": 0,
+     "V5": 0
+    }
+   },
+   "alone": {
+    "n": 388,
+    "events": 62,
+    "n_polarised": 85,
+    "ppv_polarised": 0.21176470588235294,
+    "n_not_polarised": 303,
+    "ppv_not_polarised": 0.14521452145214522,
+    "brier_logit_v5": 0.13355746629291793
+   }
+  },
+  "R4_accountability": {
+   "calibration": {
+    "n": 357,
+    "events": 51,
+    "a2": -2.2036204729444915,
+    "b2": 1.8537556982899661,
+    "tau_hi": -0.027504863642505116,
+    "tau_lo": -0.38532438537365554,
+    "replaced": {
+     "V1": 0,
+     "V2": 18,
+     "V3": 0,
+     "V4": 0
+    }
+   },
+   "test": {
+    "n_flagged": 388,
+    "events": 62,
+    "countries": 62,
+    "base_rate_pi": 0.15979381443298968,
+    "levels": {
+     "breakdown_risk": {
+      "n": 187,
+      "events": 43,
+      "ppv": 0.22994652406417113
+     },
+     "in_decline": {
+      "n": 97,
+      "events": 8,
+      "ppv": 0.08247422680412371
+     },
+     "stressed": {
+      "n": 104,
+      "events": 11,
+      "ppv": 0.10576923076923077
+     }
+    },
+    "ppv_upper_two": 0.1795774647887324,
+    "auc_pr_s2": 0.25316715068052104,
+    "auc_pr_cdrs": 0.26917059491922246,
+    "brier_p2": 0.13221903012498087,
+    "brier_p1": 0.13192827411017635,
+    "specificity_at_tau_hi": 0.558282208588957,
+    "specificity_at_tau_lo": 0.2852760736196319,
+    "sensitivity_at_tau_hi": 0.6935483870967742,
+    "sensitivity_at_tau_lo": 0.8225806451612904,
+    "delta_brier": 0.00029075601480452185,
+    "delta_brier_ci95": [
+     -0.01082312547360148,
+     0.012055936447006824
+    ],
+    "DS2_H1": {
+     "verdict": "no_support",
+     "underpowered": false,
+     "ci_upper_below_0": false,
+     "ci_lower_above_0": false,
+     "auc_pr_s2_gt_cdrs": false
+    },
+    "DS2_H2": {
+     "ppv_breakdown_risk_ge_2pi": false,
+     "ppv_stressed_lt_pi": true,
+     "stressed_events_share_le_5pct": false,
+     "stressed_events_share": 0.1774193548387097
+    },
+    "missing_replaced": {
+     "V1": 0,
+     "V2": 18,
+     "V3": 0,
+     "V4": 0
+    }
+   }
+  },
+  "R6_complete_cases": {
+   "calibration": {
+    "n": 339,
+    "events": 44,
+    "a2": -2.2610257611069,
+    "b2": 1.6667766050753452,
+    "tau_hi": -0.07000769052374786,
+    "tau_lo": -0.4022806725318979,
+    "replaced": {
+     "V1": 0,
+     "V2": 0,
+     "V3": 0,
+     "V4": 0
+    }
+   },
+   "test": {
+    "n_flagged": 370,
+    "events": 58,
+    "countries": 61,
+    "base_rate_pi": 0.15675675675675677,
+    "levels": {
+     "breakdown_risk": {
+      "n": 179,
+      "events": 40,
+      "ppv": 0.22346368715083798
+     },
+     "in_decline": {
+      "n": 93,
+      "events": 10,
+      "ppv": 0.10752688172043011
+     },
+     "stressed": {
+      "n": 98,
+      "events": 8,
+      "ppv": 0.08163265306122448
+     }
+    },
+    "ppv_upper_two": 0.18382352941176472,
+    "auc_pr_s2": 0.21700041053512287,
+    "auc_pr_cdrs": 0.27615294480233,
+    "brier_p2": 0.13490345587652877,
+    "brier_p1": 0.13032898422139655,
+    "specificity_at_tau_hi": 0.5544871794871795,
+    "specificity_at_tau_lo": 0.28846153846153844,
+    "sensitivity_at_tau_hi": 0.6896551724137931,
+    "sensitivity_at_tau_lo": 0.8620689655172413,
+    "delta_brier": 0.004574471655132223,
+    "delta_brier_ci95": [
+     -0.0054708832620321834,
+     0.01609029228938401
+    ],
+    "DS2_H1": {
+     "verdict": "no_support",
+     "underpowered": false,
+     "ci_upper_below_0": false,
+     "ci_lower_above_0": false,
+     "auc_pr_s2_gt_cdrs": false
+    },
+    "DS2_H2": {
+     "ppv_breakdown_risk_ge_2pi": false,
+     "ppv_stressed_lt_pi": true,
+     "stressed_events_share_le_5pct": false,
+     "stressed_events_share": 0.13793103448275862
+    },
+    "missing_replaced": {
+     "V1": 0,
+     "V2": 0,
+     "V3": 0,
+     "V4": 0
+    }
+   }
+  },
+  "R6_age_2": {
+   "calibration": {
+    "n": 357,
+    "events": 51,
+    "a2": -2.0280121057983593,
+    "b2": 1.3659518513257274,
+    "tau_hi": -0.06555671202948145,
+    "tau_lo": -0.4939309017032124,
+    "replaced": {
+     "V1": 0,
+     "V2": 128,
+     "V3": 0,
+     "V4": 0
+    }
+   },
+   "test": {
+    "n_flagged": 388,
+    "events": 62,
+    "countries": 62,
+    "base_rate_pi": 0.15979381443298968,
+    "levels": {
+     "breakdown_risk": {
+      "n": 187,
+      "events": 41,
+      "ppv": 0.2192513368983957
+     },
+     "in_decline": {
+      "n": 136,
+      "events": 14,
+      "ppv": 0.10294117647058823
+     },
+     "stressed": {
+      "n": 65,
+      "events": 7,
+      "ppv": 0.1076923076923077
+     }
+    },
+    "ppv_upper_two": 0.17027863777089783,
+    "auc_pr_s2": 0.22231837782238997,
+    "auc_pr_cdrs": 0.26917059491922246,
+    "brier_p2": 0.1347784272067764,
+    "brier_p1": 0.13192827411017635,
+    "specificity_at_tau_hi": 0.5521472392638037,
+    "specificity_at_tau_lo": 0.17791411042944785,
+    "sensitivity_at_tau_hi": 0.6612903225806451,
+    "sensitivity_at_tau_lo": 0.8870967741935484,
+    "delta_brier": 0.0028501530966000554,
+    "delta_brier_ci95": [
+     -0.006388968175296911,
+     0.012462115635894194
+    ],
+    "DS2_H1": {
+     "verdict": "no_support",
+     "underpowered": false,
+     "ci_upper_below_0": false,
+     "ci_lower_above_0": false,
+     "auc_pr_s2_gt_cdrs": false
+    },
+    "DS2_H2": {
+     "ppv_breakdown_risk_ge_2pi": false,
+     "ppv_stressed_lt_pi": true,
+     "stressed_events_share_le_5pct": false,
+     "stressed_events_share": 0.11290322580645161
+    },
+    "missing_replaced": {
+     "V1": 0,
+     "V2": 127,
+     "V3": 0,
+     "V4": 0
+    }
+   }
+  },
+  "R1_freedom_house_outcome": {
+   "test": {
+    "n_flagged": 388,
+    "events": 4,
+    "countries": 62,
+    "base_rate_pi": 0.010309278350515464,
+    "levels": {
+     "breakdown_risk": {
+      "n": 186,
+      "events": 4,
+      "ppv": 0.021505376344086023
+     },
+     "in_decline": {
+      "n": 108,
+      "events": 0,
+      "ppv": 0.0
+     },
+     "stressed": {
+      "n": 94,
+      "events": 0,
+      "ppv": 0.0
+     }
+    },
+    "ppv_upper_two": 0.013605442176870748,
+    "auc_pr_s2": 0.02708067429484165,
+    "auc_pr_cdrs": 0.017160075806094986,
+    "brier_p2": 0.02998910252946224,
+    "brier_p1": 0.026397228897851698,
+    "specificity_at_tau_hi": 0.5260416666666666,
+    "specificity_at_tau_lo": 0.24479166666666666,
+    "sensitivity_at_tau_hi": 1.0,
+    "sensitivity_at_tau_lo": 1.0,
+    "delta_brier": 0.003591873631610544,
+    "delta_brier_ci95": [
+     -0.0044481232589182775,
+     0.013338866673836887
+    ],
+    "DS2_H1": {
+     "verdict": "no_support",
+     "underpowered": true,
+     "ci_upper_below_0": false,
+     "ci_lower_above_0": false,
+     "auc_pr_s2_gt_cdrs": true
+    },
+    "DS2_H2": {
+     "ppv_breakdown_risk_ge_2pi": true,
+     "ppv_stressed_lt_pi": true,
+     "stressed_events_share_le_5pct": true,
+     "stressed_events_share": 0.0
+    }
+   },
+   "fh_names_unmatched": 35
+  },
+  "R2_bti": {
+   "run": false,
+   "reason": "BTI data are not in the analysis environment (T7)"
+  },
+  "R5_factionalism": {
+   "run": false,
+   "reason": "no pre-existing coding with full coverage was found (T7)"
+  },
+  "R7_protest": {
+   "run": false,
+   "reason": "Mass Mobilization data are not in the analysis environment (T7)"
+  }
+ },
+ "DS2_E1": {
+  "label": "exploratory; never part of S2 or any verdict",
+  "events": {
+   "n": 59,
+   "mean_kendall_tau_variance": 0.23465160075329566,
+   "mean_kendall_tau_ar1": 0.0327683615819209
+  },
+  "non_events": {
+   "n": 312,
+   "mean_kendall_tau_variance": 0.019515669515669517,
+   "mean_kendall_tau_ar1": -0.00933048433048433
+  }
+ }
+}

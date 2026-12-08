@@ -1,0 +1,7 @@
+{
+ "file": "test_results.json",
+ "sha256": "9a0e792b0c6d19dd28318cd12fd3cb43966a39b356851e7057666db723330c10",
+ "locked_utc": "2026-12-08T20:51:32Z",
+ "study": "FSRI-DEM-004",
+ "code_sha256": "744cfd1507a9d5775c96514100a7eb7f854fa25199d5f0854676b6754c02e438"
+}
