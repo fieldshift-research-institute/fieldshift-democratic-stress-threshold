@@ -621,7 +621,8 @@
         return x[0] + ": " + verdictText(x[1].verdict) + " (" + T.diff + " " + fmt(x[1].mean_difference, 4) + ", " + T.se + " " + fmt(x[1].standard_error, 4) + ")";
       });
       var truth = state.run ? T.truth.replace("{m}", state.run.model) + (state.run.model === "M2" ? " λ = " + fmt(state.run.params.lam, 1) : "") : "";
-      status("bs-compare-status", lines.join(" · ") + " · " + truth);
+      var decided = [res.h1.verdict, res.h2.verdict].some(function (v) { return v !== "NOT_DISTINGUISHABLE" && v !== "INSUFFICIENT_DATA"; });
+      status("bs-compare-status", lines.join(" · ") + " · " + truth + (decided && T.caveat_short ? " · " + T.caveat_short : ""));
     }
 
     function compareNow() {
