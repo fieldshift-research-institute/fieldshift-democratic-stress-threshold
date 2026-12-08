@@ -2,7 +2,7 @@
    Tokens follow the FSRI brand book (navy, gold, paper). System font stacks only: no external font service,
    so the site makes no third-party requests. Contrast pairs are checked for WCAG 2.2 AA in website/tests. */
 :root {
-  /* FSRI logo lockup (brand book 3.6): FieldShift™ 1 : RESEARCH INSTITUTE 0.62 : tagline 0.52; ™ 0.42 of the word. */
+  /* FSRI logo lockup (brand book 3.6): FieldShift 1 : RESEARCH INSTITUTE 0.62 : tagline 0.52. */
   --lockup-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
   --lockup-ri-scale: 0.62;
   --lockup-tagline-scale: 0.52;
@@ -89,9 +89,8 @@ p { margin: 0 0 var(--space-4); max-width: var(--measure); }
 .wordmark { font-family: "Libre Baskerville", var(--font-serif); font-weight: 700; color: #f0ece4; letter-spacing: -0.01em; }
 .wordmark-shift { color: var(--gold-light); }
 /* Trademark sign (FSRI-B16): discreetly raised, never changes the line height. */
-sup.tm { font-size: 0.42em; font-weight: 400; vertical-align: baseline; position: relative; top: -1.05em; margin-left: 0.06em; line-height: 0; letter-spacing: 0; }
 /* Stacked variant (dark background): second line in small spaced sans-serif capitals. */
-/* Lockup row 2: RESEARCH INSTITUTE, second in rank after FieldShift™ (spaced bold capitals, light). */
+/* Lockup row 2: RESEARCH INSTITUTE, second in rank after FieldShift (spaced bold capitals, light). */
 .wordmark--stacked .wordmark-ri { display: block; font-family: var(--font-sans); font-weight: 700; font-size: calc(var(--lockup-ri-scale) * 1em); text-transform: uppercase; letter-spacing: 0.2em; color: var(--lockup-ri-color); margin-top: 0.25em; }
 /* Lockup row 3: the tagline, clearly smaller than RESEARCH INSTITUTE. */
 .brand-tagline { font-family: var(--font-serif); font-style: italic; color: var(--lockup-tagline-color); font-size: calc(var(--lockup-size) * var(--lockup-tagline-scale)); margin-top: 0.2em; letter-spacing: 0.01em; }
