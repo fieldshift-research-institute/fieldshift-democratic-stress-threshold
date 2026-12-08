@@ -228,6 +228,36 @@ def check_no_trademark(site, files, allow):
                   hits)
 
 
+LAB_PAGE = re.compile(r"^laboratory/[a-z0-9-]+(?:_sv)?\.html$")
+SECTION_ID = re.compile(r'<section class="section" id="([^"]+)"')
+LAB_CARD = re.compile(r'<article class="card[^"]*" id="fsri-lab-[^"]+">.*?</article>', re.S)
+CARD_ID = re.compile(r'<article[^>]* id="([^"]+)"')
+CARD_HEAD = re.compile(r'^<article[^>]*><h3>.*?</h3><p class="meta">.*?</p><div class="practical-value"><h4>', re.S)
+
+
+def check_practical_value(site, files):
+    """FSRI-B35: "Potential practical value" sits at the same place in every lab module.
+
+    Lab start page: every module card has the block directly after its heading and meta line.
+    Lab tool pages: the section id="practical-value" is the second section of the page.
+    """
+    bad = []
+    for f in sorted(x for x in files if LAB_PAGE.match(x)):
+        text = (site / f).read_text(encoding="utf-8")
+        if f.split("/")[1].startswith("index"):
+            cards = LAB_CARD.findall(text)
+            if not cards:
+                bad.append(f"{f}: no module cards")
+            for c in cards:
+                if not CARD_HEAD.match(c):
+                    bad.append(f"{f}: {CARD_ID.match(c).group(1)} lacks the block or has it in the wrong place")
+        else:
+            ids = SECTION_ID.findall(text)
+            if ids[1:2] != ["practical-value"]:
+                bad.append(f"{f}: second section is {ids[1:2] or 'missing'}, not practical-value")
+    return result("FAIL" if bad else "PASS", "every lab module shows its potential practical value at the same place", bad)
+
+
 def check_name_form(site, generated, legacy, allow):
     """FSRI-B16: FieldShift is one word everywhere, and both start pages carry the institute name and tagline.
 
@@ -390,6 +420,7 @@ def run(site_dir, protected_before=None):
     checks["verbatim"] = check_verbatim(reg)
     checks["name_form"] = check_name_form(site, generated, legacy, allow)
     checks["no_trademark"] = check_no_trademark(site, list(man["files"]), allow)
+    checks["practical_value"] = check_practical_value(site, list(man["files"]))
     for kept in allow.get("kept_start_pages", {}).get("files", []):
         # FSRI-B20: kept start pages are not generated, so their anchors are read here for the URL matrix.
         if kept not in ids and (site / kept).is_file():

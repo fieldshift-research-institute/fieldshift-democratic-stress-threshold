@@ -54,10 +54,16 @@ STAGES = ["DRAFT", "PILOT", "FROZEN", "PREREGISTERED", "EXECUTED", "RESULTS_REPO
 LAB_LEVELS = ["UNASSESSED", "CONCEPT", "EXPERIMENTAL", "PROTOTYPE", "RESEARCH_VALIDATED", "REPRODUCIBLE", "PEER_REVIEWED"]
 LAB_EVIDENCE = ["DOCUMENTED", "PARTIAL", "PENDING", "NOT_DOCUMENTED", "NOT_APPLICABLE"]
 LAB_GRADES = ["NONE", "DOCUMENT_ONLY", "STATIC_PAGE", "INTERACTIVE_PAGE", "SOFTWARE", "TESTED_SOFTWARE"]
+# "Potential practical value" (FSRI-B35): 3-5 conditional points per language, same count in both.
+LAB_PV_LIST = {"type": "array", "minItems": 3,  # at most 5: registry.check (the validator has no maxItems)
+               "items": {"type": "string", "minLength": 20}}
+LAB_PV = {"type": "object", "required": ["en", "sv"], "additionalProperties": False,
+          "properties": {"en": LAB_PV_LIST, "sv": LAB_PV_LIST}}
 # Planned modules have no project, tool or level: a level needs an owner decision (FSRI-B21).
 LAB_PLANNED = {"type": "array", "items": {
-    "type": "object", "required": ["module_id", "name", "kind", "summary", "basis"], "additionalProperties": False,
+    "type": "object", "required": ["module_id", "name", "practical_value", "kind", "summary", "basis"], "additionalProperties": False,
     "properties": {"module_id": {"type": "string", "pattern": r"^FSRI-LAB-[A-Z0-9-]+$"}, "name": {"$ref": "#/$defs/bilingual"},
+                   "practical_value": LAB_PV,
                    "kind": {"enum": ["research_module", "infrastructure"]},
                    "summary": {"$ref": "#/$defs/bilingual"}, "basis": {"$ref": "#/$defs/bilingual"},
                    # FSRI-B33: a planned module may name a demonstration tool (no level, no project)
@@ -106,8 +112,9 @@ TYPES = {
                                                        "properties": {"en": {"type": "array", "items": {"type": "string"}},
                                                                       "sv": {"type": "array", "items": {"type": "string"}}}}}),
     "lab": ("lab_register", ["modules"], {"modules": {"type": "array", "minItems": 1, "items": {
-        "type": "object", "required": ["module_id", "name", "projects", "tools", "technical_grade"], "additionalProperties": False,
+        "type": "object", "required": ["module_id", "name", "practical_value", "projects", "tools", "technical_grade"], "additionalProperties": False,
         "properties": {"module_id": {"type": "string", "pattern": r"^FSRI-LAB-[A-Z0-9-]+$"}, "name": {"$ref": "#/$defs/bilingual"},
+                       "practical_value": LAB_PV,
                        "tools": {"type": "array", "items": {"type": "string", "pattern": r"^FSRI-TOOL-[A-Z0-9-]+$"}, "uniqueItems": True},
                        "technical_grade": {"enum": LAB_GRADES},
                        "projects": {"type": "array", "minItems": 1, "items": {

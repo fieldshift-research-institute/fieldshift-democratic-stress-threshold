@@ -82,6 +82,12 @@ def check(reg, schemas_root=SCHEMAS):
             for t in m.get("tools", []):
                 if t not in tools:
                     errors.append(f"{e['id']}: {m.get('module_id')} names unknown tool {t}")
+        for m in e.get("modules", []) + e.get("planned", []):  # FSRI-B35: "Potential practical value" on every module
+            pv = m.get("practical_value")
+            if not isinstance(pv, dict) or not all(isinstance(pv.get(k), list) for k in ("en", "sv")):
+                errors.append(f"{e['id']}: {m.get('module_id')} has no practical_value in both languages")
+            elif not 3 <= len(pv["en"]) <= 5 or len(pv["en"]) != len(pv["sv"]):
+                errors.append(f"{e['id']}: {m.get('module_id')} practical_value needs 3-5 points, the same number in en and sv")
         ids = [m.get("module_id") for m in e.get("modules", []) + e.get("planned", [])]
         for mid in sorted({i for i in ids if ids.count(i) > 1}):
             errors.append(f"{e['id']}: module id {mid} is used more than once")

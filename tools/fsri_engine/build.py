@@ -317,6 +317,29 @@ class Builder:
                  section("data", t["data_heading"], self.cards(ctx, self.visible("datasets"), ds), extra_ids=("replicate",))]
         return t["title"], t["description"], "".join(parts)
 
+    def practical_value(self, ctx, m, planned):
+        """FSRI-B35: the "Potential practical value" block, the same on every lab card and tool page."""
+        t = ctx.t["pages"]["laboratory"]
+        items = "".join(f"<li>{esc(x)}</li>" for x in ctx.bi(m["practical_value"]))
+        qualifier = t["pv_presumptive"] if planned else t["pv_conditional"]
+        return (f'<p class="meta">{esc(qualifier)}</p><ul class="stack">{items}</ul>'
+                f'<p class="meta">{esc(t["pv_motto"])}</p>')
+
+    def practical_value_card(self, ctx, m, planned):
+        t = ctx.t["pages"]["laboratory"]
+        return (f'<div class="practical-value"><h4>{esc(t["pv_heading"])}</h4>'
+                f'{self.practical_value(ctx, m, planned)}</div>')
+
+    def practical_value_section(self, ctx, tool_id):
+        """The second section of every lab tool page: the practical value of the module the tool belongs to."""
+        for e in self.reg.by_type.get("lab", []):
+            for planned, key in ((False, "modules"), (True, "planned")):
+                for m in e.get(key, []):
+                    if tool_id in m.get("tools", []):
+                        return section("practical-value", ctx.t["pages"]["laboratory"]["pv_heading"],
+                                       self.practical_value(ctx, m, planned))
+        raise ValueError(f"{tool_id} belongs to no lab module")
+
     def laboratory(self, ctx):
         """FSRI-B24 (A1): static lab entrance and fallback presentation of the last verified module state."""
         t = ctx.t["pages"]["laboratory"]
@@ -353,7 +376,7 @@ class Builder:
             cls = "card is-preview" if d.preview_only else "card"
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["technical"])}: {esc(t["grades"][m["technical_grade"]])}</p>'
-                    f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}</article>')
+                    f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}</article>')
         body = '<div class="stack">' + "".join(module_card(m, d) for m, d in current) + "</div>" if current else empty(ctx)
         parts.append(section("modules", t["modules_heading"], body, lead=t["approved_note"]))
         planned = [(m, d) for e, d in items for m in e.get("planned", [])]
@@ -366,7 +389,7 @@ class Builder:
             tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["kinds"][m["kind"]])}</p>'
-                    f'<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
+                    f'{self.practical_value_card(ctx, m, True)}<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
                     f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p>{tool_html}</article>')
         cards = [module_card(m, d) for m, d in future] + [planned_card(m, d) for m, d in planned]
         fbody = '<div class="stack">' + "".join(cards) + "</div>" if cards else empty(ctx)
@@ -397,6 +420,7 @@ class Builder:
         label = (f'<p class="ws-label-box"><strong>{esc(t["result_label"])}</strong>{preview_mark(ctx, d)}</p>'
                  f'<p>{esc(t["label_text"])}</p><p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>')
         parts.append(section("about-tool", t["about_heading"], label))
+        parts.append(self.practical_value_section(ctx, self.WATER_STAIRCASE_TOOL))
 
         def slider(sid, text, lo, hi, step, value):
             return (f'<p class="ws-control"><label for="{sid}">{esc(text)}</label> '
@@ -457,6 +481,7 @@ class Builder:
                  f'<p>{esc(t["label_text"])}</p><p>{esc(t["caveat"])}</p>'
                  f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>')
         parts.append(section("about-tool", t["about_heading"], label))
+        parts.append(self.practical_value_section(ctx, tool_id))
         texts = {k: t["js"][k] for k in sorted(t["js"])}
         parts.append(section("tool", t["tool_heading"],
                              tool_html(t, esc(json.dumps(texts, ensure_ascii=False, sort_keys=True)))
@@ -578,6 +603,7 @@ class Builder:
         status_rows = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in t["status_rows"])
         parts.append(section("overview", t["overview_heading"], label + paras(t["overview"])
                              + f'<div class="table-wrap"><table><caption>{esc(t["status_caption"])}</caption><tbody>{status_rows}</tbody></table></div>'))
+        parts.append(self.practical_value_section(ctx, self.BRAINSHIFT_TOOL))
         th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["models_cols"])
         mrows = "".join(f'<tr><th scope="row">{esc(m[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in m[1:]) + "</tr>" for m in t["models"])
         gloss = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in t["glossary"])
@@ -742,6 +768,7 @@ class Builder:
         parts.append(section("question", t["question_heading"], label + paras(t["question"])
                              + f'<div class="table-wrap"><table><caption>{esc(t["status_caption"])}</caption>'
                                f'<tbody>{status_rows}</tbody></table></div>'))
+        parts.append(self.practical_value_section(ctx, self.TWO_STAGE_TOOL))
         stages = "".join(f'<article class="card"><h3>{esc(s["name"])}</h3><p>{esc(s["text"])}</p></article>' for s in t["stages"])
         parts.append(section("idea", t["idea_heading"], paras(t["idea"]) + f'<div class="stack">{stages}</div>'))
         th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["variables_cols"])
