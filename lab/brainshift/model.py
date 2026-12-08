@@ -682,14 +682,60 @@ def recovery():
                          "verdicts": m3_power}}
 
 
+# Verdict rates (FSRI-B34 follow-up): how often the fixed decision rule gives each verdict for H2 when the data
+# come from a known model, with the tool's own settings (200 trials per condition, fit seed 555, eval seed 556).
+RATE_SCENARIOS = (
+    ("s1_cautious", "M1", {"v": [2.0, 2.0], "a": 2.0, "zr": 0.5, "ter": 0.3, "lam": 0.0}),
+    ("s1_fast", "M1", {"v": [2.0, 2.0], "a": 0.9, "zr": 0.5, "ter": 0.3, "lam": 0.0}),
+    ("s3_accuracy", "M1", {"v": [2.5, 1.0], "a": 1.8, "zr": 0.5, "ter": 0.3, "lam": 0.0}),
+    ("s2_m1", "M1", {"v": [1.2, 1.2], "a": 1.4, "zr": 0.5, "ter": 0.3, "lam": 0.0}),
+    ("s2_m2", "M2", {"v": [1.8, 1.8], "a": 1.4, "zr": 0.5, "ter": 0.3, "lam": 1.0}),
+    ("leak_strong", "M2", {"v": [6.0, 3.0], "a": 1.0, "zr": 0.5, "ter": 0.3, "lam": 8.0}),
+)
+RATE_SEEDS = tuple(range(1, 41))
+RATE_N = 200
+
+
+def _rate_job(job):
+    name, gen_model, gen, seed = job
+    conds = ["easy", "hard"]
+    c = compare(simulate(gen_model, gen, conds, RATE_N, seed), conds, fit_seed=555, eval_seed=556)
+    return name, c["h2"]["verdict"]
+
+
+def verdict_rates(workers=None):
+    """H2 verdicts for 40 seeds per scenario. Deterministic: the jobs are independent and the counts do not
+    depend on the order in which parallel workers finish."""
+    jobs = [(name, m, g, seed) for name, m, g in RATE_SCENARIOS for seed in RATE_SEEDS]
+    if workers == 1:
+        results = [_rate_job(j) for j in jobs]
+    else:
+        from multiprocessing import Pool
+        with Pool(workers) as pool:
+            results = pool.map(_rate_job, jobs)
+    counts = {name: {} for name, _, _ in RATE_SCENARIOS}
+    for name, v in results:
+        counts[name][v] = counts[name].get(v, 0) + 1
+    return {"label": LABEL, "model_version": VERSION, "data_type": "SYNTHETIC", "decision": "FSRI-B34",
+            "settings": {"n_per_condition": RATE_N, "seeds": [RATE_SEEDS[0], RATE_SEEDS[-1]], "fit_seed": 555,
+                         "eval_seed": 556, "fit_budget": 60, "fit_sims": 500, "eval_sims": 2000,
+                         "delta": DELTA, "z_crit": Z_CRIT},
+            "scenarios": [{"scenario": name, "generator": m, "params": g,
+                           "h2_verdicts": {k: counts[name][k] for k in sorted(counts[name])}}
+                          for name, m, g in RATE_SCENARIOS]}
+
+
 def dump(obj):
     return json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
 
 
 if __name__ == "__main__":
-    slow = "--recovery" in sys.argv
-    out = HERE / ("recovery_results.json" if slow else "reference_results.json")
-    text = dump(recovery() if slow else reference())
+    if "--rates" in sys.argv:
+        out, text = HERE / "verdict_rates.json", dump(verdict_rates())
+    elif "--recovery" in sys.argv:
+        out, text = HERE / "recovery_results.json", dump(recovery())
+    else:
+        out, text = HERE / "reference_results.json", dump(reference())
     if "--check" in sys.argv:
         if out.read_text(encoding="utf-8") != text:
             print(f"{out.name} is out of date")

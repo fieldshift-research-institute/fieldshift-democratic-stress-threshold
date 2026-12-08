@@ -554,6 +554,17 @@ class Builder:
         ref = read_json(ROOT / "lab" / "brainshift" / "reference_results.json")
         rec_path = ROOT / "lab" / "brainshift" / "recovery_results.json"
         rec = read_json(rec_path) if rec_path.exists() else None
+        rates_path = ROOT / "lab" / "brainshift" / "verdict_rates.json"
+        rates = read_json(rates_path) if rates_path.exists() else None
+        caveat = ""
+        if rates:  # FSRI-B34 follow-up: measured verdict rates next to the comparison
+            cnt = {"M1": [0, 0], "M2": [0, 0]}
+            for sc in rates["scenarios"]:
+                cnt[sc["generator"]][0] += sc["h2_verdicts"].get("M2", 0)
+                cnt[sc["generator"]][1] += sum(sc["h2_verdicts"].values())
+            text = (t["caveat"].replace("{m1_m2}", str(cnt["M1"][0])).replace("{m1_n}", str(cnt["M1"][1]))
+                    .replace("{m2_m2}", str(cnt["M2"][0])).replace("{m2_n}", str(cnt["M2"][1])))
+            caveat = f'<p class="bs-caveat" id="bs-caveat"><strong>{esc(t["caveat_heading"])}</strong> {esc(text)}</p>'
         _, d = self.statement(self.BRAINSHIFT_TOOL)
         num = lambda x, k=3: self._num(ctx, x, k)
         crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
@@ -606,6 +617,7 @@ class Builder:
                 f'<div class="table-wrap"><table><caption>{esc(t["summary_caption"])}</caption><thead><tr>{sumth}</tr></thead>'
                 f'<tbody id="bs-summary-body"></tbody></table></div><p id="bs-analytic" class="meta"></p></div></article>'
                 f'<article class="card" id="compare"><h3>{esc(t["compare_heading"])}</h3>{paras(t["compare_text"])}'
+                f'{caveat}'
                 f'<p class="bs-buttons"><button type="button" id="bs-compare" class="button">{esc(t["compare_run"])}</button> '
                 f'<button type="button" id="bs-recovery-run" class="button secondary">{esc(t["recovery_run"])}</button></p>'
                 f'<p id="bs-compare-status" class="meta" role="status" aria-live="polite"></p>'
@@ -683,6 +695,18 @@ class Builder:
                              f'<td>{c.get("NOT_DISTINGUISHABLE", 0)}</td></tr>')
                 body += (f'<h3>{esc(t["m3_power_heading"])}</h3><p>{esc(t["m3_power_text"])}</p>'
                          f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{prow}</tbody></table></div>')
+        if rates:
+            th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["rates_cols"])
+            rrow = ""
+            for sc in rates["scenarios"]:
+                g, v = sc["params"], sc["h2_verdicts"]
+                head = (f'{esc(sc["generator"])}: v = {num(g["v"][0], 1)} / {num(g["v"][1], 1)}, a = {num(g["a"], 1)}, '
+                        f'Ter = {num(g["ter"], 1)}' + (f', λ = {num(g["lam"], 1)}' if sc["generator"] == "M2" else ""))
+                rrow += (f'<tr><th scope="row">{head}</th>'
+                         + "".join(f"<td>{v.get(k, 0)}</td>" for k in ("M1", "M2", "NOT_DISTINGUISHABLE", "INSUFFICIENT_DATA"))
+                         + "</tr>")
+            body += (f'<h3 id="verdict-rates">{esc(t["rates_heading"])}</h3><p>{esc(t["rates_text"])}</p>'
+                     f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rrow}</tbody></table></div>')
         body += f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>'
         parts.append(section("reference", t["reference_heading"], body, lead=t["reference_lead"]))
         parts.append(f'<script src="{esc(ctx.root)}assets/lab-brainshift.js" defer></script>')

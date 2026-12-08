@@ -1,0 +1,128 @@
+{
+ "data_type": "SYNTHETIC",
+ "decision": "FSRI-B34",
+ "label": "Synthetic demonstration model. Parameters are illustrative and are not estimates of real people's cognition, personality, empathy or intentions.",
+ "model_version": "0.1.0",
+ "scenarios": [
+  {
+   "generator": "M1",
+   "h2_verdicts": {
+    "NOT_DISTINGUISHABLE": 40
+   },
+   "params": {
+    "a": 2.0,
+    "lam": 0.0,
+    "ter": 0.3,
+    "v": [
+     2.0,
+     2.0
+    ],
+    "zr": 0.5
+   },
+   "scenario": "s1_cautious"
+  },
+  {
+   "generator": "M1",
+   "h2_verdicts": {
+    "M1": 1,
+    "M2": 2,
+    "NOT_DISTINGUISHABLE": 37
+   },
+   "params": {
+    "a": 0.9,
+    "lam": 0.0,
+    "ter": 0.3,
+    "v": [
+     2.0,
+     2.0
+    ],
+    "zr": 0.5
+   },
+   "scenario": "s1_fast"
+  },
+  {
+   "generator": "M1",
+   "h2_verdicts": {
+    "NOT_DISTINGUISHABLE": 40
+   },
+   "params": {
+    "a": 1.8,
+    "lam": 0.0,
+    "ter": 0.3,
+    "v": [
+     2.5,
+     1.0
+    ],
+    "zr": 0.5
+   },
+   "scenario": "s3_accuracy"
+  },
+  {
+   "generator": "M1",
+   "h2_verdicts": {
+    "M2": 1,
+    "NOT_DISTINGUISHABLE": 39
+   },
+   "params": {
+    "a": 1.4,
+    "lam": 0.0,
+    "ter": 0.3,
+    "v": [
+     1.2,
+     1.2
+    ],
+    "zr": 0.5
+   },
+   "scenario": "s2_m1"
+  },
+  {
+   "generator": "M2",
+   "h2_verdicts": {
+    "NOT_DISTINGUISHABLE": 40
+   },
+   "params": {
+    "a": 1.4,
+    "lam": 1.0,
+    "ter": 0.3,
+    "v": [
+     1.8,
+     1.8
+    ],
+    "zr": 0.5
+   },
+   "scenario": "s2_m2"
+  },
+  {
+   "generator": "M2",
+   "h2_verdicts": {
+    "M2": 2,
+    "NOT_DISTINGUISHABLE": 38
+   },
+   "params": {
+    "a": 1.0,
+    "lam": 8.0,
+    "ter": 0.3,
+    "v": [
+     6.0,
+     3.0
+    ],
+    "zr": 0.5
+   },
+   "scenario": "leak_strong"
+  }
+ ],
+ "settings": {
+  "delta": 0.01,
+  "eval_seed": 556,
+  "eval_sims": 2000,
+  "fit_budget": 60,
+  "fit_seed": 555,
+  "fit_sims": 500,
+  "n_per_condition": 200,
+  "seeds": [
+   1,
+   40
+  ],
+  "z_crit": 2.0
+ }
+}

@@ -91,6 +91,20 @@ class ReferenceImplementation(unittest.TestCase):
         r = subprocess.run([sys.executable, "-I", str(LAB / "model.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    @unittest.skipUnless(os.environ.get("FSRI_SLOW") == "1", "slow verdict-rate check; set FSRI_SLOW=1")
+    def test_verdict_rates_are_current(self):
+        r = subprocess.run([sys.executable, "-I", str(LAB / "model.py"), "--rates", "--check"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_verdict_rates_cover_every_scenario(self):
+        rates = json.loads((LAB / "verdict_rates.json").read_text(encoding="utf-8"))
+        self.assertEqual(rates["data_type"], "SYNTHETIC")
+        self.assertEqual(rates["model_version"], REF["model_version"])
+        self.assertEqual([s["scenario"] for s in rates["scenarios"]], [s[0] for s in M.RATE_SCENARIOS])
+        for sc in rates["scenarios"]:
+            self.assertEqual(sum(sc["h2_verdicts"].values()), len(M.RATE_SEEDS), sc["scenario"])
+
     @unittest.skipUnless(os.environ.get("FSRI_SLOW") == "1", "slow recovery check; set FSRI_SLOW=1")
     def test_recovery_results_are_current(self):
         r = subprocess.run([sys.executable, "-I", str(LAB / "model.py"), "--recovery", "--check"],
@@ -162,7 +176,9 @@ class ReferenceImplementation(unittest.TestCase):
         self.assertEqual(c["h1"]["verdict"], "INSUFFICIENT_DATA")
         self.assertEqual(c["h2"]["verdict"], "INSUFFICIENT_DATA")
 
-    def test_m1_data_is_never_classified_as_m2(self):
+    def test_reference_and_recovery_m1_runs_are_not_classified_as_m2(self):
+        # Only these fixed runs. The rule can wrongly prefer M2 on M1 data by chance: verdict_rates.json measures how
+        # often (FSRI-B34 follow-up), and the page states it next to the comparison.
         self.assertNotEqual(REF["parity_compare"]["h2"]["verdict"], "M2")
         rec_path = LAB / "recovery_results.json"
         if rec_path.exists():
@@ -268,6 +284,19 @@ class ToolPage(unittest.TestCase):
             self.assertIn('id="reference"', html)  # static fallback without JavaScript
             self.assertIn('id="bs-tool"', html)
         self.assertEqual((SITE / "assets/lab-brainshift.js").read_bytes(), JS.read_bytes())
+
+    def test_page_states_the_measured_verdict_rates(self):
+        rates = json.loads((LAB / "verdict_rates.json").read_text(encoding="utf-8"))
+        m1_m2 = sum(sc["h2_verdicts"].get("M2", 0) for sc in rates["scenarios"] if sc["generator"] == "M1")
+        m1_n = sum(sum(sc["h2_verdicts"].values()) for sc in rates["scenarios"] if sc["generator"] == "M1")
+        for name, lang in self.PAGES:
+            html = (SITE / name).read_text(encoding="utf-8")
+            caveat = html[html.index('id="bs-caveat"'):]
+            caveat = caveat[:caveat.index("</p>")]
+            self.assertIn(f"{m1_m2} ", caveat, name)
+            self.assertIn(f" {m1_n} ", caveat, name)
+            self.assertIn('id="verdict-rates"', html, name)
+            self.assertLess(html.index('id="bs-caveat"'), html.index('id="bs-compare"'), name)
 
     def test_label_is_on_the_page(self):
         for name, lang in self.PAGES:

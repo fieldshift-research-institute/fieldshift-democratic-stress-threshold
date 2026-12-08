@@ -288,3 +288,4 @@ blockquote.principle { font-family: var(--font-serif); font-style: italic; font-
 .bs-glossary dd { margin: 0 0 0 1rem; }
 .bs-manifest { max-height: 20rem; overflow: auto; font-size: var(--step--1); white-space: pre-wrap; word-break: break-all; }
 #bs-tool select { max-width: 100%; }
+.bs-caveat { border-left: 4px solid var(--gold); padding: 0.4rem 0.8rem; }
