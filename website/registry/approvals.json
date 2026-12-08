@@ -344,6 +344,15 @@
    "reference": "FSRI-B33"
   },
   {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
+   "content_sha256": "a0f6eb4880ae3f33e35d59da7f826b30cd100d78dd954b08110f2cdc95aae970",
+   "date": "2026-12-08",
+   "entry_id": "FSRI-REG-LAB",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B35"
+  },
+  {
    "approved_by": "quotes.py verification under owner mandate FSRI-B19",
    "change_category": "A",
    "content_sha256": "39f1864dfca9d87100d8e5f023fe9c5c60bfb50d7e604ec243dc4aa97dcf9659",
@@ -670,6 +679,15 @@
   {
    "approved_by": "Thomas Hedlund Leijon",
    "change_category": "F",
+   "content_sha256": "b8605fe19332a2818c118b8f4c027201363f959f7f3b2c13e59a5d9d49cddb49",
+   "date": "2026-12-08",
+   "entry_id": "FSRI-UI-EN",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B35"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
    "content_sha256": "e642015f2a7d51e209d41a520aa0afaad9a2c7c9082f98e1bd3ccd431915b498",
    "date": "2026-12-08",
    "entry_id": "FSRI-UI-EN",
@@ -733,6 +751,15 @@
   {
    "approved_by": "Thomas Hedlund Leijon",
    "change_category": "F",
+   "content_sha256": "cef0b7f61a17b1b80699b451fb5d2556c9934dd37887060044a9b081e2145201",
+   "date": "2026-12-08",
+   "entry_id": "FSRI-UI-SV",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B35"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
    "content_sha256": "dc150b586ca342109ced86295c1c963a04aa2ceef455974171076cc75382b8c3",
    "date": "2026-12-08",
    "entry_id": "FSRI-UI-SV",
@@ -756,15 +783,6 @@
    "entry_id": "FSRI-WRK-VITAL-SIGNS",
    "kind": "PUBLISHED_SOURCE_VERBATIM",
    "reference": "FSRI-B19"
-  },
-  {
-   "approved_by": "Thomas Hedlund Leijon",
-   "change_category": "F",
-   "content_sha256": "a0f6eb4880ae3f33e35d59da7f826b30cd100d78dd954b08110f2cdc95aae970",
-   "date": "2026-12-08",
-   "entry_id": "FSRI-REG-LAB",
-   "kind": "OWNER_DECISION",
-   "reference": "FSRI-B35"
   }
  ],
  "rule": "Each approval is bound to the SHA-256 of the entry's public content (policy.content_hash). A changed entry needs a new approval. Kinds: OWNER_DECISION (recorded only by the owner with tools/approve_content.py), PUBLISHED_SOURCE_VERBATIM (recorded by tools/record_verbatim_approvals.py only when quotes.py proves every text field is quoted word for word from a published source), AUTOMATED_FLOW (recorded by the sync engine for an active flow).",
