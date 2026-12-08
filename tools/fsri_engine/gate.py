@@ -208,6 +208,26 @@ TWO_WORD_NAME = re.compile(r"Field[\s\-]+[Ss]hift")
 INSTITUTE_NAME, TAGLINE = "FieldShift Research Institute", "Expanding Humanity's Atlas"
 
 
+# Owner request 2026-12-08: no trademark sign anywhere on fieldshift.org, in any spelling a browser renders as one.
+TRADEMARK = re.compile(r"\u2122|\\u2122|&trade;|&#0*8482;|&#x0*2122;", re.I)  # the sign, its JSON/JS escape and its HTML entities
+
+
+def check_no_trademark(site, files, allow):
+    """No trademark sign in any text file of the built site.
+
+    Locked files are exempt and only counted: the protected VS-WORLD paths (hashed byte for byte) and the
+    frozen archived start pages. They are never changed to satisfy this check.
+    """
+    locked = set(allow["archived_copies"].values())
+    exempt = [f for f in files if f in locked or any(f == p or f.startswith(p + "/") for p in PROTECTED)]
+    live = [f for f in files if f not in set(exempt)]
+    hits = scan_text(site, live, TRADEMARK)
+    frozen = scan_text(site, exempt, TRADEMARK)
+    return result("FAIL" if hits else "PASS",
+                  f"no trademark sign on the site (owner request 2026-12-08); {len(frozen)} in locked files, left as they are",
+                  hits)
+
+
 def check_name_form(site, generated, legacy, allow):
     """FSRI-B16: FieldShift is one word everywhere, and both start pages carry the institute name and tagline.
 
@@ -369,6 +389,7 @@ def run(site_dir, protected_before=None):
     checks.update(check_content(site, generated, legacy, site_config()))
     checks["verbatim"] = check_verbatim(reg)
     checks["name_form"] = check_name_form(site, generated, legacy, allow)
+    checks["no_trademark"] = check_no_trademark(site, list(man["files"]), allow)
     for kept in allow.get("kept_start_pages", {}).get("files", []):
         # FSRI-B20: kept start pages are not generated, so their anchors are read here for the URL matrix.
         if kept not in ids and (site / kept).is_file():

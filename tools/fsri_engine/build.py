@@ -16,7 +16,7 @@ from . import ENGINE_VERSION
 from . import policy as pol
 from . import quotes
 from . import registry as regmod
-from .components import (Ctx, empty, mark_first_mention, wordmark, entry_links, footer, header, kind_badge, link, maturity_badge, page_head,
+from .components import (Ctx, empty, wordmark, entry_links, footer, header, kind_badge, link, maturity_badge, page_head,
                          preview_mark, programme_card, project_card, section, simple_card)
 from .sanitize import esc, site_config
 from .util import CONTENT, LANGS, REGISTRY, ROOT, TEMPLATES, ASSETS, WEBSITE, read_json, run_lock, sha256_bytes, sha256_obj
@@ -149,7 +149,7 @@ class Builder:
             "alt_sv": esc(absolute(sv_path)), "root": esc(ctx.root), "page_key": esc(ctx.page_key),
             "lang": esc(ctx.lang), "rel_en": esc(rel(en_path)), "rel_sv": esc(rel(sv_path)),
             "skip": esc(t["ui"]["skip"]), "preview_banner": banner, "header": header(ctx, alt_path),
-            "main": mark_first_mention(main)[0], "footer": footer(ctx),
+            "main": main, "footer": footer(ctx),
         }
         out = tpl
         for k, v in values.items():
