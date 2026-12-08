@@ -1,0 +1,374 @@
+{
+ "cases": [
+  {
+   "data_type": "EMPIRICAL",
+   "id": "C2026-PM-2026-11-30",
+   "named_counterfactuals": [
+    {
+     "group": "SD",
+     "id": "CF-PM-SD-17",
+     "outcome": "REJECTED",
+     "totals": {
+      "Avstår": 46,
+      "Frånvarande": 1,
+      "Ja": 127,
+      "Nej": 175
+     },
+     "votes": {
+      "Avstår": 44,
+      "Frånvarande": 1,
+      "Ja": 0,
+      "Nej": 17
+     }
+    },
+    {
+     "group": "C",
+     "id": "CF-PM-C-ALL",
+     "outcome": "REJECTED",
+     "totals": {
+      "Avstår": 61,
+      "Frånvarande": 1,
+      "Ja": 111,
+      "Nej": 176
+     },
+     "votes": {
+      "Avstår": 0,
+      "Frånvarande": 0,
+      "Ja": 0,
+      "Nej": 25
+     }
+    }
+   ],
+   "note": "Counterfactual decisive capacity only. It is not actual decisive capacity in a later decision and not evidence of policy influence. Political feasibility of any reallocation is not assumed.",
+   "pivot_analysis": [
+    {
+     "counterfactually_decisive": true,
+     "group": "C",
+     "min_switches": 17,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 1,
+      "Frånvarande": 0,
+      "Ja": 0,
+      "Nej": 24
+     }
+    },
+    {
+     "counterfactually_decisive": true,
+     "group": "KD",
+     "min_switches": 17,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 0,
+      "Frånvarande": 0,
+      "Ja": 5,
+      "Nej": 17
+     }
+    },
+    {
+     "counterfactually_decisive": true,
+     "group": "L",
+     "min_switches": 17,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 0,
+      "Frånvarande": 0,
+      "Ja": 2,
+      "Nej": 17
+     }
+    },
+    {
+     "counterfactually_decisive": true,
+     "group": "M",
+     "min_switches": 17,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 0,
+      "Frånvarande": 0,
+      "Ja": 53,
+      "Nej": 17
+     }
+    },
+    {
+     "counterfactually_decisive": false,
+     "group": "MP",
+     "min_switches": null
+    },
+    {
+     "counterfactually_decisive": false,
+     "group": "S",
+     "min_switches": null
+    },
+    {
+     "counterfactually_decisive": true,
+     "group": "SD",
+     "min_switches": 17,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 44,
+      "Frånvarande": 1,
+      "Ja": 0,
+      "Nej": 17
+     }
+    },
+    {
+     "counterfactually_decisive": false,
+     "group": "V",
+     "min_switches": null
+    }
+   ],
+   "result": {
+    "outcome": "APPROVED",
+    "rule_id": "SE-RIKSDAG-RF-6-4",
+    "totals": {
+     "Avstår": 63,
+     "Frånvarande": 1,
+     "Ja": 127,
+     "Nej": 158
+    }
+   },
+   "source": "baseline_v0.1 (frozen, commit 341b7c0)"
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-POS-1",
+   "pivot_analysis": [
+    {
+     "counterfactually_decisive": false,
+     "group": "A",
+     "min_switches": null
+    },
+    {
+     "counterfactually_decisive": true,
+     "group": "B",
+     "min_switches": 1,
+     "outcome_after": "APPROVED",
+     "reallocation": {
+      "Avstår": 31,
+      "Frånvarande": 0,
+      "Ja": 1,
+      "Nej": 19
+     }
+    }
+   ],
+   "result": {
+    "outcome": "REJECTED",
+    "rule_id": "SYNTH-POSITIVE",
+    "totals": {
+     "Avstår": 31,
+     "Frånvarande": 0,
+     "Ja": 50,
+     "Nej": 20
+    }
+   }
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-NEG-1",
+   "pivot_analysis": [
+    {
+     "counterfactually_decisive": true,
+     "group": "A",
+     "min_switches": 31,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 0,
+      "Frånvarande": 0,
+      "Ja": 19,
+      "Nej": 31
+     }
+    },
+    {
+     "counterfactually_decisive": true,
+     "group": "B",
+     "min_switches": 31,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 0,
+      "Frånvarande": 0,
+      "Ja": 0,
+      "Nej": 51
+     }
+    }
+   ],
+   "result": {
+    "outcome": "APPROVED",
+    "rule_id": "SYNTH-NEGATIVE",
+    "totals": {
+     "Avstår": 31,
+     "Frånvarande": 0,
+     "Ja": 50,
+     "Nej": 20
+    }
+   }
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-SIMPLE-TIE",
+   "pivot_analysis": [
+    {
+     "counterfactually_decisive": true,
+     "group": "A",
+     "min_switches": 1,
+     "outcome_after": "REJECTED",
+     "reallocation": {
+      "Avstår": 10,
+      "Frånvarande": 1,
+      "Ja": 39,
+      "Nej": 0
+     }
+    },
+    {
+     "counterfactually_decisive": true,
+     "group": "B",
+     "min_switches": 1,
+     "outcome_after": "APPROVED",
+     "reallocation": {
+      "Avstår": 0,
+      "Frånvarande": 12,
+      "Ja": 0,
+      "Nej": 39
+     }
+    }
+   ],
+   "result": {
+    "outcome": "TIE_UNRESOLVED",
+    "rule_id": "SYNTH-SIMPLE",
+    "totals": {
+     "Avstår": 10,
+     "Frånvarande": 11,
+     "Ja": 40,
+     "Nej": 40
+    }
+   }
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-SEQ-ORDER-1",
+   "order": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "result": {
+    "outcome": "Z",
+    "rule_id": "SYNTH-SEQUENTIAL",
+    "stages": [
+     {
+      "abstain": 0,
+      "for_first": 66,
+      "for_second": 35,
+      "pair": [
+       "X",
+       "Y"
+      ],
+      "winner": "X"
+     },
+     {
+      "abstain": 0,
+      "for_first": 40,
+      "for_second": 61,
+      "pair": [
+       "X",
+       "Z"
+      ],
+      "winner": "Z"
+     }
+    ]
+   }
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-SEQ-ORDER-2",
+   "order": [
+    "Y",
+    "Z",
+    "X"
+   ],
+   "result": {
+    "outcome": "X",
+    "rule_id": "SYNTH-SEQUENTIAL",
+    "stages": [
+     {
+      "abstain": 0,
+      "for_first": 75,
+      "for_second": 26,
+      "pair": [
+       "Y",
+       "Z"
+      ],
+      "winner": "Y"
+     },
+     {
+      "abstain": 0,
+      "for_first": 35,
+      "for_second": 66,
+      "pair": [
+       "Y",
+       "X"
+      ],
+      "winner": "X"
+     }
+    ]
+   }
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-SEQ-ORDER-3",
+   "order": [
+    "Z",
+    "X",
+    "Y"
+   ],
+   "result": {
+    "outcome": "Y",
+    "rule_id": "SYNTH-SEQUENTIAL",
+    "stages": [
+     {
+      "abstain": 0,
+      "for_first": 61,
+      "for_second": 40,
+      "pair": [
+       "Z",
+       "X"
+      ],
+      "winner": "Z"
+     },
+     {
+      "abstain": 0,
+      "for_first": 26,
+      "for_second": 75,
+      "pair": [
+       "Z",
+       "Y"
+      ],
+      "winner": "Y"
+     }
+    ]
+   }
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-SEQ-NO-ORDER",
+   "result": {
+    "outcome": "BLOCKED",
+    "reason": "the order of votes (propositionsordning) is not known; it is not guessed",
+    "rule_id": "SYNTH-SEQUENTIAL"
+   }
+  },
+  {
+   "data_type": "SYNTHETIC",
+   "id": "SYN-PLURALITY",
+   "result": {
+    "counts": {
+     "X": 40,
+     "Y": 35,
+     "Z": 26
+    },
+    "outcome": "X",
+    "rule_id": "SYNTH-PLURALITY"
+   }
+  }
+ ],
+ "version": "0.1.0"
+}

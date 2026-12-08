@@ -1,0 +1,41 @@
+{
+ "schema": "fsri-decision-rules/0.1",
+ "note": "Every rule is bound to an institution, a jurisdiction and decision types. Legal readings are the analyst's and are marked with their status; the legal texts are not archived in this repository.",
+ "rules": [
+  {
+   "rule_id": "SE-RIKSDAG-RF-6-4",
+   "institution": "Sveriges riksdag",
+   "jurisdiction": "SE",
+   "decision_types": ["pm_confirmation"],
+   "kind": "NEGATIVE_PARLIAMENTARISM",
+   "statement": "The Speaker's proposal for prime minister is rejected if more than half of the members of the Riksdag vote against it.",
+   "source": "Regeringsformen 6 kap. 4 §",
+   "status": "analyst reading; legal text not archived; same reading as baseline_v0.1"
+  },
+  {
+   "rule_id": "SE-RIKSDAG-RF-4-7",
+   "institution": "Sveriges riksdag",
+   "jurisdiction": "SE",
+   "decision_types": ["ordinary"],
+   "kind": "SIMPLE_MAJORITY_OF_VOTES_CAST",
+   "statement": "The opinion supported by more than half of those voting is the decision; a tie is settled outside the count.",
+   "source": "Regeringsformen 4 kap. 7 §",
+   "status": "analyst reading; legal text not archived; the tie-break is not modelled"
+  },
+  {
+   "rule_id": "SE-RIKSDAG-BUDGET-FRAMEWORK",
+   "institution": "Sveriges riksdag",
+   "jurisdiction": "SE",
+   "decision_types": ["budget_framework"],
+   "kind": "SEQUENTIAL_PAIRWISE",
+   "statement": "The framework decision is taken in a stated order of votes between whole budget alternatives. The order for a given decision is read from the committee report and the chamber protocol, never assumed.",
+   "source": "Riksdagsordningen (budget procedure); order per decision from betänkande and protokoll",
+   "status": "BLOCKED for 2026/27:FiU1 until the order of votes is archived in a snapshot after the decision"
+  },
+  {"rule_id": "SYNTH-POSITIVE", "institution": "Synthetic assembly", "jurisdiction": "SYNTH", "decision_types": ["investiture"], "kind": "POSITIVE_PARLIAMENTARISM", "statement": "Synthetic test rule.", "source": "synthetic", "status": "SYNTHETIC"},
+  {"rule_id": "SYNTH-NEGATIVE", "institution": "Synthetic assembly", "jurisdiction": "SYNTH", "decision_types": ["investiture"], "kind": "NEGATIVE_PARLIAMENTARISM", "statement": "Synthetic test rule.", "source": "synthetic", "status": "SYNTHETIC"},
+  {"rule_id": "SYNTH-SIMPLE", "institution": "Synthetic assembly", "jurisdiction": "SYNTH", "decision_types": ["ordinary"], "kind": "SIMPLE_MAJORITY_OF_VOTES_CAST", "statement": "Synthetic test rule.", "source": "synthetic", "status": "SYNTHETIC"},
+  {"rule_id": "SYNTH-SEQUENTIAL", "institution": "Synthetic assembly", "jurisdiction": "SYNTH", "decision_types": ["budget_framework"], "kind": "SEQUENTIAL_PAIRWISE", "statement": "Synthetic test rule.", "source": "synthetic", "status": "SYNTHETIC"},
+  {"rule_id": "SYNTH-PLURALITY", "institution": "Synthetic assembly", "jurisdiction": "SYNTH", "decision_types": ["budget_framework"], "kind": "PLURALITY", "statement": "Synthetic test rule.", "source": "synthetic", "status": "SYNTHETIC"}
+ ]
+}
