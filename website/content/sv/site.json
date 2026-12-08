@@ -863,6 +863,10 @@
    }
   },
   "laboratory": {
+   "pv_heading": "Presumtiv praktisk nytta",
+   "pv_presumptive": "Planerad modul: nyttan nedan är presumtiv och beror på forskning som ännu inte är gjord.",
+   "pv_conditional": "Nyttan nedan gäller bara så långt modulens evidensnivå i labbregistret räcker.",
+   "pv_motto": "FSRI:s motto är Expanding Humanity's Atlas: varje modul ska lägga till en prövad bit till den gemensamma kartan över hur samhällen och system förändras.",
    "title": "Laboratoriet",
    "description": "FSRI:s forskningsmoduler, deras vetenskapliga mognad och de interaktiva verktyg som finns i dag.",
    "lead": "Varje forskningsmodul visar hur moget det vetenskapliga underlaget är. Ett fungerande verktyg gör inte en modul vetenskapligt färdig.",

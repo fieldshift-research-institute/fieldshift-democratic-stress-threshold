@@ -863,6 +863,10 @@
    }
   },
   "laboratory": {
+   "pv_heading": "Potential practical value",
+   "pv_presumptive": "Planned module: the value below is presumptive and depends on research that has not been done yet.",
+   "pv_conditional": "The value below holds only as far as the module's evidence level in the lab register supports it.",
+   "pv_motto": "FSRI's motto is Expanding Humanity's Atlas: each module aims to add a checked piece to the shared map of how societies and systems change.",
    "title": "Laboratory",
    "description": "FSRI's research modules, their scientific maturity and the interactive tools available today.",
    "lead": "Each research module shows how mature the science behind it is. A working tool does not make a module scientifically finished.",

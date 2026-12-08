@@ -77,6 +77,32 @@
        "name": {
         "$ref": "#/$defs/bilingual"
        },
+       "practical_value": {
+        "additionalProperties": false,
+        "properties": {
+         "en": {
+          "items": {
+           "minLength": 20,
+           "type": "string"
+          },
+          "minItems": 3,
+          "type": "array"
+         },
+         "sv": {
+          "items": {
+           "minLength": 20,
+           "type": "string"
+          },
+          "minItems": 3,
+          "type": "array"
+         }
+        },
+        "required": [
+         "en",
+         "sv"
+        ],
+        "type": "object"
+       },
        "projects": {
         "items": {
          "additionalProperties": false,
@@ -158,6 +184,7 @@
       "required": [
        "module_id",
        "name",
+       "practical_value",
        "projects",
        "tools",
        "technical_grade"
@@ -197,6 +224,32 @@
        "name": {
         "$ref": "#/$defs/bilingual"
        },
+       "practical_value": {
+        "additionalProperties": false,
+        "properties": {
+         "en": {
+          "items": {
+           "minLength": 20,
+           "type": "string"
+          },
+          "minItems": 3,
+          "type": "array"
+         },
+         "sv": {
+          "items": {
+           "minLength": 20,
+           "type": "string"
+          },
+          "minItems": 3,
+          "type": "array"
+         }
+        },
+        "required": [
+         "en",
+         "sv"
+        ],
+        "type": "object"
+       },
        "summary": {
         "$ref": "#/$defs/bilingual"
        },
@@ -212,6 +265,7 @@
       "required": [
        "module_id",
        "name",
+       "practical_value",
        "kind",
        "summary",
        "basis"
