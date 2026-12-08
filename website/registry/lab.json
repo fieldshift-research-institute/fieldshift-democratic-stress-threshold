@@ -27,6 +27,18 @@
    "modules": [
     {
      "module_id": "FSRI-LAB-FIELDSHIFT",
+     "practical_value": {
+      "en": [
+       "Teachers and students: if the asymmetry ratio holds up in further tests, it gives a simple, checkable way to show that democratic decline is faster than recovery, using the open calculator.",
+       "Researchers: the Euclidean derivation and open code let others check, reuse or refute the ratio instead of taking it on trust.",
+       "Journalists and analysts: as long as the ratio stays at its current evidence level, it can frame stories about decline and recovery, but not forecast single countries."
+      ],
+      "sv": [
+       "Lärare och elever: om asymmetrikvoten håller i fortsatta prövningar ger den ett enkelt och kontrollerbart sätt att visa att demokratier faller fortare än de återhämtar sig, med den öppna kalkylatorn.",
+       "Forskare: den euklidiska härledningen och den öppna koden gör att andra kan pröva, återanvända eller vederlägga kvoten i stället för att lita på den.",
+       "Journalister och analytiker: så länge kvoten ligger på sin nuvarande evidensnivå kan den ge perspektiv på nedgång och återhämtning, men inte förutsäga enskilda länder."
+      ]
+     },
      "name": {
       "en": "FieldShift Lab",
       "sv": "FieldShift Lab"
@@ -47,6 +59,20 @@
     },
     {
      "module_id": "FSRI-LAB-CAPACITYSHIFT",
+     "practical_value": {
+      "en": [
+       "Citizens and journalists: if the cases and tools hold up, they help separate what a party or government promised from what it had the mandate and power to deliver, for example in the C2026 budget case.",
+       "Public bodies and organisations: the power-index and conflict-feedback demonstrations show, on synthetic data, how seats translate into decisive power and how two actors can lock each other in; real use needs validated data first.",
+       "Researchers: the case register with evidence states and the parliamentary decision engine make claims traceable from source to conclusion, so others can check every step.",
+       "The track is at concept level: any practical use beyond teaching and method development depends on tests that have not yet been run."
+      ],
+      "sv": [
+       "Medborgare och journalister: om fallen och verktygen håller hjälper de till att skilja det ett parti eller en regering lovade från det den hade mandat och makt att genomföra, till exempel i budgetfallet C2026.",
+       "Myndigheter och organisationer: demonstrationerna av maktindex och konfliktåterkoppling visar på syntetiska data hur mandat blir avgörande makt och hur två aktörer kan låsa varandra; verklig användning kräver först validerade data.",
+       "Forskare: fallregistret med evidenstillstånd och den parlamentariska beslutsmotorn gör påståenden spårbara från källa till slutsats, så att andra kan kontrollera varje steg.",
+       "Spåret är på konceptnivå: all praktisk användning utöver undervisning och metodutveckling förutsätter tester som ännu inte är gjorda."
+      ]
+     },
      "name": {
       "en": "CapacityShift Lab",
       "sv": "CapacityShift Lab"
@@ -77,6 +103,18 @@
     },
     {
      "module_id": "FSRI-LAB-DEMSHIFT",
+     "practical_value": {
+      "en": [
+       "Civil society, journalists and public bodies: if the early-warning index keeps its out-of-sample record, it can point attention to democracies under stress years before a breakdown, using open data and stated uncertainty.",
+       "Researchers: the index, its calibration and its test are open, so others can replicate it, improve it or show where it fails.",
+       "Decision makers: the index flags many democracies that stay stable, so it can support monitoring and early questions, but never on its own justify action against a country."
+      ],
+      "sv": [
+       "Civilsamhälle, journalister och myndigheter: om varningsindexet behåller sitt resultat på data utanför kalibreringen kan det rikta uppmärksamheten mot demokratier under stress år före ett sammanbrott, med öppna data och redovisad osäkerhet.",
+       "Forskare: indexet, kalibreringen och testet är öppna, så att andra kan upprepa, förbättra eller visa var det brister.",
+       "Beslutsfattare: indexet flaggar många demokratier som förblir stabila, så det kan stödja bevakning och tidiga frågor men aldrig ensamt motivera åtgärder mot ett land."
+      ]
+     },
      "name": {
       "en": "DemShift Lab",
       "sv": "DemShift Lab"
@@ -97,6 +135,18 @@
     },
     {
      "module_id": "FSRI-LAB-MOVING-MAP",
+     "practical_value": {
+      "en": [
+       "Teachers and the public: if the concept can be turned into a tested model, a moving map could show how societies shift over time instead of as fixed snapshots.",
+       "Researchers: a shared map format could let different FSRI tracks be compared on one surface, provided each layer keeps its own evidence label.",
+       "The value is presumptive: the module is at concept level, with no data model or tool yet."
+      ],
+      "sv": [
+       "Lärare och allmänhet: om konceptet kan bli en prövad modell skulle en rörlig karta kunna visa hur samhällen förskjuts över tid i stället för som fasta ögonblicksbilder.",
+       "Forskare: ett gemensamt kartformat skulle kunna låta FSRI:s olika spår jämföras på en yta, förutsatt att varje lager behåller sin egen evidensmärkning.",
+       "Nyttan är presumtiv: modulen är på konceptnivå, ännu utan datamodell och verktyg."
+      ]
+     },
      "name": {
       "en": "Moving Map Lab",
       "sv": "Moving Map Lab"
@@ -115,6 +165,18 @@
     },
     {
      "module_id": "FSRI-LAB-VOTESHIFT",
+     "practical_value": {
+      "en": [
+       "Citizens and journalists: forecasts that are locked before election day and scored afterwards show openly how well a method works, instead of relying on claims made after the result is known.",
+       "Researchers: the locked forecasts, protocols and scores can be checked and compared with other forecasters election by election.",
+       "VoteShift World is experimental: its value for elections outside Sweden depends on scored results that are still being collected."
+      ],
+      "sv": [
+       "Medborgare och journalister: prognoser som låses före valdagen och poängsätts efteråt visar öppet hur väl en metod fungerar, i stället för påståenden som görs när resultatet redan är känt.",
+       "Forskare: de låsta prognoserna, protokollen och poängen kan kontrolleras och jämföras med andra prognosmakare val för val.",
+       "VoteShift World är experimentell: dess värde för val utanför Sverige beror på poängsatta resultat som fortfarande samlas in."
+      ]
+     },
      "name": {
       "en": "VoteShift Lab",
       "sv": "VoteShift Lab"
@@ -143,6 +205,18 @@
     },
     {
      "module_id": "FSRI-LAB-FEWS-PF",
+     "practical_value": {
+      "en": [
+       "Public bodies and civil society: if the early-warning model for press freedom holds up in tests, it could signal pressure on media before it shows up in yearly rankings.",
+       "Journalists and media organisations: the open indicators make it possible to see which parts of the media environment drive a warning.",
+       "The track is experimental and the PF index not yet assessed, so any use beyond exploration waits for validation."
+      ],
+      "sv": [
+       "Myndigheter och civilsamhälle: om varningsmodellen för pressfrihet håller i tester skulle den kunna signalera tryck mot medier innan det syns i årliga rankningar.",
+       "Journalister och medieorganisationer: de öppna indikatorerna gör det möjligt att se vilka delar av mediemiljön som driver en varning.",
+       "Spåret är experimentellt och PF-indexet ännu inte bedömt, så all användning utöver utforskning väntar på validering."
+      ]
+     },
      "name": {
       "en": "FEWS-PF Lab",
       "sv": "FEWS-PF Lab"
@@ -171,6 +245,18 @@
     },
     {
      "module_id": "FSRI-LAB-WATER-STAIRCASE",
+     "practical_value": {
+      "en": [
+       "Teachers and students: the tool shows, on synthetic data, how a system can lose stability abruptly near a threshold and why recovery can be slow, which helps when teaching tipping points.",
+       "Researchers: the published normal forms give a precise, testable language for thresholds, if real data can be shown to follow them.",
+       "The value is presumptive: the module is at concept level, and the earlier threshold constants have not been supported."
+      ],
+      "sv": [
+       "Lärare och elever: verktyget visar på syntetiska data hur ett system kan förlora stabilitet plötsligt nära en tröskel och varför återhämtningen kan gå långsamt, vilket hjälper i undervisning om tipppunkter.",
+       "Forskare: de publicerade normalformerna ger ett precist och prövbart språk för trösklar, om det kan visas att verkliga data följer dem.",
+       "Nyttan är presumtiv: modulen är på konceptnivå, och de tidigare tröskelkonstanterna har inte fått stöd."
+      ]
+     },
      "name": {
       "en": "Water Staircase Lab",
       "sv": "Water Staircase Lab"
@@ -189,6 +275,18 @@
     },
     {
      "module_id": "FSRI-LAB-HEXAGON",
+     "practical_value": {
+      "en": [
+       "Researchers: if any part of the hexagon geometry survives empirical tests, it could offer a compact way to describe thresholds; the review so far found no support for universal thresholds.",
+       "Teachers: the exact geometry can be used to teach how mathematical structure differs from empirical evidence.",
+       "The value is presumptive: the module is at concept level and claims beyond the evidence have been withdrawn."
+      ],
+      "sv": [
+       "Forskare: om någon del av hexagonens geometri klarar empiriska tester skulle den kunna ge ett kompakt sätt att beskriva trösklar; granskningen hittills fann inget stöd för universella trösklar.",
+       "Lärare: den exakta geometrin kan användas för att visa skillnaden mellan matematisk struktur och empiriskt belägg.",
+       "Nyttan är presumtiv: modulen är på konceptnivå och påståenden som gick längre än belägget har dragits tillbaka."
+      ]
+     },
      "name": {
       "en": "Hexagon Lab",
       "sv": "Hexagon Lab"
@@ -207,6 +305,18 @@
     },
     {
      "module_id": "FSRI-LAB-ECONOSHIFT",
+     "practical_value": {
+      "en": [
+       "Public bodies and financial analysts: if the frozen forward test of credit stress holds when it is scored in 2027, it could add an open, checkable signal for banking crises.",
+       "Researchers: the test is frozen before the outcomes are known, so its result will count whichever way it goes.",
+       "Until the test is scored, the module is experimental and no practical use is claimed."
+      ],
+      "sv": [
+       "Myndigheter och finansanalytiker: om det frysta framåttestet av kreditstress håller när det poängsätts 2027 kan det tillföra en öppen och kontrollerbar signal för bankkriser.",
+       "Forskare: testet är fryst innan utfallen är kända, så resultatet räknas oavsett vilket håll det går.",
+       "Tills testet är poängsatt är modulen experimentell och ingen praktisk användning påstås."
+      ]
+     },
      "name": {
       "en": "EconoShift",
       "sv": "EconoShift"
@@ -225,6 +335,18 @@
     },
     {
      "module_id": "FSRI-LAB-MANDATE-GAP",
+     "practical_value": {
+      "en": [
+       "Citizens and journalists: if the concept can be measured reliably, it could show the gap between the mandate voters gave and the power a party actually uses.",
+       "Researchers: a defined mandate gap could link election results to policy outcomes in a testable way.",
+       "The value is presumptive: the module is at concept level, without data or a tool."
+      ],
+      "sv": [
+       "Medborgare och journalister: om begreppet kan mätas tillförlitligt skulle det kunna visa glappet mellan det mandat väljarna gav och den makt ett parti faktiskt använder.",
+       "Forskare: ett definierat mandatglapp skulle kunna koppla valresultat till politiska utfall på ett prövbart sätt.",
+       "Nyttan är presumtiv: modulen är på konceptnivå, utan data och verktyg."
+      ]
+     },
      "name": {
       "en": "Mandate Gap",
       "sv": "Mandate Gap"
@@ -243,6 +365,18 @@
     },
     {
      "module_id": "FSRI-LAB-FRACTAL-STATE",
+     "practical_value": {
+      "en": [
+       "Researchers: if the theory yields testable predictions, it could describe how patterns of change repeat across levels, from local institutions to whole states.",
+       "Teachers: the idea can be used to discuss when similarities across scales are real and when they only look alike.",
+       "The value is presumptive: the module is at concept level and nothing has been tested."
+      ],
+      "sv": [
+       "Forskare: om teorin ger prövbara förutsägelser skulle den kunna beskriva hur förändringsmönster återkommer på olika nivåer, från lokala institutioner till hela stater.",
+       "Lärare: idén kan användas för att diskutera när likheter mellan skalor är verkliga och när de bara liknar varandra.",
+       "Nyttan är presumtiv: modulen är på konceptnivå och inget har prövats."
+      ]
+     },
      "name": {
       "en": "Fractal State Theory",
       "sv": "Fractal State Theory"
@@ -263,6 +397,18 @@
    "planned": [
     {
      "module_id": "FSRI-LAB-CAPABILITYGAP",
+     "practical_value": {
+      "en": [
+       "Public bodies, schools and employers: if the module is developed and tested, it could show where people or institutions have capabilities they cannot use, and why.",
+       "Researchers: it could build on the published CapacityShift cases to compare formal opportunity with realised capacity.",
+       "The value is presumptive: the module is planned and has no protocol, data or tool yet."
+      ],
+      "sv": [
+       "Myndigheter, skolor och arbetsgivare: om modulen utvecklas och prövas skulle den kunna visa var människor eller institutioner har förmåga som de inte kan använda, och varför.",
+       "Forskare: den skulle kunna bygga på de publicerade CapacityShift-fallen för att jämföra formell möjlighet med realiserad kapacitet.",
+       "Nyttan är presumtiv: modulen är planerad och har ännu inget protokoll, inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "CapabilityGap",
       "sv": "CapabilityGap"
@@ -279,6 +425,18 @@
     },
     {
      "module_id": "FSRI-LAB-PROVENANCE",
+     "practical_value": {
+      "en": [
+       "Researchers and reviewers: an auditable record of when each idea, equation and preregistration was made would make priority and changes easy to check.",
+       "Funders and the public: it would show that results were fixed before outcomes were known, which is the basis for trusting them.",
+       "The value is presumptive: the infrastructure is planned and no record is registered yet."
+      ],
+      "sv": [
+       "Forskare och granskare: en granskningsbar post över när varje idé, ekvation och förregistrering gjordes skulle göra prioritet och ändringar lätta att kontrollera.",
+       "Finansiärer och allmänhet: den skulle visa att resultat låstes innan utfallen var kända, vilket är grunden för att kunna lita på dem.",
+       "Nyttan är presumtiv: infrastrukturen är planerad och ingen post är registrerad ännu."
+      ]
+     },
      "name": {
       "en": "Priority and Provenance Documentation",
       "sv": "Prioritets- och proveniensdokumentation"
@@ -295,6 +453,18 @@
     },
     {
      "module_id": "FSRI-LAB-NORMSHIFT",
+     "practical_value": {
+      "en": [
+       "Public bodies and civil society: if the programme is developed, it could describe how norms and social acceptance shift, before those shifts show up in law or behaviour.",
+       "Researchers: treating norms as measurable system states, not moral judgements, could make such shifts testable.",
+       "The value is presumptive: the programme is planned and has no protocol, data or tool yet."
+      ],
+      "sv": [
+       "Myndigheter och civilsamhälle: om programmet utvecklas skulle det kunna beskriva hur normer och social acceptans förskjuts innan förskjutningen syns i lag eller beteende.",
+       "Forskare: att behandla normer som mätbara systemtillstånd, inte som moraliska omdömen, skulle kunna göra sådana förskjutningar prövbara.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inget protokoll, inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "NormShift",
       "sv": "NormShift"
@@ -311,6 +481,18 @@
     },
     {
      "module_id": "FSRI-LAB-JUSTICESHIFT",
+     "practical_value": {
+      "en": [
+       "Courts, public bodies and civil society: if the programme is developed and tested, it could show how legal and institutional justice changes over time.",
+       "Researchers: it could test whether changes in justice and changes in norms influence each other, which is so far only a hypothesis.",
+       "The value is presumptive: the programme is planned and has no data or tool yet."
+      ],
+      "sv": [
+       "Domstolar, myndigheter och civilsamhälle: om programmet utvecklas och prövas skulle det kunna visa hur rättslig och institutionell rättvisa förändras över tid.",
+       "Forskare: det skulle kunna pröva om förändringar i rättvisa och i normer påverkar varandra, vilket hittills bara är en hypotes.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "JusticeShift",
       "sv": "JusticeShift"
@@ -327,6 +509,18 @@
     },
     {
      "module_id": "FSRI-LAB-TRUSTSHIFT",
+     "practical_value": {
+      "en": [
+       "Public bodies and organisations: if the programme is developed, it could show early when trust in institutions or between people starts to shift.",
+       "Researchers: open, repeated measures of trust could test which changes come before which.",
+       "The value is presumptive: the programme is planned and has no data or tool yet."
+      ],
+      "sv": [
+       "Myndigheter och organisationer: om programmet utvecklas skulle det tidigt kunna visa när förtroendet för institutioner eller mellan människor börjar förskjutas.",
+       "Forskare: öppna, upprepade mått på förtroende skulle kunna pröva vilka förändringar som kommer före vilka.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "TrustShift",
       "sv": "TrustShift"
@@ -343,6 +537,18 @@
     },
     {
      "module_id": "FSRI-LAB-LEGITIMACYSHIFT",
+     "practical_value": {
+      "en": [
+       "Public bodies and decision makers: if the programme is developed, it could show when decisions or institutions start to lose perceived legitimacy, while there is still time to respond.",
+       "Researchers: it could build on the CapacityShift case note on legitimacy shift and test it on more cases.",
+       "The value is presumptive: the programme is planned and has no data or tool yet."
+      ],
+      "sv": [
+       "Myndigheter och beslutsfattare: om programmet utvecklas skulle det kunna visa när beslut eller institutioner börjar förlora upplevd legitimitet, medan det ännu finns tid att agera.",
+       "Forskare: det skulle kunna bygga på CapacityShift-anteckningen om legitimitetsförskjutning och pröva den på fler fall.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "LegitimacyShift",
       "sv": "LegitimacyShift"
@@ -359,6 +565,18 @@
     },
     {
      "module_id": "FSRI-LAB-RIGHTSSHIFT",
+     "practical_value": {
+      "en": [
+       "Civil society and public bodies: if the programme is developed, it could show how the protection and use of rights change in practice, not only on paper.",
+       "Researchers: comparing formal rights with their use could test where and why gaps open.",
+       "The value is presumptive: the programme is planned and has no data or tool yet."
+      ],
+      "sv": [
+       "Civilsamhälle och myndigheter: om programmet utvecklas skulle det kunna visa hur skyddet och användningen av rättigheter förändras i praktiken, inte bara på papperet.",
+       "Forskare: en jämförelse mellan formella rättigheter och hur de används skulle kunna pröva var och varför glapp uppstår.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "RightsShift",
       "sv": "RightsShift"
@@ -375,6 +593,18 @@
     },
     {
      "module_id": "FSRI-LAB-INFOSHIFT",
+     "practical_value": {
+      "en": [
+       "Public bodies, media and civil society: if the programme is developed and tested, it could detect changes in the information environment, such as influence campaigns, before their effects become visible.",
+       "Researchers: open measures of trust and behaviour could test which signals come first.",
+       "The value is presumptive: the programme is planned and has no data or tool yet."
+      ],
+      "sv": [
+       "Myndigheter, medier och civilsamhälle: om programmet utvecklas och prövas skulle det kunna upptäcka förändringar i informationsmiljön, som påverkanskampanjer, innan effekterna blir synliga.",
+       "Forskare: öppna mått på förtroende och beteende skulle kunna pröva vilka signaler som kommer först.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "InfoShift",
       "sv": "InfoShift"
@@ -391,6 +621,18 @@
     },
     {
      "module_id": "FSRI-LAB-HUMANSHIFT",
+     "practical_value": {
+      "en": [
+       "Employers, unions and public bodies: if the programme is developed, it could show early changes in wellbeing, workload and the workforce, before they turn into crises.",
+       "Researchers: it could test whether the same early-warning ideas used for institutions also work for people and organisations.",
+       "The value is presumptive: the programme is planned and has no data or tool yet."
+      ],
+      "sv": [
+       "Arbetsgivare, fackförbund och myndigheter: om programmet utvecklas skulle det tidigt kunna visa förändringar i välmående, arbetsbelastning och arbetskraft, innan de blir kriser.",
+       "Forskare: det skulle kunna pröva om samma tidiga varningsidéer som används för institutioner också fungerar för människor och organisationer.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "HumanShift",
       "sv": "HumanShift"
@@ -407,6 +649,18 @@
     },
     {
      "module_id": "FSRI-LAB-EDUSHIFT",
+     "practical_value": {
+      "en": [
+       "Schools and education authorities: if the programme is developed and tested, it could show early when school capacity or learning outcomes start to shift.",
+       "Researchers and teachers: open measures could test which interventions are followed by real changes.",
+       "The value is presumptive: the programme is planned; the EduShift pilot has measured no outcomes yet."
+      ],
+      "sv": [
+       "Skolor och skolmyndigheter: om programmet utvecklas och prövas skulle det tidigt kunna visa när skolans kapacitet eller elevernas resultat börjar förskjutas.",
+       "Forskare och lärare: öppna mått skulle kunna pröva vilka insatser som följs av verkliga förändringar.",
+       "Nyttan är presumtiv: programmet är planerat; EduShift-piloten har ännu inte mätt några utfall."
+      ]
+     },
      "name": {
       "en": "EduShift",
       "sv": "EduShift"
@@ -423,6 +677,18 @@
     },
     {
      "module_id": "FSRI-LAB-POLICYSHIFT",
+     "practical_value": {
+      "en": [
+       "Public bodies and decision makers: if the programme is developed, it could show how policy changes interact with norms, justice and the economy.",
+       "Researchers: the existing PolicyShift testing protocol could be used to test such links on defined cases.",
+       "The value is presumptive: the programme is planned and has no data or tool yet."
+      ],
+      "sv": [
+       "Myndigheter och beslutsfattare: om programmet utvecklas skulle det kunna visa hur politiska förändringar samverkar med normer, rättvisa och ekonomi.",
+       "Forskare: det befintliga testprotokollet för PolicyShift skulle kunna användas för att pröva sådana samband i avgränsade fall.",
+       "Nyttan är presumtiv: programmet är planerat och har ännu inga data och inget verktyg."
+      ]
+     },
      "name": {
       "en": "PolicyShift",
       "sv": "PolicyShift"
@@ -439,6 +705,18 @@
     },
     {
      "module_id": "FSRI-LAB-HEALTHSHIFT",
+     "practical_value": {
+      "en": [
+       "Healthcare providers and public health bodies: if the programme is developed and tested, it could find early signs of change in mental health or patient deterioration.",
+       "Researchers: it could test whether general early-warning signals add anything to established clinical measures.",
+       "The value is presumptive: the programme is planned and has no data or tool; it gives no medical advice."
+      ],
+      "sv": [
+       "Vårdgivare och folkhälsomyndigheter: om programmet utvecklas och prövas skulle det kunna hitta tidiga tecken på förändring i psykisk hälsa eller hos patienter som försämras.",
+       "Forskare: det skulle kunna pröva om allmänna tidiga varningssignaler tillför något utöver etablerade kliniska mått.",
+       "Nyttan är presumtiv: programmet är planerat och har inga data och inget verktyg; det ger inga medicinska råd."
+      ]
+     },
      "name": {
       "en": "HealthShift",
       "sv": "HealthShift"
@@ -455,6 +733,18 @@
     },
     {
      "module_id": "FSRI-LAB-CLIMATESHIFT",
+     "practical_value": {
+      "en": [
+       "Public bodies and planners: if the programme is developed and tested, it could describe state changes and resilience in climate-related systems in an open, checkable way.",
+       "Researchers: the ClimateShift testing protocol and the exploratory sea-ice result could become a blind, preregistered test.",
+       "The value is presumptive: the programme is planned and the sea-ice result is exploratory only."
+      ],
+      "sv": [
+       "Myndigheter och planerare: om programmet utvecklas och prövas skulle det kunna beskriva tillståndsförändringar och motståndskraft i klimatrelaterade system på ett öppet och kontrollerbart sätt.",
+       "Forskare: testprotokollet för ClimateShift och det utforskande havsisresultatet skulle kunna bli ett blint, förregistrerat test.",
+       "Nyttan är presumtiv: programmet är planerat och havsisresultatet är enbart utforskande."
+      ]
+     },
      "name": {
       "en": "ClimateShift",
       "sv": "ClimateShift"
@@ -471,6 +761,18 @@
     },
     {
      "module_id": "FSRI-LAB-BRAINSHIFT",
+     "practical_value": {
+      "en": [
+       "Students and teachers: the synthetic tool shows how decision models are compared on held-out data, and how often such a comparison gives the wrong answer.",
+       "Researchers: the documented models and the measured error rates show what a real study would need, for example how many trials, before any data on people are collected.",
+       "The value is presumptive: the module is a planned method lab, says nothing about people, and a real study would need ethical review and consent first."
+      ],
+      "sv": [
+       "Elever och lärare: det syntetiska verktyget visar hur beslutsmodeller jämförs på undanhållna data, och hur ofta en sådan jämförelse ger fel svar.",
+       "Forskare: de dokumenterade modellerna och de uppmätta felfrekvenserna visar vad en verklig studie skulle kräva, till exempel hur många försök, innan några data om människor samlas in.",
+       "Nyttan är presumtiv: modulen är ett planerat metodlabb, säger inget om människor, och en verklig studie skulle först kräva etikprövning och samtycke."
+      ]
+     },
      "name": {
       "en": "BrainShift: information processing (method lab)",
       "sv": "BrainShift: informationsbearbetning (metodlabb)"
@@ -485,6 +787,37 @@
       "sv": "Beslut FSRI-B33 (8 december 2026). Modellerna är dokumenterade i lab/brainshift/MODEL.md (Definition, Sats, Bevis); drift-diffusionsmodellen följer Ratcliff och McKoon (2008). Alla data är syntetiska."
      },
      "tools": ["FSRI-TOOL-BRAINSHIFT"]
+    },
+    {
+     "module_id": "FSRI-LAB-TWO-STAGE",
+     "practical_value": {
+      "en": [
+       "Civil society, journalists and public bodies: if the preregistered test supports the second stage, the early warning could say not only which democracies are under stress but which of them are sliding, with fewer false alarms.",
+       "Researchers: the locked preregistration, with its rules for support, no support and a negative result, lets anyone check the outcome against the plan.",
+       "Teachers and students: the synthetic tool shows why a screen that catches every breakdown also flags many stable democracies, and how a second step can sort them.",
+       "The value is presumptive: the study is a hypothesis and no test has been run; no real country gets a stage-2 value before it has."
+      ],
+      "sv": [
+       "Civilsamhälle, journalister och myndigheter: om det förregistrerade testet ger stöd för steg 2 skulle varningen kunna säga inte bara vilka demokratier som är under stress, utan vilka av dem som är på väg ner, med färre falsklarm.",
+       "Forskare: den låsta förregistreringen, med regler för stöd, inget stöd och negativt resultat, gör att vem som helst kan jämföra utfallet med planen.",
+       "Lärare och elever: det syntetiska verktyget visar varför en screening som fångar alla sammanbrott också flaggar många stabila demokratier, och hur ett andra steg kan sortera dem.",
+       "Nyttan är presumtiv: studien är en hypotes och inget test har körts; inget verkligt land får ett steg 2-värde innan dess."
+      ]
+     },
+     "name": {
+      "en": "Two-stage resilience: a second signal after the CDRS screen",
+      "sv": "Tvåstegsresiliens: en andra signal efter CDRS-screeningen"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A preregistered hypothesis within the DemShift Lab: CDRS flags every democracy that broke down in 2024–2025 but also 38 of 81 that stayed stable. A second, fixed set of four signals (direction of change, anti-pluralism in the governing party, constraints on the executive, consolidation) is to sort the flagged countries into stressed, in decline and breakdown risk without removing any of them. No test has been run; the tool uses synthetic data only.",
+      "sv": "En förregistrerad hypotes inom DemShift Lab: CDRS flaggar alla demokratier som bröt samman 2024–2025 men också 38 av 81 som förblev stabila. En andra, fast uppsättning av fyra signaler (förändringens riktning, antipluralism i regeringspartiet, begränsningar av den verkställande makten, konsolidering) ska sortera de flaggade länderna i stressad, i nedgång och sammanbrottsrisk utan att ta bort någon. Inget test har körts; verktyget använder bara syntetiska data."
+     },
+     "basis": {
+      "en": "Preregistration FSRI-DEM-004, version 1.0.0, locked 8 December 2026 (lab/two-stage-resilience/PREREGISTRATION.md). Builds on the two-stage model of democratic resilience by Boese et al. (2021). Calibration only on 1996–2009; the years 2010–2022 stay reserved for FS-004.",
+      "sv": "Förregistrering FSRI-DEM-004, version 1.0.0, låst 8 december 2026 (lab/two-stage-resilience/PREREGISTRATION.md). Bygger på Boese med fleras (2021) tvåstegsmodell för demokratisk resiliens. Kalibrering endast på 1996–2009; åren 2010–2022 förblir reserverade för FS-004."
+     },
+     "tools": ["FSRI-TOOL-TWO-STAGE"]
     }
    ]
   }

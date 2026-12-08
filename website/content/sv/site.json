@@ -109,6 +109,242 @@
                 "shares": "Röstandelar med 80 %-intervall", "outcome": "Utfall", "outcome_pending": "Ännu inte känt",
                 "baselines": "Jämförelsemodeller vid låsningen", "fallback": "Reservmodell: inga giltiga mätningar, föregående resultat med dubbel osäkerhet.",
                 "class": "Klass", "protocol": "Protokollets SHA-256", "lock_sha": "Låsfilens SHA-256", "commit": "Offentlig commit"},
+  "two_stage": {
+   "title": "Tvåstegsresiliens: en andra signal efter CDRS-screeningen",
+   "description": "En förregistrerad hypotes om hur demokratier som bryter samman kan skiljas från demokratier som är stressade men stabila. Syntetisk demonstration; inget resultat ännu.",
+   "lead": "CDRS-screeningen fångar de demokratier som bryter samman, men flaggar också många som håller. Den här planerade modulen frågar om en andra, fast uppsättning signaler kan sortera de flaggade länderna utan att ett enda sammanbrott går förlorat.",
+   "result_label": "Hypotes, förregistrerad. Syntetisk demonstration.",
+   "label_text": "Inget test har körts. Verktyget nedan använder bara syntetiska data och visar inget verkligt land. Inget på sidan är ett resultat av studien.",
+   "question_heading": "Frågan",
+   "question": [
+    "År 2023 var 88 länder demokratier enligt V-Dems definition och hade ett CDRS-värde. Under 2024–2025 blev 7 av dem autokratier. Alla 7 låg över CDRS-varningsgränsen W = 0,263. Det gjorde också 38 av de 81 demokratier som förblev stabila.",
+    "Av de 45 flaggade demokratierna bröt 7 samman, en träffandel på ungefär 16 %. Varför flaggas 38 stabila demokratier, och vad skiljer dem från de 7 som bröt samman?"
+   ],
+   "status_caption": "Studiens status",
+   "status_rows": [
+    [
+     "Studie",
+     "FSRI-DEM-004 (planerad modul FSRI-LAB-TWO-STAGE, DemShift Lab)"
+    ],
+    [
+     "Steg på evidensstegen",
+     "Hypotes"
+    ],
+    [
+     "Förregistrering",
+     "Version 1.0.0, låst 8 december 2026"
+    ],
+    [
+     "Kalibrering (1996–2009)",
+     "Inte körd"
+    ],
+    [
+     "Bekräftande test (2010–2022)",
+     "Inte kört; kräver ägarens beslut om åren som är reserverade för FS-004"
+    ],
+    [
+     "Zenodo-DOI",
+     "Ingen ännu; först efter ägarens godkännande"
+    ]
+   ],
+   "lock_row": "SHA-256 för PREREGISTRATION.md",
+   "idea_heading": "Två steg, tre nivåer",
+   "idea": [
+    "Boese med flera (2021) beskriver demokratisk resiliens som två skilda steg. Det första är om en autokratiseringsepisod alls börjar. Det andra är om en demokrati som redan är inne i en sådan episod undviker sammanbrott.",
+    "Här är CDRS steg 1: en bred screening som ska behålla sin höga sensitivitet. Steg 2 sorterar bara de länder som screeningen har flaggat. Det tar inte bort någon, och kan därför inte sänka screeningens sensitivitet (Sats 1 i förregistreringen)."
+   ],
+   "stages": [
+    {
+     "name": "Stressad",
+     "text": "Flaggad av CDRS, men steg 2-poängen är låg. Systemet är under press utan tecken på en pågående nedgång."
+    },
+    {
+     "name": "I nedgång",
+     "text": "Flaggad, med en steg 2-poäng mellan de två fasta trösklarna."
+    },
+    {
+     "name": "Sammanbrottsrisk",
+     "text": "Flaggad, med en steg 2-poäng vid eller över den övre tröskeln. Tröskeln sätts så att minst 80 % av sammanbrotten i kalibreringsdata 1996–2009 ligger vid eller över den."
+    }
+   ],
+   "variables_heading": "De fyra variablerna i steg 2",
+   "variables_lead": "Valda och riktade innan några data öppnas. Poängen är deras enkla medelvärde efter standardisering; ingen vikt skattas.",
+   "variables_cols": [
+    "Variabel",
+    "Vad den mäter",
+    "Källa",
+    "Varför"
+   ],
+   "variables": [
+    [
+     "V1 Riktning och hastighet",
+     "Förändring i Liberal Democracy Index över tre år",
+     "V-Dem v16",
+     "En pågående nedgång är det tydligaste tecknet på att en episod har börjat (Lührmann & Lindberg 2019; Boese m.fl. 2021)."
+    ],
+    [
+     "V2 Antipluralism i regeringspartiet",
+     "V-Partys antipluralismindex för det ledande regeringspartiet",
+     "V-Party v2 (val till och med 2019)",
+     "Antipluralistiska partier i regeringsställning driver autokratisering (Medzihorsky & Lindberg 2024). Regel för saknade år: det senast täckta valet gäller i högst sex år, därefter saknas värdet och ersätts med kalibreringsmedianen."
+    ],
+    [
+     "V3 Begränsningar av den verkställande makten",
+     "Medelvärdet av rättsliga och parlamentariska begränsningar av den verkställande makten",
+     "V-Dem v16",
+     "Rättsliga begränsningar är avgörande för motståndskraften mot sammanbrott (Boese m.fl. 2021)."
+    ],
+    [
+     "V4 Inte konsoliderad",
+     "Sannolikheten att inte vara konsoliderad, från en split-population-modell med inkomst, exekutivtyp och auktoritärt förflutet",
+     "V-Dem v16, Världsbanken",
+     "Återfall är koncentrerade till okonsoliderade demokratier (Svolik 2008)."
+    ]
+   ],
+   "robustness_heading": "Robusthetskontroller (ändrar inte utslaget)",
+   "robustness": [
+    "Ett utfall utanför V-Dem: Freedom House-status som sjunker till Not Free.",
+    "Begränsningar av den verkställande makten utanför V-Dem: BTI Rule of Law.",
+    "Skadlig polarisering (V-Dem, som i McCoy & Press 2022) som femte variabel.",
+    "Ansvarsutkrävande (Laebens & Lührmann 2021) i stället för V3.",
+    "Faktionalism (Goldstone m.fl. 2010), bara om en fullständig kodning finns.",
+    "V-Party med enbart fullständiga fall, och med en åldersgräns på två år.",
+    "Protestantal, för de år som data täcker."
+   ],
+   "exploratory_heading": "Enbart utforskande",
+   "exploratory": [
+    "Kritisk avmattning (Scheffer m.fl. 2009): demokratiindexets varians och autokorrelation i ett rullande tioårsfönster. Det redovisas bredvid poängen och ingår aldrig i den."
+   ],
+   "tool_heading": "Pröva idén i en syntetisk värld",
+   "explore_heading": "Hur ett andra steg sorterar flaggade länder",
+   "explore_text": [
+    "Varje syntetiskt land har en stressnivå, som screeningen ser med visst brus, och en riktning, som screeningen inte ser. Sammanbrott beror på båda. De fyra variablerna i steg 2 är brusiga mått på enbart riktningen.",
+    "Trösklarna sätts i en syntetisk värld och tillämpas oförändrade i en annan, precis som studien sätter dem på 1996–2009 och tillämpar dem på senare år. Flytta reglagen och se när ett andra steg hjälper och när det inte gör det."
+   ],
+   "n": "Länder",
+   "rate": "Andel som bryter samman",
+   "flag_share": "Andel som screeningen flaggar",
+   "noise1": "Brus i screeningen",
+   "mix": "Riktningens vikt för sammanbrott",
+   "signal": "Riktningens signal i steg 2",
+   "seed": "Frö",
+   "run": "Kör",
+   "reset": "Återställ",
+   "levels_caption": "Flaggade länder i testvärlden, per nivå",
+   "levels_cols": [
+    "Nivå",
+    "Länder",
+    "Sammanbrott",
+    "Träffandel"
+   ],
+   "plot": "Syntetiska flaggade länder: screeningpoäng mot steg 2-poäng, med de två trösklarna",
+   "plot_key": "Varje prick är ett flaggat syntetiskt land. Små fyllda prickar förblev stabila; stora öppna prickar bröt samman. De streckade linjerna är trösklarna som sattes i kalibreringsvärlden.",
+   "ranges_note": "Endast syntetiska data. Siffrorna visar hur metoden beter sig under de antaganden du väljer, inte hur verkliga demokratier beter sig.",
+   "nojs": "Det interaktiva verktyget kräver JavaScript. Tabellen nedan visar samma modell för fasta inställningar.",
+   "reference_heading": "Referenskörningar (syntetiska)",
+   "reference_lead": "Beräknade med lab/two-stage-resilience/model.py; verktyget i webbläsaren ger identiska tal.",
+   "reference_cols": [
+    "Inställning",
+    "Sammanbrott som screeningen fångar",
+    "Träffandel bland flaggade",
+    "Sammanbrottsrisk",
+    "I nedgång",
+    "Stressad",
+    "Genomsnittlig precision, steg 2",
+    "Genomsnittlig precision, screening"
+   ],
+   "scenarios": [
+    [
+     "default",
+     "Standard"
+    ],
+    [
+     "no_signal",
+     "Steg 2 bär ingen signal"
+    ],
+    [
+     "strong_signal",
+     "Stark signal i steg 2"
+    ],
+    [
+     "noisy_screen",
+     "Brusig screening"
+    ],
+    [
+     "screen_sees_all",
+     "Sammanbrott beror bara på det screeningen ser"
+    ]
+   ],
+   "source": "Källa: lab/two-stage-resilience/reference_results.json",
+   "model_version": "modellversion",
+   "prereg_heading": "Förregistreringen",
+   "prereg_text": [
+    "Allt som avgör utfallet skrevs ner och låstes innan några kalibrerings- eller testdata öppnades."
+   ],
+   "prereg_points": [
+    "Kalibrering endast på 1996–2009. Åren 2010–2022 är reserverade för FS-004 och används inte och granskas inte innan ägaren har beslutat.",
+    "Primärt test: skillnaden i Brier-poäng mellan steg 2 och enbart CDRS bland flaggade demokratier 2010–2022, med ett bootstrap-intervall klustrat på land. Stöd, inget stöd och negativt resultat är definierade i förväg.",
+    "Redovisas också: träffandel per nivå, precision–recall och specificitet vid fast sensitivitet, jämfört med basfrekvensen.",
+    "2024–2025 redovisas bara som illustration, eftersom de utfallen var kända när planen skrevs.",
+    "Negativa resultat publiceras här på samma sätt som positiva."
+   ],
+   "prereg_link": "Läs förregistreringen (PREREGISTRATION.md, på engelska)",
+   "next_heading": "Vad som händer härnäst",
+   "next": [
+    [
+     "8 december 2026.",
+     "Förregistrering version 1.0.0 låst med kontrollsumma."
+    ],
+    [
+     "Från 14 december 2026, efter ägarens granskning.",
+     "Kalibrering endast på 1996–2009; parametrar och trösklar låses innan några testdata öppnas."
+    ],
+    [
+     "Efter ägarens beslut om de reserverade åren.",
+     "En körning av det bekräftande testet på 2010–2022, därefter illustrationen för 2024–2025."
+    ],
+    [
+     "Efter ägarens godkännande.",
+     "En Zenodo-DOI för förregistreringen."
+    ],
+    [
+     "När testet är klart.",
+     "Resultatet publiceras på den här sidan, vad det än visar."
+    ]
+   ],
+   "sources_heading": "Källor",
+   "sources": [
+    "Boese, V. A., Edgell, A. B., Hellmeier, S., Maerz, S. F., & Lindberg, S. I. (2021). How democracies prevail: democratic resilience as a two-stage process. Democratization, 28(5), 885–907. doi:10.1080/13510347.2021.1891413",
+    "Laebens, M. G., & Lührmann, A. (2021). What halts democratic erosion? The changing role of accountability. Democratization, 28(5), 908–928. doi:10.1080/13510347.2021.1897109",
+    "Svolik, M. (2008). Authoritarian reversals and democratic consolidation. American Political Science Review, 102(2), 153–168. doi:10.1017/S0003055408080143",
+    "Medzihorsky, J., & Lindberg, S. I. (2024). Walking the talk: How to identify anti-pluralist parties. Party Politics, 30(3), 420–434. doi:10.1177/13540688231153092",
+    "Morgan, R. K., Beger, A., & Glynn, A. (2019). Varieties of forecasts: Predicting adverse regime transitions. V-Dem Working Paper 2019:89.",
+    "Goldstone, J. A., Bates, R. H., Epstein, D. L., Gurr, T. R., Lustik, M. B., Marshall, M. G., Ulfelder, J., & Woodward, M. (2010). A global model for forecasting political instability. American Journal of Political Science, 54(1), 190–208. doi:10.1111/j.1540-5907.2009.00426.x",
+    "Nord, M., & Lindberg, S. I. (2025). U-turns: The hope for democratic resilience. V-Dem Policy Brief No. 42.",
+    "Lührmann, A., & Lindberg, S. I. (2019). A third wave of autocratization is here: what is new about it? Democratization, 26(7), 1095–1113. doi:10.1080/13510347.2019.1582029",
+    "Scheffer, M., et al. (2009). Early-warning signals for critical transitions. Nature, 461(7260), 53–59. doi:10.1038/nature08227",
+    "McCoy, J., & Press, B. (2022). What happens when democracies become perniciously polarized? Carnegie Endowment for International Peace."
+   ],
+   "sources_note": "Bibliografiska uppgifter kontrollerade mot Crossref och V-Dem-institutet 8 december 2026. Fulltexterna har inte lästs av FSRI.",
+   "js": {
+    "levels": {
+     "risk": "Sammanbrottsrisk",
+     "decline": "I nedgång",
+     "stressed": "Stressad"
+    },
+    "screen": "Screening: {caught} av {events} sammanbrott flaggade; {flagged} av {n} länder flaggade; specificitet {spec}.",
+    "base": "Träffandel bland alla flaggade länder (basfrekvens): {base}.",
+    "ap": "Genomsnittlig precision bland de flaggade: steg 2 {s2}, enbart screeningpoäng {s1}.",
+    "fixed": "Vid den övre tröskeln: {sens} av de flaggade sammanbrotten fångas, specificitet bland de flaggade {spec}.",
+    "tau_hi": "övre tröskel",
+    "tau_lo": "nedre tröskel",
+    "x_axis": "Screeningpoäng (steg 1)",
+    "y_axis": "Steg 2-poäng",
+    "done": "Klart. Endast syntetiska data.",
+    "invalid": "De här inställningarna kan inte användas:",
+    "no_events": "Kalibreringsvärlden har inga flaggade sammanbrott, så inga trösklar kan sättas. Höj andelen som bryter samman eller antalet länder."
+   }
+  },
   "brainshift": {
    "title": "BrainShift metodlabb: tvåvalsbeslut",
    "description": "Syntetisk demonstration: en gemensam beslutsprocess med olika parametrar, en läckande ackumulator och en tvåregimmodell, jämförda på hållna försök med parameter- och modellåtervinning.",
@@ -627,6 +863,10 @@
    }
   },
   "laboratory": {
+   "pv_heading": "Presumtiv praktisk nytta",
+   "pv_presumptive": "Planerad modul: nyttan nedan är presumtiv och beror på forskning som ännu inte är gjord.",
+   "pv_conditional": "Nyttan nedan gäller bara så långt modulens evidensnivå i labbregistret räcker.",
+   "pv_motto": "FSRI:s motto är Expanding Humanity's Atlas: varje modul ska lägga till en prövad bit till den gemensamma kartan över hur samhällen och system förändras.",
    "title": "Laboratoriet",
    "description": "FSRI:s forskningsmoduler, deras vetenskapliga mognad och de interaktiva verktyg som finns i dag.",
    "lead": "Varje forskningsmodul visar hur moget det vetenskapliga underlaget är. Ett fungerande verktyg gör inte en modul vetenskapligt färdig.",

@@ -317,6 +317,29 @@ class Builder:
                  section("data", t["data_heading"], self.cards(ctx, self.visible("datasets"), ds), extra_ids=("replicate",))]
         return t["title"], t["description"], "".join(parts)
 
+    def practical_value(self, ctx, m, planned):
+        """FSRI-B35: the "Potential practical value" block, the same on every lab card and tool page."""
+        t = ctx.t["pages"]["laboratory"]
+        items = "".join(f"<li>{esc(x)}</li>" for x in ctx.bi(m["practical_value"]))
+        qualifier = t["pv_presumptive"] if planned else t["pv_conditional"]
+        return (f'<p class="meta">{esc(qualifier)}</p><ul class="stack">{items}</ul>'
+                f'<p class="meta">{esc(t["pv_motto"])}</p>')
+
+    def practical_value_card(self, ctx, m, planned):
+        t = ctx.t["pages"]["laboratory"]
+        return (f'<div class="practical-value"><h4>{esc(t["pv_heading"])}</h4>'
+                f'{self.practical_value(ctx, m, planned)}</div>')
+
+    def practical_value_section(self, ctx, tool_id):
+        """The second section of every lab tool page: the practical value of the module the tool belongs to."""
+        for e in self.reg.by_type.get("lab", []):
+            for planned, key in ((False, "modules"), (True, "planned")):
+                for m in e.get(key, []):
+                    if tool_id in m.get("tools", []):
+                        return section("practical-value", ctx.t["pages"]["laboratory"]["pv_heading"],
+                                       self.practical_value(ctx, m, planned))
+        raise ValueError(f"{tool_id} belongs to no lab module")
+
     def laboratory(self, ctx):
         """FSRI-B24 (A1): static lab entrance and fallback presentation of the last verified module state."""
         t = ctx.t["pages"]["laboratory"]
@@ -353,7 +376,7 @@ class Builder:
             cls = "card is-preview" if d.preview_only else "card"
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["technical"])}: {esc(t["grades"][m["technical_grade"]])}</p>'
-                    f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}</article>')
+                    f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}</article>')
         body = '<div class="stack">' + "".join(module_card(m, d) for m, d in current) + "</div>" if current else empty(ctx)
         parts.append(section("modules", t["modules_heading"], body, lead=t["approved_note"]))
         planned = [(m, d) for e, d in items for m in e.get("planned", [])]
@@ -366,7 +389,7 @@ class Builder:
             tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["kinds"][m["kind"]])}</p>'
-                    f'<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
+                    f'{self.practical_value_card(ctx, m, True)}<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
                     f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p>{tool_html}</article>')
         cards = [module_card(m, d) for m, d in future] + [planned_card(m, d) for m, d in planned]
         fbody = '<div class="stack">' + "".join(cards) + "</div>" if cards else empty(ctx)
@@ -397,6 +420,7 @@ class Builder:
         label = (f'<p class="ws-label-box"><strong>{esc(t["result_label"])}</strong>{preview_mark(ctx, d)}</p>'
                  f'<p>{esc(t["label_text"])}</p><p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>')
         parts.append(section("about-tool", t["about_heading"], label))
+        parts.append(self.practical_value_section(ctx, self.WATER_STAIRCASE_TOOL))
 
         def slider(sid, text, lo, hi, step, value):
             return (f'<p class="ws-control"><label for="{sid}">{esc(text)}</label> '
@@ -457,6 +481,7 @@ class Builder:
                  f'<p>{esc(t["label_text"])}</p><p>{esc(t["caveat"])}</p>'
                  f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>')
         parts.append(section("about-tool", t["about_heading"], label))
+        parts.append(self.practical_value_section(ctx, tool_id))
         texts = {k: t["js"][k] for k in sorted(t["js"])}
         parts.append(section("tool", t["tool_heading"],
                              tool_html(t, esc(json.dumps(texts, ensure_ascii=False, sort_keys=True)))
@@ -578,6 +603,7 @@ class Builder:
         status_rows = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in t["status_rows"])
         parts.append(section("overview", t["overview_heading"], label + paras(t["overview"])
                              + f'<div class="table-wrap"><table><caption>{esc(t["status_caption"])}</caption><tbody>{status_rows}</tbody></table></div>'))
+        parts.append(self.practical_value_section(ctx, self.BRAINSHIFT_TOOL))
         th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["models_cols"])
         mrows = "".join(f'<tr><th scope="row">{esc(m[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in m[1:]) + "</tr>" for m in t["models"])
         gloss = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in t["glossary"])
@@ -710,6 +736,95 @@ class Builder:
         body += f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>'
         parts.append(section("reference", t["reference_heading"], body, lead=t["reference_lead"]))
         parts.append(f'<script src="{esc(ctx.root)}assets/lab-brainshift.js" defer></script>')
+        return t["title"], t["description"], "".join(parts)
+
+    TWO_STAGE_TOOL = "FSRI-TOOL-TWO-STAGE"
+
+    def two_stage(self, ctx):
+        """FSRI-DEM-004: two-stage resilience lab for a planned module (preview only until G5).
+
+        The page shows the preregistered question, the four stage-2 variables and the lock of the preregistration.
+        The interactive part and the static table use synthetic data only (lab/two-stage-resilience/model.py);
+        no real country gets a stage-2 value before the confirmatory test has been run and locked.
+        """
+        t = ctx.t["pages"]["two_stage"]
+        lab_t = ctx.t["pages"]["laboratory"]
+        lab_dir = ROOT / "lab" / "two-stage-resilience"
+        ref = read_json(lab_dir / "reference_results.json")
+        lock = read_json(lab_dir / "prereg.lock")
+        _, d = self.statement(self.TWO_STAGE_TOOL)
+        num = lambda x, k=3: self._num(ctx, x, k)
+        repo = self.site["repository_url"] + "/blob/main/lab/two-stage-resilience/"
+        crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
+                  (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools")),
+                  (lab_t["title"], ctx.page_url("laboratory/index"))]
+        paras = lambda xs: "".join(f"<p>{esc(x)}</p>" for x in xs)
+        lis = lambda xs: "<ul class=\"stack\">" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+        parts = [page_head(ctx, t["title"], t["lead"], crumbs)]
+        label = (f'<p class="ws-label-box"><strong>{esc(t["result_label"])}</strong>{preview_mark(ctx, d)}</p>'
+                 f'<p>{esc(t["label_text"])}</p>')
+        rows = [(a, b) for a, b in t["status_rows"]] + [(t["lock_row"], f'{lock["sha256"]} · {lock["locked_utc"]}')]
+        status_rows = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in rows)
+        parts.append(section("question", t["question_heading"], label + paras(t["question"])
+                             + f'<div class="table-wrap"><table><caption>{esc(t["status_caption"])}</caption>'
+                               f'<tbody>{status_rows}</tbody></table></div>'))
+        parts.append(self.practical_value_section(ctx, self.TWO_STAGE_TOOL))
+        stages = "".join(f'<article class="card"><h3>{esc(s["name"])}</h3><p>{esc(s["text"])}</p></article>' for s in t["stages"])
+        parts.append(section("idea", t["idea_heading"], paras(t["idea"]) + f'<div class="stack">{stages}</div>'))
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["variables_cols"])
+        vrows = "".join(f'<tr><th scope="row">{esc(v[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in v[1:]) + "</tr>"
+                        for v in t["variables"])
+        parts.append(section("variables", t["variables_heading"],
+                             f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{vrows}</tbody></table></div>'
+                             f'<h3>{esc(t["robustness_heading"])}</h3>{lis(t["robustness"])}'
+                             f'<h3>{esc(t["exploratory_heading"])}</h3>{paras(t["exploratory"])}', lead=t["variables_lead"]))
+        texts = {k: t["js"][k] for k in sorted(t["js"])}
+        data = esc(json.dumps(texts, ensure_ascii=False, sort_keys=True))
+        s = self._slider
+        cols = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["levels_cols"])
+        tool = (f'<div id="ts-tool" class="stack" hidden data-text="{data}">'
+                f'<article class="card"><h3>{esc(t["explore_heading"])}</h3>{paras(t["explore_text"])}'
+                + s("ts-n", t["n"], 50, 2000, 10, 300) + s("ts-rate", t["rate"], 0.01, 0.3, 0.01, 0.05)
+                + s("ts-flag_share", t["flag_share"], 0.05, 1, 0.05, 0.5) + s("ts-noise1", t["noise1"], 0, 3, 0.1, 0.6)
+                + s("ts-mix", t["mix"], 0, 3, 0.1, 1) + s("ts-signal", t["signal"], 0, 3, 0.1, 0.8)
+                + f'<p class="ws-control"><label for="ts-seed">{esc(t["seed"])}</label> '
+                  f'<input type="number" id="ts-seed" min="0" max="999999" step="1" value="2026"></p>'
+                f'<p class="bs-buttons"><button type="button" id="ts-run" class="button">{esc(t["run"])}</button> '
+                f'<button type="button" id="ts-reset" class="button secondary">{esc(t["reset"])}</button></p>'
+                f'<p id="ts-status" class="meta" role="status" aria-live="polite"></p>'
+                f'<div id="ts-results" hidden>'
+                f'<div class="table-wrap"><table><caption>{esc(t["levels_caption"])}</caption><thead><tr>{cols}</tr></thead>'
+                f'<tbody id="ts-levels-body"></tbody></table></div><ul id="ts-summary" class="stack"></ul>'
+                f'<svg id="ts-plot" class="ws-plot" viewBox="0 0 520 300" role="img" aria-label="{esc(t["plot"])}"></svg>'
+                f'<p class="meta">{esc(t["plot_key"])}</p></div></article>'
+                f'<p class="meta">{esc(t["ranges_note"])}</p></div>')
+        parts.append(section("tool", t["tool_heading"], tool + f'<p class="meta ws-nojs">{esc(t["nojs"])}</p>'))
+        # static reference (synthetic), readable without JavaScript
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["reference_cols"])
+        rrows = ""
+        for key, name in t["scenarios"]:
+            sc = ref["scenarios"][key]
+            if sc.get("status") != "OK":
+                continue
+            te = sc["test"]
+            lv = te["levels"]
+            rrows += (f'<tr><th scope="row">{esc(name)}</th><td>{te["events_flagged"]}/{te["events"]}</td>'
+                      f'<td>{num(te["base_rate_flagged"])}</td>'
+                      + "".join(f'<td>{lv[k]["events"]}/{lv[k]["n"]}</td>' for k in ("risk", "decline", "stressed"))
+                      + f'<td>{num(te["avg_precision_s2"])}</td><td>{num(te["avg_precision_s1"])}</td></tr>')
+        parts.append(section("reference", t["reference_heading"],
+                             f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rrows}</tbody></table></div>'
+                             f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>',
+                             lead=t["reference_lead"]))
+        parts.append(section("preregistration", t["prereg_heading"],
+                             paras(t["prereg_text"]) + lis(t["prereg_points"])
+                             + f'<p>{link(ctx, repo + "PREREGISTRATION.md", t["prereg_link"])}</p>'
+                             + f'<p class="meta">{esc(t["lock_row"])}: <code>{esc(lock["sha256"])}</code> · {esc(lock["locked_utc"])}</p>'))
+        steps = "".join(f'<li><strong>{esc(a)}</strong> {esc(b)}</li>' for a, b in t["next"])
+        parts.append(section("next", t["next_heading"], f'<ol class="stack">{steps}</ol>'))
+        srcs = "".join(f"<li>{esc(x)}</li>" for x in t["sources"])
+        parts.append(section("sources", t["sources_heading"], f'<ul class="stack">{srcs}</ul><p class="meta">{esc(t["sources_note"])}</p>'))
+        parts.append(f'<script src="{esc(ctx.root)}assets/lab-two-stage.js" defer></script>')
         return t["title"], t["description"], "".join(parts)
 
     def methodology(self, ctx):
@@ -865,7 +980,8 @@ class Builder:
         for tid, base, fn, asset in ((self.POWER_INDEX_TOOL, "laboratory/power-index", self.power_index, "lab-power-index.js"),
                                      (self.CONFLICT_FEEDBACK_TOOL, "laboratory/conflict-feedback", self.conflict_feedback,
                                       "lab-conflict-feedback.js"),
-                                     (self.BRAINSHIFT_TOOL, "laboratory/brainshift", self.brainshift, "lab-brainshift.js")):
+                                     (self.BRAINSHIFT_TOOL, "laboratory/brainshift", self.brainshift, "lab-brainshift.js"),
+                                     (self.TWO_STAGE_TOOL, "laboratory/two-stage", self.two_stage, "lab-two-stage.js")):
             if tid in visible_tools:
                 self.page("data_tools", base, fn)
                 self.emit(f"assets/{asset}", (ASSETS / asset).read_bytes())
