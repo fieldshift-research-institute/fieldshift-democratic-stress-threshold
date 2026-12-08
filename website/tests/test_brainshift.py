@@ -262,7 +262,7 @@ class ToolPage(unittest.TestCase):
             t = read_json(ROOT / "website" / "content" / lang / "site.json")["pages"]["brainshift"]
             html = (SITE / name).read_text(encoding="utf-8")
             self.assertIn(t["result_label"], html)
-            self.assertIn('class="preview-mark"', html)  # OWNER_REVIEW: marked as a preview
+            self.assertNotIn('class="preview-mark"', html)  # tool approved (FSRI-B34)
             self.assertIn('<script src="../assets/lab-brainshift.js" defer></script>', html)
             self.assertNotIn("<script>", html)
             self.assertIn('id="reference"', html)  # static fallback without JavaScript
@@ -282,16 +282,18 @@ class ToolPage(unittest.TestCase):
         self.assertIn('id="fsri-lab-brainshift"', future)
         self.assertIn('href="../laboratory/brainshift.html"', future)
 
-    def test_tool_is_withheld_from_production(self):
+    def test_approved_tool_is_publishable_in_production(self):
         b = Builder("production", TMP / "prod-unused")
-        self.assertFalse(any(e["id"] == "FSRI-TOOL-BRAINSHIFT" for e, _ in b.visible("tools")))
+        self.assertTrue(any(e["id"] == "FSRI-TOOL-BRAINSHIFT" for e, _ in b.visible("tools")))
+
+    def test_production_without_approval_has_no_tool(self):
         tools = read_json(REGISTRY / "tools.json")
         entry = next(e for e in tools["entries"] if e["id"] == "FSRI-TOOL-BRAINSHIFT")
-        self.assertEqual(entry["publication_status"], "OWNER_REVIEW")
-        # changing the status alone does not publish: the approval is bound to the content hash
-        approved = dict(copy.deepcopy(entry), publication_status="APPROVED")
-        self.assertFalse(Builder("production", TMP / "prod-unused").decide(approved).publish)
-
+        review = dict(copy.deepcopy(entry), publication_status="OWNER_REVIEW")
+        self.assertFalse(Builder("production", TMP / "prod-unused").decide(review).publish)
+        # the approval is bound to the content hash: changed content is withheld until approved again
+        changed = dict(copy.deepcopy(entry), name={"en": "Changed", "sv": "Ändrad"})
+        self.assertFalse(Builder("production", TMP / "prod-unused").decide(changed).publish)
 
 class Register(unittest.TestCase):
     def test_planned_module_has_no_level_and_no_project(self):
