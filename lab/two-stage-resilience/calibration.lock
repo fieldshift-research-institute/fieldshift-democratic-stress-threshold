@@ -1,0 +1,7 @@
+{
+ "file": "calibration.json",
+ "sha256": "17322eda24ec7f8306d99a46eadf3629addd76e3a3142d94b85a05cde9c69f4e",
+ "locked_utc": "2026-12-08T20:25:22Z",
+ "study": "FSRI-DEM-004",
+ "code_sha256": "2def6ec1984bfd07178d0415749a175535fad3613b554c4d6ee49d02b81f8327"
+}
