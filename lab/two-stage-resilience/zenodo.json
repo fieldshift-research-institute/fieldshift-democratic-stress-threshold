@@ -1,0 +1,16 @@
+{
+ "study": "FSRI-DEM-004",
+ "file": "PREREGISTRATION.md",
+ "version": "1.0.0",
+ "sha256": "87932bcb947614ed760a7db87907a0f5017e8d6c57b4e48183b32f2429aee11f",
+ "zenodo_record": 24983805,
+ "doi": "10.5281/zenodo.24983805",
+ "concept_doi": "10.5281/zenodo.24983804",
+ "url": "https://doi.org/10.5281/zenodo.24983805",
+ "published": "2026-12-08",
+ "files_md5": {
+  "PREREGISTRATION.md": "70d46b02cb0bc1204c76daa93de4fa4c",
+  "prereg.lock": "1463cea27e179017827ee99526929557"
+ },
+ "decision": "FSRI-B36"
+}
