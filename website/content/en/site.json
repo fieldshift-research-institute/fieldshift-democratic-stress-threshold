@@ -109,6 +109,242 @@
                 "shares": "Vote shares with 80% interval", "outcome": "Outcome", "outcome_pending": "Not yet known",
                 "baselines": "Comparison baselines at locking", "fallback": "Fallback model: no eligible polls, previous result with doubled uncertainty.",
                 "class": "Class", "protocol": "Protocol SHA-256", "lock_sha": "Lock SHA-256", "commit": "Public commit"},
+  "two_stage": {
+   "title": "Two-stage resilience: a second signal after the CDRS screen",
+   "description": "A preregistered hypothesis on how to tell democracies that break down from democracies that are under stress but stay stable. Synthetic demonstration; no result yet.",
+   "lead": "The CDRS screen catches the democracies that break down, but it also flags many that hold. This planned module asks whether a second, fixed set of signals can sort the flagged countries without losing a single breakdown.",
+   "result_label": "Hypothesis, preregistered. Synthetic demonstration.",
+   "label_text": "No test has been run. The tool below uses only synthetic data and shows no real country. Nothing on this page is a result of the study.",
+   "question_heading": "The question",
+   "question": [
+    "In 2023, 88 countries were democracies by the V-Dem definition and had a CDRS value. In 2024–2025, 7 of them became autocracies. All 7 were above the CDRS warning line W = 0.263. So were 38 of the 81 democracies that stayed stable.",
+    "Of the 45 flagged democracies, 7 broke down, a hit rate of about 16 %. Why are 38 stable democracies flagged, and what separates them from the 7 that broke down?"
+   ],
+   "status_caption": "Status of the study",
+   "status_rows": [
+    [
+     "Study",
+     "FSRI-DEM-004 (planned module FSRI-LAB-TWO-STAGE, DemShift Lab)"
+    ],
+    [
+     "Rung on the evidence ladder",
+     "Hypothesis"
+    ],
+    [
+     "Preregistration",
+     "Version 1.0.0, locked 8 December 2026"
+    ],
+    [
+     "Calibration (1996–2009)",
+     "Not run"
+    ],
+    [
+     "Confirmatory test (2010–2022)",
+     "Not run; needs the owner's decision on the years reserved for FS-004"
+    ],
+    [
+     "Zenodo DOI",
+     "None yet; only after the owner's approval"
+    ]
+   ],
+   "lock_row": "SHA-256 of PREREGISTRATION.md",
+   "idea_heading": "Two stages, three levels",
+   "idea": [
+    "Boese and colleagues (2021) describe democratic resilience as two separate stages. The first is whether an episode of autocratization starts at all. The second is whether a democracy that is already in such an episode avoids breakdown.",
+    "Here CDRS is stage 1: a broad screen that should keep its high sensitivity. Stage 2 only sorts the countries that the screen has flagged. It removes no one, so it cannot lower the sensitivity of the screen (Sats 1 in the preregistration)."
+   ],
+   "stages": [
+    {
+     "name": "Stressed",
+     "text": "Flagged by CDRS, but the stage-2 score is low. The system is under strain without signs of an ongoing slide."
+    },
+    {
+     "name": "In decline",
+     "text": "Flagged, with a stage-2 score between the two fixed thresholds."
+    },
+    {
+     "name": "Breakdown risk",
+     "text": "Flagged, with a stage-2 score at or above the upper threshold. The threshold is set so that at least 80 % of the breakdowns in the 1996–2009 calibration data lie at or above it."
+    }
+   ],
+   "variables_heading": "The four stage-2 variables",
+   "variables_lead": "Chosen and given a direction before any data are opened. The score is their plain mean after standardisation; no weight is estimated.",
+   "variables_cols": [
+    "Variable",
+    "What it measures",
+    "Source",
+    "Why"
+   ],
+   "variables": [
+    [
+     "V1 Direction and speed",
+     "Change in the Liberal Democracy Index over three years",
+     "V-Dem v16",
+     "An ongoing decline is the clearest sign that an episode has started (Lührmann & Lindberg 2019; Boese et al. 2021)."
+    ],
+    [
+     "V2 Anti-pluralism in the governing party",
+     "V-Party Anti-Pluralism Index of the senior governing party",
+     "V-Party v2 (elections up to 2019)",
+     "Anti-pluralist parties in government drive autocratization (Medzihorsky & Lindberg 2024). Rule for missing years: the last covered election counts for at most six years, then the value is missing and replaced by the calibration median."
+    ],
+    [
+     "V3 Constraints on the executive",
+     "Mean of judicial and legislative constraints on the executive",
+     "V-Dem v16",
+     "Judicial constraints are decisive for breakdown resilience (Boese et al. 2021)."
+    ],
+    [
+     "V4 Not consolidated",
+     "Probability of not being consolidated, from a split-population model with income, executive type and authoritarian past",
+     "V-Dem v16, World Bank",
+     "Reversals are concentrated among unconsolidated democracies (Svolik 2008)."
+    ]
+   ],
+   "robustness_heading": "Robustness checks (do not change the verdict)",
+   "robustness": [
+    "An outcome outside V-Dem: a Freedom House status drop to Not Free.",
+    "Executive constraints outside V-Dem: BTI Rule of Law.",
+    "Pernicious polarisation (V-Dem, as in McCoy & Press 2022) as a fifth variable.",
+    "Accountability (Laebens & Lührmann 2021) instead of V3.",
+    "Factionalism (Goldstone et al. 2010), only if a complete coding exists.",
+    "V-Party with complete cases only, and with a two-year age limit.",
+    "Protest counts, for the years the data cover."
+   ],
+   "exploratory_heading": "Exploratory only",
+   "exploratory": [
+    "Critical slowing down (Scheffer et al. 2009): the variance and autocorrelation of the democracy index over a rolling ten-year window. It is reported alongside the score and never enters it."
+   ],
+   "tool_heading": "Try the idea on a synthetic world",
+   "explore_heading": "How a second stage sorts flagged countries",
+   "explore_text": [
+    "Each synthetic country has a stress level, which the screen sees with some noise, and a direction, which the screen does not see. Breakdown depends on both. The four stage-2 variables are noisy measures of the direction only.",
+    "The thresholds are set on one synthetic world and applied unchanged to a second one, just as the study sets them on 1996–2009 and applies them to later years. Move the sliders and see when a second stage helps and when it does not."
+   ],
+   "n": "Countries",
+   "rate": "Share that break down",
+   "flag_share": "Share flagged by the screen",
+   "noise1": "Noise in the screen",
+   "mix": "Weight of direction in breakdown",
+   "signal": "Signal of direction in stage 2",
+   "seed": "Seed",
+   "run": "Run",
+   "reset": "Reset",
+   "levels_caption": "Flagged countries in the test world, by level",
+   "levels_cols": [
+    "Level",
+    "Countries",
+    "Breakdowns",
+    "Hit rate"
+   ],
+   "plot": "Synthetic flagged countries: screen score against stage-2 score, with the two thresholds",
+   "plot_key": "Each dot is a flagged synthetic country. Filled small dots stayed stable; large open dots broke down. The dashed lines are the thresholds set on the calibration world.",
+   "ranges_note": "Synthetic data only. The numbers say how the method behaves under the assumptions you set, not how real democracies behave.",
+   "nojs": "The interactive tool needs JavaScript. The table below shows the same model for fixed settings.",
+   "reference_heading": "Reference runs (synthetic)",
+   "reference_lead": "Computed by lab/two-stage-resilience/model.py; the browser tool gives identical numbers.",
+   "reference_cols": [
+    "Setting",
+    "Breakdowns caught by the screen",
+    "Hit rate among flagged",
+    "Breakdown risk",
+    "In decline",
+    "Stressed",
+    "Average precision, stage 2",
+    "Average precision, screen"
+   ],
+   "scenarios": [
+    [
+     "default",
+     "Default"
+    ],
+    [
+     "no_signal",
+     "Stage 2 carries no signal"
+    ],
+    [
+     "strong_signal",
+     "Strong stage-2 signal"
+    ],
+    [
+     "noisy_screen",
+     "Noisy screen"
+    ],
+    [
+     "screen_sees_all",
+     "Breakdown depends only on what the screen sees"
+    ]
+   ],
+   "source": "Source: lab/two-stage-resilience/reference_results.json",
+   "model_version": "model version",
+   "prereg_heading": "The preregistration",
+   "prereg_text": [
+    "Everything that decides the outcome was written down and locked before any calibration or test data were opened."
+   ],
+   "prereg_points": [
+    "Calibration only on 1996–2009. The years 2010–2022 are reserved for FS-004 and are neither used nor looked at before the owner decides.",
+    "Primary test: the difference in Brier score between stage 2 and CDRS alone among flagged democracies in 2010–2022, with a country-cluster bootstrap interval. Support, no support and a negative result are defined in advance.",
+    "Also reported: hit rate per level, precision-recall, and specificity at fixed sensitivity, compared with the base rate.",
+    "2024–2025 is reported only as an illustration, because those outcomes were known when the plan was written.",
+    "Negative results are published here in the same way as positive ones."
+   ],
+   "prereg_link": "Read the preregistration (PREREGISTRATION.md)",
+   "next_heading": "What happens next",
+   "next": [
+    [
+     "8 December 2026.",
+     "Preregistration version 1.0.0 locked with a checksum."
+    ],
+    [
+     "From 14 December 2026, after the owner's review.",
+     "Calibration on 1996–2009 only; the parameters and thresholds are locked before any test data are opened."
+    ],
+    [
+     "After the owner's decision on the reserved years.",
+     "One run of the confirmatory test on 2010–2022, then the 2024–2025 illustration."
+    ],
+    [
+     "After the owner's approval.",
+     "A Zenodo DOI for the preregistration."
+    ],
+    [
+     "When the test is done.",
+     "The result is published on this page, whatever it shows."
+    ]
+   ],
+   "sources_heading": "Sources",
+   "sources": [
+    "Boese, V. A., Edgell, A. B., Hellmeier, S., Maerz, S. F., & Lindberg, S. I. (2021). How democracies prevail: democratic resilience as a two-stage process. Democratization, 28(5), 885–907. doi:10.1080/13510347.2021.1891413",
+    "Laebens, M. G., & Lührmann, A. (2021). What halts democratic erosion? The changing role of accountability. Democratization, 28(5), 908–928. doi:10.1080/13510347.2021.1897109",
+    "Svolik, M. (2008). Authoritarian reversals and democratic consolidation. American Political Science Review, 102(2), 153–168. doi:10.1017/S0003055408080143",
+    "Medzihorsky, J., & Lindberg, S. I. (2024). Walking the talk: How to identify anti-pluralist parties. Party Politics, 30(3), 420–434. doi:10.1177/13540688231153092",
+    "Morgan, R. K., Beger, A., & Glynn, A. (2019). Varieties of forecasts: Predicting adverse regime transitions. V-Dem Working Paper 2019:89.",
+    "Goldstone, J. A., Bates, R. H., Epstein, D. L., Gurr, T. R., Lustik, M. B., Marshall, M. G., Ulfelder, J., & Woodward, M. (2010). A global model for forecasting political instability. American Journal of Political Science, 54(1), 190–208. doi:10.1111/j.1540-5907.2009.00426.x",
+    "Nord, M., & Lindberg, S. I. (2025). U-turns: The hope for democratic resilience. V-Dem Policy Brief No. 42.",
+    "Lührmann, A., & Lindberg, S. I. (2019). A third wave of autocratization is here: what is new about it? Democratization, 26(7), 1095–1113. doi:10.1080/13510347.2019.1582029",
+    "Scheffer, M., et al. (2009). Early-warning signals for critical transitions. Nature, 461(7260), 53–59. doi:10.1038/nature08227",
+    "McCoy, J., & Press, B. (2022). What happens when democracies become perniciously polarized? Carnegie Endowment for International Peace."
+   ],
+   "sources_note": "Bibliographic data checked against Crossref and the V-Dem Institute on 8 December 2026. The full texts have not been read by FSRI.",
+   "js": {
+    "levels": {
+     "risk": "Breakdown risk",
+     "decline": "In decline",
+     "stressed": "Stressed"
+    },
+    "screen": "Screen: {caught} of {events} breakdowns flagged; {flagged} of {n} countries flagged; specificity {spec}.",
+    "base": "Hit rate among all flagged countries (base rate): {base}.",
+    "ap": "Average precision among the flagged: stage 2 {s2}, screen score alone {s1}.",
+    "fixed": "At the upper threshold: {sens} of the flagged breakdowns are caught, specificity among the flagged {spec}.",
+    "tau_hi": "upper threshold",
+    "tau_lo": "lower threshold",
+    "x_axis": "Screen score (stage 1)",
+    "y_axis": "Stage-2 score",
+    "done": "Done. Synthetic data only.",
+    "invalid": "These settings cannot be used:",
+    "no_events": "The calibration world has no flagged breakdowns, so no thresholds can be set. Raise the share that break down or the number of countries."
+   }
+  },
   "brainshift": {
    "title": "BrainShift method lab: two-choice decisions",
    "description": "Synthetic demonstration: a common decision process with different parameters, a leaky accumulator and a two-regime model, compared on held-out trials with parameter and model recovery.",

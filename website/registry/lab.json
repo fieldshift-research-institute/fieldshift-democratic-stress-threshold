@@ -485,6 +485,23 @@
       "sv": "Beslut FSRI-B33 (8 december 2026). Modellerna är dokumenterade i lab/brainshift/MODEL.md (Definition, Sats, Bevis); drift-diffusionsmodellen följer Ratcliff och McKoon (2008). Alla data är syntetiska."
      },
      "tools": ["FSRI-TOOL-BRAINSHIFT"]
+    },
+    {
+     "module_id": "FSRI-LAB-TWO-STAGE",
+     "name": {
+      "en": "Two-stage resilience: a second signal after the CDRS screen",
+      "sv": "Tvåstegsresiliens: en andra signal efter CDRS-screeningen"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A preregistered hypothesis within the DemShift Lab: CDRS flags every democracy that broke down in 2024–2025 but also 38 of 81 that stayed stable. A second, fixed set of four signals (direction of change, anti-pluralism in the governing party, constraints on the executive, consolidation) is to sort the flagged countries into stressed, in decline and breakdown risk without removing any of them. No test has been run; the tool uses synthetic data only.",
+      "sv": "En förregistrerad hypotes inom DemShift Lab: CDRS flaggar alla demokratier som bröt samman 2024–2025 men också 38 av 81 som förblev stabila. En andra, fast uppsättning av fyra signaler (förändringens riktning, antipluralism i regeringspartiet, begränsningar av den verkställande makten, konsolidering) ska sortera de flaggade länderna i stressad, i nedgång och sammanbrottsrisk utan att ta bort någon. Inget test har körts; verktyget använder bara syntetiska data."
+     },
+     "basis": {
+      "en": "Preregistration FSRI-DEM-004, version 1.0.0, locked 8 December 2026 (lab/two-stage-resilience/PREREGISTRATION.md). Builds on the two-stage model of democratic resilience by Boese et al. (2021). Calibration only on 1996–2009; the years 2010–2022 stay reserved for FS-004.",
+      "sv": "Förregistrering FSRI-DEM-004, version 1.0.0, låst 8 december 2026 (lab/two-stage-resilience/PREREGISTRATION.md). Bygger på Boese med fleras (2021) tvåstegsmodell för demokratisk resiliens. Kalibrering endast på 1996–2009; åren 2010–2022 förblir reserverade för FS-004."
+     },
+     "tools": ["FSRI-TOOL-TWO-STAGE"]
     }
    ]
   }

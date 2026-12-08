@@ -712,6 +712,94 @@ class Builder:
         parts.append(f'<script src="{esc(ctx.root)}assets/lab-brainshift.js" defer></script>')
         return t["title"], t["description"], "".join(parts)
 
+    TWO_STAGE_TOOL = "FSRI-TOOL-TWO-STAGE"
+
+    def two_stage(self, ctx):
+        """FSRI-DEM-004: two-stage resilience lab for a planned module (preview only until G5).
+
+        The page shows the preregistered question, the four stage-2 variables and the lock of the preregistration.
+        The interactive part and the static table use synthetic data only (lab/two-stage-resilience/model.py);
+        no real country gets a stage-2 value before the confirmatory test has been run and locked.
+        """
+        t = ctx.t["pages"]["two_stage"]
+        lab_t = ctx.t["pages"]["laboratory"]
+        lab_dir = ROOT / "lab" / "two-stage-resilience"
+        ref = read_json(lab_dir / "reference_results.json")
+        lock = read_json(lab_dir / "prereg.lock")
+        _, d = self.statement(self.TWO_STAGE_TOOL)
+        num = lambda x, k=3: self._num(ctx, x, k)
+        repo = self.site["repository_url"] + "/blob/main/lab/two-stage-resilience/"
+        crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
+                  (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools")),
+                  (lab_t["title"], ctx.page_url("laboratory/index"))]
+        paras = lambda xs: "".join(f"<p>{esc(x)}</p>" for x in xs)
+        lis = lambda xs: "<ul class=\"stack\">" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+        parts = [page_head(ctx, t["title"], t["lead"], crumbs)]
+        label = (f'<p class="ws-label-box"><strong>{esc(t["result_label"])}</strong>{preview_mark(ctx, d)}</p>'
+                 f'<p>{esc(t["label_text"])}</p>')
+        rows = [(a, b) for a, b in t["status_rows"]] + [(t["lock_row"], f'{lock["sha256"]} · {lock["locked_utc"]}')]
+        status_rows = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in rows)
+        parts.append(section("question", t["question_heading"], label + paras(t["question"])
+                             + f'<div class="table-wrap"><table><caption>{esc(t["status_caption"])}</caption>'
+                               f'<tbody>{status_rows}</tbody></table></div>'))
+        stages = "".join(f'<article class="card"><h3>{esc(s["name"])}</h3><p>{esc(s["text"])}</p></article>' for s in t["stages"])
+        parts.append(section("idea", t["idea_heading"], paras(t["idea"]) + f'<div class="stack">{stages}</div>'))
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["variables_cols"])
+        vrows = "".join(f'<tr><th scope="row">{esc(v[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in v[1:]) + "</tr>"
+                        for v in t["variables"])
+        parts.append(section("variables", t["variables_heading"],
+                             f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{vrows}</tbody></table></div>'
+                             f'<h3>{esc(t["robustness_heading"])}</h3>{lis(t["robustness"])}'
+                             f'<h3>{esc(t["exploratory_heading"])}</h3>{paras(t["exploratory"])}', lead=t["variables_lead"]))
+        texts = {k: t["js"][k] for k in sorted(t["js"])}
+        data = esc(json.dumps(texts, ensure_ascii=False, sort_keys=True))
+        s = self._slider
+        cols = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["levels_cols"])
+        tool = (f'<div id="ts-tool" class="stack" hidden data-text="{data}">'
+                f'<article class="card"><h3>{esc(t["explore_heading"])}</h3>{paras(t["explore_text"])}'
+                + s("ts-n", t["n"], 50, 2000, 10, 300) + s("ts-rate", t["rate"], 0.01, 0.3, 0.01, 0.05)
+                + s("ts-flag_share", t["flag_share"], 0.05, 1, 0.05, 0.5) + s("ts-noise1", t["noise1"], 0, 3, 0.1, 0.6)
+                + s("ts-mix", t["mix"], 0, 3, 0.1, 1) + s("ts-signal", t["signal"], 0, 3, 0.1, 0.8)
+                + f'<p class="ws-control"><label for="ts-seed">{esc(t["seed"])}</label> '
+                  f'<input type="number" id="ts-seed" min="0" max="999999" step="1" value="2026"></p>'
+                f'<p class="bs-buttons"><button type="button" id="ts-run" class="button">{esc(t["run"])}</button> '
+                f'<button type="button" id="ts-reset" class="button secondary">{esc(t["reset"])}</button></p>'
+                f'<p id="ts-status" class="meta" role="status" aria-live="polite"></p>'
+                f'<div id="ts-results" hidden>'
+                f'<div class="table-wrap"><table><caption>{esc(t["levels_caption"])}</caption><thead><tr>{cols}</tr></thead>'
+                f'<tbody id="ts-levels-body"></tbody></table></div><ul id="ts-summary" class="stack"></ul>'
+                f'<svg id="ts-plot" class="ws-plot" viewBox="0 0 520 300" role="img" aria-label="{esc(t["plot"])}"></svg>'
+                f'<p class="meta">{esc(t["plot_key"])}</p></div></article>'
+                f'<p class="meta">{esc(t["ranges_note"])}</p></div>')
+        parts.append(section("tool", t["tool_heading"], tool + f'<p class="meta ws-nojs">{esc(t["nojs"])}</p>'))
+        # static reference (synthetic), readable without JavaScript
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["reference_cols"])
+        rrows = ""
+        for key, name in t["scenarios"]:
+            sc = ref["scenarios"][key]
+            if sc.get("status") != "OK":
+                continue
+            te = sc["test"]
+            lv = te["levels"]
+            rrows += (f'<tr><th scope="row">{esc(name)}</th><td>{te["events_flagged"]}/{te["events"]}</td>'
+                      f'<td>{num(te["base_rate_flagged"])}</td>'
+                      + "".join(f'<td>{lv[k]["events"]}/{lv[k]["n"]}</td>' for k in ("risk", "decline", "stressed"))
+                      + f'<td>{num(te["avg_precision_s2"])}</td><td>{num(te["avg_precision_s1"])}</td></tr>')
+        parts.append(section("reference", t["reference_heading"],
+                             f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rrows}</tbody></table></div>'
+                             f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>',
+                             lead=t["reference_lead"]))
+        parts.append(section("preregistration", t["prereg_heading"],
+                             paras(t["prereg_text"]) + lis(t["prereg_points"])
+                             + f'<p>{link(ctx, repo + "PREREGISTRATION.md", t["prereg_link"])}</p>'
+                             + f'<p class="meta">{esc(t["lock_row"])}: <code>{esc(lock["sha256"])}</code> · {esc(lock["locked_utc"])}</p>'))
+        steps = "".join(f'<li><strong>{esc(a)}</strong> {esc(b)}</li>' for a, b in t["next"])
+        parts.append(section("next", t["next_heading"], f'<ol class="stack">{steps}</ol>'))
+        srcs = "".join(f"<li>{esc(x)}</li>" for x in t["sources"])
+        parts.append(section("sources", t["sources_heading"], f'<ul class="stack">{srcs}</ul><p class="meta">{esc(t["sources_note"])}</p>'))
+        parts.append(f'<script src="{esc(ctx.root)}assets/lab-two-stage.js" defer></script>')
+        return t["title"], t["description"], "".join(parts)
+
     def methodology(self, ctx):
         t = ctx.t["pages"]["methodology"]
         home = (ctx.t["nav"]["home"], ctx.page_url("index"))
@@ -865,7 +953,8 @@ class Builder:
         for tid, base, fn, asset in ((self.POWER_INDEX_TOOL, "laboratory/power-index", self.power_index, "lab-power-index.js"),
                                      (self.CONFLICT_FEEDBACK_TOOL, "laboratory/conflict-feedback", self.conflict_feedback,
                                       "lab-conflict-feedback.js"),
-                                     (self.BRAINSHIFT_TOOL, "laboratory/brainshift", self.brainshift, "lab-brainshift.js")):
+                                     (self.BRAINSHIFT_TOOL, "laboratory/brainshift", self.brainshift, "lab-brainshift.js"),
+                                     (self.TWO_STAGE_TOOL, "laboratory/two-stage", self.two_stage, "lab-two-stage.js")):
             if tid in visible_tools:
                 self.page("data_tools", base, fn)
                 self.emit(f"assets/{asset}", (ASSETS / asset).read_bytes())

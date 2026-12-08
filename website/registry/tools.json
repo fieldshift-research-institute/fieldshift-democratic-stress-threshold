@@ -49,6 +49,11 @@
    "url": "laboratory/brainshift.html", "url_sv": "laboratory/brainshift_sv.html",
    "name": {"en": "BrainShift method lab: two-choice decisions", "sv": "BrainShift metodlabb: tvåvalsbeslut"}, "verbatim": [],
    "source_refs": ["FSRI-B33"], "publication_status": "APPROVED_FOR_PUBLICATION", "change_category": "F",
+   "last_verified": "2026-12-08"},
+  {"id": "FSRI-TOOL-TWO-STAGE", "type": "tool", "order": 99,
+   "url": "laboratory/two-stage.html", "url_sv": "laboratory/two-stage_sv.html",
+   "name": {"en": "Two-stage resilience: a second signal after the CDRS screen (synthetic)", "sv": "Tvåstegsresiliens: en andra signal efter CDRS-screeningen (syntetisk)"}, "verbatim": [],
+   "source_refs": ["FSRI-DEM-004"], "publication_status": "OWNER_REVIEW", "change_category": "F",
    "last_verified": "2026-12-08"}
  ]
 }
