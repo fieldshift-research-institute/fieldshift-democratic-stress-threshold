@@ -83,8 +83,9 @@ class Preregistration(unittest.TestCase):
 
     def test_no_results_or_data_in_the_lab_folder(self):
         names = sorted(p.name for p in LAB.iterdir() if p.name != "__pycache__")
-        self.assertEqual(names, ["DEVIATIONS.md", "PREREGISTRATION.md", "VERSION", "calibrate.py", "calibration.json",
-                                 "calibration.lock", "model.py", "prereg.lock", "reference_results.json", "zenodo.json"])
+        self.assertEqual(names, ["DEVIATIONS.md", "DEVIATIONS_TEST.md", "PREREGISTRATION.md", "VERSION", "calibrate.py", "calibration.json",
+                                 "calibration.lock", "model.py", "prereg.lock", "reference_results.json", "test.py",
+                                 "zenodo.json"])
 
     def test_calibration_is_locked_and_holds_no_country_values(self):
         raw = (LAB / "calibration.json").read_bytes()
