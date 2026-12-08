@@ -1,5 +1,4 @@
 """Shared web components (layer 5). Every dynamic value passes through esc() or safe_href()."""
-import re
 
 from .sanitize import esc, safe_href
 
@@ -106,67 +105,13 @@ def wordmark(tag, stacked=False):
 
     Horizontal (one line) is first choice in headers. The stacked variant puts "RESEARCH INSTITUTE" in
     small spaced capitals on a second line, for narrow places such as the footer (and, through CSS,
-    the header on small screens). Both read "FieldShift™ Research Institute" as text: the trademark sign
-    sits discreetly raised after "FieldShift" (FSRI-B16). The full name "FieldShift Research Institute"
-    stays in titles, metadata and running text.
+    the header on small screens). Both read "FieldShift Research Institute" as text. No trademark sign is
+    shown anywhere on the site (owner request 2026-12-08; the gate check no_trademark keeps it out).
     """
     a, b, c = WORDMARK
     cls = "brand-name wordmark wordmark--stacked" if stacked else "brand-name wordmark"
-    return (f'<{tag} class="{cls}">{esc(a)}<span class="wordmark-shift">{esc(b)}</span>{TM_MARK}'
+    return (f'<{tag} class="{cls}">{esc(a)}<span class="wordmark-shift">{esc(b)}</span>'
             f'<span class="wordmark-ri">{esc(c)}</span></{tag}>')
-
-
-TM_MARK = '<sup class="tm">™</sup>'
-_TOKEN = re.compile(r"(<!--.*?-->|<[^>]+>)", re.S)
-_OPEN = re.compile(r"<\s*([a-zA-Z][\w-]*)([^>]*)>")
-_CLOSE = re.compile(r"<\s*/\s*([a-zA-Z][\w-]*)\s*>")
-_VOID = {"br", "img", "hr", "meta", "link", "input", "source", "wbr", "area", "base", "col", "embed", "track"}
-_SKIP_TAGS = {"script", "style", "title", "head", "header", "nav", "footer", "svg", "code", "pre", "textarea"}
-_SKIP_CLASS = re.compile(r"\b(wordmark|brand|logo|masthead|breadcrumb)", re.I)
-_FIRST = re.compile(r"FieldShift(?!\w|\.org)")
-
-
-def mark_first_mention(markup):
-    """Add a raised ™ after the first "FieldShift" in running text (FSRI-B16).
-
-    Only text between tags counts: never attributes, scripts, styles, headers, navigation, footers, logos or
-    code. Returns (markup, changed). If the text already carries the sign at its first mention, nothing changes.
-    """
-    parts = _TOKEN.split(markup)
-    stack = []
-    for i, part in enumerate(parts):
-        if not part:
-            continue
-        if part.startswith("<"):
-            if part.startswith("<!--") or part.startswith("<!"):
-                continue
-            close = _CLOSE.match(part)
-            if close:
-                name = close.group(1).lower()
-                for k in range(len(stack) - 1, -1, -1):
-                    if stack[k][0] == name:
-                        del stack[k:]
-                        break
-                continue
-            m = _OPEN.match(part)
-            if m:
-                name, attrs = m.group(1).lower(), m.group(2)
-                if name in _VOID or attrs.rstrip().endswith("/"):
-                    continue
-                cls = re.search(r'class\s*=\s*"([^"]*)"', attrs)
-                skip = name in _SKIP_TAGS or bool(cls and _SKIP_CLASS.search(cls.group(1)))
-                stack.append((name, skip))
-            continue
-        if any(skip for _, skip in stack):
-            continue
-        m = _FIRST.search(part)
-        if not m:
-            continue
-        if part[m.end():m.end() + 1] == "™" or parts[i + 1:i + 2] == ['<sup class="tm">']:
-            return markup, False  # already marked
-        parts[i] = part[:m.end()] + TM_MARK + part[m.end():]
-        return "".join(parts), True
-    return markup, False
 
 
 def footer(ctx):

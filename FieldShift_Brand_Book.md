@@ -82,20 +82,20 @@ Do not:
 - Rotate the logo
 - Use the logo on backgrounds with insufficient contrast (minimum 4.5:1 ratio)
 
-### 3.6 Web Logo Lockup: FieldShift™ / Research Institute / Expanding Humanity's Atlas
+### 3.6 Web Logo Lockup: FieldShift / Research Institute / Expanding Humanity's Atlas
 
-*Added 2026-12-04 at the owner's request; name form per FSRI-B16, tagline per FSRI-B08.*
+*Added 2026-12-04 at the owner's request; name form per FSRI-B16, tagline per FSRI-B08. The trademark sign was removed from the site on 2026-12-08 at the owner's request.*
 
-The lockup has three rows, ranked by size. FieldShift™ is the most prominent, RESEARCH INSTITUTE comes second, and the tagline is clearly the smallest.
+The lockup has three rows, ranked by size. FieldShift is the most prominent, RESEARCH INSTITUTE comes second, and the tagline is clearly the smallest.
 
 | Row | Text | Style | Size (relative to the FieldShift word) |
 |---|---|---|---|
-| 1 | FieldShift™ | Serif bold. "Field" light `#f0ece4`, only "Shift" gold `#e8c96e`. ™ discreetly raised | 1 (™: 0.42) |
+| 1 | FieldShift | Serif bold. "Field" light `#f0ece4`, only "Shift" gold `#e8c96e`. No trademark sign | 1 |
 | 2 | RESEARCH INSTITUTE | Sans-serif bold capitals, tracked +0.2em, light `#f0ece4` | 0.62 |
 | 3 | Expanding Humanity's Atlas | Serif italic, gold `#e8c96e` | 0.52 |
 
 Variants:
-- **Horizontal** (first choice in wide headers and mastheads): row 1 and row 2 share one line, written "FieldShift™ Research Institute" at size 1, with the tagline below at 0.52.
+- **Horizontal** (first choice in wide headers and mastheads): row 1 and row 2 share one line, written "FieldShift Research Institute" at size 1, with the tagline below at 0.52.
 - **Stacked dark** (footers, mobile headers, narrow places): three rows on navy.
 - **Stacked light**: the same proportions on paper, with "Field" and RESEARCH INSTITUTE in navy `#0d2247`. On light backgrounds "Shift" and the tagline use the dark gold `#7A5F1C` (owner decision 2026-12-05): the light gold `#e8c96e` has a contrast of only 1.6:1 against white, while `#7A5F1C` gives 6.0:1 against white and 5.5:1 against the light grey `#F3F5F6`, which meets WCAG 2.2 AA for small text. On dark backgrounds the gold stays `#e8c96e`.
 
