@@ -44,6 +44,11 @@
    "url": "laboratory/conflict-feedback.html", "url_sv": "laboratory/conflict-feedback_sv.html",
    "name": {"en": "Conflict feedback: two actors, one map", "sv": "Konfliktens återkoppling: två aktörer, en avbildning"}, "verbatim": [],
    "source_refs": ["FSRI-B31"], "publication_status": "OWNER_REVIEW", "change_category": "F",
-   "last_verified": "2026-12-07"}
+   "last_verified": "2026-12-07"},
+  {"id": "FSRI-TOOL-BRAINSHIFT", "type": "tool", "order": 98,
+   "url": "laboratory/brainshift.html", "url_sv": "laboratory/brainshift_sv.html",
+   "name": {"en": "BrainShift method lab: two-choice decisions", "sv": "BrainShift metodlabb: tvåvalsbeslut"}, "verbatim": [],
+   "source_refs": ["FSRI-B33"], "publication_status": "OWNER_REVIEW", "change_category": "F",
+   "last_verified": "2026-12-08"}
  ]
 }

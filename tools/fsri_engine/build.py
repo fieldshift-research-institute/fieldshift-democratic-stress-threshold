@@ -360,10 +360,14 @@ class Builder:
 
         def planned_card(m, d):
             cls = "card is-preview" if d.preview_only else "card"
+            # FSRI-B33: a planned module may have a demonstration tool; it is listed only when publishable in this build
+            links = [f'<li>{link(ctx, tools[tid][0]["url"], ctx.bi(tools[tid][0]["name"]), tools[tid][0].get("url_sv"))}'
+                     f'{preview_mark(ctx, tools[tid][1])}</li>' for tid in m.get("tools", []) if tid in tools]
+            tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["kinds"][m["kind"]])}</p>'
                     f'<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
-                    f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p></article>')
+                    f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p>{tool_html}</article>')
         cards = [module_card(m, d) for m, d in future] + [planned_card(m, d) for m, d in planned]
         fbody = '<div class="stack">' + "".join(cards) + "</div>" if cards else empty(ctx)
         parts.append(section("future", t["future_heading"], fbody, lead=t["future_lead"]))
@@ -537,6 +541,153 @@ class Builder:
         return self._ppir_page(ctx, "conflict_feedback", self.CONFLICT_FEEDBACK_TOOL, "conflict-feedback", tool, table,
                                "lab-conflict-feedback.js")
 
+    BRAINSHIFT_TOOL = "FSRI-TOOL-BRAINSHIFT"
+
+    def brainshift(self, ctx):
+        """FSRI-B33: BrainShift method lab for a planned module (preview only until G5).
+
+        Every number in the static tables comes from lab/brainshift/reference_results.json and
+        recovery_results.json, so the page shows real results without JavaScript.
+        """
+        t = ctx.t["pages"]["brainshift"]
+        lab_t = ctx.t["pages"]["laboratory"]
+        ref = read_json(ROOT / "lab" / "brainshift" / "reference_results.json")
+        rec_path = ROOT / "lab" / "brainshift" / "recovery_results.json"
+        rec = read_json(rec_path) if rec_path.exists() else None
+        _, d = self.statement(self.BRAINSHIFT_TOOL)
+        num = lambda x, k=3: self._num(ctx, x, k)
+        crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
+                  (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools")),
+                  (lab_t["title"], ctx.page_url("laboratory/index"))]
+        parts = [page_head(ctx, t["title"], t["lead"], crumbs)]
+        paras = lambda xs: "".join(f"<p>{esc(x)}</p>" for x in xs)
+        lis = lambda xs: "<ul class=\"stack\">" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+        label = (f'<p class="ws-label-box"><strong>{esc(t["result_label"])}</strong>{preview_mark(ctx, d)}</p>'
+                 f'<p>{esc(t["label_text"])}</p>')
+        status_rows = "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in t["status_rows"])
+        parts.append(section("overview", t["overview_heading"], label + paras(t["overview"])
+                             + f'<div class="table-wrap"><table><caption>{esc(t["status_caption"])}</caption><tbody>{status_rows}</tbody></table></div>'))
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["models_cols"])
+        mrows = "".join(f'<tr><th scope="row">{esc(m[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in m[1:]) + "</tr>" for m in t["models"])
+        gloss = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in t["glossary"])
+        parts.append(section("models", t["models_heading"],
+                             f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{mrows}</tbody></table></div>'
+                             f'<h3>{esc(t["assumptions_heading"])}</h3>{lis(t["assumptions"])}'
+                             f'<h3>{esc(t["glossary_heading"])}</h3><dl class="bs-glossary">{gloss}</dl>'
+                             f'<p>{link(ctx, self.site["repository_url"] + "/blob/main/lab/brainshift/MODEL.md", t["model_link"])}</p>', lead=t["models_lead"]))
+        # interactive tool
+        texts = {k: t["js"][k] for k in sorted(t["js"])}
+        data = esc(json.dumps(texts, ensure_ascii=False, sort_keys=True))
+        s = self._slider
+        opts = "".join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in t["scenarios"])
+        kinds = "".join(f'<option value="{esc(k)}">{esc(t["js"]["kinds"][k])}</option>' for k in ("stable", "gradual", "regime"))
+        sumth = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["summary_cols"])
+        cmpth = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["compare_cols"])
+        recth = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["recovery_cols"])
+        tool = (f'<div id="bs-tool" class="stack" hidden data-text="{data}">'
+                f'<article class="card"><h3>{esc(t["explore_heading"])}</h3><p>{esc(t["explore_text"])}</p>'
+                f'<p class="ws-control"><label for="bs-scenario">{esc(t["scenario"])}</label> <select id="bs-scenario">{opts}</select></p>'
+                f'<p id="bs-scenario-note" class="meta" aria-live="polite"></p>'
+                f'<p class="ws-control"><label for="bs-model">{esc(t["model"])}</label> <select id="bs-model">'
+                f'<option value="M1">{esc(t["model_m1"])}</option><option value="M2">{esc(t["model_m2"])}</option></select></p>'
+                + s("bs-v0", t["v_easy"], -2, 10, 0.1, 2) + s("bs-v1", t["v_hard"], -2, 10, 0.1, 2)
+                + s("bs-a", t["a"], 0.5, 3, 0.05, 2) + s("bs-ter", t["ter"], 0.1, 0.6, 0.01, 0.3)
+                + s("bs-lam", t["lam"], 0, 10, 0.5, 0) + s("bs-n", t["n"], 20, 1000, 10, 200)
+                + f'<p class="ws-control"><label for="bs-seed">{esc(t["seed"])}</label> '
+                  f'<input type="number" id="bs-seed" min="0" max="999999" step="1" value="101"></p>'
+                f'<p class="bs-buttons"><button type="button" id="bs-run" class="button">{esc(t["run"])}</button> '
+                f'<button type="button" id="bs-cancel" class="button secondary">{esc(t["cancel"])}</button> '
+                f'<button type="button" id="bs-reset" class="button secondary">{esc(t["reset"])}</button> '
+                f'<progress id="bs-progress" hidden aria-label="{esc(t["progress"])}"></progress></p>'
+                f'<p id="bs-run-status" class="meta" role="status" aria-live="polite"></p>'
+                f'<div id="bs-results" hidden>'
+                f'<svg id="bs-plot" class="ws-plot" viewBox="0 0 520 300" role="img" aria-label="{esc(t["plot"])}"></svg>'
+                f'<p class="meta">{esc(t["plot_key"])}</p>'
+                f'<div class="table-wrap"><table><caption>{esc(t["summary_caption"])}</caption><thead><tr>{sumth}</tr></thead>'
+                f'<tbody id="bs-summary-body"></tbody></table></div><p id="bs-analytic" class="meta"></p></div></article>'
+                f'<article class="card" id="compare"><h3>{esc(t["compare_heading"])}</h3>{paras(t["compare_text"])}'
+                f'<p class="bs-buttons"><button type="button" id="bs-compare" class="button">{esc(t["compare_run"])}</button> '
+                f'<button type="button" id="bs-recovery-run" class="button secondary">{esc(t["recovery_run"])}</button></p>'
+                f'<p id="bs-compare-status" class="meta" role="status" aria-live="polite"></p>'
+                f'<div class="table-wrap"><table><caption>{esc(t["compare_caption"])}</caption><thead><tr>{cmpth}</tr></thead>'
+                f'<tbody id="bs-compare-body"></tbody></table></div>'
+                f'<div id="bs-recovery" hidden><div class="table-wrap"><table><caption>{esc(t["recovery_caption"])}</caption>'
+                f'<thead><tr>{recth}</tr></thead><tbody id="bs-recovery-body"></tbody></table></div></div></article>'
+                f'<article class="card" id="time"><h3>{esc(t["m3_heading"])}</h3>{paras(t["m3_text"])}'
+                f'<p class="ws-control"><label for="bs-m3-kind">{esc(t["m3_kind"])}</label> <select id="bs-m3-kind">{kinds}</select> '
+                f'<button type="button" id="bs-m3-run" class="button">{esc(t["run"])}</button></p>'
+                f'<svg id="bs-m3-plot" class="ws-plot" viewBox="0 0 520 240" role="img" aria-label="{esc(t["m3_plot"])}"></svg>'
+                f'<p class="meta">{esc(t["m3_plot_key"])}</p><p id="bs-m3-status" class="meta" role="status" aria-live="polite"></p></article>'
+                f'<article class="card" id="export"><h3>{esc(t["io_heading"])}</h3><p>{esc(t["io_text"])}</p>'
+                f'<p class="bs-buttons"><button type="button" id="bs-export-json" class="button">{esc(t["export_json"])}</button> '
+                f'<button type="button" id="bs-export-csv" class="button secondary">{esc(t["export_csv"])}</button></p>'
+                f'<p class="ws-control"><label for="bs-import">{esc(t["import"])}</label> '
+                f'<input type="file" id="bs-import" accept="application/json,.json"></p>'
+                f'<p id="bs-io-status" class="meta" role="status" aria-live="polite"></p>'
+                f'<details><summary>{esc(t["manifest_summary"])}</summary><pre id="bs-manifest" class="bs-manifest"></pre></details></article>'
+                f'<p class="meta">{esc(t["ranges_note"])}</p></div>')
+        parts.append(section("tool", t["tool_heading"], tool + f'<p class="meta ws-nojs">{esc(t["nojs"])}</p>'))
+        # hypotheses
+        hyp = "".join(f'<article class="card"><h3><code>{esc(h["id"])}</code> {esc(h["title"])}</h3>'
+                      + "".join(f'<p><strong>{esc(t["hyp_fields"][k])}:</strong> {esc(h[k])}</p>'
+                                for k in ("statement", "estimand", "outcome", "comparison", "rule", "supports", "weakens", "undecided"))
+                      + "</article>" for h in t["hypotheses"])
+        parts.append(section("hypotheses", t["hypotheses_heading"], f'<div class="stack">{hyp}</div>', lead=t["hypotheses_lead"]))
+        # protocol and evidence
+        srcs = "".join(f'<li>{esc(x["text"])} <span class="meta">({esc(x["status"])})</span></li>' for x in t["sources"])
+        parts.append(section("protocol", t["protocol_heading"],
+                             paras(t["protocol_text"]) + lis(t["protocol_points"])
+                             + f'<p>{link(ctx, self.site["repository_url"] + "/blob/main/lab/brainshift/PROTOCOL.md", t["protocol_link"])}</p>'
+                             + f'<h3>{esc(t["sources_heading"])}</h3><ul class="stack">{srcs}</ul>'
+                             + f'<h3>{esc(t["open_heading"])}</h3>{lis(t["open_questions"])}'
+                             + f'<h3>{esc(t["history_heading"])}</h3>{lis(t["history"])}'))
+        # reference results (static)
+        a = ref["analytic"]
+        rows = "".join(f'<tr><th scope="row">{num(c["dt"], 4)}</th><td>{num(c["p_correct"])}</td><td>{num(c["mean_dt_correct"])}</td></tr>'
+                       for c in ref["time_step"])
+        rows += f'<tr><th scope="row">{esc(t["analytic"])}</th><td>{num(a["p_correct"])}</td><td>{num(a["mean_decision_time"])}</td></tr>'
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["timestep_cols"])
+        body = (f'<h3>{esc(t["timestep_heading"])}</h3><p>{esc(t["timestep_text"])}</p>'
+                f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>')
+        verdict = t["js"]["verdicts"]
+        m3rows = "".join(f'<tr><th scope="row">{esc(t["js"]["kinds"][k])}</th><td>{num(v["mse"]["stable"])}</td><td>{num(v["mse"]["gradual"])}</td>'
+                         f'<td>{num(v["mse"]["regime"])}</td><td>{esc(verdict[v["h3"]["verdict"]])}</td></tr>' for k, v in ref["m3"].items())
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["m3_cols"])
+        body += (f'<h3>{esc(t["m3_ref_heading"])}</h3><div class="table-wrap"><table><thead><tr>{th}</tr></thead>'
+                 f'<tbody>{m3rows}</tbody></table></div>')
+        if rec:
+            th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["param_cols"])
+            prow = "".join(
+                f'<tr><th scope="row">v = {num(x["true"]["v"][0], 2)} / {num(x["true"]["v"][1], 2)}, a = {num(x["true"]["a"], 2)}, '
+                f'Ter = {num(x["true"]["ter"], 2)} · {esc(t["seed"])} {x["seed"]}</th>'
+                f'<td>{num(x["fit"]["params"]["v"][0], 2)} / {num(x["fit"]["params"]["v"][1], 2)}</td>'
+                f'<td>{num(x["fit"]["params"]["a"], 2)}</td><td>{num(x["fit"]["params"]["ter"], 3)}</td></tr>'
+                for x in rec["parameter_recovery"])
+            body += (f'<h3>{esc(t["param_heading"])}</h3><p>{esc(t["param_text"])}</p>'
+                     f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{prow}</tbody></table></div>')
+            th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["recovery_cols"])
+            crow = ""
+            for n, conf in rec["model_recovery"]["confusion"].items():
+                for g in ("M1", "M2"):
+                    crow += (f'<tr><th scope="row">{esc(t["js"]["generated_by"].replace("{m}", g))}, n = {esc(n)}</th>'
+                             + "".join(f"<td>{conf[g].get(v, 0)}</td>" for v in ("M1", "M2", "NOT_DISTINGUISHABLE", "INSUFFICIENT_DATA"))
+                             + "</tr>")
+            body += (f'<h3>{esc(t["model_rec_heading"])}</h3><p>{esc(t["model_rec_text"])}</p>'
+                     f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{crow}</tbody></table></div>')
+            if "m3_power" in rec:
+                th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["m3_power_cols"])
+                prow = ""
+                for k, c in rec["m3_power"]["verdicts"].items():
+                    other = c.get("STABLE", 0) + c.get("GRADUAL", 0)
+                    prow += (f'<tr><th scope="row">{esc(t["js"]["kinds"][k])}</th><td>{c.get("M3", 0)}</td><td>{other}</td>'
+                             f'<td>{c.get("NOT_DISTINGUISHABLE", 0)}</td></tr>')
+                body += (f'<h3>{esc(t["m3_power_heading"])}</h3><p>{esc(t["m3_power_text"])}</p>'
+                         f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{prow}</tbody></table></div>')
+        body += f'<p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>'
+        parts.append(section("reference", t["reference_heading"], body, lead=t["reference_lead"]))
+        parts.append(f'<script src="{esc(ctx.root)}assets/lab-brainshift.js" defer></script>')
+        return t["title"], t["description"], "".join(parts)
+
     def methodology(self, ctx):
         t = ctx.t["pages"]["methodology"]
         home = (ctx.t["nav"]["home"], ctx.page_url("index"))
@@ -689,7 +840,8 @@ class Builder:
         visible_tools = {e["id"] for e, _ in self.visible("tools")}  # FSRI-B31, preview until G5
         for tid, base, fn, asset in ((self.POWER_INDEX_TOOL, "laboratory/power-index", self.power_index, "lab-power-index.js"),
                                      (self.CONFLICT_FEEDBACK_TOOL, "laboratory/conflict-feedback", self.conflict_feedback,
-                                      "lab-conflict-feedback.js")):
+                                      "lab-conflict-feedback.js"),
+                                     (self.BRAINSHIFT_TOOL, "laboratory/brainshift", self.brainshift, "lab-brainshift.js")):
             if tid in visible_tools:
                 self.page("data_tools", base, fn)
                 self.emit(f"assets/{asset}", (ASSETS / asset).read_bytes())

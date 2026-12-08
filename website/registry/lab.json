@@ -20,7 +20,8 @@
     "FSRI-B27",
     "FSRI-B28",
     "FSRI-B29",
-    "FSRI-B31"
+    "FSRI-B31",
+    "FSRI-B33"
    ],
    "last_verified": "2026-12-07",
    "modules": [
@@ -467,6 +468,23 @@
       "en": "Named in the institute's planning document on applications and products (December 2026); a ClimateShift testing protocol is among the institute's narrow-domain protocols (version 1.0).",
       "sv": "Nämns i institutets planeringsdokument om tillämpningar och produkter (december 2026); ett testprotokoll för ClimateShift finns bland institutets protokoll för avgränsade domäner (version 1.0)."
      }
+    },
+    {
+     "module_id": "FSRI-LAB-BRAINSHIFT",
+     "name": {
+      "en": "BrainShift: information processing (method lab)",
+      "sv": "BrainShift: informationsbearbetning (metodlabb)"
+     },
+     "kind": "research_module",
+     "summary": {
+      "en": "A behavioural method track within the BrainShift idea: two-choice decisions with response times, compared under a common process model with varying parameters (drift diffusion), a leaky accumulator and a two-regime model over time. It is not BrainShift as a whole, measures no brain activity and makes no claim about how brains work. BrainShift stays an idea under the principle Depth before breadth: the area is not opened, and the module has no project and no level.",
+      "sv": "Ett beteendemässigt metodspår inom idén BrainShift: tvåvalsbeslut med svarstider, jämförda med en gemensam processmodell med varierande parametrar (drift-diffusion), en läckande ackumulator och en tvåregimmodell över tid. Det är inte BrainShift som helhet, mäter ingen hjärnaktivitet och påstår inget om hur hjärnor fungerar. BrainShift förblir en idé enligt principen Fördjupning före breddning: området öppnas inte, och modulen har inget projekt och ingen nivå."
+     },
+     "basis": {
+      "en": "Decision FSRI-B33 (8 December 2026). The models are documented in lab/brainshift/MODEL.md (Definition, Theorem, Proof); the drift diffusion model follows Ratcliff and McKoon (2008). All data are synthetic.",
+      "sv": "Beslut FSRI-B33 (8 december 2026). Modellerna är dokumenterade i lab/brainshift/MODEL.md (Definition, Sats, Bevis); drift-diffusionsmodellen följer Ratcliff och McKoon (2008). Alla data är syntetiska."
+     },
+     "tools": ["FSRI-TOOL-BRAINSHIFT"]
     }
    ]
   }
