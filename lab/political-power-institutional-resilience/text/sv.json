@@ -72,26 +72,26 @@
   "mandate": {
    "nav": "Mandat och makt",
    "title": "Mandat och makt",
-   "lead": "Mandatandelar, koalitionsrestriktioner och aritmetisk avgörandekapacitet, skilda från förhandlingsmakt och realiserat genomslag.",
-   "description": "Banzhaf- och Shapley–Shubik-index med uttryckliga koalitionsrestriktioner, på syntetiska data."
+   "lead": "Hur mycket makt ger mandaten egentligen? Simulatorn visar att ett partis andel av makten kan vara både större och mindre än dess andel av mandaten, och att det ändras när partier vägrar samarbeta.",
+   "description": "Två etablerade maktmått, räknade med och utan partier som vägrar samarbeta, på påhittade mandat."
   },
   "recovery": {
    "nav": "Demokratisk återhämtning",
    "title": "Demokratisk återhämtning",
-   "lead": "Tio institutionella dimensioner över tid, där formella regler, praktik och uppfattning hålls isär i varje dimension.",
-   "description": "Fem stiliserade återhämtningsscenarier på syntetiska data, utan sammanvägt index."
+   "lead": "Hur kan en demokrati återhämta sig? Simulatorn följer tio områden över tid och håller isär tre saker i varje område: vad lagarna säger, hur det fungerar i praktiken och hur människor uppfattar det.",
+   "description": "Fem påhittade förlopp av återhämtning, utan något sammanfattande betyg."
   },
   "conflict": {
    "nav": "Konfliktåterkoppling",
    "title": "Konfliktåterkoppling",
-   "lead": "Två separata serier med egna koefficienter, externa chocker och en institutionell övre gräns.",
-   "description": "Den linjära delens stabilitet ur egenvärden och spektralradie, med klippning redovisad separat."
+   "lead": "Hur kan två aktörer driva upp eller dämpa varandra? Simulatorn visar två nivåer som påverkar varandra, vad en plötslig händelse gör och vad ett institutionellt tak gör.",
+   "description": "Om systemet lugnar sig av sig självt eller trappas upp, med effekten av tak och golv redovisad för sig."
   },
   "moving_map": {
    "nav": "Moving Map Explorer",
    "title": "Moving Map Explorer",
-   "lead": "Åtta separata kartlager över fallspecifika mättillfällen, med osäkerhet och luckor visade som de är.",
-   "description": "En experimentell presentationsmodell på syntetiska data. Saknade data visas aldrig som noll."
+   "lead": "Hur kan man visa flera sorters makt över tid utan att blanda ihop dem eller dölja det man inte vet? Utforskaren visar åtta aspekter av makt med osäkerhet och luckor som de är.",
+   "description": "En experimentell presentationsmodell på påhittade värden. Saknade uppgifter visas aldrig som noll."
   },
   "evidence": {
    "nav": "Evidens och validering",
@@ -195,43 +195,43 @@
   ]
  },
  "mandate": {
-  "concepts_heading": "Åtta slags makt, hållna isär",
-  "concepts_lead": "Bara de tre första beräknas här, och bara på syntetiska mandat. Resten kräver empiriska data.",
+  "concepts_heading": "Åtta sorters makt, hållna isär",
+  "concepts_lead": "Makt kan betyda många olika saker. Bara de tre första räknas ut här, och bara på påhittade mandat. De andra fem kräver verkliga uppgifter och modelleras inte, vilket står uttryckligen så att ingen ska tro att simulatorn mäter dem.",
   "concepts_head": [
-   "Begrepp",
+   "Sorts makt",
    "I simulatorn",
-   "Varför"
+   "Förklaring"
   ],
   "concepts": [
    {
     "name": "Formellt mandat",
-    "modelled": "Indata (syntetiska mandat)",
-    "note": "Du sätter mandaten själv."
+    "modelled": "Det du matar in (påhittade mandat)",
+    "note": "Antalet platser i parlamentet. Du bestämmer dem själv."
    },
    {
     "name": "Parlamentarisk styrka",
-    "modelled": "Beräknas: mandatandel",
-    "note": "Andel av alla mandat."
+    "modelled": "Räknas ut: andel av mandaten",
+    "note": "Partiets mandat delat med alla mandat."
    },
    {
     "name": "Koalitionskapacitet",
-    "modelled": "Beräknas: möjliga majoriteter, svängningar, Banzhaf, Shapley–Shubik",
-    "note": "Aritmetisk avgörandekapacitet under de koalitionsrestriktioner du väljer."
+    "modelled": "Räknas ut: möjliga majoriteter, hur ofta partiet är avgörande, Banzhaf och Shapley–Shubik",
+    "note": "Hur ofta partiet behövs för att en majoritet ska uppstå, med de koalitionsrestriktioner du väljer. Det är ren aritmetik, inte inflytande."
    },
    {
     "name": "Förhandlingsmakt",
     "modelled": "Modelleras inte",
-    "note": "Avgörandekapacitet är högst ett nödvändigt villkor för förhandlingsmakt. Den är inget mått på den."
+    "note": "Att vara avgörande är högst en förutsättning för att kunna förhandla till sig något. Det är inget mått på hur mycket man faktiskt får."
    },
    {
     "name": "Institutionella befogenheter",
     "modelled": "Modelleras inte",
-    "note": "Kräver kodad formell befogenhet per aktör och sakfråga."
+    "note": "Kräver kodade uppgifter om vilka formella befogenheter varje aktör har i varje sakfråga."
    },
    {
-    "name": "Realiserat sakpolitiskt genomslag",
+    "name": "Faktiskt politiskt genomslag",
     "modelled": "Modelleras inte",
-    "note": "Kräver kodade beslut och budgetposter (empiriska data är avstängda)."
+    "note": "Kräver kodade beslut och budgetposter. Verkliga uppgifter är avstängda."
    },
    {
     "name": "Kommunicerad makt",
@@ -241,186 +241,220 @@
    {
     "name": "Uppfattad makt",
     "modelled": "Modelleras inte",
-    "note": "Kräver enkätdata."
+    "note": "Kräver enkätsvar om hur mäktiga människor tror att partierna är."
    }
   ],
   "tool_heading": "Simulator",
-  "controls_heading": "Syntetiskt parlament",
-  "controls_text": "Sex syntetiska aktörer med mandat som du väljer. En koalition vinner när den når kvoten och inte innehåller något förbjudet par.",
-  "actor": "Aktör",
-  "quota": "Kvot (% av mandaten)",
-  "pairs_heading": "Koalitionsrestriktioner",
-  "pairs_text": "Kryssa i ett par för att förbjuda det i alla koalitioner. Tabellen jämför varje index med och utan dina restriktioner.",
+  "controls_heading": "Ett påhittat parlament",
+  "controls_text": "Sex påhittade partier med så många mandat som du väljer. En koalition vinner om den har minst så stor andel av mandaten som kvoten anger, och om den inte innehåller två partier som du har förbjudit att samarbeta.",
+  "actor": "Parti",
+  "quota": "Kvot: andel av mandaten som krävs för att vinna (%)",
+  "pairs_heading": "Partier som inte kan samarbeta",
+  "pairs_text": "Kryssa i ett par för att förbjuda de två partierna att sitta i samma koalition. Tabellen jämför varje maktmått med och utan dina förbud.",
   "store": "Spara som tidpunkt 1 för jämförelse",
-  "plot": "Staplar per aktör: mandatandel, Banzhaf-index och Shapley–Shubik-index",
-  "plot_key": "Grå: mandatandel. Mörk: Banzhaf. Guld: Shapley–Shubik. Samma tal står i tabellen nedan.",
-  "table_heading": "Index per aktör",
-  "table_caption": "Mandatandel, avgörandekapacitet och maktindex per aktör (syntetiskt)",
+  "plot": "Staplar per parti: andel av mandaten, Banzhaf-index och Shapley–Shubik-index",
+  "plot_key": "Grå stapel: andel av mandaten. Mörk stapel: Banzhaf-index. Guldstapel: Shapley–Shubik-index. Samma tal står i tabellen nedan.",
+  "table_heading": "Maktmått per parti",
+  "table_caption": "Andel av mandaten, hur ofta partiet är avgörande och maktindex per parti (påhittade mandat)",
   "table_head": [
-   "Aktör",
-   "Mandatandel",
-   "Svängningar (avgörande)",
+   "Parti",
+   "Andel av mandaten",
+   "Gånger avgörande",
    "Banzhaf",
    "Shapley–Shubik",
-   "Banzhaf utan restriktioner",
-   "I möjliga majoriteter",
+   "Banzhaf utan förbud",
+   "Med i möjliga majoriteter",
    "Förhandlingsmakt"
   ],
   "coalitions_heading": "Möjliga majoriteter",
-  "coalitions_text": "Minimala vinnande koalitioner: förenliga koalitioner som når kvoten och tappar den om någon medlem lämnar.",
-  "compare_heading": "Jämförelse över tid",
+  "coalitions_text": "Minsta vinnande koalitioner: koalitioner utan förbjudna par som når kvoten men förlorar majoriteten om något parti lämnar dem.",
+  "compare_heading": "Före och efter",
   "compare_empty": "Spara en tidpunkt för att jämföra den nuvarande inställningen med den.",
-  "assumptions_heading": "Antaganden",
+  "assumptions_heading": "Vad modellen förutsätter",
   "assumptions": [
-   "Alla ledamöter i ett parti röstar med partiet.",
-   "Varje förenlig koalition som når kvoten är möjlig; inget annat om sakpolitiskt avstånd antas.",
-   "Banzhaf och Shapley–Shubik mäter avgörandekapacitet a priori, inte vem som faktiskt får sin vilja igenom.",
-   "Om ett nytt CapacityShift-mått föreslås jämförs det med de här etablerade indexen och ersätter dem inte utan evidens."
+   "Alla ledamöter i ett parti röstar likadant som partiet.",
+   "Varje koalition som når kvoten och inte innehåller ett förbjudet par räknas som möjlig. Modellen vet ingenting om vad partierna tycker eller hur långt ifrån varandra de står.",
+   "Banzhaf- och Shapley–Shubik-indexen mäter hur ofta ett parti kan avgöra ett beslut på förhand, givet bara mandaten. De mäter inte vem som faktiskt får sin vilja igenom.",
+   "Om CapacityShift föreslår ett nytt maktmått jämförs det med de här etablerade måtten. Det ersätter dem inte utan belägg."
   ],
-  "existing_tool": "Samma modell som separat verktyg (FSRI-B31)",
+  "existing_tool": "Samma beräkning som eget verktyg (beslut FSRI-B31)",
   "js": {
-   "actor": "Aktör",
-   "no_weight": "Ge minst en aktör mandat.",
-   "no_majority": "Ingen förenlig koalition når kvoten med de här restriktionerna.",
+   "actor": "Parti",
+   "no_weight": "Ge minst ett parti mandat.",
+   "no_majority": "Ingen koalition utan förbjudna par når kvoten.",
    "not_modelled": "modelleras inte",
    "none": "inga",
-   "result": "{n} möjliga majoriteter. Mandat och index är syntetiska.",
-   "dummy": "Aktör {p} är aldrig avgörande: mandat utan avgörandekapacitet.",
+   "result": "{n} möjliga majoriteter. Mandaten och maktmåtten är påhittade.",
+   "dummy": "Parti {p} har mandat men behövs aldrig för en majoritet.",
    "compare": "Förändring av Banzhaf-index sedan tidpunkt 1: {list}.",
    "stored": "Tidpunkt 1 sparad."
+  },
+  "guide": {
+   "heading": "Så använder du simulatorn",
+   "lead": "Simulatorn har sex påhittade partier, A till F. Du bestämmer hur många mandat varje parti har och hur stor majoritet som krävs. Simulatorn räknar sedan ut hur ofta varje parti kan avgöra om en majoritet uppstår, med två etablerade maktmått: Banzhaf-indexet och Shapley–Shubik-indexet.",
+   "steps": [
+    "Dra i reglagen för att ge partierna mandat. Siffran till höger är antalet mandat.",
+    "Välj kvoten, alltså hur stor andel av mandaten som krävs för att vinna ett beslut.",
+    "Kryssa i ett par, till exempel A–B, om de två partierna inte kan sitta i samma koalition. Det motsvarar att partier före ett val lovar att inte samarbeta.",
+    "Läs diagrammet och tabellen. Där står varje partis andel av mandaten bredvid dess andel av makten enligt de två måtten, och samma mått utan dina restriktioner.",
+    "Tryck på Spara som tidpunkt 1, ändra något och jämför före och efter."
+   ],
+   "try_heading": "Prova själv",
+   "try": [
+    "Kryssa i A–B med standardinställningarna. Parti C, med hälften så många mandat som A, får då ett högre Banzhaf-index än A (25,9 mot 22,2 procent), och B:s index halveras från 23,2 till 11,1 procent. Vägran att samarbeta flyttar makt till de partier som båda kan samarbeta med.",
+    "Ta bort krysset och höj kvoten till 67 procent. C och D får då samma Banzhaf-index (13,6 procent) trots 15 respektive 12 mandat. Det som räknas är hur ofta ett parti behövs, inte hur stort det är.",
+    "Ge ett parti mycket få mandat och se om det någon gång blir avgörande. Simulatorn säger till om ett parti har mandat men aldrig behövs för en majoritet."
+   ]
   }
  },
  "recovery": {
-  "scenarios_heading": "Fem scenarier",
-  "scenarios_lead": "Stiliserade förlopp, inte beskrivningar av något land.",
+  "scenarios_heading": "Fem påhittade förlopp",
+  "scenarios_lead": "Förloppen är förenklade med flit för att visa olika mekanismer tydligt. De beskriver inget verkligt land.",
   "scenarios": {
    "leader_change_only": {
     "name": "Ledarbyte utan institutionell förändring",
-    "text": "Uppfattningen reagerar på bytet; formella regler och praktik står still."
+    "text": "En ny ledare tar över. Människors uppfattning reagerar, men lagarna och praktiken står still."
    },
    "gradual_recovery": {
     "name": "Gradvis institutionell återhämtning",
-    "text": "De formella reglerna förbättras steg för steg och praktiken följer med fördröjning."
+    "text": "Lagarna förbättras steg för steg, och praktiken följer efter med en fördröjning."
    },
    "formal_reform_without_practice": {
     "name": "Formell reform utan praktiskt genomslag",
-    "text": "Reglerna ändras direkt, men inget genomförs, så praktiken står still."
+    "text": "Lagarna ändras på en gång, men ingen genomför dem, så praktiken står still."
    },
    "recovery_then_backsliding": {
     "name": "Återhämtning följd av demokratisk tillbakagång",
-    "text": "Regler och praktik förbättras, sedan rullas reglerna tillbaka."
+    "text": "Lagarna och praktiken förbättras först. Sedan dras lagarna tillbaka igen."
    },
    "recovery_despite_instability": {
     "name": "Återhämtning trots politisk instabilitet",
-    "text": "Upprepade chocker träffar uppfattning och praktik, men återhämtningen fortsätter."
+    "text": "Upprepade kriser slår mot praktiken och uppfattningen, men återhämtningen fortsätter ändå."
    }
   },
   "dimensions": {
    "judicial_independence": "Domstolarnas oberoende",
-   "electoral_integrity": "Valintegritet",
-   "legislative_oversight": "Parlamentarisk granskning",
-   "executive_constraints": "Begränsningar av den verkställande makten",
+   "electoral_integrity": "Rättvisa och säkra val",
+   "legislative_oversight": "Parlamentets granskning av regeringen",
+   "executive_constraints": "Gränser för regeringens makt",
    "accountability": "Ansvarsutkrävande",
    "media_independence": "Mediernas oberoende",
-   "civil_society_capacity": "Civilsamhällets kapacitet",
-   "institutional_autonomy": "Institutionell autonomi",
+   "civil_society_capacity": "Civilsamhällets styrka",
+   "institutional_autonomy": "Myndigheternas självständighet",
    "public_trust": "Allmänhetens förtroende",
-   "correction_capacity": "Korrigeringsförmåga"
+   "correction_capacity": "Förmåga att rätta misstag"
   },
   "series": {
-   "F": "Formella regler",
+   "F": "Lagar och regler",
    "P": "Praktik",
    "Q": "Uppfattning"
   },
   "tool_heading": "Simulator",
-  "controls_heading": "Scenario och parametrar",
-  "controls_text": "Välj ett scenario och ändra sedan genomförandekapaciteten, anpassningstakterna och tidshorisonten. Varje dimension visas för sig.",
-  "scenario": "Scenario",
-  "implementation": "Genomförandekapacitet γ",
-  "r_P": "Praktikens anpassningstakt r_P",
-  "r_Q": "Uppfattningens anpassningstakt r_Q",
-  "steps": "Tidshorisont (steg)",
-  "dimension": "Dimension som visas",
-  "time": "Steg som visas i tabellen",
-  "plot": "Formella regler, praktik och uppfattning över tid för den valda dimensionen",
-  "plot_key": "Heldragen linje: formella regler. Streckad guldlinje: praktik. Prickad blågrön linje: uppfattning. Den lodräta linjen markerar ledarbytet vid steg 6.",
-  "table_heading": "Alla tio dimensioner vid ett steg",
-  "table_caption": "Formella regler, praktik och uppfattning per dimension, och skillnaderna mellan dem (syntetiskt)",
+  "controls_heading": "Förlopp och inställningar",
+  "controls_text": "Välj ett förlopp och ändra sedan förmågan att genomföra reformer, hur snabbt förändringar slår igenom och hur länge förloppet pågår. Varje område visas för sig.",
+  "scenario": "Förlopp",
+  "implementation": "Förmåga att genomföra reformer, γ (0–1)",
+  "r_P": "Hur snabbt praktiken följer lagarna, r_P",
+  "r_Q": "Hur snabbt uppfattningen följer praktiken, r_Q",
+  "steps": "Antal tidssteg",
+  "dimension": "Område som visas",
+  "time": "Tidssteg som visas i tabellen",
+  "plot": "Lagar och regler, praktik och uppfattning över tid för det valda området",
+  "plot_key": "Heldragen linje: lagar och regler. Streckad guldlinje: praktik. Prickad blågrön linje: uppfattning. Den lodräta linjen visar ledarbytet vid steg 6.",
+  "table_heading": "Alla tio områden vid ett tidssteg",
+  "table_caption": "Lagar och regler, praktik och uppfattning per område, och skillnaderna mellan dem (påhittade värden)",
   "table_head": [
-   "Dimension",
-   "Formella regler",
+   "Område",
+   "Lagar och regler",
    "Praktik",
    "Uppfattning",
-   "Formellt minus praktik",
+   "Lagar minus praktik",
    "Uppfattning minus praktik"
   ],
-  "reference_heading": "Referensvärden utan JavaScript",
-  "reference_caption": "Gradvis återhämtning, steg 36 (syntetiskt)",
-  "reference_lead": "Värdena kommer från den incheckade referensimplementationen.",
-  "assumptions_heading": "Antaganden och gränser",
+  "reference_heading": "Värden utan JavaScript",
+  "reference_caption": "Gradvis återhämtning, steg 36 (påhittade värden)",
+  "reference_lead": "Om simulatorn inte kan köras i din webbläsare visar tabellen samma modell vid steg 36. Värdena kommer från modellens facitversion (referensimplementationen).",
+  "assumptions_heading": "Vad modellen förutsätter och inte gör",
   "assumptions": [
-   "Formella regler, praktik och uppfattning är separata serier och vägs aldrig samman.",
-   "Det finns inget sammanvägt demokratiindex. Ett sammanvägt värde skulle kräva teoretisk motivering, dokumenterade vikter och känslighetsanalys.",
-   "Allmänhetens förtroende är bara en uppfattning. Dess referens är praktiken för ansvarsutkrävande, vilket är ett illustrativt val.",
+   "Lagar och regler, praktik och uppfattning är tre separata kurvor. De räknas aldrig ihop.",
+   "Det finns inget sammanfattande demokratibetyg. Ett sådant skulle kräva en teoretisk motivering för hur områdena ska vägas, dokumenterade vikter och en prövning av hur mycket resultatet ändras när vikterna ändras.",
+   "Allmänhetens förtroende är bara en uppfattning; det finns ingen lag eller praktik för det. Förtroendet följer praktiken för ansvarsutkrävande. Det valet är gjort för att illustrera, inte ett forskningsresultat.",
    "Start- och målnivåerna är påhittade för demonstrationen.",
-   "Institutet har inte godkänt modellen, och den stannar i förhandsbygget."
+   "Institutet har inte godkänt modellen, och den finns bara i förhandsvisningen."
   ],
   "js": {
    "na": "ej tillämpligt",
    "leader": "ledarbyte",
    "step": "steg",
-   "summary": "{dim}, steg {t}: formella regler {f}, praktik {p}, uppfattning {q}.",
-   "gap_note": "Formellt minus praktik {g}: reglerna ligger före praktiken.",
-   "no_gap": "Formella regler och praktik ligger nära varandra.",
-   "perception_only": "{dim} är bara en uppfattning: formella regler och praktik är inte tillämpliga."
+   "summary": "{dim}, steg {t}: lagar och regler {f}, praktik {p}, uppfattning {q}.",
+   "gap_note": "Lagar minus praktik {g}: lagarna ligger före praktiken.",
+   "no_gap": "Lagarna och praktiken ligger nära varandra.",
+   "perception_only": "{dim} är bara en uppfattning: lagar och praktik finns inte för det området."
+  },
+  "guide": {
+   "heading": "Så använder du simulatorn",
+   "lead": "Simulatorn visar ett påhittat land som återhämtar sig efter en period av försvagning. Varje område, till exempel domstolarnas oberoende, har tre kurvor: vad lagarna säger, hur det fungerar i praktiken och hur människor uppfattar läget. Kurvorna går från 0 (mycket svagt) till 1 (mycket starkt). Ett steg är en tidsenhet, till exempel ett kvartal.",
+   "steps": [
+    "Välj ett scenario, alltså ett påhittat förlopp. Reglagen ställs då in på scenariots värden.",
+    "Ändra om du vill förmågan att genomföra reformer (γ): vid 0 händer ingenting i praktiken, hur mycket lagarna än ändras.",
+    "Ändra hur snabbt praktiken följer lagarna (r_P) och hur snabbt uppfattningen följer praktiken (r_Q).",
+    "Välj vilket område diagrammet ska visa. Tabellen nedanför visar alla tio områden vid det steg du väljer.",
+    "Läs texten under diagrammet. Den säger om lagarna ligger före praktiken eller om de följs åt."
+   ],
+   "try_heading": "Prova själv",
+   "try": [
+    "Välj Ledarbyte utan institutionell förändring. Uppfattningen hoppar upp vid steg 6 när ledaren byts, men lagarna och praktiken står still, och uppfattningen sjunker sedan tillbaka. Ett nytt ledarskap är inte samma sak som starkare institutioner.",
+    "Välj Formell reform utan praktiskt genomslag. Lagarna förbättras direkt vid steg 6, men praktiken rör sig inte, eftersom förmågan att genomföra är noll.",
+    "Välj Gradvis institutionell återhämtning och flytta förmågan att genomföra mellan 0,2 och 1. Ju lägre förmåga, desto längre släpar praktiken efter lagarna."
+   ]
   }
  },
  "conflict": {
-  "model_heading": "Modellen",
+  "model_heading": "Modellen med enkla ord",
   "model_points": [
-   "A och B är två syntetiska aktörers kapacitet, var och en i [0, 1]. De har egna koefficienter: a och c är intern persistens, b är återkopplingen från B till A och d återkopplingen från A till B. Asymmetrisk, negativ och nollställd återkoppling är alla tillåtna.",
-   "u_A och u_B är externa influenser. En chock läggs till dem vid ett valt steg. Den övre gränsen U står för en institutionell begränsning (U = 1 betyder ingen).",
-   "Stabiliteten hos den oklippta linjära delen läses bara ur egenvärdena och spektralradien ρ för M = [[a, b], [d, c]]. Klippning vid 0 eller U, och chocker, räknas separat och redovisas aldrig som stabilitet.",
-   "Positiv återkoppling i båda riktningarna är förenlig med ömsesidig förstärkning men bevisar varken kausalitet, samordning, avsikt eller likvärdigt ansvar."
+   "A och B är två påhittade aktörers nivåer, till exempel av konfliktintensitet, var och en mellan 0 och 1. Varje steg räknas den nya nivån ut ur den gamla. a och c anger hur mycket av sin egen nivå A respektive B behåller. b anger hur starkt B:s nivå påverkar A, och d hur starkt A:s nivå påverkar B. Påverkan kan vara olika stark åt de två hållen, negativ (dämpande) eller noll.",
+   "u_A och u_B är påverkan utifrån som är lika stor varje steg. En chock är en extra påverkan vid ett enda steg. Den övre gränsen U är ett tak, till exempel en institutionell begränsning. U = 1 betyder inget tak.",
+   "Om systemet lugnar sig av sig självt avgörs av spektralradien ρ, ett tal som räknas fram ur a, b, c och d. Är ρ mindre än 1 dör avvikelser ut. När kurvorna stannar för att de slår i taket eller golvet kallas det klippning. Det redovisas för sig och räknas aldrig som att systemet är stabilt. Ur samma tal och påverkan utifrån räknas också systemets jämviktspunkt ut: där skulle kurvorna stå still om de hamnade exakt där.",
+   "Att båda aktörerna driver upp varandra i modellen visar bara att mönstret är möjligt. Det bevisar inte orsak och verkan, samordning, avsikt eller att aktörerna bär lika stort ansvar."
   ],
   "tool_heading": "Simulator",
-  "controls_heading": "Parametrar",
-  "controls_text": "Ändra koefficienterna, de externa influenserna, startvärdena, den övre gränsen, tidshorisonten och en chock.",
-  "a": "a (persistens hos A)",
-  "b": "b (återkoppling B → A)",
-  "c": "c (persistens hos B)",
-  "d": "d (återkoppling A → B)",
-  "upper": "Övre gräns U (institutionell begränsning)",
-  "steps": "Tidshorisont (steg)",
-  "shock_t": "Chock vid steg",
-  "shock_size": "Chockens storlek",
-  "shock_actor": "Chocken träffar aktör",
+  "controls_heading": "Inställningar",
+  "controls_text": "Ändra hur aktörerna påverkar sig själva och varandra, påverkan utifrån, startnivåerna, taket, antalet steg och en plötslig händelse.",
+  "a": "a: hur mycket av sin nivå A behåller",
+  "b": "b: hur starkt B påverkar A",
+  "c": "c: hur mycket av sin nivå B behåller",
+  "d": "d: hur starkt A påverkar B",
+  "upper": "Tak U (institutionell gräns, 1 = inget tak)",
+  "steps": "Antal tidssteg",
+  "shock_t": "Plötslig händelse vid steg",
+  "shock_size": "Händelsens storlek (negativ dämpar)",
+  "shock_actor": "Händelsen träffar aktör",
   "store": "Spara som scenario 1 för jämförelse",
-  "series_heading": "Tidsserier",
-  "series_plot": "A:s och B:s kapacitet över tid",
+  "series_heading": "Nivåerna över tid",
+  "series_plot": "A:s och B:s nivåer över tid",
   "series_key": "Heldragen linje: A. Streckad guldlinje: B. Tunna grå linjer: det sparade jämförelsescenariot.",
-  "phase_heading": "Fasdiagram",
-  "phase_plot": "Systemets bana i planet med A mot B",
-  "graph_heading": "Återkopplingsgraf",
-  "graph_plot": "Två aktörer med sina självslingor och riktade återkopplingskoefficienter",
-  "sens_heading": "Känslighet",
-  "sens_plot": "Den linjära delens spektralradie när återkopplingen b varierar",
-  "sens_key": "Linjen visar ρ(M) för b från −1 till 1 med övriga parametrar fasta. Den streckade linjen är ρ = 1. Punkten är nuvarande b.",
-  "table_heading": "Banan som tabell",
-  "table_caption": "A och B vart femte steg, och det sparade scenariot (syntetiskt)",
+  "phase_heading": "Banan i planet",
+  "phase_plot": "Systemets väg med A:s nivå på den vågräta axeln och B:s på den lodräta",
+  "graph_heading": "Hur aktörerna påverkar varandra",
+  "graph_plot": "Två aktörer med pilar för hur de påverkar sig själva och varandra",
+  "sens_heading": "Hur känsligt är systemet?",
+  "sens_plot": "Spektralradien när påverkan b från B på A ändras",
+  "sens_key": "Linjen visar ρ för b från −1 till 1 när de andra inställningarna är oförändrade. Den streckade linjen är ρ = 1, gränsen mellan att lugna sig och att trappas upp. Punkten är nuvarande b.",
+  "table_heading": "Nivåerna som tabell",
+  "table_caption": "A och B vart femte steg, och det sparade scenariot (påhittade värden)",
   "compare_col": "Scenario 1",
-  "stable": "linjära delen stabil (ρ < 1)",
-  "unstable": "linjära delen inte stabil (ρ ≥ 1)",
-  "reference_heading": "Referensfall utan JavaScript",
+  "stable": "lugnar sig av sig självt (ρ < 1)",
+  "unstable": "lugnar sig inte av sig självt (ρ ≥ 1)",
+  "reference_heading": "Exempel utan JavaScript",
   "reference_head": [
-   "Fall",
-   "ρ(M)",
-   "Linjär del",
-   "Klippta steg",
-   "Slutpunkt (A, B)"
+   "Exempel",
+   "ρ",
+   "Utan tak och golv",
+   "Steg med klippning",
+   "Slutnivå (A, B)"
   ],
-  "reference_caption": "Fem referensfall för scenariomodellen (syntetiskt)",
-  "reference_lead": "Från den incheckade referensimplementationen, som bygger ut FSRI-B31-modellen utan att ändra den.",
+  "reference_caption": "Fem exempel ur modellen (påhittade värden)",
+  "reference_lead": "Om simulatorn inte kan köras i din webbläsare visar tabellen fem exempel från modellens facitversion. Modellen bygger vidare på institutets befintliga verktyg för konfliktåterkoppling (FSRI-B31) utan att ändra det.",
   "case_names": {
    "B31 case 1, no shocks, U = 1": "FSRI-B31 fall 1, inga chocker, U = 1",
    "asymmetric: B feeds A, A dampens B": "Asymmetriskt: B förstärker A, A dämpar B",
@@ -431,33 +465,50 @@
   "limits_heading": "Vad modellen inte får användas till",
   "limits": [
    "Att förutsäga verkliga konflikthändelser.",
-   "Att rangordna verkliga aktörers kapacitet utan empiriskt underlag.",
-   "Att påstå att kausala samband mellan verkliga aktörer är bevisade.",
-   "Att framställa konfliktåterkoppling som avsiktligt samarbete."
+   "Att rangordna verkliga aktörer utan verkliga uppgifter.",
+   "Att påstå att det är bevisat att verkliga aktörer orsakar varandras handlingar.",
+   "Att framställa ömsesidig påverkan som avsiktligt samarbete."
   ],
-  "existing_tool": "Grundmodellen som separat verktyg (FSRI-B31)",
+  "existing_tool": "Grundmodellen som eget verktyg (beslut FSRI-B31)",
   "js": {
-   "stable": "Den linjära delen är stabil: ρ = {rho} < 1.",
-   "unstable": "Den linjära delen är inte stabil: ρ = {rho} ≥ 1.",
-   "eig_real": "Egenvärden {l1} och {l2}.",
-   "eig_complex": "Egenvärden {re} ± {im}i (svängande).",
-   "fixed": "Oklippt fixpunkt ({a}, {b}).",
-   "fixed_none": "Det oklippta systemet har ingen entydig fixpunkt.",
-   "fixed_outside": "Den ligger utanför den tillåtna rutan, så det klippta systemet kan inte nå den.",
-   "clip": "Klippning: A klipptes {au} gånger upptill och {al} nedtill, B {bu} och {bl}. Det är en effekt av gränserna, inte av stabilitet.",
-   "noclip": "Ingen klippning inträffade.",
-   "shock": "En chock på {s} mot {who} vid steg {t}.",
+   "stable": "Systemet lugnar sig av sig självt: spektralradien ρ = {rho} är mindre än 1 (den linjära delen är stabil).",
+   "unstable": "Systemet lugnar sig inte av sig självt: spektralradien ρ = {rho} är 1 eller större (den linjära delen är inte stabil).",
+   "eig_real": "Egenvärdena är {l1} och {l2}.",
+   "eig_complex": "Egenvärdena är {re} ± {im}i, vilket betyder att kurvorna svänger fram och tillbaka.",
+   "fixed": "Utan tak och golv har systemet en jämviktspunkt i (A, B) = ({a}, {b}).",
+   "fixed_none": "Utan tak och golv har systemet ingen entydig jämviktspunkt.",
+   "fixed_outside": "Den punkten ligger utanför det tillåtna området, så systemet kan inte nå den.",
+   "clip": "Tak och golv: A slog i taket {au} gånger och i golvet {al} gånger, B {bu} och {bl} gånger. Det beror på gränserna, inte på att systemet lugnar sig.",
+   "noclip": "Kurvorna slog aldrig i taket eller golvet.",
+   "shock": "En plötslig händelse av storleken {s} träffar {who} vid steg {t}.",
    "dir_pos": "positiv",
    "dir_neg": "negativ",
    "dir_none": "ingen",
-   "graph": "Återkoppling B → A: {b} ({bd}). Återkoppling A → B: {d} ({dd}). Persistens: a = {a}, c = {c}.",
+   "graph": "B påverkar A med {b} ({bd}). A påverkar B med {d} ({dd}). A behåller {a} av sin nivå och B {c}.",
    "stored": "Scenario 1 sparat.",
-   "invalid": "Parametrarna ligger utanför det tillåtna området, så inget beräknades."
+   "invalid": "Inställningarna ligger utanför det tillåtna området, så inget räknades ut."
+  },
+  "guide": {
+   "heading": "Så använder du simulatorn",
+   "lead": "Simulatorn har två påhittade aktörer, A och B. Deras nivåer, till exempel av konfliktintensitet, ligger mellan 0 och 1 och påverkar varandra från steg till steg. Simulatorn räknar ut om systemet lugnar sig av sig självt eller trappas upp, och skiljer det från fallet då kurvorna bara slår i ett tak.",
+   "steps": [
+    "Ställ in hur mycket av sin egen nivå varje aktör behåller till nästa steg (a för A, c för B).",
+    "Ställ in hur starkt aktörerna reagerar på varandra: b är hur mycket B påverkar A, och d hur mycket A påverkar B. Ett negativt värde betyder att den andras ökning dämpar.",
+    "Lägg till en plötslig händelse (chock) vid ett valt steg, och välj vilken aktör den träffar.",
+    "Sänk den övre gränsen U om du vill pröva ett institutionellt tak, till exempel en gräns som lagar eller domstolar sätter.",
+    "Läs rutan med resultatet. Spektralradien ρ säger om systemet lugnar sig av sig självt (ρ mindre än 1) eller inte. Diagrammen visar kurvorna över tid, samma sak som en bana i planet, hur aktörerna påverkar varandra och hur ρ ändras med b."
+   ],
+   "try_heading": "Prova själv",
+   "try": [
+    "Sätt b och d till 0. Då påverkar aktörerna inte varandra, och var och en lägger sig på sin egen nivå.",
+    "Sätt b och d till 0,6. Spektralradien blir 1,1, alltså större än 1, och kurvorna växer tills de slår i taket vid 1. Resultatrutan säger att systemet inte lugnar sig av sig självt.",
+    "Behåll b och d på 0,6 och sänk taket U till 0,6. Kurvorna planar nu ut vid 0,6, men rutan säger fortfarande att systemet inte lugnar sig av sig självt. Att kurvorna slutar växa beror på taket, inte på att konflikten har lugnat sig."
+   ]
   }
  },
  "moving_map": {
-  "layers_heading": "Åtta separata lager",
-  "layers_lead": "Lagren vägs aldrig samman till ett värde.",
+  "layers_heading": "Åtta aspekter av makt",
+  "layers_lead": "Varje aspekt är ett eget lager. Lagren räknas aldrig ihop till ett värde, eftersom de kan röra sig åt olika håll.",
   "layers": {
    "formal_institutional_power": "Formell institutionell makt",
    "electoral_mandate": "Valmandat",
@@ -469,14 +520,14 @@
    "evidence_confidence": "Evidensens tillförlitlighet"
   },
   "layer_text": {
-   "formal_institutional_power": "befogenheter som aktören har enligt reglerna.",
-   "electoral_mandate": "vad valresultatet gav aktören.",
-   "communicated_political_position": "vad aktören säger att den står för och ska göra.",
-   "coalition_negotiation_capacity": "aktörens förmåga att bilda eller blockera majoriteter.",
-   "realized_policy_influence": "observerad effekt på beslut.",
+   "formal_institutional_power": "de befogenheter aktören har enligt lagar och regler.",
+   "electoral_mandate": "det aktören fick i valet.",
+   "communicated_political_position": "det aktören säger att den står för och tänker göra.",
+   "coalition_negotiation_capacity": "aktörens förmåga att bilda eller stoppa majoriteter.",
+   "realized_policy_influence": "den påverkan på besluten som faktiskt går att se.",
    "perceived_political_power": "hur mäktig andra tror att aktören är.",
-   "institutional_resilience": "hur väl institutionerna runt aktören håller.",
-   "evidence_confidence": "hur väl de andra lagren stöds av verifierade källor."
+   "institutional_resilience": "hur väl institutionerna runt aktören står emot påfrestningar.",
+   "evidence_confidence": "hur väl de andra lagren är belagda med verifierade källor."
   },
   "occasions": {
    "pre_election": "Före valet",
@@ -494,35 +545,35 @@
    "actor_4": "Aktör 4"
   },
   "tool_heading": "Utforskare",
-  "controls_heading": "Lager, fall och tillfällen",
-  "controls_text": "Välj en fallmall, ett lager, aktörerna och två tillfällen att jämföra. Värdena är syntetiska och inte knutna till något datum.",
-  "case": "Fallmall",
-  "layer": "Lager",
+  "controls_heading": "Lager, fall och tidpunkter",
+  "controls_text": "Välj ett fall, ett lager, vilka aktörer som visas och två tidpunkter att jämföra. Värdena är påhittade och inte knutna till något datum.",
+  "case": "Fall (styr mätschemat)",
+  "layer": "Lager (aspekt av makt)",
   "actor_filter": "Aktörer som visas",
-  "occ_a": "Jämför från",
-  "occ_b": "Jämför till",
-  "plot": "Det valda lagrets värden per aktör över mättillfällena, med osäkerhetsstaplar och markeringar för saknade och okända celler",
-  "plot_key": "Varje aktör har en egen linjestil. Lodräta streck visar osäkerhet. × markerar en cell som SAKNAS och ? en OKÄND cell; linjerna bryts där och dras aldrig genom noll.",
+  "occ_a": "Jämför från tidpunkt",
+  "occ_b": "Jämför till tidpunkt",
+  "plot": "Det valda lagrets värden per aktör över tidpunkterna, med osäkerhet och markeringar där uppgifter saknas eller är okända",
+  "plot_key": "Varje aktör har en egen linjestil. De lodräta strecken visar osäkerheten. × betyder att uppgiften SAKNAS och ? att den är OKÄND. Linjen bryts där och dras aldrig genom noll.",
   "table_heading": "Det valda lagret som tabell",
-  "table_caption": "Värde ± osäkerhet per aktör och tillfälle (syntetiskt)",
-  "schedule_heading": "Verkligt mätschema",
-  "schedule_text": "Bara datum och status. Inga observerade värden visas, eftersom empiriska data är avstängda. Framtida tillfällen är planerade, inte genomförda.",
-  "schedule_caption": "Mättillfällen för det valda fallet",
-  "occasion": "Tillfälle",
+  "table_caption": "Värde ± osäkerhet per aktör och tidpunkt (påhittade värden)",
+  "schedule_heading": "Det verkliga mätschemat",
+  "schedule_text": "Här visas bara datum och status. Inga uppmätta värden visas, eftersom verkliga uppgifter är avstängda. Tidpunkter i framtiden är planerade, inte genomförda.",
+  "schedule_caption": "Tidpunkter för mätning i det valda fallet",
+  "occasion": "Tidpunkt",
   "date": "Datum",
   "schedule_status": "Status",
   "schedule_states": {
-   "VERIFIED_DATE": "Datum verifierat",
+   "VERIFIED_DATE": "Datum bekräftat i primärkälla",
    "PLANNED": "Planerat",
-   "DUE_NOT_CODED": "Passerat, inte kodat",
-   "DATE_UNKNOWN": "Datum inte verifierat"
+   "DUE_NOT_CODED": "Passerat, ännu inte kodat",
+   "DATE_UNKNOWN": "Datum inte bekräftat"
   },
   "rules_heading": "Utforskarens regler",
   "rules": [
-   "Det här är en experimentell presentationsmodell. FSRI:s Moving Map har ingen publicerad matematisk definition, så inget här är en validerad Moving Map-modell.",
-   "En saknad eller okänd cell förblir SAKNAS eller OKÄNT. Den görs aldrig om till noll, och en skillnad som berör den är OKÄND.",
-   "Lagren hålls isär. Det finns ingen sammanvägd poäng.",
-   "Empiriska händelser visas bara när de är verifierade. Med empiriska data avstängda visas inga."
+   "Utforskaren är en experimentell presentationsmodell, alltså ett sätt att visa värden. FSRI:s Moving Map har ännu ingen publicerad matematisk definition, så inget här är en prövad Moving Map-modell.",
+   "En uppgift som saknas eller är okänd förblir SAKNAS eller OKÄND. Den görs aldrig om till noll, och en förändring som bygger på den blir också OKÄND.",
+   "Lagren hålls isär. Det finns inget sammanräknat värde.",
+   "Verkliga händelser visas bara när de är bekräftade i källor. Så länge verkliga uppgifter är avstängda visas inga."
   ],
   "js": {
    "coverage": "Lager {layer}: {n} värden, {m} SAKNAS, {u} OKÄNDA.",
@@ -532,6 +583,23 @@
    "unknown": "OKÄNT",
    "actor": "Aktör",
    "occasion": "Tillfälle"
+  },
+  "guide": {
+   "heading": "Så använder du utforskaren",
+   "lead": "Utforskaren visar påhittade värden för fyra aktörer på åtta olika aspekter av makt, vid sju tidpunkter från före valet till 180 dagar efter regeringsomröstningen. Varje värde har en osäkerhet. Vissa värden saknas med flit, för att visa hur luckor ska hanteras.",
+   "steps": [
+    "Välj ett fall. Det styr bara mätschemat längst ner; värdena i diagrammet är påhittade och knutna till inget datum.",
+    "Välj en aspekt av makt (ett lager), till exempel valmandat eller uppfattad makt.",
+    "Välj vilka aktörer som ska visas.",
+    "Välj två tidpunkter att jämföra. Listan under diagrammet visar förändringen för varje aktör med osäkerhet, eller OKÄND om en uppgift saknas.",
+    "Titta på mätschemat för det verkliga fallet: vilka datum som är verifierade och vilka som bara är planerade."
+   ],
+   "try_heading": "Prova själv",
+   "try": [
+    "Jämför Före valet med Efter 180 dagar. För en aktör där en uppgift saknas står förändringen som OKÄND i stället för ett påhittat tal.",
+    "Bläddra mellan lagren. Diagrammet bryter linjen vid × (uppgift saknas) och ? (uppgift okänd) och drar den aldrig genom noll.",
+    "Välj fallet Israel. I mätschemat står varje datum som inte verifierat, eftersom inget datum är bekräftat i en primärkälla."
+   ]
   }
  },
  "evidence": {
@@ -1677,6 +1745,15 @@
     "match": [
      "spektralradie",
      "egenvärde"
+    ]
+   },
+   {
+    "id": "equilibrium",
+    "exact": false,
+    "term": "Jämviktspunkt",
+    "text": "En punkt där systemet står still om det hamnar exakt där. Om systemet lugnar sig av sig självt närmar sig kurvorna punkten. Om det inte gör det rör de sig bort från den.",
+    "match": [
+     "jämviktspunkt"
     ]
    },
    {

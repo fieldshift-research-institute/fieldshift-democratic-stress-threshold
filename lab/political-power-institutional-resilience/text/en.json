@@ -72,26 +72,26 @@
   "mandate": {
    "nav": "Mandate vs. Power",
    "title": "Mandate vs. Power",
-   "lead": "Seat shares, coalition restrictions and arithmetic decisiveness, kept apart from bargaining power and realized influence.",
-   "description": "Banzhaf and Shapley–Shubik indices with explicit coalition restrictions, on synthetic data."
+   "lead": "How much power do seats really give? The simulator shows that a party's share of power can be both larger and smaller than its share of seats, and that this changes when parties refuse to cooperate.",
+   "description": "Two established measures of power, computed with and without parties that refuse to cooperate, on invented seats."
   },
   "recovery": {
    "nav": "Democratic Recovery",
    "title": "Democratic Recovery",
-   "lead": "Ten institutional dimensions over time, each with formal rules, practice and perception kept separate.",
-   "description": "Five stylised recovery scenarios on synthetic data, with no composite index."
+   "lead": "How can a democracy recover? The simulator follows ten areas over time and keeps three things apart in each: what the laws say, how things work in practice and how people see it.",
+   "description": "Five invented paths of recovery, with no summary rating."
   },
   "conflict": {
    "nav": "Conflict Feedback",
    "title": "Conflict Feedback",
-   "lead": "Two separate series with their own coefficients, external shocks and an institutional upper bound.",
-   "description": "Stability of the linear part from eigenvalues and spectral radius, with clipping reported separately."
+   "lead": "How can two actors drive each other up or calm each other down? The simulator shows two levels that affect each other, what a sudden event does and what an institutional ceiling does.",
+   "description": "Whether the system calms down by itself or escalates, with the effect of ceilings and floors reported separately."
   },
   "moving_map": {
    "nav": "Moving Map Explorer",
    "title": "Moving Map Explorer",
-   "lead": "Eight separate map layers over case-specific measurement occasions, with uncertainty and gaps shown as they are.",
-   "description": "An experimental presentation model on synthetic data. Missing data are never shown as zero."
+   "lead": "How can several kinds of power be shown over time without mixing them or hiding what is not known? The explorer shows eight aspects of power with uncertainty and gaps as they are.",
+   "description": "An experimental presentation model on invented values. Missing data are never shown as zero."
   },
   "evidence": {
    "nav": "Evidence & Validation",
@@ -196,42 +196,42 @@
  },
  "mandate": {
   "concepts_heading": "Eight kinds of power, kept apart",
-  "concepts_lead": "Only the first three are computed here, and only on synthetic seat numbers. The rest need empirical data.",
+  "concepts_lead": "Power can mean many different things. Only the first three are worked out here, and only on invented seats. The other five need real data and are not modelled, which is stated explicitly so that no one thinks the simulator measures them.",
   "concepts_head": [
-   "Concept",
-   "In this simulator",
-   "Why"
+   "Kind of power",
+   "In the simulator",
+   "Explanation"
   ],
   "concepts": [
    {
     "name": "Formal mandate",
-    "modelled": "Input (synthetic seats)",
-    "note": "Seat numbers are set by you."
+    "modelled": "What you enter (invented seats)",
+    "note": "The number of seats in parliament. You set them yourself."
    },
    {
     "name": "Parliamentary strength",
-    "modelled": "Computed: seat share",
-    "note": "Share of all seats."
+    "modelled": "Worked out: share of the seats",
+    "note": "The party's seats divided by all seats."
    },
    {
     "name": "Coalition capacity",
-    "modelled": "Computed: possible majorities, swings, Banzhaf, Shapley–Shubik",
-    "note": "Arithmetic decisiveness under the coalition restrictions you choose."
+    "modelled": "Worked out: possible majorities, how often the party is decisive, Banzhaf and Shapley–Shubik",
+    "note": "How often the party is needed for a majority to form, with the coalition restrictions you choose. This is plain arithmetic, not influence."
    },
    {
     "name": "Bargaining power",
     "modelled": "Not modelled",
-    "note": "Pivotality is at most a necessary condition for bargaining power. It is not a measure of it."
+    "note": "Being decisive is at most a precondition for bargaining something out. It is no measure of how much one actually gets."
    },
    {
     "name": "Institutional powers",
     "modelled": "Not modelled",
-    "note": "Needs coded formal authority per actor and issue."
+    "note": "Needs coded data on which formal powers each actor has on each issue."
    },
    {
-    "name": "Realized policy influence",
+    "name": "Actual policy influence",
     "modelled": "Not modelled",
-    "note": "Needs coded decisions and budget lines (empirical data are off)."
+    "note": "Needs coded decisions and budget items. Real data are switched off."
    },
    {
     "name": "Communicated power",
@@ -241,186 +241,220 @@
    {
     "name": "Perceived power",
     "modelled": "Not modelled",
-    "note": "Needs survey data."
+    "note": "Needs survey answers on how powerful people think the parties are."
    }
   ],
   "tool_heading": "Simulator",
-  "controls_heading": "Synthetic parliament",
-  "controls_text": "Six synthetic actors with seats you choose. A coalition wins when it reaches the quota and contains no forbidden pair.",
-  "actor": "Actor",
-  "quota": "Quota (% of seats)",
-  "pairs_heading": "Coalition restrictions",
-  "pairs_text": "Tick a pair to forbid it in any coalition. The table compares every index with and without your restrictions.",
+  "controls_heading": "An invented parliament",
+  "controls_text": "Six invented parties with as many seats as you choose. A coalition wins if it has at least the share of seats that the quota says, and if it does not contain two parties you have forbidden to cooperate.",
+  "actor": "Party",
+  "quota": "Quota: share of the seats needed to win (%)",
+  "pairs_heading": "Parties that cannot cooperate",
+  "pairs_text": "Tick a pair to forbid the two parties to be in the same coalition. The table compares every measure of power with and without your bans.",
   "store": "Keep as time point 1 for comparison",
-  "plot": "Bars per actor: seat share, Banzhaf index and Shapley–Shubik index",
-  "plot_key": "Grey: seat share. Dark: Banzhaf. Gold: Shapley–Shubik. The same numbers are in the table below.",
-  "table_heading": "Indices per actor",
-  "table_caption": "Seat share, pivotality and power indices per actor (synthetic)",
+  "plot": "Bars per party: share of the seats, Banzhaf index and Shapley–Shubik index",
+  "plot_key": "Grey bar: share of the seats. Dark bar: Banzhaf index. Gold bar: Shapley–Shubik index. The same numbers are in the table below.",
+  "table_heading": "Measures of power per party",
+  "table_caption": "Share of the seats, how often the party is decisive and power indices per party (invented seats)",
   "table_head": [
-   "Actor",
-   "Seat share",
-   "Swings (pivotal)",
+   "Party",
+   "Share of seats",
+   "Times decisive",
    "Banzhaf",
    "Shapley–Shubik",
-   "Banzhaf without restrictions",
+   "Banzhaf without bans",
    "In possible majorities",
    "Bargaining power"
   ],
   "coalitions_heading": "Possible majorities",
-  "coalitions_text": "Minimal winning coalitions: compatible coalitions that reach the quota and lose it if any member leaves.",
-  "compare_heading": "Comparison over time",
-  "compare_empty": "Keep a time point to compare the current setting with it.",
-  "assumptions_heading": "Assumptions",
+  "coalitions_text": "Smallest winning coalitions: coalitions without forbidden pairs that reach the quota but lose the majority if any party leaves.",
+  "compare_heading": "Before and after",
+  "compare_empty": "Keep a time point to compare the present setting with it.",
+  "assumptions_heading": "What the model assumes",
   "assumptions": [
-   "Every member of a party votes with the party.",
-   "Every compatible coalition that reaches the quota is possible; nothing else about policy distance is assumed.",
-   "Banzhaf and Shapley–Shubik measure a priori decisiveness, not who will actually get their way.",
-   "A new CapacityShift measure, if one is proposed, is compared with these established indices and does not replace them without evidence."
+   "All members of a party vote the same way as the party.",
+   "Every coalition that reaches the quota and contains no forbidden pair counts as possible. The model knows nothing about what the parties think or how far apart they stand.",
+   "The Banzhaf and Shapley–Shubik indices measure beforehand how often a party can decide an outcome, given only the seats. They do not measure who actually gets their way.",
+   "If CapacityShift proposes a new measure of power, it is compared with these established measures. It does not replace them without evidence."
   ],
-  "existing_tool": "The same model as a separate tool (FSRI-B31)",
+  "existing_tool": "The same computation as a tool of its own (decision FSRI-B31)",
   "js": {
-   "actor": "Actor",
-   "no_weight": "Give at least one actor seats.",
-   "no_majority": "No compatible coalition reaches the quota with these restrictions.",
+   "actor": "Party",
+   "no_weight": "Give at least one party seats.",
+   "no_majority": "No coalition without forbidden pairs reaches the quota.",
    "not_modelled": "not modelled",
    "none": "none",
-   "result": "{n} possible majorities. Seats and indices are synthetic.",
-   "dummy": "Actor {p} is never pivotal: seats without decisiveness.",
+   "result": "{n} possible majorities. The seats and the measures of power are invented.",
+   "dummy": "Party {p} has seats but is never needed for a majority.",
    "compare": "Change in Banzhaf index since time point 1: {list}.",
    "stored": "Time point 1 kept."
+  },
+  "guide": {
+   "heading": "How to use the simulator",
+   "lead": "The simulator has six invented parties, A to F. You decide how many seats each party has and how large a majority is needed. The simulator then works out how often each party can decide whether a majority forms, with two established measures of power: the Banzhaf index and the Shapley–Shubik index.",
+   "steps": [
+    "Move the sliders to give the parties seats. The number on the right is the number of seats.",
+    "Choose the quota, that is the share of the seats needed to win a decision.",
+    "Tick a pair, for example A–B, if the two parties cannot be in the same coalition. This is like parties promising before an election not to cooperate.",
+    "Read the chart and the table. They show each party's share of the seats next to its share of power by the two measures, and the same measures without your restrictions.",
+    "Press Keep as time point 1, change something and compare before and after."
+   ],
+   "try_heading": "Try it yourself",
+   "try": [
+    "Tick A–B with the default settings. Party C, with half as many seats as A, then gets a higher Banzhaf index than A (25.9 against 22.2 per cent), and B's index halves from 23.2 to 11.1 per cent. A refusal to cooperate moves power to the parties that both sides can work with.",
+    "Untick the pair and raise the quota to 67 per cent. C and D then get the same Banzhaf index (13.6 per cent) despite having 15 and 12 seats. What counts is how often a party is needed, not how large it is.",
+    "Give a party very few seats and see whether it is ever decisive. The simulator tells you when a party has seats but is never needed for a majority."
+   ]
   }
  },
  "recovery": {
-  "scenarios_heading": "Five scenarios",
-  "scenarios_lead": "Stylised paths, not descriptions of any country.",
+  "scenarios_heading": "Five invented paths",
+  "scenarios_lead": "The paths are simplified on purpose to show different mechanisms clearly. They describe no real country.",
   "scenarios": {
    "leader_change_only": {
     "name": "Change of leader without institutional change",
-    "text": "Perception reacts to the change; formal rules and practice stay where they were."
+    "text": "A new leader takes over. People's perception reacts, but the laws and practice stay still."
    },
    "gradual_recovery": {
     "name": "Gradual institutional recovery",
-    "text": "Formal rules improve step by step and practice follows with a lag."
+    "text": "The laws improve step by step, and practice follows with a delay."
    },
    "formal_reform_without_practice": {
     "name": "Formal reform without practical effect",
-    "text": "The rules change at once, but nothing is implemented, so practice stays the same."
+    "text": "The laws change at once, but no one carries them out, so practice stays still."
    },
    "recovery_then_backsliding": {
     "name": "Recovery followed by democratic backsliding",
-    "text": "Rules and practice improve, then the rules are rolled back."
+    "text": "The laws and practice first improve. Then the laws are rolled back again."
    },
    "recovery_despite_instability": {
     "name": "Recovery despite political instability",
-    "text": "Repeated shocks hit perception and practice, but recovery continues."
+    "text": "Repeated crises hit practice and perception, but the recovery goes on all the same."
    }
   },
   "dimensions": {
-   "judicial_independence": "Judicial independence",
-   "electoral_integrity": "Electoral integrity",
-   "legislative_oversight": "Legislative oversight",
-   "executive_constraints": "Executive constraints",
+   "judicial_independence": "Independence of the courts",
+   "electoral_integrity": "Fair and secure elections",
+   "legislative_oversight": "Parliament's scrutiny of the government",
+   "executive_constraints": "Limits on the government's power",
    "accountability": "Accountability",
-   "media_independence": "Media independence",
-   "civil_society_capacity": "Civil society capacity",
-   "institutional_autonomy": "Institutional autonomy",
+   "media_independence": "Independence of the media",
+   "civil_society_capacity": "Strength of civil society",
+   "institutional_autonomy": "Independence of public agencies",
    "public_trust": "Public trust",
-   "correction_capacity": "Correction capacity"
+   "correction_capacity": "Ability to correct mistakes"
   },
   "series": {
-   "F": "Formal rules",
+   "F": "Laws and rules",
    "P": "Practice",
    "Q": "Perception"
   },
   "tool_heading": "Simulator",
-  "controls_heading": "Scenario and parameters",
-  "controls_text": "Pick a scenario, then change the implementation capacity, the adjustment rates and the horizon. Each dimension is shown on its own.",
-  "scenario": "Scenario",
-  "implementation": "Implementation capacity γ",
-  "r_P": "Practice adjustment rate r_P",
-  "r_Q": "Perception adjustment rate r_Q",
-  "steps": "Horizon (steps)",
-  "dimension": "Dimension shown",
-  "time": "Step shown in the table",
-  "plot": "Formal rules, practice and perception over time for the chosen dimension",
-  "plot_key": "Solid line: formal rules. Dashed gold line: practice. Dotted teal line: perception. The vertical line marks the change of leader at step 6.",
-  "table_heading": "All ten dimensions at one step",
-  "table_caption": "Formal rules, practice and perception per dimension, and the gaps between them (synthetic)",
+  "controls_heading": "Path and settings",
+  "controls_text": "Choose a path and then change the ability to carry out reforms, how fast changes take effect and how long the path runs. Each area is shown on its own.",
+  "scenario": "Path",
+  "implementation": "Ability to carry out reforms, γ (0–1)",
+  "r_P": "How fast practice follows the laws, r_P",
+  "r_Q": "How fast perception follows practice, r_Q",
+  "steps": "Number of time steps",
+  "dimension": "Area shown",
+  "time": "Time step shown in the table",
+  "plot": "Laws and rules, practice and perception over time for the chosen area",
+  "plot_key": "Solid line: laws and rules. Dashed gold line: practice. Dotted teal line: perception. The vertical line marks the change of leader at step 6.",
+  "table_heading": "All ten areas at one time step",
+  "table_caption": "Laws and rules, practice and perception per area, and the differences between them (invented values)",
   "table_head": [
-   "Dimension",
-   "Formal rules",
+   "Area",
+   "Laws and rules",
    "Practice",
    "Perception",
-   "Formal minus practice",
+   "Laws minus practice",
    "Perception minus practice"
   ],
-  "reference_heading": "Reference values without JavaScript",
-  "reference_caption": "Gradual recovery, step 36 (synthetic)",
-  "reference_lead": "These values come from the committed reference implementation.",
-  "assumptions_heading": "Assumptions and limits",
+  "reference_heading": "Values without JavaScript",
+  "reference_caption": "Gradual recovery, step 36 (invented values)",
+  "reference_lead": "If the simulator cannot run in your browser, the table shows the same model at step 36. The values come from the model's answer-key version (the reference implementation).",
+  "assumptions_heading": "What the model assumes and does not do",
   "assumptions": [
-   "Formal rules, practice and perception are separate series and are never combined.",
-   "There is no composite democracy index. A combined value would need a theoretical justification, documented weights and a sensitivity analysis.",
-   "Public trust is a perception only. Its reference is the practice of accountability, which is an illustrative choice.",
+   "Laws and rules, practice and perception are three separate curves. They are never added together.",
+   "There is no summary democracy rating. Such a rating would need a theoretical reason for how the areas should be weighted, documented weights and a test of how much the result changes when the weights change.",
+   "Public trust is only a perception; there is no law or practice for it. Trust follows the practice of accountability. That choice is made to illustrate, not a research finding.",
    "The start and target levels are invented for the demonstration.",
-   "The model has not been approved by the institute and stays in the preview build."
+   "The institute has not approved the model, and it exists only in the preview."
   ],
   "js": {
    "na": "not applicable",
    "leader": "change of leader",
    "step": "step",
-   "summary": "{dim}, step {t}: formal rules {f}, practice {p}, perception {q}.",
-   "gap_note": "Formal minus practice {g}: rules ahead of practice.",
-   "no_gap": "Formal rules and practice are close.",
-   "perception_only": "{dim} is a perception only: formal rules and practice are not applicable."
+   "summary": "{dim}, step {t}: laws and rules {f}, practice {p}, perception {q}.",
+   "gap_note": "Laws minus practice {g}: the laws are ahead of practice.",
+   "no_gap": "The laws and practice are close to each other.",
+   "perception_only": "{dim} is only a perception: there are no laws or practice for that area."
+  },
+  "guide": {
+   "heading": "How to use the simulator",
+   "lead": "The simulator shows an invented country recovering after a period of weakening. Each area, for example the independence of the courts, has three curves: what the laws say, how things work in practice and how people see the situation. The curves run from 0 (very weak) to 1 (very strong). A step is a unit of time, for example a quarter.",
+   "steps": [
+    "Choose a scenario, that is an invented path. The sliders are then set to the scenario's values.",
+    "Change, if you like, the ability to carry out reforms (γ): at 0 nothing happens in practice, however much the laws change.",
+    "Change how fast practice follows the laws (r_P) and how fast perception follows practice (r_Q).",
+    "Choose which area the chart shows. The table below shows all ten areas at the step you choose.",
+    "Read the text under the chart. It says whether the laws are ahead of practice or whether they move together."
+   ],
+   "try_heading": "Try it yourself",
+   "try": [
+    "Choose Change of leader without institutional change. Perception jumps at step 6 when the leader changes, but the laws and practice stay still, and perception then falls back. New leadership is not the same as stronger institutions.",
+    "Choose Formal reform without practical effect. The laws improve at once at step 6, but practice does not move, because the ability to carry out reforms is zero.",
+    "Choose Gradual institutional recovery and move the ability to carry out reforms between 0.2 and 1. The lower the ability, the further practice lags behind the laws."
+   ]
   }
  },
  "conflict": {
-  "model_heading": "The model",
+  "model_heading": "The model in plain words",
   "model_points": [
-   "A and B are the capacities of two synthetic actors, each in [0, 1]. They have their own coefficients: a and c are internal persistence, b is the feedback from B to A, and d the feedback from A to B. Asymmetric, negative and zero feedback are all allowed.",
-   "u_A and u_B are external influences. A shock adds to them at one chosen step. The upper bound U stands for an institutional constraint (U = 1 means none).",
-   "Stability of the unclipped linear part is read only from the eigenvalues and the spectral radius ρ of M = [[a, b], [d, c]]. Clipping at 0 or U, and shocks, are counted separately and are never reported as stability.",
-   "Positive feedback in both directions is consistent with mutual reinforcement but proves no causality, coordination, intention or equal responsibility."
+   "A and B are the levels of two invented actors, for example of conflict intensity, each between 0 and 1. At every step the new level is worked out from the old one. a and c say how much of its own level A and B keep. b says how strongly B's level affects A, and d how strongly A's level affects B. The effect can differ in strength in the two directions, be negative (damping) or be zero.",
+   "u_A and u_B are outside influences that are the same at every step. A shock is an extra influence at a single step. The upper bound U is a ceiling, for example an institutional limit. U = 1 means no ceiling.",
+   "Whether the system calms down by itself is decided by the spectral radius ρ, a number worked out from a, b, c and d. If ρ is below 1, deviations die out. When the curves stop because they hit the ceiling or the floor, this is called clipping. It is reported separately and never counts as the system being stable. From the same numbers and the outside influence, the system's equilibrium point is also worked out: where the curves would stand still if they landed exactly there.",
+   "That both actors drive each other up in the model only shows that the pattern is possible. It does not prove cause and effect, coordination, intent or that the actors bear equal responsibility."
   ],
   "tool_heading": "Simulator",
-  "controls_heading": "Parameters",
-  "controls_text": "Change the coefficients, the external influences, the starting values, the upper bound, the horizon and one shock.",
-  "a": "a (persistence of A)",
-  "b": "b (feedback B → A)",
-  "c": "c (persistence of B)",
-  "d": "d (feedback A → B)",
-  "upper": "Upper bound U (institutional constraint)",
-  "steps": "Horizon (steps)",
-  "shock_t": "Shock at step",
-  "shock_size": "Shock size",
-  "shock_actor": "Shock hits actor",
+  "controls_heading": "Settings",
+  "controls_text": "Change how the actors affect themselves and each other, the outside influence, the starting levels, the ceiling, the number of steps and a sudden event.",
+  "a": "a: how much of its level A keeps",
+  "b": "b: how strongly B affects A",
+  "c": "c: how much of its level B keeps",
+  "d": "d: how strongly A affects B",
+  "upper": "Ceiling U (institutional limit, 1 = no ceiling)",
+  "steps": "Number of time steps",
+  "shock_t": "Sudden event at step",
+  "shock_size": "Size of the event (negative damps)",
+  "shock_actor": "The event hits actor",
   "store": "Keep as scenario 1 for comparison",
-  "series_heading": "Time series",
-  "series_plot": "Capacity of A and B over time",
+  "series_heading": "The levels over time",
+  "series_plot": "A's and B's levels over time",
   "series_key": "Solid line: A. Dashed gold line: B. Thin grey lines: the kept comparison scenario.",
-  "phase_heading": "Phase diagram",
-  "phase_plot": "Path of the system in the plane of A against B",
-  "graph_heading": "Feedback graph",
-  "graph_plot": "Two actors with their self-loops and directed feedback coefficients",
-  "sens_heading": "Sensitivity",
-  "sens_plot": "Spectral radius of the linear part as the feedback b varies",
-  "sens_key": "The line shows ρ(M) for b from −1 to 1 with the other parameters fixed. The dashed line is ρ = 1. The dot is the current b.",
-  "table_heading": "Path as a table",
-  "table_caption": "A and B every fifth step, and the kept scenario (synthetic)",
+  "phase_heading": "The path in the plane",
+  "phase_plot": "The system's path with A's level on the horizontal axis and B's on the vertical",
+  "graph_heading": "How the actors affect each other",
+  "graph_plot": "Two actors with arrows for how they affect themselves and each other",
+  "sens_heading": "How sensitive is the system?",
+  "sens_plot": "The spectral radius when the effect b of B on A changes",
+  "sens_key": "The line shows ρ for b from −1 to 1 with the other settings unchanged. The dashed line is ρ = 1, the border between calming down and escalating. The dot is the present b.",
+  "table_heading": "The levels as a table",
+  "table_caption": "A and B every fifth step, and the kept scenario (invented values)",
   "compare_col": "Scenario 1",
-  "stable": "linear part stable (ρ < 1)",
-  "unstable": "linear part not stable (ρ ≥ 1)",
-  "reference_heading": "Reference cases without JavaScript",
+  "stable": "calms down by itself (ρ < 1)",
+  "unstable": "does not calm down by itself (ρ ≥ 1)",
+  "reference_heading": "Examples without JavaScript",
   "reference_head": [
-   "Case",
-   "ρ(M)",
-   "Linear part",
-   "Clipped steps",
-   "End point (A, B)"
+   "Example",
+   "ρ",
+   "Without ceiling and floor",
+   "Steps with clipping",
+   "Final level (A, B)"
   ],
-  "reference_caption": "Five reference cases of the scenario model (synthetic)",
-  "reference_lead": "From the committed reference implementation, which extends the FSRI-B31 model without changing it.",
+  "reference_caption": "Five examples from the model (invented values)",
+  "reference_lead": "If the simulator cannot run in your browser, the table shows five examples from the model's answer-key version. The model builds on the institute's existing conflict feedback tool (FSRI-B31) without changing it.",
   "case_names": {
    "B31 case 1, no shocks, U = 1": "FSRI-B31 case 1, no shocks, U = 1",
    "asymmetric: B feeds A, A dampens B": "Asymmetric: B feeds A, A dampens B",
@@ -428,36 +462,53 @@
    "institutional upper bound U = 0.6, unstable linear part": "Upper bound U = 0.6, unstable linear part",
    "zero feedback": "Zero feedback"
   },
-  "limits_heading": "What the model may not be used for",
+  "limits_heading": "What the model must not be used for",
   "limits": [
    "Predicting real conflict events.",
-   "Ranking the capacity of real actors without empirical data.",
-   "Claiming that causal links between real actors are proven.",
-   "Presenting conflict feedback as intentional cooperation."
+   "Ranking real actors without real data.",
+   "Claiming that it is proven that real actors cause each other's actions.",
+   "Presenting mutual influence as deliberate cooperation."
   ],
-  "existing_tool": "The base model as a separate tool (FSRI-B31)",
+  "existing_tool": "The base model as a tool of its own (decision FSRI-B31)",
   "js": {
-   "stable": "The linear part is stable: ρ = {rho} < 1.",
-   "unstable": "The linear part is not stable: ρ = {rho} ≥ 1.",
-   "eig_real": "Eigenvalues {l1} and {l2}.",
-   "eig_complex": "Eigenvalues {re} ± {im}i (oscillating).",
-   "fixed": "Unclipped fixed point ({a}, {b}).",
-   "fixed_none": "The unclipped system has no unique fixed point.",
-   "fixed_outside": "It lies outside the allowed box, so the clipped system cannot reach it.",
-   "clip": "Clipping: A was clipped {au} times at the top and {al} at the bottom, B {bu} and {bl}. This is an effect of the bounds, not of stability.",
-   "noclip": "No clipping occurred.",
-   "shock": "One shock of {s} to {who} at step {t}.",
+   "stable": "The system calms down by itself: the spectral radius ρ = {rho} is below 1 (the linear part is stable).",
+   "unstable": "The system does not calm down by itself: the spectral radius ρ = {rho} is 1 or more (the linear part is not stable).",
+   "eig_real": "The eigenvalues are {l1} and {l2}.",
+   "eig_complex": "The eigenvalues are {re} ± {im}i, which means that the curves swing back and forth.",
+   "fixed": "Without ceiling and floor the system has an equilibrium point at (A, B) = ({a}, {b}).",
+   "fixed_none": "Without ceiling and floor the system has no single equilibrium point.",
+   "fixed_outside": "That point lies outside the allowed area, so the system cannot reach it.",
+   "clip": "Ceiling and floor: A hit the ceiling {au} times and the floor {al} times, B {bu} and {bl} times. This is due to the limits, not to the system calming down.",
+   "noclip": "The curves never hit the ceiling or the floor.",
+   "shock": "A sudden event of size {s} hits {who} at step {t}.",
    "dir_pos": "positive",
    "dir_neg": "negative",
    "dir_none": "none",
-   "graph": "Feedback B → A: {b} ({bd}). Feedback A → B: {d} ({dd}). Persistence: a = {a}, c = {c}.",
+   "graph": "B affects A by {b} ({bd}). A affects B by {d} ({dd}). A keeps {a} of its level and B {c}.",
    "stored": "Scenario 1 kept.",
-   "invalid": "These parameters are outside the allowed range, so nothing was computed."
+   "invalid": "The settings are outside the allowed area, so nothing was worked out."
+  },
+  "guide": {
+   "heading": "How to use the simulator",
+   "lead": "The simulator has two invented actors, A and B. Their levels, for example of conflict intensity, lie between 0 and 1 and affect each other from step to step. The simulator works out whether the system calms down by itself or escalates, and tells this apart from the case where the curves only hit a ceiling.",
+   "steps": [
+    "Set how much of its own level each actor keeps to the next step (a for A, c for B).",
+    "Set how strongly the actors react to each other: b is how much B affects A, and d how much A affects B. A negative value means that the other's rise has a damping effect.",
+    "Add a sudden event (shock) at a chosen step, and choose which actor it hits.",
+    "Lower the upper bound U if you want to try an institutional ceiling, for example a limit set by laws or courts.",
+    "Read the result box. The spectral radius ρ says whether the system calms down by itself (ρ below 1) or not. The charts show the curves over time, the same as a path in the plane, how the actors affect each other and how ρ changes with b."
+   ],
+   "try_heading": "Try it yourself",
+   "try": [
+    "Set b and d to 0. The actors then do not affect each other, and each settles at its own level.",
+    "Set b and d to 0.6. The spectral radius becomes 1.1, that is above 1, and the curves grow until they hit the ceiling at 1. The result box says that the system does not calm down by itself.",
+    "Keep b and d at 0.6 and lower the ceiling U to 0.6. The curves now level off at 0.6, but the box still says that the system does not calm down by itself. The curves stop growing because of the ceiling, not because the conflict has calmed down."
+   ]
   }
  },
  "moving_map": {
-  "layers_heading": "Eight separate layers",
-  "layers_lead": "The layers are never combined into one value.",
+  "layers_heading": "Eight aspects of power",
+  "layers_lead": "Each aspect is a layer of its own. The layers are never added into one value, because they can move in different directions.",
   "layers": {
    "formal_institutional_power": "Formal institutional power",
    "electoral_mandate": "Electoral mandate",
@@ -469,13 +520,13 @@
    "evidence_confidence": "Evidence confidence"
   },
   "layer_text": {
-   "formal_institutional_power": "powers an actor holds under the rules.",
-   "electoral_mandate": "what the election result gave the actor.",
-   "communicated_political_position": "what the actor says it stands for and will do.",
-   "coalition_negotiation_capacity": "the actor's ability to build or block majorities.",
-   "realized_policy_influence": "observed effect on decisions.",
-   "perceived_political_power": "how powerful others believe the actor is.",
-   "institutional_resilience": "how well the institutions around the actor hold up.",
+   "formal_institutional_power": "the powers the actor has under laws and rules.",
+   "electoral_mandate": "what the actor got in the election.",
+   "communicated_political_position": "what the actor says it stands for and intends to do.",
+   "coalition_negotiation_capacity": "the actor's ability to form or block majorities.",
+   "realized_policy_influence": "the effect on decisions that can actually be seen.",
+   "perceived_political_power": "how powerful others think the actor is.",
+   "institutional_resilience": "how well the institutions around the actor withstand pressure.",
    "evidence_confidence": "how well the other layers are supported by verified sources."
   },
   "occasions": {
@@ -494,35 +545,35 @@
    "actor_4": "Actor 4"
   },
   "tool_heading": "Explorer",
-  "controls_heading": "Layer, case and occasions",
-  "controls_text": "Choose a case template, a layer, the actors and two occasions to compare. The values are synthetic and are not tied to any calendar date.",
-  "case": "Case template",
-  "layer": "Layer",
+  "controls_heading": "Layers, cases and points in time",
+  "controls_text": "Choose a case, a layer, which actors to show and two points in time to compare. The values are invented and tied to no date.",
+  "case": "Case (controls the schedule)",
+  "layer": "Layer (aspect of power)",
   "actor_filter": "Actors shown",
-  "occ_a": "Compare from",
-  "occ_b": "Compare to",
-  "plot": "Values of the chosen layer per actor across the measurement occasions, with uncertainty bars and markers for missing and unknown cells",
-  "plot_key": "Each actor has its own line style. Vertical bars show uncertainty. × marks a MISSING cell and ? an UNKNOWN cell; lines are broken there, never drawn through zero.",
+  "occ_a": "Compare from point in time",
+  "occ_b": "Compare to point in time",
+  "plot": "The chosen layer's values per actor over the points in time, with uncertainty and marks where values are missing or unknown",
+  "plot_key": "Each actor has its own line style. The vertical strokes show the uncertainty. × means that the value is MISSING and ? that it is UNKNOWN. The line breaks there and is never drawn through zero.",
   "table_heading": "The chosen layer as a table",
-  "table_caption": "Value ± uncertainty per actor and occasion (synthetic)",
-  "schedule_heading": "Real-world measurement schedule",
-  "schedule_text": "Dates and status only. No observed values are shown, because empirical data are switched off. Future occasions are planned, not carried out.",
-  "schedule_caption": "Measurement occasions of the chosen case",
-  "occasion": "Occasion",
+  "table_caption": "Value ± uncertainty per actor and point in time (invented values)",
+  "schedule_heading": "The real measurement schedule",
+  "schedule_text": "Only dates and status are shown here. No measured values are shown, because real data are switched off. Points in time in the future are planned, not carried out.",
+  "schedule_caption": "Points in time for measurement in the chosen case",
+  "occasion": "Point in time",
   "date": "Date",
   "schedule_status": "Status",
   "schedule_states": {
-   "VERIFIED_DATE": "Date verified",
+   "VERIFIED_DATE": "Date confirmed in a primary source",
    "PLANNED": "Planned",
-   "DUE_NOT_CODED": "Passed, not coded",
-   "DATE_UNKNOWN": "Date not verified"
+   "DUE_NOT_CODED": "Passed, not yet coded",
+   "DATE_UNKNOWN": "Date not confirmed"
   },
-  "rules_heading": "Rules of the explorer",
+  "rules_heading": "The explorer's rules",
   "rules": [
-   "This is an experimental presentation model. FSRI's Moving Map has no published mathematical definition, so nothing here is a validated Moving Map model.",
-   "A missing or unknown cell stays MISSING or UNKNOWN. It is never turned into zero, and a difference involving it is UNKNOWN.",
-   "The layers are kept apart. There is no combined score.",
-   "Empirical events are shown only when verified. With empirical data off, none are shown."
+   "The explorer is an experimental presentation model, that is a way of showing values. FSRI's Moving Map has no published mathematical definition yet, so nothing here is a tested Moving Map model.",
+   "A value that is missing or unknown stays MISSING or UNKNOWN. It is never turned into zero, and a change that depends on it is also UNKNOWN.",
+   "The layers are kept apart. There is no added-up value.",
+   "Real events are shown only when they are confirmed in sources. As long as real data are switched off, none are shown."
   ],
   "js": {
    "coverage": "Layer {layer}: {n} values, {m} MISSING, {u} UNKNOWN.",
@@ -532,6 +583,23 @@
    "unknown": "UNKNOWN",
    "actor": "Actor",
    "occasion": "Occasion"
+  },
+  "guide": {
+   "heading": "How to use the explorer",
+   "lead": "The explorer shows invented values for four actors on eight different aspects of power, at seven points in time from before the election to 180 days after the government vote. Every value has an uncertainty. Some values are missing on purpose, to show how gaps are to be handled.",
+   "steps": [
+    "Choose a case. It only controls the measurement schedule at the bottom; the values in the chart are invented and tied to no date.",
+    "Choose an aspect of power (a layer), for example electoral mandate or perceived power.",
+    "Choose which actors to show.",
+    "Choose two points in time to compare. The list under the chart shows the change for each actor with its uncertainty, or UNKNOWN if a value is missing.",
+    "Look at the measurement schedule for the real case: which dates are verified and which are only planned."
+   ],
+   "try_heading": "Try it yourself",
+   "try": [
+    "Compare Before the election with 180 days after. For an actor with a missing value, the change is shown as UNKNOWN instead of an invented number.",
+    "Go through the layers. The chart breaks the line at × (value missing) and ? (value unknown) and never draws it through zero.",
+    "Choose the Israel case. In the measurement schedule every date is shown as not confirmed, because no date has been confirmed in a primary source."
+   ]
   }
  },
  "evidence": {
@@ -1672,6 +1740,15 @@
     "match": [
      "spectral radius",
      "eigenvalue"
+    ]
+   },
+   {
+    "id": "equilibrium",
+    "exact": false,
+    "term": "Equilibrium point",
+    "text": "A point where the system stands still if it lands exactly there. If the system calms down by itself, the curves move towards the point. If it does not, they move away from it.",
+    "match": [
+     "equilibrium"
     ]
    },
    {

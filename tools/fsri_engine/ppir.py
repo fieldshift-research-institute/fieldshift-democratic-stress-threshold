@@ -171,6 +171,11 @@ class Hub:
                  f'<link rel="stylesheet" href="{esc(ctx.root)}assets/lab-ppir.css">',
                  section("about-module", t["about_heading"], first),
                  self.practical_value(ctx)]
+        guide = t.get(key, {}).get("guide") if isinstance(t.get(key), dict) else None
+        if key in PAGE_SCRIPTS and guide:
+            steps = "".join(f"<li>{esc(x)}</li>" for x in guide["steps"])
+            parts.append(section("guide", guide["heading"], f'<ol class="steps">{steps}</ol>'
+                                 f'<h3>{esc(guide["try_heading"])}</h3>{_ul(guide["try"])}', lead=guide["lead"]))
         parts += body_sections
         if key in PAGE_SCRIPTS:
             parts.append(self.next_steps(ctx, key))
