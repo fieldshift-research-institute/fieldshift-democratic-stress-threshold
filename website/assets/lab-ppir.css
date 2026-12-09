@@ -1,0 +1,45 @@
+/* Political Power, Institutional Resilience & Conflict Dynamics (FSRI-B39, preview only).
+   A separate stylesheet so fsri.css, and with it the production build, stays unchanged. Colours come from the theme
+   variables in fsri.css, so light and dark mode need no overrides. Series differ by dash pattern as well as colour. */
+.ppir-subnav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; padding: 0; margin: 0.75rem 0; }
+.ppir-subnav a { display: inline-block; padding: 0.3rem 0.7rem; border: 1px solid var(--rule); border-radius: var(--radius, 4px);
+  text-decoration: none; min-height: 32px; line-height: 1.4; }
+.ppir-subnav a[aria-current="page"] { background: var(--navy); color: var(--paper); border-color: var(--navy); font-weight: 600; }
+.ppir-subnav a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ppir-notice { border-left: 4px solid var(--terracotta); padding: 0.4rem 0.8rem; margin: 0.6rem 0; }
+.ppir-status { margin-bottom: 0.25rem; }
+.ppir-formula { font-family: var(--font-mono); overflow-x: auto; }
+.ppir-stability { font-weight: 600; }
+.ppir-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.ppir-button { font: inherit; font-weight: 600; padding: 0.4rem 0.9rem; min-height: 40px; border: 2px solid var(--navy);
+  border-radius: 4px; background: var(--navy); color: var(--paper); cursor: pointer; }
+.ppir-button.secondary { background: transparent; color: var(--navy); }
+.ppir-button:focus-visible, .ppir-tool select:focus-visible, .ppir-tool input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ppir-tool select { font: inherit; max-width: 100%; padding: 0.2rem 0.4rem; color: var(--ink); background: var(--white); border: 1px solid var(--rule); }
+.ppir-card { border-top: 3px solid var(--gold); margin-top: 1rem; }
+.ppir-case h3 { margin-top: 0; }
+/* Democratic Recovery: formal rules, practice, perception */
+.ws-plot .rc-line-f { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.ws-plot .rc-line-p { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 7 4; }
+.ws-plot .rc-line-q { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+/* Conflict scenarios */
+.ws-plot .cs-line-compare { fill: none; stroke: var(--slate); stroke-width: 1.2; }
+.ws-plot .cs-node { fill: var(--paper-2); stroke: var(--navy); stroke-width: 2; }
+.ws-plot .cs-edge-pos { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.ws-plot .cs-edge-neg { fill: none; stroke: var(--terracotta); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.ws-plot .cs-edge-none { fill: none; stroke: var(--slate); stroke-width: 1; stroke-dasharray: 2 4; }
+/* Moving Map: one style per synthetic actor */
+.ws-plot .mm-line-1 { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.ws-plot .mm-line-2 { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 7 4; }
+.ws-plot .mm-line-3 { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+.ws-plot .mm-line-4 { fill: none; stroke: var(--terracotta); stroke-width: 2.5; stroke-dasharray: 10 3 2 3; }
+.ws-plot .mm-bar { stroke-width: 1.2; stroke-dasharray: none; }
+.ws-plot .mm-dot.mm-line-1 { fill: var(--navy); }
+.ws-plot .mm-dot.mm-line-2 { fill: var(--gold); }
+.ws-plot .mm-dot.mm-line-3 { fill: var(--teal); }
+.ws-plot .mm-dot.mm-line-4 { fill: var(--terracotta); }
+.ws-plot .mm-token { font-weight: 700; }
+.mm-token-cell { font-family: var(--font-mono); font-size: var(--step--1); }
+@media (max-width: 40rem) {
+  .ppir-subnav a { padding: 0.35rem 0.55rem; }
+}

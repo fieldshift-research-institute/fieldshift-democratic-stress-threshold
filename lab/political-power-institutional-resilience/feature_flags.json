@@ -1,0 +1,17 @@
+{
+ "schema": "fsri-ppir-flags/1",
+ "module_key": "lab.political_power_institutional_resilience",
+ "decision": "FSRI-B39",
+ "flags": {
+  "PPIR_HUB_PREVIEW": true,
+  "PPIR_SIMULATORS_PREVIEW": true,
+  "PPIR_EMPIRICAL_DATA": false
+ },
+ "rules": [
+  "The production build ignores these flags and renders nothing from this module (tools/fsri_engine/ppir.py, fail-closed).",
+  "PPIR_HUB_PREVIEW: the entrance pages and the entrance card inside the CapacityShift card, preview build only.",
+  "PPIR_SIMULATORS_PREVIEW: the four simulator pages, preview build only; needs PPIR_HUB_PREVIEW.",
+  "PPIR_EMPIRICAL_DATA must stay false. If it is true the build stops. Turning it on needs gate C and an owner decision.",
+  "A switched-off page is not generated at all, so it cannot be reached by a direct URL."
+ ]
+}

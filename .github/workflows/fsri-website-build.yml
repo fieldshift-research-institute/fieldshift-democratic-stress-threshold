@@ -52,6 +52,12 @@ jobs:
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           test -n "$CHROME" || { echo "no Chrome on the runner: NOT RUN"; exit 1; }
           node website/tests/browser/lab_tool_check.mjs "$CHROME" _site lab-tool-check
+      # FSRI-B39: the shared entrance under CapacityShift (preview only): all pages, the four simulators, exports.
+      - name: PPIR entrance browser check
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          test -n "$CHROME" || { echo "no Chrome on the runner: NOT RUN"; exit 1; }
+          node website/tests/browser/ppir_check.mjs "$CHROME" _site ppir-check
       - name: Keep the preview and reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -62,4 +68,5 @@ jobs:
             website-gate-report.json
             sync-report.json
             lab-tool-check/
+            ppir-check/
           retention-days: 30

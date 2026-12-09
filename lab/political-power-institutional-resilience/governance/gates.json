@@ -1,0 +1,367 @@
+{
+ "schema": "fsri-ppir-gates/1",
+ "module_key": "lab.political_power_institutional_resilience",
+ "decision": "FSRI-B39",
+ "note": "A gate is PASS only when every criterion is PASS with evidence. PPIR-D.3 takes its status from the committed parameter-recovery result. Statuses are checked by governance/gates.py and website/tests/test_ppir_hub.py.",
+ "gates": [
+  {
+   "gate": "PPIR-A",
+   "name": {
+    "en": "Upcoming research",
+    "sv": "Kommande forskning"
+   },
+   "criteria": [
+    {
+     "id": "PPIR-A.1",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Registered as an entrance inside CapacityShift, with no new module, ID or status",
+      "sv": "Registrerad som ingång inom CapacityShift, utan ny modul, nytt ID eller ny status"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py",
+      "website/tests/test_ppir_tools.py"
+     ]
+    },
+    {
+     "id": "PPIR-A.2",
+     "kind": "approval",
+     "status": "AWAITING_APPROVAL",
+     "text": {
+      "en": "Research description approved by the owner",
+      "sv": "Forskningsbeskrivningen godkänd av ägaren"
+     }
+    },
+    {
+     "id": "PPIR-A.3",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Research status shown correctly on four separate axes",
+      "sv": "Forskningsstatus visas korrekt på fyra separata axlar"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py",
+      "lab/political-power-institutional-resilience/governance/status.json"
+     ]
+    },
+    {
+     "id": "PPIR-A.4",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "No unfounded empirical conclusions (negative regression tests)",
+      "sv": "Inga ogrundade empiriska slutsatser (negativa regressionstester)"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py"
+     ]
+    },
+    {
+     "id": "PPIR-A.5",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Full Swedish and English support",
+      "sv": "Fullt stöd för svenska och engelska"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py",
+      "lab/political-power-institutional-resilience/text/en.json",
+      "lab/political-power-institutional-resilience/text/sv.json"
+     ]
+    },
+    {
+     "id": "PPIR-A.6",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Technical tests pass in CI",
+      "sv": "Tekniska tester godkända i CI"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py",
+      ".github/workflows/fsri-website-build.yml"
+     ]
+    },
+    {
+     "id": "PPIR-A.7",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "No effect on other lab modules or on the production build",
+      "sv": "Ingen påverkan på andra labbmoduler eller på produktionsbygget"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py"
+     ]
+    }
+   ]
+  },
+  {
+   "gate": "PPIR-B",
+   "name": {
+    "en": "Experimental model",
+    "sv": "Experimentell modell"
+   },
+   "criteria": [
+    {
+     "id": "PPIR-B.1",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Demonstration models verified mathematically against their specifications",
+      "sv": "Demonstrationsmodellerna verifierade matematiskt mot sina specifikationer"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py",
+      "lab/political-power-institutional-resilience/recovery/MODEL.md",
+      "lab/political-power-institutional-resilience/moving-map/MODEL.md",
+      "lab/political-power-institutional-resilience/conflict-scenarios/MODEL.md"
+     ]
+    },
+    {
+     "id": "PPIR-B.2",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Reproducible synthetic scenarios (committed reference results, --check)",
+      "sv": "Reproducerbara syntetiska scenarier (incheckade referensresultat, --check)"
+     },
+     "evidence": [
+      "lab/political-power-institutional-resilience/recovery/reference_results.json",
+      "lab/political-power-institutional-resilience/moving-map/reference_results.json",
+      "lab/political-power-institutional-resilience/conflict-scenarios/reference_results.json"
+     ]
+    },
+    {
+     "id": "PPIR-B.3",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Assumptions documented",
+      "sv": "Antagandena dokumenterade"
+     },
+     "evidence": [
+      "lab/political-power-institutional-resilience/recovery/MODEL.md",
+      "lab/political-power-institutional-resilience/moving-map/MODEL.md",
+      "lab/political-power-institutional-resilience/conflict-scenarios/MODEL.md"
+     ]
+    },
+    {
+     "id": "PPIR-B.4",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Model tests pass, including browser ports against the references",
+      "sv": "Modelltesterna godkända, även webbläsarversionerna mot referenserna"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py"
+     ]
+    },
+    {
+     "id": "PPIR-B.5",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Clear synthetic labelling on every simulator",
+      "sv": "Tydlig syntetisk märkning på varje simulator"
+     },
+     "evidence": [
+      "website/tests/test_ppir_hub.py"
+     ]
+    },
+    {
+     "id": "PPIR-B.6",
+     "kind": "approval",
+     "status": "AWAITING_APPROVAL",
+     "text": {
+      "en": "Owner approval of the Democratic Recovery and Moving Map Explorer models (FSRI-B39 (2))",
+      "sv": "Ägarens godkännande av modellerna för Democratic Recovery och Moving Map Explorer (FSRI-B39 (2))"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "PPIR-C",
+   "name": {
+    "en": "Empirical pilot",
+    "sv": "Empirisk pilot"
+   },
+   "criteria": [
+    {
+     "id": "PPIR-C.1",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Primary sources verified",
+      "sv": "Primärkällor verifierade"
+     }
+    },
+    {
+     "id": "PPIR-C.2",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Coding protocol fixed",
+      "sv": "Kodningsprotokoll fastställt"
+     }
+    },
+    {
+     "id": "PPIR-C.3",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Sampling strategy documented",
+      "sv": "Urvalsstrategi dokumenterad"
+     }
+    },
+    {
+     "id": "PPIR-C.4",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Evidence register in place (shared CapacityShift register)",
+      "sv": "Evidensregister på plats (CapacityShifts gemensamma register)"
+     },
+     "evidence": [
+      "lab/capacityshift-cases/register.jsonl",
+      "lab/capacityshift-cases/register.py"
+     ]
+    },
+    {
+     "id": "PPIR-C.5",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Reproducible analysis base",
+      "sv": "Reproducerbart analysunderlag"
+     }
+    },
+    {
+     "id": "PPIR-C.6",
+     "kind": "evidence",
+     "status": "BLOCKED",
+     "text": {
+      "en": "Research approval, including ethics and risk review before any own data collection in a conflict setting",
+      "sv": "Forskningsgodkännande, inklusive etik- och riskprövning före egen datainsamling i konfliktmiljö"
+     }
+    }
+   ]
+  },
+  {
+   "gate": "PPIR-D",
+   "name": {
+    "en": "Validation",
+    "sv": "Validering"
+   },
+   "criteria": [
+    {
+     "id": "PPIR-D.1",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Validity testing",
+      "sv": "Validitetsprövning"
+     }
+    },
+    {
+     "id": "PPIR-D.2",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Absorption test against established theories (plan only)",
+      "sv": "Absorptionsprövning mot etablerade teorier (endast plan)"
+     }
+    },
+    {
+     "id": "PPIR-D.3",
+     "kind": "result",
+     "status": "PASS",
+     "text": {
+      "en": "Synthetic parameter recovery under the pre-specified limits",
+      "sv": "Syntetisk parameteråtervinning inom de förhandsangivna gränserna"
+     },
+     "results": "lab/political-power-institutional-resilience/parameter-recovery/results.json"
+    },
+    {
+     "id": "PPIR-D.4",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Robustness analysis on real data",
+      "sv": "Robusthetsanalys på verkliga data"
+     }
+    },
+    {
+     "id": "PPIR-D.5",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Comparison with competing models on real data",
+      "sv": "Jämförelse med konkurrerande modeller på verkliga data"
+     }
+    },
+    {
+     "id": "PPIR-D.6",
+     "kind": "evidence",
+     "status": "PASS",
+     "text": {
+      "en": "Limitations documented",
+      "sv": "Begränsningarna dokumenterade"
+     },
+     "evidence": [
+      "lab/political-power-institutional-resilience/README.md"
+     ]
+    }
+   ]
+  },
+  {
+   "gate": "PPIR-E",
+   "name": {
+    "en": "Research release",
+    "sv": "Forskningspublicering"
+   },
+   "criteria": [
+    {
+     "id": "PPIR-E.1",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Scientific review passed",
+      "sv": "Vetenskaplig granskning godkänd"
+     }
+    },
+    {
+     "id": "PPIR-E.2",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Reproducible code and approved data for a release",
+      "sv": "Reproducerbar kod och godkända data för publicering"
+     }
+    },
+    {
+     "id": "PPIR-E.3",
+     "kind": "evidence",
+     "status": "NOT_MET",
+     "text": {
+      "en": "Publication material",
+      "sv": "Publiceringsunderlag"
+     }
+    },
+    {
+     "id": "PPIR-E.4",
+     "kind": "approval",
+     "status": "AWAITING_APPROVAL",
+     "text": {
+      "en": "FSRI approval by the owner",
+      "sv": "FSRI-godkännande av ägaren"
+     }
+    }
+   ]
+  }
+ ]
+}

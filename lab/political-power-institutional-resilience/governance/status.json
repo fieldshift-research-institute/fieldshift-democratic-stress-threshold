@@ -1,0 +1,20 @@
+{
+ "schema": "fsri-ppir-status/1",
+ "module_key": "lab.political_power_institutional_resilience",
+ "initial": {"software": "NOT_STARTED", "scientific": "CONCEPT", "publication": "OWNER_REVIEW"},
+ "initial_basis": {
+  "scientific": "FSRI-B21: CapacityShift is at level CONCEPT; the entrance is a deepening of CapacityShift and inherits it (FSRI-B31 (1), FSRI-B39).",
+  "publication": "FSRI-B31 (4): 'Coming research' is shown as publication status OWNER_REVIEW with level CONCEPT."
+ },
+ "history": [
+  {"seq": 1, "axis": "software", "from": "NOT_STARTED", "to": "IN_DEVELOPMENT", "date": "2026-12-09",
+   "by": "Claude Code (implementation under FSRI-B39)",
+   "evidence": ["lab/political-power-institutional-resilience/feature_flags.json"]},
+  {"seq": 2, "axis": "software", "from": "IN_DEVELOPMENT", "to": "IMPLEMENTED", "date": "2026-12-09",
+   "by": "Claude Code (implementation under FSRI-B39)",
+   "evidence": ["tools/fsri_engine/ppir.py", "website/tests/test_ppir_hub.py",
+                "lab/political-power-institutional-resilience/recovery/reference_results.json",
+                "lab/political-power-institutional-resilience/moving-map/reference_results.json",
+                "lab/political-power-institutional-resilience/conflict-scenarios/reference_results.json"]}
+ ]
+}

@@ -1,0 +1,1166 @@
+{
+ "actors": [
+  "actor_1",
+  "actor_2",
+  "actor_3",
+  "actor_4"
+ ],
+ "coverage": {
+  "coalition_negotiation_capacity": {
+   "MISSING": 3,
+   "UNKNOWN": 0,
+   "number": 25
+  },
+  "communicated_political_position": {
+   "MISSING": 4,
+   "UNKNOWN": 2,
+   "number": 22
+  },
+  "electoral_mandate": {
+   "MISSING": 4,
+   "UNKNOWN": 0,
+   "number": 24
+  },
+  "evidence_confidence": {
+   "MISSING": 1,
+   "UNKNOWN": 0,
+   "number": 27
+  },
+  "formal_institutional_power": {
+   "MISSING": 4,
+   "UNKNOWN": 3,
+   "number": 21
+  },
+  "institutional_resilience": {
+   "MISSING": 0,
+   "UNKNOWN": 3,
+   "number": 25
+  },
+  "perceived_political_power": {
+   "MISSING": 1,
+   "UNKNOWN": 4,
+   "number": 23
+  },
+  "realized_policy_influence": {
+   "MISSING": 2,
+   "UNKNOWN": 2,
+   "number": 24
+  }
+ },
+ "data_category": "SYNTHETIC_DEMONSTRATION",
+ "differences": {
+  "coalition_negotiation_capacity": {
+   "actor_1": {
+    "half_width": 0.08,
+    "value": -0.074459726694
+   },
+   "actor_2": {
+    "half_width": 0.08,
+    "value": -0.011503616047
+   },
+   "actor_3": "UNKNOWN",
+   "actor_4": {
+    "half_width": 0.08,
+    "value": 0.098485790907
+   }
+  },
+  "communicated_political_position": {
+   "actor_1": {
+    "half_width": 0.16,
+    "value": -0.096053459246
+   },
+   "actor_2": "UNKNOWN",
+   "actor_3": {
+    "half_width": 0.16,
+    "value": 0.019130792186
+   },
+   "actor_4": "UNKNOWN"
+  },
+  "electoral_mandate": {
+   "actor_1": {
+    "half_width": 0.12,
+    "value": -0.102482462607
+   },
+   "actor_2": {
+    "half_width": 0.12,
+    "value": -0.081130484636
+   },
+   "actor_3": {
+    "half_width": 0.12,
+    "value": -0.021621572043
+   },
+   "actor_4": {
+    "half_width": 0.12,
+    "value": 0.048056303729
+   }
+  },
+  "evidence_confidence": {
+   "actor_1": {
+    "half_width": 0.12,
+    "value": 0.072689088783
+   },
+   "actor_2": {
+    "half_width": 0.12,
+    "value": 0.102216490098
+   },
+   "actor_3": {
+    "half_width": 0.12,
+    "value": 0.083669878943
+   },
+   "actor_4": "UNKNOWN"
+  },
+  "formal_institutional_power": {
+   "actor_1": {
+    "half_width": 0.08,
+    "value": -0.092731738507
+   },
+   "actor_2": "UNKNOWN",
+   "actor_3": {
+    "half_width": 0.08,
+    "value": -0.058960365462
+   },
+   "actor_4": {
+    "half_width": 0.08,
+    "value": 0.008974873215
+   }
+  },
+  "institutional_resilience": {
+   "actor_1": {
+    "half_width": 0.08,
+    "value": 0.038769619779
+   },
+   "actor_2": {
+    "half_width": 0.08,
+    "value": 0.090828774023
+   },
+   "actor_3": "UNKNOWN",
+   "actor_4": {
+    "half_width": 0.08,
+    "value": 0.062399306867
+   }
+  },
+  "perceived_political_power": {
+   "actor_1": "UNKNOWN",
+   "actor_2": {
+    "half_width": 0.16,
+    "value": 0.065101191673
+   },
+   "actor_3": {
+    "half_width": 0.16,
+    "value": 0.10085499539
+   },
+   "actor_4": {
+    "half_width": 0.16,
+    "value": 0.089175118873
+   }
+  },
+  "realized_policy_influence": {
+   "actor_1": {
+    "half_width": 0.12,
+    "value": -0.041110440519
+   },
+   "actor_2": "UNKNOWN",
+   "actor_3": "UNKNOWN",
+   "actor_4": {
+    "half_width": 0.12,
+    "value": 0.101872140391
+   }
+  }
+ },
+ "label": "Synthetic demonstration model. Parameters are illustrative and do not represent empirical estimates of real-world political actors.",
+ "layers": [
+  "formal_institutional_power",
+  "electoral_mandate",
+  "communicated_political_position",
+  "coalition_negotiation_capacity",
+  "realized_policy_influence",
+  "perceived_political_power",
+  "institutional_resilience",
+  "evidence_confidence"
+ ],
+ "model_version": "0.1.0",
+ "module_key": "lab.political_power_institutional_resilience",
+ "occasions": [
+  "pre_election",
+  "certified_result",
+  "government_formation",
+  "government_vote",
+  "day_30",
+  "day_90",
+  "day_180"
+ ],
+ "presentation_model": "EXPERIMENTAL",
+ "reference_date": "2026-12-09",
+ "rounding_digits": 12,
+ "scenario": {
+  "coalition_negotiation_capacity": {
+   "actor_1": [
+    {
+     "half_width": 0.04,
+     "value": 0.451844690316
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.443585123998
+    },
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.257468060898
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.22046024694
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.273917734888
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.377384963622
+    }
+   ],
+   "actor_2": [
+    {
+     "half_width": 0.04,
+     "value": 0.573556010522
+    },
+    "MISSING",
+    {
+     "half_width": 0.08,
+     "value": 0.396419663091
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.340757079564
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.375335160932
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.473985904582
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.562052394475
+    }
+   ],
+   "actor_3": [
+    "MISSING",
+    {
+     "half_width": 0.06,
+     "value": 0.537906012677
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.465807751133
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.480127906933
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.570029271662
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.667476284815
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.698722989595
+    }
+   ],
+   "actor_4": [
+    {
+     "half_width": 0.04,
+     "value": 0.681070516703
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.59541090731
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.588902238121
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.666470140216
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.769412771727
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.819825201445
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.77955630761
+    }
+   ]
+  },
+  "communicated_political_position": {
+   "actor_1": [
+    {
+     "half_width": 0.08,
+     "value": 0.396082730908
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.06,
+     "value": 0.371860164619
+    },
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.195807751133
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.210127906933
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.300029271662
+    }
+   ],
+   "actor_2": [
+    "UNKNOWN",
+    {
+     "half_width": 0.04,
+     "value": 0.511055581666
+    },
+    "MISSING",
+    {
+     "half_width": 0.08,
+     "value": 0.32541090731
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.318902238121
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.396470140216
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.499412771727
+    }
+   ],
+   "actor_3": [
+    {
+     "half_width": 0.08,
+     "value": 0.647019568458
+    },
+    "MISSING",
+    {
+     "half_width": 0.06,
+     "value": 0.459183700563
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.432105686485
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.49424773847
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.598581990474
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.666150360644
+    }
+   ],
+   "actor_4": [
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.596577053087
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.550009209092
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.594248003455
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.695814398571
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.777844971497
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.778260620051
+    }
+   ]
+  },
+  "electoral_mandate": {
+   "actor_1": [
+    {
+     "half_width": 0.06,
+     "value": 0.326730201077
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.39562698225
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.377019568458
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.284989679492
+    },
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.162105686485
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.22424773847
+    }
+   ],
+   "actor_2": [
+    {
+     "half_width": 0.06,
+     "value": 0.506944883207
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.509115691219
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.428709919506
+    },
+    "MISSING",
+    {
+     "half_width": 0.08,
+     "value": 0.280009209092
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.324248003455
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.425814398571
+    }
+   ],
+   "actor_3": [
+    {
+     "half_width": 0.06,
+     "value": 0.636861715705
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.571285585628
+    },
+    "MISSING",
+    {
+     "half_width": 0.06,
+     "value": 0.40269638588
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.427268261493
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.522017668058
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.615240143662
+    }
+   ],
+   "actor_4": [
+    {
+     "half_width": 0.06,
+     "value": 0.711816657292
+    },
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.53006008759
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.533985441314
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.618140499487
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.718838391846
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.759872961021
+    }
+   ]
+  },
+  "evidence_confidence": {
+   "actor_1": [
+    {
+     "half_width": 0.06,
+     "value": 0.500198578019
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.396419663091
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.340757079564
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.375335160932
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.473985904582
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.562052394475
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.572887666802
+    }
+   ],
+   "actor_2": [
+    {
+     "half_width": 0.06,
+     "value": 0.537906012677
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.465807751133
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.480127906933
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.570029271662
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.667476284815
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.698722989595
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.640122502775
+    }
+   ],
+   "actor_3": [
+    {
+     "half_width": 0.06,
+     "value": 0.59541090731
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.588902238121
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.666470140216
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.769412771727
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.819825201445
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.77955630761
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.679080786253
+    }
+   ],
+   "actor_4": [
+    {
+     "half_width": 0.06,
+     "value": 0.702105686485
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.76424773847
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.868581990474
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.936150360644
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.915818453515
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.822973051054
+    },
+    "MISSING"
+   ]
+  },
+  "formal_institutional_power": {
+   "actor_1": [
+    {
+     "half_width": 0.04,
+     "value": 0.25
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.343999229155
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.366861715705
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.301285585628
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.196897546805
+    },
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.157268261493
+    }
+   ],
+   "actor_2": [
+    {
+     "half_width": 0.04,
+     "value": 0.447306122469
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.489948832365
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.441816657292
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.339335067757
+    },
+    "MISSING",
+    {
+     "half_width": 0.08,
+     "value": 0.263985441314
+    },
+    "UNKNOWN"
+   ],
+   "actor_3": [
+    {
+     "half_width": 0.04,
+     "value": 0.608253967599
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.579484625461
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.482995102789
+    },
+    "MISSING",
+    {
+     "half_width": 0.06,
+     "value": 0.37492908704
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.04,
+     "value": 0.549293602137
+    }
+   ],
+   "actor_4": [
+    {
+     "half_width": 0.04,
+     "value": 0.713585123998
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.626934400967
+    },
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.49046024694
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.08,
+     "value": 0.647384963622
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.722559997213
+    }
+   ]
+  },
+  "institutional_resilience": {
+   "actor_1": [
+    {
+     "half_width": 0.04,
+     "value": 0.511055581666
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.411070516703
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.04,
+     "value": 0.318902238121
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.396470140216
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.499412771727
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.549825201445
+    }
+   ],
+   "actor_2": [
+    {
+     "half_width": 0.04,
+     "value": 0.554989679492
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.08,
+     "value": 0.432105686485
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.49424773847
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.598581990474
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.666150360644
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.645818453515
+    }
+   ],
+   "actor_3": [
+    "UNKNOWN",
+    {
+     "half_width": 0.06,
+     "value": 0.550009209092
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.594248003455
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.695814398571
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.777844971497
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.778260620051
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.696746789692
+    }
+   ],
+   "actor_4": [
+    {
+     "half_width": 0.04,
+     "value": 0.67269638588
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.697268261493
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.792017668058
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.885240143662
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.906386777301
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.839454218229
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.735095692747
+    }
+   ]
+  },
+  "perceived_political_power": {
+   "actor_1": [
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.428709919506
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.326577053087
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.280009209092
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.324248003455
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.08,
+     "value": 0.507844971497
+    }
+   ],
+   "actor_2": [
+    {
+     "half_width": 0.08,
+     "value": 0.571285585628
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.466897546805
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.40269638588
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.427268261493
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.06,
+     "value": 0.615240143662
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.636386777301
+    }
+   ],
+   "actor_3": [
+    {
+     "half_width": 0.08,
+     "value": 0.609335067757
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.53006008759
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.533985441314
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.04,
+     "value": 0.718838391846
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.759872961021
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.710190063147
+    }
+   ],
+   "actor_4": [
+    {
+     "half_width": 0.08,
+     "value": 0.661806746672
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.64492908704
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.08,
+     "value": 0.819293602137
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.878580188065
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.848127651745
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.750981865545
+    }
+   ]
+  },
+  "realized_policy_influence": {
+   "actor_1": [
+    {
+     "half_width": 0.06,
+     "value": 0.489948832365
+    },
+    "MISSING",
+    {
+     "half_width": 0.04,
+     "value": 0.339335067757
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.26006008759
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.263985441314
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.348140499487
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.448838391846
+    }
+   ],
+   "actor_2": [
+    "MISSING",
+    {
+     "half_width": 0.08,
+     "value": 0.482995102789
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.391806746672
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.37492908704
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.44513480022
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.549293602137
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.608580188065
+    }
+   ],
+   "actor_3": [
+    {
+     "half_width": 0.06,
+     "value": 0.626934400967
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.527468060898
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.49046024694
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.543917734888
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.647384963622
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.722559997213
+    },
+    "UNKNOWN"
+   ],
+   "actor_4": [
+    {
+     "half_width": 0.06,
+     "value": 0.666419663091
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.610757079564
+    },
+    {
+     "half_width": 0.04,
+     "value": 0.645335160932
+    },
+    {
+     "half_width": 0.06,
+     "value": 0.743985904582
+    },
+    {
+     "half_width": 0.08,
+     "value": 0.832052394475
+    },
+    "UNKNOWN",
+    {
+     "half_width": 0.06,
+     "value": 0.768291803482
+    }
+   ]
+  }
+ },
+ "schedules": {
+  "C2026": [
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "pre_election",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "certified_result",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "government_formation",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": "2026-11-30",
+    "observed_values": null,
+    "occasion": "government_vote",
+    "status": "VERIFIED_DATE"
+   },
+   {
+    "date": "2026-12-30",
+    "observed_values": null,
+    "occasion": "day_30",
+    "status": "PLANNED"
+   },
+   {
+    "date": "2027-02-28",
+    "observed_values": null,
+    "occasion": "day_90",
+    "status": "PLANNED"
+   },
+   {
+    "date": "2027-05-29",
+    "observed_values": null,
+    "occasion": "day_180",
+    "status": "PLANNED"
+   }
+  ],
+  "PROVISIONAL-IL-POWER-2026": [
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "pre_election",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "certified_result",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "government_formation",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "government_vote",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "day_30",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "day_90",
+    "status": "DATE_UNKNOWN"
+   },
+   {
+    "date": null,
+    "observed_values": null,
+    "occasion": "day_180",
+    "status": "DATE_UNKNOWN"
+   }
+  ]
+ },
+ "schema": "fsri-lab-reference/1",
+ "simulator": "moving_map_explorer"
+}

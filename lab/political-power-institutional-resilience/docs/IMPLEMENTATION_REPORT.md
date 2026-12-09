@@ -1,0 +1,86 @@
+# Implementation report (2026-12-09)
+
+Scope: path A+ under FSRI-B39. A shared preview entrance under CapacityShift with eight pages in Swedish and English,
+four synthetic simulators, registers, status machine, gates, parameter recovery, tests and documentation. Nothing
+reaches the public site. Architecture and reasons: `docs/architecture/ADR-0002-ppir-entrance.md`.
+
+## 1. What was built
+
+| Part | Files |
+|---|---|
+| Page generator (preview only) | `tools/fsri_engine/ppir.py`, three hooks in `tools/fsri_engine/build.py` |
+| Texts | `text/en.json`, `text/sv.json` (same keys) |
+| Mandate vs. Power | `website/assets/lab-ppir-mandate.js`, reusing the unchanged FSRI-B31 power-index model |
+| Democratic Recovery (experimental) | `recovery/` (MODEL.md, model.py, reference results), `website/assets/lab-ppir-recovery.js` |
+| Conflict Feedback scenarios | `conflict-scenarios/`, `website/assets/lab-ppir-conflict.js`, reusing the unchanged FSRI-B31 spectrum |
+| Moving Map Explorer (experimental) | `moving-map/`, `website/assets/lab-ppir-moving-map.js` |
+| Shared browser code and styles | `website/assets/lab-ppir-common.js`, `website/assets/lab-ppir.css` |
+| Status and gates | `governance/` |
+| Hypotheses PPIR-H1–H6, section 17 fields | `lab/capacityshift-cases/register.py`, `register.jsonl` (append only) |
+| Parameter recovery | `parameter-recovery/` |
+| Measurement plan | `mctg.json` |
+| Tests | `website/tests/test_ppir_hub.py`, `website/tests/browser/ppir_check.mjs`, one CI step |
+
+## 2. Test report
+
+- `python -I -m unittest discover -s website/tests -p test_ppir_hub.py`: 34 tests, all pass. They cover the reference
+  models (`--check`), the theorems in MODEL.md, invalid and extreme parameters, the three browser ports against the
+  Python references (tolerance 1e-9; largest observed difference 5e-13), feature flags (empirical data on, unknown
+  flags, wrong types, simulators without the entrance), the production build (no file and no mention of the entrance),
+  the production guard, simulators off (no simulator page, so a direct address gives 404), the status machine
+  (nine forbidden transitions), the gates (five kinds of false PASS), the register (confirmatory without
+  preregistration, unregistered case, six kinds of bad section 17 field, edited history), the parameter-recovery
+  result and protocol hash, page structure, language parity, internal links, and that the registries, approved texts,
+  C2026 folder, existing tools and `fsri.css` are unchanged against main and the register only grows.
+- Full suite `python -I -m unittest discover -s website/tests`: see the pull request for the run on this branch.
+- Website gate (preview): the same result as on main. Only `separation` (the pattern is a CI secret) and `deployable`
+  (a preview build is never deployable) are blocked; 57 pages instead of 41 (8 new pages × 2 languages).
+- Browser check `ppir_check.mjs` in headless Chrome: 64 page loads (8 pages × 2 languages × 320, 375, 768,
+  1440 px) and the four simulators in both languages, with no failures and no console errors.
+- Production comparison: production built from main and from this branch give the same files with the same bytes,
+  except the version stamp in the footer (the git commit) and the manifest hashes that follow from it.
+
+## 3. Accessibility report
+
+- Every slider, select and checkbox has a visible `<label>` (checked in the browser for all four simulators).
+- Results are in `aria-live="polite"` regions; plots are `role="img"` SVGs named by a `<title>`, and every plot has
+  the same numbers in a table with `scope` headers.
+- Series differ by line pattern as well as colour (solid, dashed, dotted, dash-dot), so colour is never the only cue.
+  MISSING and UNKNOWN are written out (× and ? in plots) and break lines instead of being drawn as zero.
+- Keyboard: sliders move with the arrow keys and show a 3 px focus outline; buttons are native `<button>`s with a
+  minimum height of 40 px; the sub-navigation marks the current page with `aria-current="page"`.
+- No horizontal overflow at 320 px outside scrollable tables. Dark theme: the same drawing, dark palette.
+- One `h1` per page; the practical-value section is second on every page (FSRI-B35).
+- Not done: a test with assistive technology by a person. That needs a human tester.
+
+## 4. Security report
+
+- Content Security Policy unchanged: no inline script or style (checked by the gate and the tests).
+- All dynamic text is set with `textContent`; no `innerHTML` with data. Server-side text passes through `esc()`.
+- Nothing is sent or stored: exports are built in the browser as a Blob download. CSV cells that start with
+  `= + - @` and are not numbers get a leading apostrophe (formula injection).
+- Every model rejects non-finite and out-of-range input; the browser shows "–" instead of NaN or Infinity.
+- The register rejects non-https source addresses and links to internal document stores. The tests scan the built
+  pages and the module folder for internal links and local paths.
+- No secrets, tokens or personal data in the code. Production stops (BuildBlocked) if a file of the entrance appears.
+
+## 5. Source access
+
+The two governing documents of the order were readable and were read read-only. Nothing from them was copied into
+the repository: no text, no links, no file names. The pages use only committed, versioned files.
+
+## 6. Deployment and rollback
+
+- Preview: CI builds the preview and keeps it as the artifact `fsri-website-preview-<sha>`, with the browser reports.
+- Production: nothing changes. Publishing the entrance would need the owner's approval of texts and models and a
+  deliberate code change; none is part of this work.
+- Rollback: set `PPIR_HUB_PREVIEW` to false, or revert the merge commit. Production is not affected.
+
+## 7. Known limits
+
+- Empirical data are off. C2026 and the Israel case are shown as case templates and schedules only.
+- The two experimental models are not approved (gate PPIR-B.6). The Moving Map Explorer is a presentation model;
+  FSRI's Moving Map has no published mathematical definition.
+- The parameter-recovery test shows that the estimator fails under measurement error, unmodelled shocks and
+  clipping. Real data would contain all three.
+- The status label "Upcoming Research – Under Development" maps to OWNER_REVIEW + CONCEPT; no new status exists.
