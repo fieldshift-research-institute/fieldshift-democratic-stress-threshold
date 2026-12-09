@@ -1,0 +1,38 @@
+{
+ "schema": "fsri-ppir-parameter-recovery-protocol/1",
+ "module_key": "lab.political_power_institutional_resilience",
+ "classification": "SYNTHETIC_STRESS_TEST",
+ "written": "2026-12-09, committed before the first run of run.py",
+ "purpose": "Check whether ordinary least squares, equation by equation, recovers the coefficients of the unclipped two-actor map A(t+1) = a A + b B + uA + e, B(t+1) = c B + d A + uB + e from synthetic series with known parameters, and show where it breaks. This is a synthetic stress test of an analysis method. It says nothing about any real actor.",
+ "estimator": "OLS per equation with regressors (own lag, other lag, constant); standard errors from the residual variance; 95 % interval = estimate +- 1.96 SE (normal approximation; for T = 30 this under-covers and is reported, not tuned).",
+ "seed": 20261209,
+ "replications": 500,
+ "seed_rule": "replication r of condition k uses random.Random(seed + 1000 * k + r); the order of conditions below is fixed",
+ "process_noise_sd": 0.03,
+ "conditions": [
+  {"name": "baseline", "role": "acceptance", "T": 400, "params": {"a": 0.6, "b": 0.2, "c": 0.5, "d": 0.15, "uA": 0.1, "uB": 0.15}},
+  {"name": "null_feedback", "role": "acceptance", "T": 400, "params": {"a": 0.6, "b": 0.0, "c": 0.5, "d": 0.0, "uA": 0.2, "uB": 0.25}},
+  {"name": "asymmetric_feedback", "role": "acceptance", "T": 400, "params": {"a": 0.6, "b": 0.3, "c": 0.5, "d": -0.2, "uA": 0.05, "uB": 0.3}},
+  {"name": "small_sample", "role": "diagnostic", "T": 30, "params": {"a": 0.6, "b": 0.2, "c": 0.5, "d": 0.15, "uA": 0.1, "uB": 0.15}},
+  {"name": "long_horizon", "role": "diagnostic", "T": 1000, "params": {"a": 0.6, "b": 0.2, "c": 0.5, "d": 0.15, "uA": 0.1, "uB": 0.15}},
+  {"name": "measurement_error", "role": "diagnostic", "T": 400, "measurement_sd": 0.03, "params": {"a": 0.6, "b": 0.2, "c": 0.5, "d": 0.15, "uA": 0.1, "uB": 0.15}},
+  {"name": "missing_30_percent", "role": "diagnostic", "T": 400, "missing": 0.3, "params": {"a": 0.6, "b": 0.2, "c": 0.5, "d": 0.15, "uA": 0.1, "uB": 0.15}},
+  {"name": "correlated_noise", "role": "diagnostic", "T": 400, "noise_correlation": 0.8, "params": {"a": 0.6, "b": 0.2, "c": 0.5, "d": 0.15, "uA": 0.1, "uB": 0.15}},
+  {"name": "unmodelled_external_shock", "role": "diagnostic", "T": 400, "shock": {"at": 200, "actor": "A", "size": 0.15}, "params": {"a": 0.6, "b": 0.2, "c": 0.5, "d": 0.15, "uA": 0.1, "uB": 0.15}},
+  {"name": "clipping_misspecification", "role": "diagnostic", "T": 400, "clip": true, "params": {"a": 0.9, "b": 0.3, "c": 0.8, "d": 0.3, "uA": 0.05, "uB": 0.05}}
+ ],
+ "acceptance": {
+  "baseline": {"max_abs_bias": 0.02, "max_rmse": 0.065, "coverage_min": 0.90, "coverage_max": 0.99},
+  "null_feedback": {"max_false_positive_rate": 0.10, "parameters": ["b", "d"]},
+  "asymmetric_feedback": {"max_false_negative_rate": 0.20, "parameters": ["b", "d"]},
+  "gate_rule": "The gate passes only if every acceptance condition meets every limit. Diagnostic conditions are reported and never change the verdict."
+ },
+ "rationale": {
+  "max_abs_bias": "Least squares on a stable first-order autoregression has a small-sample bias of order (1 + 3a) / T, about 0.007 for a = 0.6 and T = 400. 0.02 allows for the coupling between the two equations.",
+  "max_rmse": "The asymptotic standard error of the slope coefficients, from the stationary covariance of the baseline system (discrete Lyapunov equation, noise sd 0.03, T = 400), is at most 0.043. The limit is 1.5 times that, rounded up: 0.065.",
+  "coverage": "A 95 % interval should cover the true value in about 95 % of replications. With 500 replications the Monte Carlo standard error is about 0.01, so [0.90, 0.99] is wide enough not to fail by chance and narrow enough to catch a wrong standard error.",
+  "false_positive_rate": "With b = d = 0, a 95 % interval excludes zero in about 5 % of replications. 0.10 allows for Monte Carlo error and small-sample effects.",
+  "false_negative_rate": "With b = 0.3 and d = -0.2, about 7 and 5 standard errors from zero, power should be close to 1. A rate above 0.20 means the method cannot see a feedback of that size."
+ },
+ "no_retuning": "These limits are fixed before the first run. They are not changed after the results are known. A change needs a new protocol version and a recorded reason, and the old results stay in the repository."
+}
