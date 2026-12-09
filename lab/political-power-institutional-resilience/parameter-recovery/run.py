@@ -146,7 +146,8 @@ def run_condition(k, cond, proto):
     out = {"condition": cond["name"], "role": cond["role"], "T": cond["T"], "replications": R, "estimation_failed": failed,
            "weakly_identified": weak, "parameters": {}}
     if n == 0:
-        out.update(max_abs_bias=None, max_rmse=None, min_coverage=None)
+        out.update(max_abs_bias=None, max_rmse=None, min_coverage=None, false_positive_rate=None,
+                   false_negative_rate=None, identification="NOT_IDENTIFIED")
         return out
     for p in PARAMS:
         xs = ests[p]
@@ -154,6 +155,7 @@ def run_condition(k, cond, proto):
         rmse = math.sqrt(sum((x - truth[p]) ** 2 for x in xs) / n)
         out["parameters"][p] = {"true": truth[p], "bias": rnd(bias), "rmse": rnd(rmse), "coverage": rnd(cover[p] / n),
                                 "rejects_zero": rnd(excl_zero[p] / n)}
+    out["identification"] = "WEAK" if weak else "IDENTIFIED"
     out["max_abs_bias"] = rnd(max(abs(v["bias"]) for v in out["parameters"].values()))
     out["max_rmse"] = rnd(max(v["rmse"] for v in out["parameters"].values()))
     out["min_coverage"] = rnd(min(v["coverage"] for v in out["parameters"].values()))
