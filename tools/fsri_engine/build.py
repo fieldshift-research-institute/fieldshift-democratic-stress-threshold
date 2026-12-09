@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import ENGINE_VERSION
 from . import policy as pol
+from . import ppir as ppirmod
 from . import quotes
 from . import registry as regmod
 from .components import (Ctx, empty, wordmark, entry_links, footer, header, kind_badge, link, maturity_badge, page_head,
@@ -74,6 +75,7 @@ class Builder:
         self.decisions = {}
         self.files = {}
         self.blocked = []
+        self.ppir = None  # set in build() for preview builds only (FSRI-B39)
         self.registry_digest = self._registry_digest()
 
     # ---------- policy ----------
@@ -374,9 +376,11 @@ class Builder:
                     links.append(f'<li>{link(ctx, te["url"], ctx.bi(te["name"]), te.get("url_sv"))}{when}</li>')
             tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else ""
             cls = "card is-preview" if d.preview_only else "card"
+            # FSRI-B39: the preview-only PPIR entrance sits inside the CapacityShift card (no module of its own)
+            hub = self.ppir.card(ctx) if (self.ppir and m["module_id"] == ppirmod.PARENT_MODULE) else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["technical"])}: {esc(t["grades"][m["technical_grade"]])}</p>'
-                    f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}</article>')
+                    f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}{hub}</article>')
         body = '<div class="stack">' + "".join(module_card(m, d) for m, d in current) + "</div>" if current else empty(ctx)
         parts.append(section("modules", t["modules_heading"], body, lead=t["approved_note"]))
         planned = [(m, d) for e, d in items for m in e.get("planned", [])]
@@ -963,6 +967,8 @@ class Builder:
     # ---------- run ----------
     def build(self):
         self.check_content()
+        # FSRI-B39: preview only. The production build never loads or renders the PPIR entrance.
+        self.ppir = ppirmod.Hub(self) if self.mode == "preview" else None
         # FSRI-B20: the start pages are kept byte for byte from the repository when the allowlist says so,
         # and the engine then generates no start page of its own.
         kept = set(self.allow.get("kept_start_pages", {}).get("files", []))
@@ -988,6 +994,8 @@ class Builder:
             if tid in visible_tools:
                 self.page("data_tools", base, fn)
                 self.emit(f"assets/{asset}", (ASSETS / asset).read_bytes())
+        if self.ppir:
+            self.ppir.build()
         for e, d in self.visible("programmes"):
             self.page("research", f"programmes/{e['slug']}", self.programme_page(e, d))
         for e, d in self.visible("studies"):
@@ -998,6 +1006,8 @@ class Builder:
         self.emit("assets/fsri-theme.js", (ASSETS / "fsri-theme.js").read_bytes())
         self.emit("favicon.svg", FAVICON)
         generated_pages = sorted(p for p in self.files if p.endswith(".html") and p != "404.html")
+        if self.mode == "production" and any(ppirmod.SLUG in p or p.startswith("assets/lab-ppir") for p in self.files):
+            raise BuildBlocked("FSRI-B39: the PPIR entrance is preview only and must not reach a production build")
         self.legacy()
         base = self.site["base_url"]
         urls = "".join(f"<url><loc>{esc(base if p == 'index.html' else base + p)}</loc></url>\n"

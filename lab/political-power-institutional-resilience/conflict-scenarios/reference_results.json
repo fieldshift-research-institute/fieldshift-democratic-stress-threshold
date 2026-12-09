@@ -1,0 +1,393 @@
+{
+ "base_model": "lab/conflict-feedback",
+ "base_model_version": "0.1.0",
+ "cases": [
+  {
+   "name": "B31 case 1, no shocks, U = 1",
+   "params": {
+    "A0": 0.1,
+    "B0": 0.1,
+    "a": 0.5,
+    "b": 0.2,
+    "c": 0.5,
+    "d": 0.2,
+    "steps": 40,
+    "uA": 0.05,
+    "uB": 0.05
+   },
+   "result": {
+    "clipping": {
+     "A_lower": 0,
+     "A_upper": 0,
+     "B_lower": 0,
+     "B_upper": 0,
+     "steps_with_clipping": 0
+    },
+    "direction": {
+     "A_to_B": "positive",
+     "B_to_A": "positive"
+    },
+    "linear": {
+     "determinant": 0.21,
+     "discriminant": 0.16,
+     "eigenvalues": [
+      {
+       "im": 0.0,
+       "re": 0.7
+      },
+      {
+       "im": 0.0,
+       "re": 0.3
+      }
+     ],
+     "fixed_point_unclipped": [
+      0.166666666667,
+      0.166666666667
+     ],
+     "linear_stable": true,
+     "spectral_radius": 0.7,
+     "trace": 1.0
+    },
+    "path_at": {
+     "1": [
+      0.12,
+      0.12
+     ],
+     "10": [
+      0.16478349834,
+      0.16478349834
+     ],
+     "40": [
+      0.166666624221,
+      0.166666624221
+     ],
+     "5": [
+      0.155462,
+      0.155462
+     ]
+    },
+    "shocks": 0,
+    "upper": 1.0
+   }
+  },
+  {
+   "name": "asymmetric: B feeds A, A dampens B",
+   "params": {
+    "A0": 0.2,
+    "B0": 0.4,
+    "a": 0.6,
+    "b": 0.3,
+    "c": 0.5,
+    "d": -0.2,
+    "steps": 40,
+    "uA": 0.05,
+    "uB": 0.2
+   },
+   "result": {
+    "clipping": {
+     "A_lower": 0,
+     "A_upper": 0,
+     "B_lower": 0,
+     "B_upper": 0,
+     "steps_with_clipping": 0
+    },
+    "direction": {
+     "A_to_B": "negative",
+     "B_to_A": "positive"
+    },
+    "linear": {
+     "determinant": 0.36,
+     "discriminant": -0.23,
+     "eigenvalues": [
+      {
+       "im": 0.239791576166,
+       "re": 0.55
+      },
+      {
+       "im": -0.239791576166,
+       "re": 0.55
+      }
+     ],
+     "fixed_point_unclipped": [
+      0.326923076923,
+      0.269230769231
+     ],
+     "linear_stable": true,
+     "spectral_radius": 0.6,
+     "trace": 1.1
+    },
+    "path_at": {
+     "1": [
+      0.29,
+      0.36
+     ],
+     "10": [
+      0.32667314066,
+      0.26839169014
+     ],
+     "40": [
+      0.326923076925,
+      0.269230769031
+     ],
+     "5": [
+      0.340958,
+      0.269898
+     ]
+    },
+    "shocks": 0,
+    "upper": 1.0
+   }
+  },
+  {
+   "name": "external shock to A at t = 10",
+   "params": {
+    "A0": 0.1,
+    "B0": 0.1,
+    "a": 0.6,
+    "b": 0.2,
+    "c": 0.6,
+    "d": 0.2,
+    "shocks": [
+     {
+      "actor": "A",
+      "size": 0.4,
+      "t": 10
+     }
+    ],
+    "steps": 40,
+    "uA": 0.05,
+    "uB": 0.05
+   },
+   "result": {
+    "clipping": {
+     "A_lower": 0,
+     "A_upper": 0,
+     "B_lower": 0,
+     "B_upper": 0,
+     "steps_with_clipping": 0
+    },
+    "direction": {
+     "A_to_B": "positive",
+     "B_to_A": "positive"
+    },
+    "linear": {
+     "determinant": 0.32,
+     "discriminant": 0.16,
+     "eigenvalues": [
+      {
+       "im": 0.0,
+       "re": 0.8
+      },
+      {
+       "im": 0.0,
+       "re": 0.4
+      }
+     ],
+     "fixed_point_unclipped": [
+      0.25,
+      0.25
+     ],
+     "linear_stable": true,
+     "spectral_radius": 0.8,
+     "trace": 1.2
+    },
+    "path_at": {
+     "1": [
+      0.13,
+      0.13
+     ],
+     "10": [
+      0.23389387264,
+      0.23389387264
+     ],
+     "40": [
+      0.25028954659,
+      0.250289546589
+     ],
+     "5": [
+      0.200848,
+      0.200848
+     ]
+    },
+    "shocks": 1,
+    "upper": 1.0
+   }
+  },
+  {
+   "name": "institutional upper bound U = 0.6, unstable linear part",
+   "params": {
+    "A0": 0.2,
+    "B0": 0.2,
+    "a": 0.9,
+    "b": 0.3,
+    "c": 0.8,
+    "d": 0.3,
+    "steps": 40,
+    "uA": 0.05,
+    "uB": 0.05,
+    "upper": 0.6
+   },
+   "result": {
+    "clipping": {
+     "A_lower": 0,
+     "A_upper": 37,
+     "B_lower": 0,
+     "B_upper": 36,
+     "steps_with_clipping": 37
+    },
+    "direction": {
+     "A_to_B": "positive",
+     "B_to_A": "positive"
+    },
+    "linear": {
+     "determinant": 0.63,
+     "discriminant": 0.37,
+     "eigenvalues": [
+      {
+       "im": 0.0,
+       "re": 1.154138126515
+      },
+      {
+       "im": 0.0,
+       "re": 0.545861873485
+      }
+     ],
+     "fixed_point_unclipped": [
+      -0.357142857143,
+      -0.285714285714
+     ],
+     "linear_stable": false,
+     "spectral_radius": 1.154138126515,
+     "trace": 1.7
+    },
+    "path_at": {
+     "1": [
+      0.29,
+      0.27
+     ],
+     "10": [
+      0.6,
+      0.6
+     ],
+     "40": [
+      0.6,
+      0.6
+     ],
+     "5": [
+      0.6,
+      0.6
+     ]
+    },
+    "shocks": 0,
+    "upper": 0.6
+   }
+  },
+  {
+   "name": "zero feedback",
+   "params": {
+    "A0": 0.5,
+    "B0": 0.5,
+    "a": 0.7,
+    "b": 0.0,
+    "c": 0.4,
+    "d": 0.0,
+    "steps": 40,
+    "uA": 0.1,
+    "uB": 0.3
+   },
+   "result": {
+    "clipping": {
+     "A_lower": 0,
+     "A_upper": 0,
+     "B_lower": 0,
+     "B_upper": 0,
+     "steps_with_clipping": 0
+    },
+    "direction": {
+     "A_to_B": "none",
+     "B_to_A": "none"
+    },
+    "linear": {
+     "determinant": 0.28,
+     "discriminant": 0.09,
+     "eigenvalues": [
+      {
+       "im": 0.0,
+       "re": 0.7
+      },
+      {
+       "im": 0.0,
+       "re": 0.4
+      }
+     ],
+     "fixed_point_unclipped": [
+      0.333333333333,
+      0.5
+     ],
+     "linear_stable": true,
+     "spectral_radius": 0.7,
+     "trace": 1.1
+    },
+    "path_at": {
+     "1": [
+      0.45,
+      0.5
+     ],
+     "10": [
+      0.33804125415,
+      0.5
+     ],
+     "40": [
+      0.333333439447,
+      0.5
+     ],
+     "5": [
+      0.361345,
+      0.5
+     ]
+    },
+    "shocks": 0,
+    "upper": 1.0
+   }
+  }
+ ],
+ "data_category": "SYNTHETIC_DEMONSTRATION",
+ "label": "Synthetic demonstration model. Parameters are illustrative and do not represent empirical estimates of real-world political actors.",
+ "model_version": "0.1.0",
+ "module_key": "lab.political_power_institutional_resilience",
+ "rounding_digits": 12,
+ "schema": "fsri-lab-reference/1",
+ "sensitivity_b": [
+  {
+   "spectral_radius": 0.574456264654,
+   "steps_with_clipping": 0,
+   "value": -0.4
+  },
+  {
+   "spectral_radius": 0.538516480713,
+   "steps_with_clipping": 0,
+   "value": -0.2
+  },
+  {
+   "spectral_radius": 0.5,
+   "steps_with_clipping": 0,
+   "value": 0.0
+  },
+  {
+   "spectral_radius": 0.7,
+   "steps_with_clipping": 0,
+   "value": 0.2
+  },
+  {
+   "spectral_radius": 0.782842712475,
+   "steps_with_clipping": 0,
+   "value": 0.4
+  },
+  {
+   "spectral_radius": 0.846410161514,
+   "steps_with_clipping": 0,
+   "value": 0.6
+  }
+ ],
+ "simulator": "conflict_feedback_scenarios"
+}

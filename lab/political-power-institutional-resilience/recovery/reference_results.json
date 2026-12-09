@@ -1,0 +1,2405 @@
+{
+ "cases": [
+  {
+   "at": {
+    "0": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.55
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.5
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.45
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.4
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.45
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.35
+     ]
+    },
+    "12": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.452694976824
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.602694976824
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.402694976824
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.624452023176
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.402694976824
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.452694976824
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.466816453648
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.4885735
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.5385735
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.4385735
+     ]
+    },
+    "18": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.404576321178
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.554576321178
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.354576321178
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.589566857649
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.354576321178
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.404576321178
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.412081052943
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.447071589414
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.497071589413
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.397071589414
+     ]
+    },
+    "24": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.379004094703
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.529004094703
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.329004094703
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.571027450396
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.329004094703
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.379004094703
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.382992416857
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.425015772549
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.475015772549
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.375015772549
+     ]
+    },
+    "30": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.365413965093
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.515413965093
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.315413965093
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.561174849266
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.315413965093
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.365413965093
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.367533523007
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.413294407179
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.463294407179
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.363294407179
+     ]
+    },
+    "36": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.358191613023
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.508191613023
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.308191613023
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.555938773069
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.308191613023
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.358191613023
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.359318033
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.407065193046
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.457065193046
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.357065193046
+     ]
+    },
+    "6": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.37657205
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.52657205
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.32657205
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.52342795
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.32657205
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.37657205
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.4031441
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.4
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.45
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.35
+     ]
+    },
+    "7": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.523914845
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.673914845
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.473914845
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.676085155
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.473914845
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.523914845
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.54782969
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.55
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.6
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.5
+     ]
+    }
+   },
+   "gaps_at_end": {
+    "accountability": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.008191613023
+    },
+    "civil_society_capacity": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.008191613023
+    },
+    "correction_capacity": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.008191613023
+    },
+    "electoral_integrity": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.005938773069
+    },
+    "executive_constraints": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.008191613023
+    },
+    "institutional_autonomy": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.008191613023
+    },
+    "judicial_independence": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.009318033
+    },
+    "legislative_oversight": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.007065193046
+    },
+    "media_independence": {
+     "formal_minus_practice": 0.05,
+     "perception_minus_practice": 0.007065193046
+    },
+    "public_trust": {
+     "formal_minus_practice": null,
+     "perception_minus_practice": null
+    }
+   },
+   "params": {
+    "implementation": 0.0,
+    "leader_signal": 0.15,
+    "r_P": 0.15,
+    "r_Q": 0.1
+   },
+   "scenario": "leader_change_only",
+   "steps": 36
+  },
+  {
+   "at": {
+    "0": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.55
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.5
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.45
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.4
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.45
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.35
+     ]
+    },
+    "12": {
+     "accountability": [
+      0.5,
+      0.403852013044,
+      0.412097898684
+     ],
+     "civil_society_capacity": [
+      0.6125,
+      0.546361092764,
+      0.561124258377
+     ],
+     "correction_capacity": [
+      0.4625,
+      0.356348986471,
+      0.362422445452
+     ],
+     "electoral_integrity": [
+      0.675,
+      0.598858066191,
+      0.583205851498
+     ],
+     "executive_constraints": [
+      0.4625,
+      0.356348986471,
+      0.362422445452
+     ],
+     "institutional_autonomy": [
+      0.5125,
+      0.406348986471,
+      0.412422445452
+     ],
+     "judicial_independence": [
+      0.5125,
+      0.406348986471,
+      0.426543922276
+     ],
+     "legislative_oversight": [
+      0.5375,
+      0.451355039617,
+      0.447651875091
+     ],
+     "media_independence": [
+      0.5875,
+      0.501355039617,
+      0.497651875091
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.39797642186
+     ]
+    },
+    "18": {
+     "accountability": [
+      0.6,
+      0.465376301977,
+      0.420856562504
+     ],
+     "civil_society_capacity": [
+      0.675,
+      0.587426615351,
+      0.562726310515
+     ],
+     "correction_capacity": [
+      0.575,
+      0.424692864186,
+      0.3735666465
+     ],
+     "electoral_integrity": [
+      0.75,
+      0.64674317756,
+      0.600426930982
+     ],
+     "executive_constraints": [
+      0.575,
+      0.424692864186,
+      0.3735666465
+     ],
+     "institutional_autonomy": [
+      0.625,
+      0.474692864186,
+      0.4235666465
+     ],
+     "judicial_independence": [
+      0.625,
+      0.474692864186,
+      0.431071378265
+     ],
+     "legislative_oversight": [
+      0.625,
+      0.506059739769,
+      0.460641746743
+     ],
+     "media_independence": [
+      0.675,
+      0.556059739769,
+      0.510641746743
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.413351830739
+     ]
+    },
+    "24": {
+     "accountability": [
+      0.7,
+      0.543527128712,
+      0.458351146561
+     ],
+     "civil_society_capacity": [
+      0.7375,
+      0.637754634695,
+      0.585054438749
+     ],
+     "correction_capacity": [
+      0.6875,
+      0.512117960051,
+      0.416116715831
+     ],
+     "electoral_integrity": [
+      0.825,
+      0.706345466034,
+      0.634843363712
+     ],
+     "executive_constraints": [
+      0.6875,
+      0.512117960051,
+      0.416116715831
+     ],
+     "institutional_autonomy": [
+      0.7375,
+      0.562117960051,
+      0.466116715831
+     ],
+     "judicial_independence": [
+      0.7375,
+      0.562117960051,
+      0.470105037985
+     ],
+     "legislative_oversight": [
+      0.7125,
+      0.574936297373,
+      0.496597255137
+     ],
+     "media_independence": [
+      0.7625,
+      0.624936297373,
+      0.546597255137
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.454362824407
+     ]
+    },
+    "30": {
+     "accountability": [
+      0.8,
+      0.631119655032,
+      0.517173933901
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.693342541144,
+      0.621771419255
+     ],
+     "correction_capacity": [
+      0.8,
+      0.610378692994,
+      0.48230810545
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.772601579107,
+      0.682666474976
+     ],
+     "executive_constraints": [
+      0.8,
+      0.610378692994,
+      0.48230810545
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.660378692994,
+      0.53230810545
+     ],
+     "judicial_independence": [
+      0.85,
+      0.660378692994,
+      0.534427663363
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.651860617069,
+      0.549920204438
+     ],
+     "media_independence": [
+      0.85,
+      0.701860617069,
+      0.599920204438
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.515054375987
+     ]
+    },
+    "36": {
+     "accountability": [
+      0.8,
+      0.704098044819,
+      0.588174474893
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.739432508615,
+      0.666428576888
+     ],
+     "correction_capacity": [
+      0.8,
+      0.69231989022,
+      0.562089774229
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.827654354016,
+      0.738091036268
+     ],
+     "executive_constraints": [
+      0.8,
+      0.69231989022,
+      0.562089774229
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.74231989022,
+      0.612089774229
+     ],
+     "judicial_independence": [
+      0.85,
+      0.74231989022,
+      0.613216194206
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.715876199417,
+      0.613132755581
+     ],
+     "media_independence": [
+      0.85,
+      0.765876199417,
+      0.663132755581
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.587048054916
+     ]
+    },
+    "6": {
+     "accountability": [
+      0.4,
+      0.371606537398,
+      0.38178587398
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.521606537398,
+      0.531785873979
+     ],
+     "correction_capacity": [
+      0.35,
+      0.321606537398,
+      0.331785873979
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.571606537398,
+      0.528641773979
+     ],
+     "executive_constraints": [
+      0.35,
+      0.321606537398,
+      0.331785873979
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.371606537398,
+      0.38178587398
+     ],
+     "judicial_independence": [
+      0.4,
+      0.371606537398,
+      0.408357923979
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.421606537398,
+      0.40521382398
+     ],
+     "media_independence": [
+      0.5,
+      0.471606537398,
+      0.45521382398
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.355213823979
+     ]
+    },
+    "7": {
+     "accountability": [
+      0.416666666667,
+      0.374161949032,
+      0.430767940321
+     ],
+     "civil_society_capacity": [
+      0.560416666667,
+      0.524161949032,
+      0.580767940321
+     ],
+     "correction_capacity": [
+      0.36875,
+      0.324161949032,
+      0.380767940321
+     ],
+     "electoral_integrity": [
+      0.6125,
+      0.574161949032,
+      0.582938250321
+     ],
+     "executive_constraints": [
+      0.36875,
+      0.324161949032,
+      0.380767940321
+     ],
+     "institutional_autonomy": [
+      0.41875,
+      0.374161949032,
+      0.430767940321
+     ],
+     "judicial_independence": [
+      0.41875,
+      0.374161949032,
+      0.454682785321
+     ],
+     "legislative_oversight": [
+      0.464583333333,
+      0.424161949032,
+      0.456853095321
+     ],
+     "media_independence": [
+      0.514583333333,
+      0.474161949032,
+      0.506853095321
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.406853095321
+     ]
+    }
+   },
+   "gaps_at_end": {
+    "accountability": {
+     "formal_minus_practice": 0.095901955181,
+     "perception_minus_practice": -0.115923569925
+    },
+    "civil_society_capacity": {
+     "formal_minus_practice": 0.060567491385,
+     "perception_minus_practice": -0.073003931727
+    },
+    "correction_capacity": {
+     "formal_minus_practice": 0.10768010978,
+     "perception_minus_practice": -0.130230115991
+    },
+    "electoral_integrity": {
+     "formal_minus_practice": 0.072345645984,
+     "perception_minus_practice": -0.089563317748
+    },
+    "executive_constraints": {
+     "formal_minus_practice": 0.10768010978,
+     "perception_minus_practice": -0.130230115991
+    },
+    "institutional_autonomy": {
+     "formal_minus_practice": 0.10768010978,
+     "perception_minus_practice": -0.130230115991
+    },
+    "judicial_independence": {
+     "formal_minus_practice": 0.10768010978,
+     "perception_minus_practice": -0.129103696014
+    },
+    "legislative_oversight": {
+     "formal_minus_practice": 0.084123800583,
+     "perception_minus_practice": -0.102743443836
+    },
+    "media_independence": {
+     "formal_minus_practice": 0.084123800583,
+     "perception_minus_practice": -0.102743443836
+    },
+    "public_trust": {
+     "formal_minus_practice": null,
+     "perception_minus_practice": null
+    }
+   },
+   "params": {
+    "implementation": 0.6,
+    "leader_signal": 0.05,
+    "r_P": 0.15,
+    "r_Q": 0.1
+   },
+   "scenario": "gradual_recovery",
+   "steps": 36
+  },
+  {
+   "at": {
+    "0": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.55
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.5
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.45
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.4
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.45
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.35
+     ]
+    },
+    "12": {
+     "accountability": [
+      0.8,
+      0.35,
+      0.411360676824
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.5,
+      0.561360676824
+     ],
+     "correction_capacity": [
+      0.8,
+      0.3,
+      0.361360676824
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.55,
+      0.583117723176
+     ],
+     "executive_constraints": [
+      0.8,
+      0.3,
+      0.361360676824
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.35,
+      0.411360676824
+     ],
+     "judicial_independence": [
+      0.85,
+      0.35,
+      0.425482153648
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.4,
+      0.4472392
+     ],
+     "media_independence": [
+      0.85,
+      0.45,
+      0.4972392
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.3972392
+     ]
+    },
+    "18": {
+     "accountability": [
+      0.8,
+      0.35,
+      0.382609579452
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.5,
+      0.532609579452
+     ],
+     "correction_capacity": [
+      0.8,
+      0.3,
+      0.332609579452
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.55,
+      0.567600115922
+     ],
+     "executive_constraints": [
+      0.8,
+      0.3,
+      0.332609579452
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.35,
+      0.382609579452
+     ],
+     "judicial_independence": [
+      0.85,
+      0.35,
+      0.390114311217
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.4,
+      0.425104847687
+     ],
+     "media_independence": [
+      0.85,
+      0.45,
+      0.475104847687
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.375104847687
+     ]
+    },
+    "24": {
+     "accountability": [
+      0.8,
+      0.35,
+      0.367330067514
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.5,
+      0.517330067514
+     ],
+     "correction_capacity": [
+      0.8,
+      0.3,
+      0.317330067514
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.55,
+      0.559353423206
+     ],
+     "executive_constraints": [
+      0.8,
+      0.3,
+      0.317330067514
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.35,
+      0.367330067514
+     ],
+     "judicial_independence": [
+      0.85,
+      0.35,
+      0.371318389667
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.4,
+      0.41334174536
+     ],
+     "media_independence": [
+      0.85,
+      0.45,
+      0.46334174536
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.36334174536
+     ]
+    },
+    "30": {
+     "accountability": [
+      0.8,
+      0.35,
+      0.359209908409
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.5,
+      0.509209908409
+     ],
+     "correction_capacity": [
+      0.8,
+      0.3,
+      0.309209908409
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.55,
+      0.554970792582
+     ],
+     "executive_constraints": [
+      0.8,
+      0.3,
+      0.309209908409
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.35,
+      0.359209908409
+     ],
+     "judicial_independence": [
+      0.85,
+      0.35,
+      0.361329466323
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.4,
+      0.407090350496
+     ],
+     "media_independence": [
+      0.85,
+      0.45,
+      0.457090350496
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.357090350496
+     ]
+    },
+    "36": {
+     "accountability": [
+      0.8,
+      0.35,
+      0.354894522935
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.5,
+      0.504894522935
+     ],
+     "correction_capacity": [
+      0.8,
+      0.3,
+      0.304894522935
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.55,
+      0.552641682981
+     ],
+     "executive_constraints": [
+      0.8,
+      0.3,
+      0.304894522935
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.35,
+      0.354894522935
+     ],
+     "judicial_independence": [
+      0.85,
+      0.35,
+      0.356020942912
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.4,
+      0.403768102958
+     ],
+     "media_independence": [
+      0.85,
+      0.45,
+      0.453768102958
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.353768102958
+     ]
+    },
+    "6": {
+     "accountability": [
+      0.8,
+      0.35,
+      0.37657205
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.5,
+      0.52657205
+     ],
+     "correction_capacity": [
+      0.8,
+      0.3,
+      0.32657205
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.55,
+      0.52342795
+     ],
+     "executive_constraints": [
+      0.8,
+      0.3,
+      0.32657205
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.35,
+      0.37657205
+     ],
+     "judicial_independence": [
+      0.85,
+      0.35,
+      0.4031441
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.4,
+      0.4
+     ],
+     "media_independence": [
+      0.85,
+      0.45,
+      0.45
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.35
+     ]
+    },
+    "7": {
+     "accountability": [
+      0.8,
+      0.35,
+      0.453914845
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.5,
+      0.603914845
+     ],
+     "correction_capacity": [
+      0.8,
+      0.3,
+      0.403914845
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.55,
+      0.606085155
+     ],
+     "executive_constraints": [
+      0.8,
+      0.3,
+      0.403914845
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.35,
+      0.453914845
+     ],
+     "judicial_independence": [
+      0.85,
+      0.35,
+      0.47782969
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.4,
+      0.48
+     ],
+     "media_independence": [
+      0.85,
+      0.45,
+      0.53
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.43
+     ]
+    }
+   },
+   "gaps_at_end": {
+    "accountability": {
+     "formal_minus_practice": 0.45,
+     "perception_minus_practice": 0.004894522935
+    },
+    "civil_society_capacity": {
+     "formal_minus_practice": 0.3,
+     "perception_minus_practice": 0.004894522935
+    },
+    "correction_capacity": {
+     "formal_minus_practice": 0.5,
+     "perception_minus_practice": 0.004894522935
+    },
+    "electoral_integrity": {
+     "formal_minus_practice": 0.35,
+     "perception_minus_practice": 0.002641682981
+    },
+    "executive_constraints": {
+     "formal_minus_practice": 0.5,
+     "perception_minus_practice": 0.004894522935
+    },
+    "institutional_autonomy": {
+     "formal_minus_practice": 0.5,
+     "perception_minus_practice": 0.004894522935
+    },
+    "judicial_independence": {
+     "formal_minus_practice": 0.5,
+     "perception_minus_practice": 0.006020942912
+    },
+    "legislative_oversight": {
+     "formal_minus_practice": 0.4,
+     "perception_minus_practice": 0.003768102958
+    },
+    "media_independence": {
+     "formal_minus_practice": 0.4,
+     "perception_minus_practice": 0.003768102958
+    },
+    "public_trust": {
+     "formal_minus_practice": null,
+     "perception_minus_practice": null
+    }
+   },
+   "params": {
+    "implementation": 0.0,
+    "leader_signal": 0.08,
+    "r_P": 0.15,
+    "r_Q": 0.1
+   },
+   "scenario": "formal_reform_without_practice",
+   "steps": 36
+  },
+  {
+   "at": {
+    "0": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.55
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.5
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.45
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.4
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.45
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.35
+     ]
+    },
+    "12": {
+     "accountability": [
+      0.58,
+      0.419832642976,
+      0.414174998004
+     ],
+     "civil_society_capacity": [
+      0.6625,
+      0.556348986471,
+      0.562422445452
+     ],
+     "correction_capacity": [
+      0.5525,
+      0.374327195145,
+      0.364759182187
+     ],
+     "electoral_integrity": [
+      0.735,
+      0.61084353864,
+      0.584763675988
+     ],
+     "executive_constraints": [
+      0.5525,
+      0.374327195145,
+      0.364759182187
+     ],
+     "institutional_autonomy": [
+      0.6025,
+      0.424327195145,
+      0.414759182187
+     ],
+     "judicial_independence": [
+      0.6025,
+      0.424327195145,
+      0.428880659011
+     ],
+     "legislative_oversight": [
+      0.6075,
+      0.465338090808,
+      0.449469336996
+     ],
+     "media_independence": [
+      0.6575,
+      0.515338090808,
+      0.499469336996
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.40005352118
+     ]
+    },
+    "18": {
+     "accountability": [
+      0.76,
+      0.525002300113,
+      0.43820110008
+     ],
+     "civil_society_capacity": [
+      0.775,
+      0.624692864186,
+      0.5735666465
+     ],
+     "correction_capacity": [
+      0.755,
+      0.491772112088,
+      0.393079251273
+     ],
+     "electoral_integrity": [
+      0.87,
+      0.691462676161,
+      0.613435334164
+     ],
+     "executive_constraints": [
+      0.755,
+      0.491772112088,
+      0.393079251273
+     ],
+     "institutional_autonomy": [
+      0.805,
+      0.541772112088,
+      0.443079251273
+     ],
+     "judicial_independence": [
+      0.805,
+      0.541772112088,
+      0.450583983038
+     ],
+     "legislative_oversight": [
+      0.765,
+      0.558232488137,
+      0.475818217122
+     ],
+     "media_independence": [
+      0.815,
+      0.608232488137,
+      0.525818217122
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.430696368315
+     ]
+    },
+    "24": {
+     "accountability": [
+      0.32,
+      0.626552031934,
+      0.503377316422
+     ],
+     "civil_society_capacity": [
+      0.5,
+      0.689645199209,
+      0.613195794913
+     ],
+     "correction_capacity": [
+      0.26,
+      0.605520976175,
+      0.466771156925
+     ],
+     "electoral_integrity": [
+      0.54,
+      0.76861414345,
+      0.668612991108
+     ],
+     "executive_constraints": [
+      0.26,
+      0.605520976175,
+      0.466771156925
+     ],
+     "institutional_autonomy": [
+      0.31,
+      0.655520976175,
+      0.516771156925
+     ],
+     "judicial_independence": [
+      0.31,
+      0.655520976175,
+      0.520759479079
+     ],
+     "legislative_oversight": [
+      0.38,
+      0.647583087692,
+      0.535995153765
+     ],
+     "media_independence": [
+      0.43,
+      0.697583087692,
+      0.585995153765
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.499388994268
+     ]
+    },
+    "30": {
+     "accountability": [
+      0.32,
+      0.494081473086,
+      0.529125771246
+     ],
+     "civil_society_capacity": [
+      0.5,
+      0.607693677428,
+      0.629241317596
+     ],
+     "correction_capacity": [
+      0.26,
+      0.456210738305,
+      0.495753922463
+     ],
+     "electoral_integrity": [
+      0.54,
+      0.669822942647,
+      0.691630352985
+     ],
+     "executive_constraints": [
+      0.26,
+      0.456210738305,
+      0.495753922463
+     ],
+     "institutional_autonomy": [
+      0.31,
+      0.506210738305,
+      0.545753922463
+     ],
+     "judicial_independence": [
+      0.31,
+      0.506210738305,
+      0.547873480377
+     ],
+     "legislative_oversight": [
+      0.38,
+      0.531952207866,
+      0.560378062116
+     ],
+     "media_independence": [
+      0.43,
+      0.581952207866,
+      0.610378062116
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.527006213332
+     ]
+    },
+    "36": {
+     "accountability": [
+      0.32,
+      0.418855515915,
+      0.494552846769
+     ],
+     "civil_society_capacity": [
+      0.5,
+      0.561155928051,
+      0.60791505931
+     ],
+     "correction_capacity": [
+      0.26,
+      0.371422045204,
+      0.456765442589
+     ],
+     "electoral_integrity": [
+      0.54,
+      0.613722457339,
+      0.667874815175
+     ],
+     "executive_constraints": [
+      0.26,
+      0.371422045204,
+      0.456765442589
+     ],
+     "institutional_autonomy": [
+      0.31,
+      0.421422045204,
+      0.506765442589
+     ],
+     "judicial_independence": [
+      0.31,
+      0.421422045204,
+      0.507891862566
+     ],
+     "legislative_oversight": [
+      0.38,
+      0.466288986627,
+      0.531213830972
+     ],
+     "media_independence": [
+      0.43,
+      0.516288986627,
+      0.581213830972
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.493426426792
+     ]
+    },
+    "6": {
+     "accountability": [
+      0.4,
+      0.371606537398,
+      0.38178587398
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.521606537398,
+      0.531785873979
+     ],
+     "correction_capacity": [
+      0.35,
+      0.321606537398,
+      0.331785873979
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.571606537398,
+      0.528641773979
+     ],
+     "executive_constraints": [
+      0.35,
+      0.321606537398,
+      0.331785873979
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.371606537398,
+      0.38178587398
+     ],
+     "judicial_independence": [
+      0.4,
+      0.371606537398,
+      0.408357923979
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.421606537398,
+      0.40521382398
+     ],
+     "media_independence": [
+      0.5,
+      0.471606537398,
+      0.45521382398
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.355213823979
+     ]
+    },
+    "7": {
+     "accountability": [
+      0.43,
+      0.374161949032,
+      0.430767940321
+     ],
+     "civil_society_capacity": [
+      0.56875,
+      0.524161949032,
+      0.580767940321
+     ],
+     "correction_capacity": [
+      0.38375,
+      0.324161949032,
+      0.380767940321
+     ],
+     "electoral_integrity": [
+      0.6225,
+      0.574161949032,
+      0.582938250321
+     ],
+     "executive_constraints": [
+      0.38375,
+      0.324161949032,
+      0.380767940321
+     ],
+     "institutional_autonomy": [
+      0.43375,
+      0.374161949032,
+      0.430767940321
+     ],
+     "judicial_independence": [
+      0.43375,
+      0.374161949032,
+      0.454682785321
+     ],
+     "legislative_oversight": [
+      0.47625,
+      0.424161949032,
+      0.456853095321
+     ],
+     "media_independence": [
+      0.52625,
+      0.474161949032,
+      0.506853095321
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.406853095321
+     ]
+    }
+   },
+   "gaps_at_end": {
+    "accountability": {
+     "formal_minus_practice": -0.098855515915,
+     "perception_minus_practice": 0.075697330854
+    },
+    "civil_society_capacity": {
+     "formal_minus_practice": -0.061155928051,
+     "perception_minus_practice": 0.046759131259
+    },
+    "correction_capacity": {
+     "formal_minus_practice": -0.111422045204,
+     "perception_minus_practice": 0.085343397385
+    },
+    "electoral_integrity": {
+     "formal_minus_practice": -0.073722457339,
+     "perception_minus_practice": 0.054152357836
+    },
+    "executive_constraints": {
+     "formal_minus_practice": -0.111422045204,
+     "perception_minus_practice": 0.085343397385
+    },
+    "institutional_autonomy": {
+     "formal_minus_practice": -0.111422045204,
+     "perception_minus_practice": 0.085343397385
+    },
+    "judicial_independence": {
+     "formal_minus_practice": -0.111422045204,
+     "perception_minus_practice": 0.086469817363
+    },
+    "legislative_oversight": {
+     "formal_minus_practice": -0.086288986627,
+     "perception_minus_practice": 0.064924844345
+    },
+    "media_independence": {
+     "formal_minus_practice": -0.086288986627,
+     "perception_minus_practice": 0.064924844345
+    },
+    "public_trust": {
+     "formal_minus_practice": null,
+     "perception_minus_practice": null
+    }
+   },
+   "params": {
+    "implementation": 0.6,
+    "leader_signal": 0.05,
+    "r_P": 0.15,
+    "r_Q": 0.1
+   },
+   "scenario": "recovery_then_backsliding",
+   "steps": 36
+  },
+  {
+   "at": {
+    "0": {
+     "accountability": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.5,
+      0.55
+     ],
+     "correction_capacity": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.55,
+      0.5
+     ],
+     "executive_constraints": [
+      0.35,
+      0.3,
+      0.35
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "judicial_independence": [
+      0.4,
+      0.35,
+      0.45
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.4,
+      0.4
+     ],
+     "media_independence": [
+      0.5,
+      0.45,
+      0.45
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.35
+     ]
+    },
+    "12": {
+     "accountability": [
+      0.5,
+      0.397358618444,
+      0.290199881073
+     ],
+     "civil_society_capacity": [
+      0.6125,
+      0.540992114355,
+      0.439379052216
+     ],
+     "correction_capacity": [
+      0.4625,
+      0.349480786474,
+      0.240473490692
+     ],
+     "electoral_integrity": [
+      0.675,
+      0.593114282385,
+      0.461409708187
+     ],
+     "executive_constraints": [
+      0.4625,
+      0.349480786474,
+      0.240473490692
+     ],
+     "institutional_autonomy": [
+      0.5125,
+      0.399480786474,
+      0.290473490692
+     ],
+     "judicial_independence": [
+      0.5125,
+      0.399480786474,
+      0.304594967516
+     ],
+     "legislative_oversight": [
+      0.5375,
+      0.445236450414,
+      0.32580479463
+     ],
+     "media_independence": [
+      0.5875,
+      0.495236450414,
+      0.37580479463
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.276078404249
+     ]
+    },
+    "18": {
+     "accountability": [
+      0.6,
+      0.418823629074,
+      0.244366985114
+     ],
+     "civil_society_capacity": [
+      0.675,
+      0.544459086084,
+      0.387364351244
+     ],
+     "correction_capacity": [
+      0.575,
+      0.376945143404,
+      0.196701196404
+     ],
+     "electoral_integrity": [
+      0.75,
+      0.602580600414,
+      0.424689099004
+     ],
+     "executive_constraints": [
+      0.575,
+      0.376945143404,
+      0.196701196404
+     ],
+     "institutional_autonomy": [
+      0.625,
+      0.426945143404,
+      0.246701196404
+     ],
+     "judicial_independence": [
+      0.625,
+      0.426945143404,
+      0.254205928169
+     ],
+     "legislative_oversight": [
+      0.625,
+      0.460702114744,
+      0.284528042059
+     ],
+     "media_independence": [
+      0.675,
+      0.510702114744,
+      0.334528042059
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.236862253349
+     ]
+    },
+    "24": {
+     "accountability": [
+      0.7,
+      0.463916162702,
+      0.24188439271
+     ],
+     "civil_society_capacity": [
+      0.7375,
+      0.564267610098,
+      0.37143292641
+     ],
+     "correction_capacity": [
+      0.6875,
+      0.430465680237,
+      0.198701548143
+     ],
+     "electoral_integrity": [
+      0.825,
+      0.630817127632,
+      0.420273437536
+     ],
+     "executive_constraints": [
+      0.6875,
+      0.430465680237,
+      0.198701548143
+     ],
+     "institutional_autonomy": [
+      0.7375,
+      0.480465680237,
+      0.248701548143
+     ],
+     "judicial_independence": [
+      0.7375,
+      0.480465680237,
+      0.252689870297
+     ],
+     "legislative_oversight": [
+      0.7125,
+      0.497366645167,
+      0.281078915123
+     ],
+     "media_independence": [
+      0.7625,
+      0.547366645167,
+      0.331078915123
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.237896070556
+     ]
+    },
+    "30": {
+     "accountability": [
+      0.8,
+      0.569094889137,
+      0.369056162405
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.639598409078,
+      0.478526450245
+     ],
+     "correction_capacity": [
+      0.8,
+      0.545593715824,
+      0.332566066459
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.716097235764,
+      0.537797238471
+     ],
+     "executive_constraints": [
+      0.8,
+      0.545593715824,
+      0.332566066459
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.595593715824,
+      0.382566066459
+     ],
+     "judicial_independence": [
+      0.85,
+      0.595593715824,
+      0.384685624373
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.592596062451,
+      0.403426700438
+     ],
+     "media_independence": [
+      0.85,
+      0.642596062451,
+      0.453426700438
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.366936604492
+     ]
+    },
+    "36": {
+     "accountability": [
+      0.8,
+      0.655361489035,
+      0.483274504232
+     ],
+     "civil_society_capacity": [
+      0.8,
+      0.699524756378,
+      0.568230728283
+     ],
+     "correction_capacity": [
+      0.8,
+      0.64064039992,
+      0.454955762882
+     ],
+     "electoral_integrity": [
+      0.9,
+      0.784803667264,
+      0.637659146978
+     ],
+     "executive_constraints": [
+      0.8,
+      0.64064039992,
+      0.454955762882
+     ],
+     "institutional_autonomy": [
+      0.85,
+      0.69064039992,
+      0.504955762882
+     ],
+     "judicial_independence": [
+      0.85,
+      0.69064039992,
+      0.506082182859
+     ],
+     "legislative_oversight": [
+      0.8,
+      0.670082578149,
+      0.510466825605
+     ],
+     "media_independence": [
+      0.85,
+      0.720082578149,
+      0.560466825605
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.482148084255
+     ]
+    },
+    "6": {
+     "accountability": [
+      0.4,
+      0.368680097546,
+      0.381008590186
+     ],
+     "civil_society_capacity": [
+      0.55,
+      0.518680097546,
+      0.531008590186
+     ],
+     "correction_capacity": [
+      0.35,
+      0.318680097546,
+      0.331008590186
+     ],
+     "electoral_integrity": [
+      0.6,
+      0.568680097546,
+      0.527864490186
+     ],
+     "executive_constraints": [
+      0.35,
+      0.318680097546,
+      0.331008590186
+     ],
+     "institutional_autonomy": [
+      0.4,
+      0.368680097546,
+      0.381008590186
+     ],
+     "judicial_independence": [
+      0.4,
+      0.368680097546,
+      0.407580640186
+     ],
+     "legislative_oversight": [
+      0.45,
+      0.418680097546,
+      0.404436540186
+     ],
+     "media_independence": [
+      0.5,
+      0.468680097546,
+      0.454436540186
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.354436540186
+     ]
+    },
+    "7": {
+     "accountability": [
+      0.416666666667,
+      0.37102909023,
+      0.379775740922
+     ],
+     "civil_society_capacity": [
+      0.560416666667,
+      0.52102909023,
+      0.529775740922
+     ],
+     "correction_capacity": [
+      0.36875,
+      0.32102909023,
+      0.329775740922
+     ],
+     "electoral_integrity": [
+      0.6125,
+      0.57102909023,
+      0.531946050922
+     ],
+     "executive_constraints": [
+      0.36875,
+      0.32102909023,
+      0.329775740922
+     ],
+     "institutional_autonomy": [
+      0.41875,
+      0.37102909023,
+      0.379775740922
+     ],
+     "judicial_independence": [
+      0.41875,
+      0.37102909023,
+      0.403690585922
+     ],
+     "legislative_oversight": [
+      0.464583333333,
+      0.42102909023,
+      0.405860895922
+     ],
+     "media_independence": [
+      0.514583333333,
+      0.47102909023,
+      0.455860895922
+     ],
+     "public_trust": [
+      null,
+      null,
+      0.355860895922
+     ]
+    }
+   },
+   "gaps_at_end": {
+    "accountability": {
+     "formal_minus_practice": 0.144638510965,
+     "perception_minus_practice": -0.172086984803
+    },
+    "civil_society_capacity": {
+     "formal_minus_practice": 0.100475243622,
+     "perception_minus_practice": -0.131294028096
+    },
+    "correction_capacity": {
+     "formal_minus_practice": 0.15935960008,
+     "perception_minus_practice": -0.185684637039
+    },
+    "electoral_integrity": {
+     "formal_minus_practice": 0.115196332736,
+     "perception_minus_practice": -0.147144520286
+    },
+    "executive_constraints": {
+     "formal_minus_practice": 0.15935960008,
+     "perception_minus_practice": -0.185684637039
+    },
+    "institutional_autonomy": {
+     "formal_minus_practice": 0.15935960008,
+     "perception_minus_practice": -0.185684637039
+    },
+    "judicial_independence": {
+     "formal_minus_practice": 0.15935960008,
+     "perception_minus_practice": -0.184558217061
+    },
+    "legislative_oversight": {
+     "formal_minus_practice": 0.129917421851,
+     "perception_minus_practice": -0.159615752544
+    },
+    "media_independence": {
+     "formal_minus_practice": 0.129917421851,
+     "perception_minus_practice": -0.159615752544
+    },
+    "public_trust": {
+     "formal_minus_practice": null,
+     "perception_minus_practice": null
+    }
+   },
+   "params": {
+    "implementation": 0.5,
+    "leader_signal": 0.0,
+    "r_P": 0.15,
+    "r_Q": 0.1
+   },
+   "scenario": "recovery_despite_instability",
+   "steps": 36
+  }
+ ],
+ "composite_index": null,
+ "data_category": "SYNTHETIC_DEMONSTRATION",
+ "dimensions": [
+  {
+   "key": "judicial_independence",
+   "kind": "institutional"
+  },
+  {
+   "key": "electoral_integrity",
+   "kind": "institutional"
+  },
+  {
+   "key": "legislative_oversight",
+   "kind": "institutional"
+  },
+  {
+   "key": "executive_constraints",
+   "kind": "institutional"
+  },
+  {
+   "key": "accountability",
+   "kind": "institutional"
+  },
+  {
+   "key": "media_independence",
+   "kind": "institutional"
+  },
+  {
+   "key": "civil_society_capacity",
+   "kind": "institutional"
+  },
+  {
+   "key": "institutional_autonomy",
+   "kind": "institutional"
+  },
+  {
+   "key": "public_trust",
+   "kind": "perception"
+  },
+  {
+   "key": "correction_capacity",
+   "kind": "institutional"
+  }
+ ],
+ "label": "Synthetic demonstration model. Parameters are illustrative and do not represent empirical estimates of real-world political actors.",
+ "model_version": "0.1.0",
+ "module_key": "lab.political_power_institutional_resilience",
+ "presentation": "EXPERIMENTAL",
+ "rounding_digits": 12,
+ "schema": "fsri-lab-reference/1",
+ "simulator": "democratic_recovery"
+}

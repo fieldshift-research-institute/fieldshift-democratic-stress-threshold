@@ -104,7 +104,9 @@ class T02_Pages(unittest.TestCase):
         self.assertEqual(page("laboratory/index_sv.html").count("Planerad modul: nyttan nedan är presumtiv"), planned)
 
     def test_every_tool_page_has_the_section_second_with_its_own_module(self):
-        tool_pages = [f for f in files() if gate.LAB_PAGE.match(f) and not f.split("/")[1].startswith("index")]
+        # The FSRI-B39 entrance pages belong to no tool entry; test_ppir_hub.py checks their practical-value section.
+        tool_pages = [f for f in files() if gate.LAB_PAGE.match(f) and not f.split("/")[1].startswith("index")
+                      and not f.split("/")[1].startswith("political-power-institutional-resilience")]
         self.assertGreaterEqual(len(tool_pages), 10)
         tools = {e["id"]: e for e in read_json(REGISTRY / "tools.json")["entries"]}
         by_page = {}

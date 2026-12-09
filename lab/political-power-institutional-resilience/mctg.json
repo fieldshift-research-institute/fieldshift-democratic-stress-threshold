@@ -1,0 +1,210 @@
+{
+ "schema": "fsri-ppir-mctg/1",
+ "module_key": "lab.political_power_institutional_resilience",
+ "decision": "FSRI-B39",
+ "status": {
+  "en": "MCTG (Mandate–Capacity–Transparency Gap) is a preliminary working name for a candidate construct, not an established index. It is kept as three separate dimensions. It will not be established as a construct of its own if existing theories explain the same phenomena equally well.",
+  "sv": "MCTG (Mandate–Capacity–Transparency Gap) är ett preliminärt arbetsnamn för en kandidatkonstruktion, inte ett etablerat index. Den hålls som tre separata dimensioner. Den etableras inte som en egen konstruktion om befintliga teorier förklarar samma fenomen lika väl."
+ },
+ "dimensions": [
+  {
+   "symbol": "M",
+   "name": {
+    "en": "Communicated mandate",
+    "sv": "Kommunicerat mandat"
+   },
+   "definition": {
+    "en": "The distance between an explicit, documented commitment and observed action.",
+    "sv": "Avståndet mellan ett uttryckligt, dokumenterat åtagande och observerat agerande."
+   },
+   "coding": {
+    "en": "Fulfilled, partly fulfilled, contradicted, not decidable, not applicable (no numeric score).",
+    "sv": "Uppfyllt, delvis uppfyllt, motsagt, ej avgörbart, ej tillämpligt (ingen numerisk poäng)."
+   }
+  },
+  {
+   "symbol": "C",
+   "name": {
+    "en": "Realized capacity",
+    "sv": "Realiserad kapacitet"
+   },
+   "definition": {
+    "en": "The difference between formal and realized political capacity of an actor.",
+    "sv": "Skillnaden mellan en aktörs formella och realiserade politiska handlingskapacitet."
+   },
+   "coding": {
+    "en": "Formal authority, practical access and realized influence coded 0, 1, 2 or NA; differences only between indicators on a common scale and unit.",
+    "sv": "Formell befogenhet, praktiskt tillträde och realiserat genomslag kodade 0, 1, 2 eller NA; skillnader bara mellan indikatorer med gemensam skala och analysenhet."
+   }
+  },
+  {
+   "symbol": "T",
+   "name": {
+    "en": "Communicative transparency",
+    "sv": "Kommunikativ transparens"
+   },
+   "definition": {
+    "en": "How well the actual distribution of power can be identified: the difference between a verifiable power relation and how it is perceived.",
+    "sv": "Hur väl den faktiska maktfördelningen går att identifiera: skillnaden mellan en verifierbar maktrelation och hur den uppfattas."
+   },
+   "coding": {
+    "en": "Probability judgements of verified binary relations scored with the Brier score; unknown relations excluded and coverage reported.",
+    "sv": "Sannolikhetsbedömningar av verifierade binära relationer bedömda med Brier score; okända relationer utesluts och täckningsgraden redovisas."
+   }
+  }
+ ],
+ "gaps": [
+  {
+   "key": "mandate_realization",
+   "name": {
+    "en": "Mandate–realization gap",
+    "sv": "Gap mellan mandat och realisering"
+   },
+   "definition": {
+    "en": "Commitment versus realized decision.",
+    "sv": "Åtagande mot realiserat beslut."
+   }
+  },
+  {
+   "key": "formal_realized_capacity",
+   "name": {
+    "en": "Formal–realized capacity gap",
+    "sv": "Gap mellan formell och realiserad kapacitet"
+   },
+   "definition": {
+    "en": "Formal authority versus realized influence (linked to the existing Formal–Realized Access Gap).",
+    "sv": "Formell befogenhet mot realiserat genomslag (kopplat till befintliga Formal–Realized Access Gap)."
+   }
+  },
+  {
+   "key": "communicated_observed_power",
+   "name": {
+    "en": "Communicated–observed power gap",
+    "sv": "Gap mellan kommunicerad och observerad makt"
+   },
+   "definition": {
+    "en": "What actors say about who decides versus what the record shows.",
+    "sv": "Vad aktörer säger om vem som beslutar mot vad handlingarna visar."
+   }
+  },
+  {
+   "key": "perceived_observed_power",
+   "name": {
+    "en": "Perceived–observed power gap",
+    "sv": "Gap mellan uppfattad och observerad makt"
+   },
+   "definition": {
+    "en": "What citizens believe about who decides versus what the record shows.",
+    "sv": "Vad medborgare tror om vem som beslutar mot vad handlingarna visar."
+   }
+  }
+ ],
+ "no_composite_index": {
+  "en": "No combined MCTG score is computed. That needs verified comparability of scales, a theoretically motivated aggregation and a validity test, and none of these exist. The code has no function that combines M, C and T.",
+  "sv": "Ingen sammanvägd MCTG-poäng beräknas. Det kräver verifierad skaljämförbarhet, en teoretiskt motiverad aggregering och en validitetsprövning, och inget av detta finns. Koden har ingen funktion som väger samman M, C och T."
+ },
+ "composite_index": null,
+ "absorption_plan": {
+  "status": "PLANNED",
+  "design": {
+   "en": "Planned absorption test: for each established theory, specify the observable prediction it makes for the same events, code it with the same evidence, and compare the explanatory value of a base model with and without the M, C and T additions (discriminant validity, measurement invariance and out-of-sample predictive value).",
+   "sv": "Planerad absorptionsprövning: ange för varje etablerad teori vilken observerbar förutsägelse den gör för samma händelser, koda den med samma belägg och jämför förklaringsvärdet hos en basmodell med och utan tilläggen M, C och T (diskriminant validitet, mätinvarians och prediktivt mervärde utanför träningsdata)."
+  },
+  "comparisons": [
+   {
+    "theory": {
+     "en": "Principal–agent theory",
+     "sv": "Principal–agent-teori"
+    },
+    "question": {
+     "en": "Does delegation slack explain the mandate gap as well as M does?",
+     "sv": "Förklarar delegationsutrymme mandatgapet lika väl som M?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Democratic accountability",
+     "sv": "Demokratiskt ansvarsutkrävande"
+    },
+    "question": {
+     "en": "Do existing attribution measures absorb T?",
+     "sv": "Absorberar befintliga mått på ansvarstillskrivning T?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Coalition theory",
+     "sv": "Koalitionsteori"
+    },
+    "question": {
+     "en": "Does coalition bargaining explain C without a separate construct?",
+     "sv": "Förklarar koalitionsförhandling C utan en separat konstruktion?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Veto player theory",
+     "sv": "Vetoaktörsteori"
+    },
+    "question": {
+     "en": "Do veto players and their distances predict realized capacity as well?",
+     "sv": "Förutsäger vetoaktörer och deras avstånd realiserad kapacitet lika väl?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Political representation",
+     "sv": "Politisk representation"
+    },
+    "question": {
+     "en": "Is M already covered by representation measures?",
+     "sv": "Täcks M redan av mått på representation?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Electoral mandate theory",
+     "sv": "Teori om valmandat"
+    },
+    "question": {
+     "en": "Does pledge-fulfilment research already measure M?",
+     "sv": "Mäter forskning om vallöftesuppfyllelse redan M?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Political efficacy",
+     "sv": "Politisk efficacy"
+    },
+    "question": {
+     "en": "Does perceived efficacy explain the perceived–observed gap?",
+     "sv": "Förklarar upplevd efficacy gapet mellan uppfattad och observerad makt?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Information asymmetry",
+     "sv": "Informationsasymmetri"
+    },
+    "question": {
+     "en": "Is T a special case of information asymmetry between elites and voters?",
+     "sv": "Är T ett specialfall av informationsasymmetri mellan eliter och väljare?"
+    }
+   },
+   {
+    "theory": {
+     "en": "Formal–Realized Access Gap (existing FSRI construct)",
+     "sv": "Formal–Realized Access Gap (befintlig FSRI-konstruktion)"
+    },
+    "question": {
+     "en": "Does the existing construct already capture C?",
+     "sv": "Fångar den befintliga konstruktionen redan C?"
+    }
+   }
+  ],
+  "decision_rule": {
+   "en": "If established measures of coalition dependency, pledge fulfilment and attribution absorb the explanatory value, MCTG is reduced to a descriptive cross-reference. Only if it adds robust value is a separate measurement module developed within CapacityShift, and only after an owner decision.",
+   "sv": "Om etablerade mått på koalitionsberoende, vallöftesuppfyllelse och ansvarstillskrivning absorberar förklaringsvärdet reduceras MCTG till en deskriptiv korsreferens. Bara om det tillför robust mervärde utvecklas en separat mätmodul inom CapacityShift, och först efter ett ägarbeslut."
+  }
+ }
+}

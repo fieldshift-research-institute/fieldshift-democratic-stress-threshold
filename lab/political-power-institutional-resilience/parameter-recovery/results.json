@@ -1,0 +1,580 @@
+{
+ "checks": [
+  {
+   "check": "baseline max |bias|",
+   "passed": true
+  },
+  {
+   "check": "baseline max RMSE",
+   "passed": true
+  },
+  {
+   "check": "baseline coverage",
+   "passed": true
+  },
+  {
+   "check": "null feedback false positives",
+   "passed": true
+  },
+  {
+   "check": "asymmetric feedback false negatives",
+   "passed": true
+  }
+ ],
+ "classification": "SYNTHETIC_STRESS_TEST",
+ "conditions": [
+  {
+   "T": 400,
+   "condition": "baseline",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.022,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.00516,
+   "max_rmse": 0.045061,
+   "min_coverage": 0.942,
+   "parameters": {
+    "a": {
+     "bias": -0.00516,
+     "coverage": 0.942,
+     "rejects_zero": 1.0,
+     "rmse": 0.039325,
+     "true": 0.6
+    },
+    "b": {
+     "bias": 0.000871,
+     "coverage": 0.944,
+     "rejects_zero": 1.0,
+     "rmse": 0.045061,
+     "true": 0.2
+    },
+    "c": {
+     "bias": -0.004652,
+     "coverage": 0.952,
+     "rejects_zero": 1.0,
+     "rmse": 0.043421,
+     "true": 0.5
+    },
+    "d": {
+     "bias": -0.001112,
+     "coverage": 0.96,
+     "rejects_zero": 0.978,
+     "rmse": 0.036666,
+     "true": 0.15
+    },
+    "uA": {
+     "bias": 0.002031,
+     "coverage": 0.95,
+     "rejects_zero": 0.994,
+     "rmse": 0.023174,
+     "true": 0.1
+    },
+    "uB": {
+     "bias": 0.002621,
+     "coverage": 0.952,
+     "rejects_zero": 1.0,
+     "rmse": 0.022376,
+     "true": 0.15
+    }
+   },
+   "replications": 500,
+   "role": "acceptance",
+   "verdict": "PASS",
+   "weakly_identified": 0
+  },
+  {
+   "T": 400,
+   "condition": "null_feedback",
+   "estimation_failed": 0,
+   "false_negative_rate": null,
+   "false_positive_rate": 0.05,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.006556,
+   "max_rmse": 0.043361,
+   "min_coverage": 0.944,
+   "parameters": {
+    "a": {
+     "bias": -0.006556,
+     "coverage": 0.952,
+     "rejects_zero": 1.0,
+     "rmse": 0.040102,
+     "true": 0.6
+    },
+    "b": {
+     "bias": -3.2e-05,
+     "coverage": 0.97,
+     "rejects_zero": 0.03,
+     "rmse": 0.04094,
+     "true": 0.0
+    },
+    "c": {
+     "bias": -0.004218,
+     "coverage": 0.958,
+     "rejects_zero": 1.0,
+     "rmse": 0.043361,
+     "true": 0.5
+    },
+    "d": {
+     "bias": 0.000354,
+     "coverage": 0.95,
+     "rejects_zero": 0.05,
+     "rmse": 0.040741,
+     "true": 0.0
+    },
+    "uA": {
+     "bias": 0.003253,
+     "coverage": 0.944,
+     "rejects_zero": 1.0,
+     "rmse": 0.030079,
+     "true": 0.2
+    },
+    "uB": {
+     "bias": 0.00195,
+     "coverage": 0.95,
+     "rejects_zero": 1.0,
+     "rmse": 0.029704,
+     "true": 0.25
+    }
+   },
+   "replications": 500,
+   "role": "acceptance",
+   "verdict": "PASS",
+   "weakly_identified": 0
+  },
+  {
+   "T": 400,
+   "condition": "asymmetric_feedback",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.004,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.005685,
+   "max_rmse": 0.043412,
+   "min_coverage": 0.946,
+   "parameters": {
+    "a": {
+     "bias": -0.005685,
+     "coverage": 0.958,
+     "rejects_zero": 1.0,
+     "rmse": 0.037874,
+     "true": 0.6
+    },
+    "b": {
+     "bias": 0.001582,
+     "coverage": 0.954,
+     "rejects_zero": 1.0,
+     "rmse": 0.041307,
+     "true": 0.3
+    },
+    "c": {
+     "bias": -0.003303,
+     "coverage": 0.946,
+     "rejects_zero": 1.0,
+     "rmse": 0.043412,
+     "true": 0.5
+    },
+    "d": {
+     "bias": -0.003607,
+     "coverage": 0.956,
+     "rejects_zero": 0.996,
+     "rmse": 0.0385,
+     "true": -0.2
+    },
+    "uA": {
+     "bias": 0.001897,
+     "coverage": 0.966,
+     "rejects_zero": 0.578,
+     "rmse": 0.023869,
+     "true": 0.05
+    },
+    "uB": {
+     "bias": 0.00293,
+     "coverage": 0.962,
+     "rejects_zero": 1.0,
+     "rmse": 0.024744,
+     "true": 0.3
+    }
+   },
+   "replications": 500,
+   "role": "acceptance",
+   "verdict": "PASS",
+   "weakly_identified": 0
+  },
+  {
+   "T": 30,
+   "condition": "small_sample",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.842,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.108061,
+   "max_rmse": 0.202782,
+   "min_coverage": 0.906,
+   "parameters": {
+    "a": {
+     "bias": -0.108061,
+     "coverage": 0.906,
+     "rejects_zero": 0.836,
+     "rmse": 0.194555,
+     "true": 0.6
+    },
+    "b": {
+     "bias": -0.008045,
+     "coverage": 0.938,
+     "rejects_zero": 0.234,
+     "rmse": 0.181674,
+     "true": 0.2
+    },
+    "c": {
+     "bias": -0.100753,
+     "coverage": 0.908,
+     "rejects_zero": 0.636,
+     "rmse": 0.202782,
+     "true": 0.5
+    },
+    "d": {
+     "bias": -0.018952,
+     "coverage": 0.938,
+     "rejects_zero": 0.158,
+     "rmse": 0.171744,
+     "true": 0.15
+    },
+    "uA": {
+     "bias": 0.054279,
+     "coverage": 0.926,
+     "rejects_zero": 0.346,
+     "rmse": 0.114386,
+     "true": 0.1
+    },
+    "uB": {
+     "bias": 0.054028,
+     "coverage": 0.918,
+     "rejects_zero": 0.54,
+     "rmse": 0.114717,
+     "true": 0.15
+    }
+   },
+   "replications": 500,
+   "role": "diagnostic",
+   "verdict": "DIAGNOSTIC",
+   "weakly_identified": 0
+  },
+  {
+   "T": 1000,
+   "condition": "long_horizon",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.0,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.005116,
+   "max_rmse": 0.027154,
+   "min_coverage": 0.936,
+   "parameters": {
+    "a": {
+     "bias": -0.003216,
+     "coverage": 0.948,
+     "rejects_zero": 1.0,
+     "rmse": 0.025676,
+     "true": 0.6
+    },
+    "b": {
+     "bias": -0.001432,
+     "coverage": 0.946,
+     "rejects_zero": 1.0,
+     "rmse": 0.026566,
+     "true": 0.2
+    },
+    "c": {
+     "bias": -0.005116,
+     "coverage": 0.946,
+     "rejects_zero": 1.0,
+     "rmse": 0.027154,
+     "true": 0.5
+    },
+    "d": {
+     "bias": 0.000719,
+     "coverage": 0.944,
+     "rejects_zero": 1.0,
+     "rmse": 0.023421,
+     "true": 0.15
+    },
+    "uA": {
+     "bias": 0.002183,
+     "coverage": 0.942,
+     "rejects_zero": 1.0,
+     "rmse": 0.014748,
+     "true": 0.1
+    },
+    "uB": {
+     "bias": 0.001882,
+     "coverage": 0.936,
+     "rejects_zero": 1.0,
+     "rmse": 0.014548,
+     "true": 0.15
+    }
+   },
+   "replications": 500,
+   "role": "diagnostic",
+   "verdict": "DIAGNOSTIC",
+   "weakly_identified": 0
+  },
+  {
+   "T": 400,
+   "condition": "measurement_error",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.184,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.21317,
+   "max_rmse": 0.219055,
+   "min_coverage": 0.002,
+   "parameters": {
+    "a": {
+     "bias": -0.21317,
+     "coverage": 0.002,
+     "rejects_zero": 1.0,
+     "rmse": 0.219055,
+     "true": 0.6
+    },
+    "b": {
+     "bias": -0.046362,
+     "coverage": 0.808,
+     "rejects_zero": 0.852,
+     "rmse": 0.069129,
+     "true": 0.2
+    },
+    "c": {
+     "bias": -0.208295,
+     "coverage": 0.01,
+     "rejects_zero": 1.0,
+     "rmse": 0.215043,
+     "true": 0.5
+    },
+    "d": {
+     "bias": -0.022541,
+     "coverage": 0.91,
+     "rejects_zero": 0.816,
+     "rmse": 0.049373,
+     "true": 0.15
+    },
+    "uA": {
+     "bias": 0.120716,
+     "coverage": 0.008,
+     "rejects_zero": 1.0,
+     "rmse": 0.124965,
+     "true": 0.1
+    },
+    "uB": {
+     "bias": 0.102573,
+     "coverage": 0.032,
+     "rejects_zero": 1.0,
+     "rmse": 0.106837,
+     "true": 0.15
+    }
+   },
+   "replications": 500,
+   "role": "diagnostic",
+   "verdict": "DIAGNOSTIC",
+   "weakly_identified": 0
+  },
+  {
+   "T": 400,
+   "condition": "missing_30_percent",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.25,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.009435,
+   "max_rmse": 0.064549,
+   "min_coverage": 0.942,
+   "parameters": {
+    "a": {
+     "bias": -0.008898,
+     "coverage": 0.948,
+     "rejects_zero": 1.0,
+     "rmse": 0.056461,
+     "true": 0.6
+    },
+    "b": {
+     "bias": 0.002696,
+     "coverage": 0.954,
+     "rejects_zero": 0.902,
+     "rmse": 0.06173,
+     "true": 0.2
+    },
+    "c": {
+     "bias": -0.009435,
+     "coverage": 0.946,
+     "rejects_zero": 1.0,
+     "rmse": 0.064549,
+     "true": 0.5
+    },
+    "d": {
+     "bias": 0.001794,
+     "coverage": 0.964,
+     "rejects_zero": 0.75,
+     "rmse": 0.053836,
+     "true": 0.15
+    },
+    "uA": {
+     "bias": 0.003034,
+     "coverage": 0.962,
+     "rejects_zero": 0.91,
+     "rmse": 0.032044,
+     "true": 0.1
+    },
+    "uB": {
+     "bias": 0.003338,
+     "coverage": 0.942,
+     "rejects_zero": 0.998,
+     "rmse": 0.033479,
+     "true": 0.15
+    }
+   },
+   "replications": 500,
+   "role": "diagnostic",
+   "verdict": "DIAGNOSTIC",
+   "weakly_identified": 0
+  },
+  {
+   "T": 400,
+   "condition": "correlated_noise",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.432,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.011348,
+   "max_rmse": 0.08252,
+   "min_coverage": 0.93,
+   "parameters": {
+    "a": {
+     "bias": -0.011348,
+     "coverage": 0.94,
+     "rejects_zero": 1.0,
+     "rmse": 0.073713,
+     "true": 0.6
+    },
+    "b": {
+     "bias": 0.004927,
+     "coverage": 0.93,
+     "rejects_zero": 0.728,
+     "rmse": 0.08252,
+     "true": 0.2
+    },
+    "c": {
+     "bias": -0.004934,
+     "coverage": 0.938,
+     "rejects_zero": 1.0,
+     "rmse": 0.079353,
+     "true": 0.5
+    },
+    "d": {
+     "bias": -0.002537,
+     "coverage": 0.95,
+     "rejects_zero": 0.568,
+     "rmse": 0.069848,
+     "true": 0.15
+    },
+    "uA": {
+     "bias": 0.003207,
+     "coverage": 0.952,
+     "rejects_zero": 1.0,
+     "rmse": 0.017255,
+     "true": 0.1
+    },
+    "uB": {
+     "bias": 0.003414,
+     "coverage": 0.944,
+     "rejects_zero": 1.0,
+     "rmse": 0.017702,
+     "true": 0.15
+    }
+   },
+   "replications": 500,
+   "role": "diagnostic",
+   "verdict": "DIAGNOSTIC",
+   "weakly_identified": 0
+  },
+  {
+   "T": 400,
+   "condition": "unmodelled_external_shock",
+   "estimation_failed": 0,
+   "false_negative_rate": 0.004,
+   "false_positive_rate": null,
+   "identification": "IDENTIFIED",
+   "max_abs_bias": 0.329022,
+   "max_rmse": 0.329351,
+   "min_coverage": 0.0,
+   "parameters": {
+    "a": {
+     "bias": 0.329022,
+     "coverage": 0.0,
+     "rejects_zero": 1.0,
+     "rmse": 0.329351,
+     "true": 0.6
+    },
+    "b": {
+     "bias": -0.002506,
+     "coverage": 0.972,
+     "rejects_zero": 0.996,
+     "rmse": 0.047216,
+     "true": 0.2
+    },
+    "c": {
+     "bias": -0.009077,
+     "coverage": 0.944,
+     "rejects_zero": 1.0,
+     "rmse": 0.043263,
+     "true": 0.5
+    },
+    "d": {
+     "bias": 0.001823,
+     "coverage": 0.962,
+     "rejects_zero": 1.0,
+     "rmse": 0.014008,
+     "true": 0.15
+    },
+    "uA": {
+     "bias": -0.149941,
+     "coverage": 0.0,
+     "rejects_zero": 0.914,
+     "rmse": 0.150601,
+     "true": 0.1
+    },
+    "uB": {
+     "bias": 0.00329,
+     "coverage": 0.942,
+     "rejects_zero": 1.0,
+     "rmse": 0.014572,
+     "true": 0.15
+    }
+   },
+   "replications": 500,
+   "role": "diagnostic",
+   "verdict": "DIAGNOSTIC",
+   "weakly_identified": 0
+  },
+  {
+   "T": 400,
+   "condition": "clipping_misspecification",
+   "estimation_failed": 500,
+   "false_negative_rate": null,
+   "false_positive_rate": null,
+   "identification": "NOT_IDENTIFIED",
+   "max_abs_bias": null,
+   "max_rmse": null,
+   "min_coverage": null,
+   "parameters": {},
+   "replications": 500,
+   "role": "diagnostic",
+   "verdict": "DIAGNOSTIC",
+   "weakly_identified": 0
+  }
+ ],
+ "estimator": "OLS per equation with regressors (own lag, other lag, constant); standard errors from the residual variance; 95 % interval = estimate +- 1.96 SE (normal approximation; for T = 30 this under-covers and is reported, not tuned).",
+ "gate_verdict": "PASS",
+ "protocol_sha256": "566a0abe7494fc01407679f46c099de2de23c14c81ffa0eaf5adc2ba00b81e21",
+ "replications": 500,
+ "schema": "fsri-ppir-parameter-recovery-results/1",
+ "seed": 20261209
+}
