@@ -19,7 +19,7 @@ const [chrome, siteDir, outDir] = process.argv.slice(2);
 if (!chrome || !siteDir || !outDir) { console.error("usage: node ppir_check.mjs <chrome> <site> <out>"); process.exit(2); }
 const SLUG = "laboratory/political-power-institutional-resilience";
 const SUFFIX = { overview: "", mandate: "-mandate-vs-power", recovery: "-democratic-recovery", conflict: "-conflict-feedback",
-  moving_map: "-moving-map-explorer", evidence: "-evidence-validation", methodology: "-research-methodology", roadmap: "-research-roadmap" };
+  moving_map: "-moving-map-explorer", contribution: "-contribution-and-next-steps", evidence: "-evidence-validation", methodology: "-research-methodology", roadmap: "-research-roadmap" };
 const TOOLS = { mandate: { box: "mp-tool", result: "mp-result", table: "mp-table", slider: "mp-w0", prefix: "mp" },
   recovery: { box: "rc-tool", result: "rc-result", table: "rc-table", slider: "rc-impl", prefix: "rc" },
   conflict: { box: "cs-tool", result: "cs-result", table: "cs-table", slider: "cs-b", prefix: "cs" },

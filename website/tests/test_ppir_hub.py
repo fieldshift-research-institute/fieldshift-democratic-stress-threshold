@@ -360,6 +360,38 @@ class Pages(unittest.TestCase):
             b = re.findall(r' id="([^"]+)"', read(f"{p}_sv.html"))
             self.assertEqual(a, b, p)
 
+    def test_contribution_page_covers_every_model(self):
+        """Each simulator has a section with the four categories, real-data steps, a comparison and the
+        reasons, and every simulator page links to its own section."""
+        page = ppir.path_of("-contribution-and-next-steps")
+        sims = {k: s for k, s, sim in ppir.PAGES if sim}
+        for lang in ("en", "sv"):
+            t = json.loads((D / f"text/{lang}.json").read_text(encoding="utf-8"))
+            co = t["contribution"]
+            self.assertEqual([m["key"] for m in co["models"]], list(sims))
+            sfx = "_sv" if lang == "sv" else ""
+            html = read(f"{page}{sfx}.html")
+            for m in co["models"]:
+                anchor = "model-" + m["key"].replace("_", "-")
+                sec = html.split(f'id="{anchor}"', 1)[1].split("</section>", 1)[0]
+                for field in ("established", "synthetic", "not_yet", "never", "real_data", "weaker"):
+                    self.assertTrue(m[field], (lang, m["key"], field))
+                    self.assertIn(escape(co["labels"][field], quote=True), sec, (lang, m["key"], field))
+                    for item in m[field]:
+                        self.assertIn(escape(item, quote=True), sec, (lang, m["key"], field))
+                self.assertGreaterEqual(len(m["compare"]), 3, (lang, m["key"]))
+                for row in m["compare"]:
+                    self.assertEqual(len(row), 3)
+                    self.assertIn(escape(row[2], quote=True), sec)
+                for claim, reason in m["contributes"]:
+                    self.assertTrue(claim and reason)
+                    self.assertIn(escape(reason, quote=True), sec)
+                self.assertEqual(len(m["summary"]), 3)
+                sim_html = read(f"{ppir.path_of(sims[m['key']])}{sfx}.html")
+                self.assertIn(f'{page.split("/")[-1]}{sfx}.html#{anchor}"', sim_html, (lang, m["key"]))
+            for sid in ("how-to-read", "summary", "common", "research-path", "reproduce"):
+                self.assertIn(f'id="{sid}"', html, (lang, sid))
+
     def test_card_sits_inside_capacityshift_on_the_preview_lab_page(self):
         html = read("laboratory/index.html")
         self.assertEqual(html.count('id="ppir-hub-card"'), 1)

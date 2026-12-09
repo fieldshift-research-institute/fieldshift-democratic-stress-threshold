@@ -29,7 +29,7 @@ FLAGS = ("PPIR_HUB_PREVIEW", "PPIR_SIMULATORS_PREVIEW", "PPIR_EMPIRICAL_DATA")
 # page key, file suffix, is a simulator page
 PAGES = (("overview", "", False), ("mandate", "-mandate-vs-power", True), ("recovery", "-democratic-recovery", True),
          ("conflict", "-conflict-feedback", True), ("moving_map", "-moving-map-explorer", True),
-         ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
+         ("contribution", "-contribution-and-next-steps", False), ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
          ("roadmap", "-research-roadmap", False))
 ASSET_FILES = ("lab-ppir.css", "lab-ppir-common.js", "lab-ppir-mandate.js", "lab-ppir-recovery.js",
                "lab-ppir-conflict.js", "lab-ppir-moving-map.js")
@@ -169,9 +169,20 @@ class Hub:
                  section("about-module", t["about_heading"], first),
                  self.practical_value(ctx)]
         parts += body_sections
+        if key in PAGE_SCRIPTS:
+            parts.append(self.next_steps(ctx, key))
         for js in PAGE_SCRIPTS.get(key, ()):
             parts.append(f'<script src="{esc(ctx.root)}assets/{esc(js)}" defer></script>')
         return p["title"], p["description"], "".join(parts)
+
+    def next_steps(self, ctx, key):
+        """Simulator pages: a pointer to the model's own section on the contribution page."""
+        if not any(k == "contribution" for k, _s, _sim in self.pages):
+            return ""
+        co = self.T(ctx)["contribution"]
+        href = ctx.href(self.url(ctx, "-contribution-and-next-steps")) + f"#model-{key.replace('_', '-')}"
+        return section("next-steps", co["sim_link_heading"],
+                       f'<p>{esc(co["sim_link_text"])}</p><p><a href="{href}">{esc(co["sim_link"])}</a></p>')
 
     def tool_box(self, ctx, tool_id, inner, key, extra=None):
         t = self.T(ctx)
@@ -465,6 +476,36 @@ class Hub:
         ]
         return self.frame(ctx, "methodology", body)
 
+    def contribution(self, ctx):
+        t = self.T(ctx)
+        co = t["contribution"]
+        lb = co["labels"]
+        sims = {k: s for k, s, _sim in self.pages}
+        legend = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in co["legend"])
+        summary = [(t["pages"][m["key"]]["title"],) + tuple(m["summary"]) for m in co["models"]]
+        body = [section("how-to-read", co["legend_heading"], f'<dl class="bs-glossary">{legend}</dl>', lead=co["legend_lead"]),
+                section("summary", co["summary_heading"], _table(co["summary_head"], summary, caption=co["summary_caption"]),
+                        lead=co["summary_lead"])]
+        for m in co["models"]:
+            key = m["key"]
+            parts = []
+            for field in ("established", "synthetic", "not_yet", "never"):
+                parts.append(f'<h3>{esc(lb[field])}</h3>{_ul(m[field])}')
+            parts.append(f'<h3>{esc(lb["real_data"])}</h3><ol class="steps">'
+                         + "".join(f"<li>{esc(x)}</li>" for x in m["real_data"]) + "</ol>")
+            parts.append(f'<h3>{esc(lb["compare"])}</h3>' + _table(lb["compare_head"], m["compare"], caption=lb["compare_caption"]))
+            contrib = "".join(f'<li><strong>{esc(a)}</strong> {esc(lb["motivation"])}: {esc(b)}</li>' for a, b in m["contributes"])
+            parts.append(f'<h3>{esc(lb["contributes"])}</h3><ul class="stack">{contrib}</ul>')
+            parts.append(f'<h3>{esc(lb["weaker"])}</h3>{_ul(m["weaker"])}')
+            if key in sims:
+                parts.append(f'<p><a href="{ctx.href(self.url(ctx, sims[key]))}">{esc(lb["open_sim"])}: {esc(t["pages"][key]["title"])}</a></p>')
+            body.append(section(f"model-{key.replace('_', '-')}", t["pages"][key]["title"], "".join(parts)))
+        body.append(section("common", co["common_heading"], _ul(co["common"])))
+        steps = "".join(f"<li><strong>{esc(a)}</strong>: {esc(b)}</li>" for a, b in co["path"])
+        body.append(section("research-path", co["path_heading"], f'<ol class="steps">{steps}</ol>', lead=co["path_lead"]))
+        body.append(section("reproduce", co["reproduce_heading"], _ul(co["reproduce"])))
+        return self.frame(ctx, "contribution", body)
+
     def roadmap(self, ctx):
         t = self.T(ctx)
         ro = t["roadmap"]
@@ -496,7 +537,7 @@ class Hub:
     def build(self):
         b = self.b
         fns = {"overview": self.overview, "mandate": self.mandate, "recovery": self.recovery, "conflict": self.conflict,
-               "moving_map": self.moving_map, "evidence": self.evidence, "methodology": self.methodology,
+               "moving_map": self.moving_map, "contribution": self.contribution, "evidence": self.evidence, "methodology": self.methodology,
                "roadmap": self.roadmap}
         if not self.pages:
             return []

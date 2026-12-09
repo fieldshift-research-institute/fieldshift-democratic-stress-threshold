@@ -19,7 +19,7 @@ Moving Map Explorer) may exist, in preview only, behind a feature flag, labelled
 
 ## Decision
 
-1. One shared entrance, technical key `lab.political_power_institutional_resilience`, rendered as eight pages in
+1. One shared entrance, technical key `lab.political_power_institutional_resilience`, rendered as nine pages in
    Swedish and English under `laboratory/political-power-institutional-resilience*`. It is reached from a card inside
    the CapacityShift module card on the laboratory page. No registry entry, no FSRI identifier, no new status value.
 2. The generator is `tools/fsri_engine/ppir.py`, called from `build.py` only in preview builds. Production renders

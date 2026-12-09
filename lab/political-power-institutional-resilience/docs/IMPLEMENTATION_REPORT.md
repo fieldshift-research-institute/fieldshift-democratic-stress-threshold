@@ -1,6 +1,6 @@
 # Implementation report (2026-12-09)
 
-Scope: path A+ under FSRI-B39. A shared preview entrance under CapacityShift with eight pages in Swedish and English,
+Scope: path A+ under FSRI-B39. A shared preview entrance under CapacityShift with nine pages in Swedish and English,
 four synthetic simulators, registers, status machine, gates, parameter recovery, tests and documentation. Nothing
 reaches the public site. Architecture and reasons: `docs/architecture/ADR-0002-ppir-entrance.md`.
 
@@ -14,6 +14,7 @@ reaches the public site. Architecture and reasons: `docs/architecture/ADR-0002-p
 | Democratic Recovery (experimental) | `recovery/` (MODEL.md, model.py, reference results), `website/assets/lab-ppir-recovery.js` |
 | Conflict Feedback scenarios | `conflict-scenarios/`, `website/assets/lab-ppir-conflict.js`, reusing the unchanged FSRI-B31 spectrum |
 | Moving Map Explorer (experimental) | `moving-map/`, `website/assets/lab-ppir-moving-map.js` |
+| Contribution, limits and further research | One page per language (`contribution` in the texts): per model what is established, what is only shown with synthetic data, what needs real data and what the method cannot establish; how to build on it with real data; comparison with established models, with reasons; the research path through gates A–E. Every simulator page links to its own section. |
 | Shared browser code and styles | `website/assets/lab-ppir-common.js`, `website/assets/lab-ppir.css` |
 | Status and gates | `governance/` |
 | Hypotheses PPIR-H1–H6, section 17 fields | `lab/capacityshift-cases/register.py`, `register.jsonl` (append only) |
@@ -38,8 +39,8 @@ reaches the public site. Architecture and reasons: `docs/architecture/ADR-0002-p
   (second section, every point, the entrance's own presumptive sentence). The lab-page count of the sentence
   "Planned module: …" is unchanged, because the entrance uses its own sentence.
 - Website gate (preview): the same result as on main. Only `separation` (the pattern is a CI secret) and `deployable`
-  (a preview build is never deployable) are blocked; 57 pages instead of 41 (8 new pages × 2 languages).
-- Browser check `ppir_check.mjs` in headless Chrome: 64 page loads (8 pages × 2 languages × 320, 375, 768,
+  (a preview build is never deployable) are blocked; 59 pages instead of 41 (9 new pages × 2 languages).
+- Browser check `ppir_check.mjs` in headless Chrome: 72 page loads (9 pages × 2 languages × 320, 375, 768,
   1440 px) and the four simulators in both languages, with no failures and no console errors.
 - Production comparison: production built from main and from this branch give the same files with the same bytes,
   except the version stamp in the footer (the git commit) and the manifest hashes that follow from it.

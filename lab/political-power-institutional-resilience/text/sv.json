@@ -110,6 +110,12 @@
    "title": "Forskningsplan",
    "lead": "Vad som är gjort, vad som väntar på beslut och vad som medvetet inte görs ännu.",
    "description": "Faser, grindar och de beslut som ägaren behöver fatta."
+  },
+  "contribution": {
+   "nav": "Bidrag och vidare forskning",
+   "title": "Bidrag, gränser och vidare forskning",
+   "lead": "Vad modellerna kan fastställa, vad de bara visar med syntetiska data, hur man bygger vidare med verkliga data och hur de skiljer sig från etablerade modeller.",
+   "description": "Fastställt, syntetiskt och ännu inte prövat, modell för modell, med jämförelse mot etablerade modeller och en väg vidare."
   }
  },
  "card": {
@@ -781,5 +787,379 @@
    "Ingen ny modul, identifierare eller statustaxonomi."
   ]
  },
- "pv_presumptive": "Forskningsingång under utveckling: nyttan nedan är presumtiv och beror på forskning som ännu inte är gjord."
+ "pv_presumptive": "Forskningsingång under utveckling: nyttan nedan är presumtiv och beror på forskning som ännu inte är gjord.",
+ "contribution": {
+  "sim_link_heading": "Vad modellen kan visa och hur man går vidare",
+  "sim_link_text": "Vad som är fastställt, vad som bara är visat med syntetiska data, hur modellen skiljer sig från etablerade modeller och hur man bygger vidare med verkliga data står samlat på en egen sida.",
+  "sim_link": "Läs mer om den här modellen under Bidrag, gränser och vidare forskning",
+  "legend_heading": "Så läser du sidan",
+  "legend_lead": "Varje påstående om modellerna hör till en av fyra kategorier. Kategorierna håller isär vad modellen säger om sig själv och vad den skulle kunna säga om verkligheten.",
+  "legend": [
+   [
+    "Fastställt",
+    "Gäller oavsett data, eftersom det följer matematiskt av modellens definitioner eller är kontrollerat i koden och testerna. Det säger något om modellen, inte om verkligheten."
+   ],
+   [
+    "Bara visat med syntetiska data",
+    "Modellen kan ge mönstret. Det visar att mekanismen är möjlig och hur den ser ut, inte att den förekommer i Sverige, Israel eller någon annanstans."
+   ],
+   [
+    "Kräver verkliga data",
+    "Kan prövas först när det finns verifierade primärkällor, ett fastställt kodningsprotokoll och, för Israel, en etik- och riskprövning (grind C)."
+   ],
+   [
+    "Går inte att fastställa med metoden",
+    "Ligger utanför vad modellen kan svara på, även med verkliga data. Det kräver en annan metod."
+   ]
+  ],
+  "summary_heading": "Översikt",
+  "summary_lead": "Kort sammanfattning per modell. Detaljerna och motiveringarna står längre ner.",
+  "summary_caption": "Vad varje modell kan fastställa, bara visa syntetiskt och vad som kräver verkliga data",
+  "summary_head": [
+   "Modell",
+   "Fastställt",
+   "Bara syntetiskt",
+   "Kräver verkliga data"
+  ],
+  "labels": {
+   "established": "Fastställt",
+   "synthetic": "Bara visat med syntetiska data",
+   "not_yet": "Kräver verkliga data",
+   "never": "Går inte att fastställa med metoden",
+   "real_data": "Så bygger man vidare med verkliga data",
+   "compare": "Jämförelse med etablerade modeller",
+   "compare_head": [
+    "Etablerad modell",
+    "Vad den gör",
+    "Hur den här modellen skiljer sig"
+   ],
+   "compare_caption": "Jämförelse med etablerade modeller inom området",
+   "contributes": "Vad modellen bidrar med och kan vara bättre på",
+   "motivation": "Motivering",
+   "weaker": "Där etablerade modeller är bättre",
+   "open_sim": "Öppna simulatorn"
+  },
+  "models": [
+   {
+    "key": "mandate",
+    "summary": [
+     "Exakta maktindex med och utan restriktioner; mandatandel och avgörandekapacitet är olika storheter.",
+     "Hur stort glappet mellan mandat och avgörandekapacitet blir i ett visst parlament.",
+     "Vilka restriktioner som faktiskt gällde och om avgörandekapacitet hänger samman med genomslag."
+    ],
+    "established": [
+     "Banzhaf- och Shapley–Shubik-indexen räknas exakt genom att alla koalitioner räknas upp. Webbläsarversionen ger samma värden som referensimplementationen.",
+     "Med koalitionsrestriktioner kan ett partis maktindex bli lägre eller högre än utan dem, och ordningen mellan partier kan vändas jämfört med mandatandelen. Exemplet med paret A–B i simulatorn visar det.",
+     "Mandatandel och avgörandekapacitet är olika storheter. Samma mandatandel kan ge olika index beroende på kvot och restriktioner."
+    ],
+    "synthetic": [
+     "Hur stort glappet mellan mandatandel och avgörandekapacitet blir i ett visst parlament med vissa restriktioner. Mandaten i simulatorn är påhittade."
+    ],
+    "not_yet": [
+     "Vilka koalitionsrestriktioner som faktiskt gällde i ett visst val och hur bindande de var.",
+     "Om avgörandekapacitet under restriktioner hänger samman med realiserat sakpolitiskt genomslag, till exempel uppfyllda vallöften."
+    ],
+    "never": [
+     "Förhandlingsmakt, sakpolitiska avstånd och vem som faktiskt får sin vilja igenom. Indexen är a priori-mått och modellerar ingen förhandling."
+    ],
+    "real_data": [
+     "Hämta mandatfördelningen ur officiella valresultat. För Sverige är källorna Valmyndigheten och riksdagen.",
+     "Koda koalitionsrestriktionerna ur dokumenterade uttalanden och överenskommelser, med källa, datum och en bedömning av hur bindande de är. Använd två oberoende kodare.",
+     "Räkna indexen för varje rimlig uppsättning restriktioner och redovisa känsligheten, i stället för att välja en enda uppsättning.",
+     "Pröva förutsägelser som registrerats i förväg: förklarar avgörandekapacitet under restriktioner regeringsbildning, voteringsutfall eller uppfyllda vallöften bättre än mandatandelen gör? För C2026 finns en fryst baslinje med 48 vallöften som framtida prövningsmaterial. Den ändras inte."
+    ],
+    "compare": [
+     [
+      "Shapley–Shubik (1954) och Banzhaf (1965)",
+      "A priori-röstmakt där varje koalition som når kvoten antas möjlig.",
+      "Samma index, men räknade både med och utan uttryckliga restriktioner, sida vid sida."
+     ],
+     [
+      "Myersons grafbegränsade spel och Owens koalitionsstrukturvärde (båda 1977)",
+      "Begränsar samarbete genom en samarbetsgraf eller genom förutbestämda block.",
+      "Restriktionen här är enklare: ett förbjudet par. Den ligger nära hur partier utesluter varandra före ett val, men kan inte uttrycka allt som en graf kan."
+     ],
+     [
+      "Rumsliga modeller och vetoaktörsteori",
+      "Använder positioner och avstånd för att avgöra vilka koalitioner som är möjliga och stabila.",
+      "Modellen använder inga positioner. Den är enklare att granska men säger mindre om vilka koalitioner som faktiskt bildas."
+     ],
+     [
+      "Förhandlingsmodeller (till exempel Baron och Ferejohn 1989) och portföljfördelningsmodeller",
+      "Modellerar vem som får vad i en förhandling.",
+      "Modellen förhandlar inte. Förhandlingsmakt står uttryckligen som ”modelleras inte” i stället för att indexen får stå för den."
+     ]
+    ],
+    "contributes": [
+     [
+      "Åtta maktbegrepp hålls isär, och för varje begrepp anges om det modelleras eller inte.",
+      "Maktindex läses ofta som om de mätte inflytande. När det står uttryckligen att förhandlingsmakt, genomslag och uppfattad makt inte modelleras blir det svårare att läsa avgörandekapacitet som verklig makt."
+     ],
+     [
+      "Index med och utan restriktioner visas sida vid sida.",
+      "Standardindex antar att alla koalitioner är möjliga. När partier utesluter varandra kan det ge en missvisande bild. Jämförelsen gör skillnaden synlig och prövbar."
+     ],
+     [
+      "Allt går att räkna om.",
+      "Modellen är kontrollerad mot en referensimplementation, och exporten innehåller modellversion och märkning. Varje siffra kan spåras och kontrolleras av någon annan."
+     ]
+    ],
+    "weaker": [
+     "Den säger ingenting om sakpolitiska avstånd, som rumsliga modeller och vetoaktörsteori fångar.",
+     "Fullständig uppräkning fungerar för ett fåtal partier, inte för stora församlingar där varje ledamot är en aktör."
+    ]
+   },
+   {
+    "key": "recovery",
+    "summary": [
+     "Serierna stannar mellan 0 och 1; utan genomförandekapacitet ändras inte praktiken; inget sammanvägt index.",
+     "Fem stiliserade förlopp, till exempel ett ledarbyte som bara flyttar uppfattningen.",
+     "Om något scenario liknar ett verkligt förlopp och hur stora parametrarna är."
+    ],
+    "established": [
+     "Alla serier stannar i intervallet 0–1 (sats 1).",
+     "Utan genomförandekapacitet (γ = 0) och utan chocker ändras inte praktiken, hur mycket de formella reglerna än ändras (sats 2).",
+     "Om reglerna ligger fast och genomförandekapaciteten är större än noll närmar sig praktiken reglerna (sats 3).",
+     "Modellen räknar aldrig ihop dimensionerna eller serierna till ett index."
+    ],
+    "synthetic": [
+     "Hur ett ledarbyte kan flytta uppfattningen utan att praktiken ändras, och hur uppfattningen sedan går tillbaka.",
+     "Hur en formell reform utan genomförande, en återhämtning som följs av tillbakagång och en återhämtning trots instabilitet kan se ut över tid. Start- och målnivåerna är påhittade."
+    ],
+    "not_yet": [
+     "Om något av scenarierna liknar ett verkligt förlopp, och hur snabba anpassningarna (r_P och r_Q) och hur stor genomförandekapaciteten (γ) är i ett verkligt fall.",
+     "Om ett ledarbyte i ett verkligt fall följdes av förändrad praktik (hypotes H4)."
+    ],
+    "never": [
+     "Varför en återhämtning sker. Modellen beskriver förlopp under antaganden och identifierar inga orsaker.",
+     "Hur dimensionerna påverkar varandra, till exempel om fria medier stärker domstolarna. Det finns inte i modellen."
+    ],
+    "real_data": [
+     "Skriv ett kodningsprotokoll för varje dimension och serie: formella regler ur lagtext och beslut, praktik ur observerbart beteende (till exempel om domstolsavgöranden verkställs) och uppfattning ur upprepade enkäter.",
+     "Bestäm mättillfällena i förväg och koda med två oberoende kodare. Målet för Krippendorffs alfa är minst 0,80.",
+     "Skatta r_P, r_Q och γ per dimension med en tillståndsmodell som tar hänsyn till mätfel. Parameteråtervinningen för konfliktmodellen visar att enkel minstakvadratskattning blir missvisande vid mätfel. Samma risk finns här, så modellen behöver en egen parameteråtervinning innan den används på verkliga data.",
+     "Jämför med etablerade expertkodade demokratiserier som en kontroll av konvergent validitet, inte som ersättning för dem."
+    ],
+    "compare": [
+     [
+      "V-Dem (Varieties of Democracy)",
+      "Expertkodade indikatorer och index för många länder över lång tid, med data om episoder av autokratisering och demokratisering.",
+      "Den här modellen har inga data och ingen täckning. Den skiljer däremot formella regler, praktik och uppfattning åt i varje dimension och har inget sammanvägt index."
+     ],
+     [
+      "Freedom House och Polity",
+      "Sammanvägda betyg eller skalor per land och år.",
+      "Ett sammanvägt mått kan dölja att reglerna ändras medan praktiken står still. Här syns det glappet direkt."
+     ],
+     [
+      "Forskning om demokratisk tillbakagång och återhämtning",
+      "Beskriver och jämför förlopp som faktiskt har förekommit.",
+      "Modellen ger ett formellt språk för hur sådana förlopp kan se ut och vilka parametrar som skiljer dem åt. Det kan prövas mot de dokumenterade episoderna."
+     ],
+     [
+      "Institutionell teori om formella och informella institutioner",
+      "Skiljer mellan regler på papperet och regler i praktiken.",
+      "Modellen gör skillnaden till två serier med en uttrycklig anpassningshastighet, så att glappet kan mätas över tid i stället för att bara beskrivas."
+     ]
+    ],
+    "contributes": [
+     [
+      "Tre serier per dimension i stället för ett värde.",
+      "En reform på papperet, en förändrad praxis och ett förändrat förtroende är olika saker, med olika orsaker och olika tidsförlopp. Ett enda värde kan inte skilja dem åt."
+     ],
+     [
+      "Ett ledarbyte räknas som en signal i uppfattningen, inte som en institutionell förändring.",
+      "Det hindrar att ett maktskifte i sig räknas som återhämtning, vilket är ett vanligt felslut."
+     ],
+     [
+      "Inget sammanvägt index.",
+      "Vikter mellan dimensioner kräver teoretisk motivering och känslighetsanalys. Utan dem ger ett index skenbar precision."
+     ]
+    ],
+    "weaker": [
+     "Den saknar data, täckning och tidsserier, som etablerade dataset har.",
+     "Den är deterministisk och stiliserad och skattar ingen osäkerhet.",
+     "Den är experimentell och inte godkänd av institutet (grind B.6)."
+    ]
+   },
+   {
+    "key": "conflict",
+    "summary": [
+     "Stabilitet avgörs av spektralradien; gränser och chocker redovisas separat; skattningen fungerar under modellens egna antaganden.",
+     "Hur ömsesidig återkoppling och chocker kan forma två aktörers nivåer.",
+     "Om verkliga aktörer följer mönstret och hur stora koefficienterna är; kräver bättre skattningsmetoder."
+    ],
+    "established": [
+     "Den linjära delens stabilitet avgörs av spektralradien ρ(M): ρ < 1 betyder stabil (sats 2). Chocker ändrar inte egenvärdena.",
+     "Klippning vid 0 eller vid den övre gränsen U kan få en bana att stanna eller plana ut även när den linjära delen är instabil. Det redovisas separat och kallas aldrig stabilitet.",
+     "Utan chocker och med U = 1 ger modellen exakt samma bana som FSRI-B31-modellen (sats 1).",
+     "Parameteråtervinningen visar att koefficienterna går att skatta korrekt under modellens egna antaganden: 500 replikat med täckning 0,94–0,95 i de tre acceptansvillkoren."
+    ],
+    "synthetic": [
+     "Hur ömsesidig återkoppling kan förstärka eller dämpa två aktörers nivåer, och hur en chock fortplantar sig genom systemet."
+    ],
+    "not_yet": [
+     "Om två verkliga aktörers serier följer ett sådant mönster, och hur stora koefficienterna är.",
+     "Parameteråtervinningen visar redan att skattningen blir missvisande vid mätfel (täckning 0,002), vid en omodellerad yttre chock (täckning 0) och när klippning inte modelleras. Verkliga händelsedata har alla tre problemen, så metoden kan inte användas på verkliga fall i sin nuvarande form."
+    ],
+    "never": [
+     "Avsikter, ansvar eller samordning mellan aktörer. Återkoppling i modellen är statistisk följsamhet, inte avsiktligt samarbete eller skuld.",
+     "Förutsägelser av enskilda verkliga händelser."
+    ],
+    "real_data": [
+     "Definiera en intensitetsskala för varje aktörs handlingar och koda händelser ur verifierade källor, per aktör och tidsperiod, med två oberoende kodare. Håll påstående, avsikt, förslag, beslut, genomförande och utfall isär.",
+     "Behandla inte aktörer som homogena. Dela upp en aktör när källorna visar olika beteende inom den.",
+     "Använd skattningsmetoder som klarar det parameteråtervinningen visade: modeller för mätfel, till exempel en tillståndsmodell, uttryckliga chockvariabler och censurerade modeller för värden vid gränserna. Kör om parameteråtervinningen för den valda metoden innan den används på verkliga data.",
+     "För Israelfallet krävs först en etik- och riskprövning."
+    ],
+    "compare": [
+     [
+      "Richardsons kapprustningsmodell (1960)",
+      "Två aktörer som reagerar linjärt på varandras nivåer.",
+      "Samma grundform. Tilläggen här är chocker, en institutionell övre gräns, en uppdelning mellan linjär stabilitet och klippning, och en förregistrerad parameteråtervinning."
+     ],
+     [
+      "Vektorautoregressiva modeller (VAR) på händelsedata",
+      "Skattar ömsesidig återkoppling med flera tidsförskjutningar och fler aktörer.",
+      "Den här modellen har en tidsförskjutning och två aktörer. Den är enklare och lättare att granska, och den är ett första steg, inte ett alternativ."
+     ],
+     [
+      "Spelteoretiska förhandlingsmodeller av konflikt (till exempel Fearon 1995)",
+      "Förklarar konflikt ur information, åtaganden och strategiska val.",
+      "Modellen har ingen strategi och inga avsikter. Den beskriver dynamik, inte varför aktörer väljer konflikt."
+     ],
+     [
+      "System för tidig varning",
+      "Förutsäger sannolikheten för våld med stora datamängder.",
+      "Modellen förutsäger ingenting och är inte avsedd för det."
+     ]
+    ],
+    "contributes": [
+     [
+      "Stabilitet i den linjära delen skiljs från effekter av gränser och chocker.",
+      "I ett begränsat system kan en bana se stabil ut bara för att den slår i en gräns. Att blanda ihop det leder till felaktiga slutsatser om att en konflikt har stabiliserats."
+     ],
+     [
+      "En förregistrerad parameteråtervinning med uttryckliga felvillkor.",
+      "Den visar i förväg var metoden fungerar och var den inte gör det, innan några verkliga data används. Begränsningarna redovisas öppet i stället för att upptäckas i efterhand."
+     ],
+     [
+      "Ingen ansvarsfördelning.",
+      "Modellen kan inte skilja reaktion från avsikt och påstår därför ingenting om ansvar."
+     ]
+    ],
+    "weaker": [
+     "En tidsförskjutning, två aktörer och linjär återkoppling är en stark förenkling. VAR-modeller och nätverksmodeller fångar mer.",
+     "Den har ingen strategisk interaktion, som spelteoretiska modeller har."
+    ]
+   },
+   {
+    "key": "moving_map",
+    "summary": [
+     "Luckor förblir luckor; lagren kombineras aldrig; mättillfällena för C2026 är bestämda i förväg.",
+     "Hur åtta lager, osäkerhet och luckor kan visas tillsammans.",
+     "Alla verkliga värden; om lagren går att mäta tillförlitligt."
+    ],
+    "established": [
+     "En saknad eller okänd cell förblir saknad eller okänd genom alla beräkningar. Den blir aldrig noll (sats 1).",
+     "Ingen beräkning kombinerar två lager (sats 2).",
+     "Osäkerheten i en skillnad räknas konservativt, som summan av de två halvbredderna.",
+     "Mättillfällena för C2026 är bestämda i förväg utifrån den verifierade regeringsvoteringen den 30 november 2026: 30 dagar (2026-12-30), 90 dagar (2027-02-28) och 180 dagar (2027-05-29). De är planerade, inte observerade."
+    ],
+    "synthetic": [
+     "Hur åtta lager, osäkerhet och luckor kan visas tillsammans utan att blandas ihop. Värdena kommer från en formel utan empirisk betydelse."
+    ],
+    "not_yet": [
+     "Några verkliga värden för något lager, någon aktör eller något tillfälle. Empiriska data är avstängda.",
+     "Om lagren går att mäta tillförlitligt och om de rör sig olika över tid."
+    ],
+    "never": [
+     "Avstånd mellan aktörer eller en gemensam skala för lagren. Explorern har ingen geometri, och FSRI:s Moving Map har ännu ingen matematisk definition."
+    ],
+    "real_data": [
+     "Skriv ett kodningsprotokoll per lager med definition, källa och kodningsregler. Låt halvbredden spegla oenigheten mellan kodarna eller en känd mätosäkerhet.",
+     "Koda C2026 vid de planerade tillfällena när de har passerat, och registrera saknade och okända celler som sådana.",
+     "Pröva om lagren är skilda konstruktioner (diskriminant validitet) innan lager jämförs med varandra.",
+     "Först därefter kan en geometrisk Moving Map-modell definieras och prövas."
+    ],
+    "compare": [
+     [
+      "Partipositioner ur valmanifest och expertenkäter",
+      "Placerar partier på sakpolitiska skalor.",
+      "Explorern placerar inga aktörer på en skala. Den håller i stället åtta maktlager isär och visar luckorna."
+     ],
+     [
+      "Idealpunktsmodeller ur voteringar (till exempel NOMINATE)",
+      "Skattar positioner ur röstningsmönster.",
+      "Explorern skattar ingenting; den är en presentationsmodell. Voteringar kan bli en källa för lagret realiserat sakpolitiskt genomslag."
+     ],
+     [
+      "Forskning om vallöftesuppfyllelse",
+      "Mäter om partiers löften genomförs.",
+      "Explorern gör löftesuppfyllelse till ett av flera lager och knyter den till mättillfällen som är bestämda i förväg."
+     ]
+    ],
+    "contributes": [
+     [
+      "Luckor visas som luckor.",
+      "Många dataset fyller i eller hoppar över saknade värden utan att det syns. Här är luckan i sig information om vad som är känt."
+     ],
+     [
+      "Mättillfällena bestäms i förväg.",
+      "Det hindrar att man i efterhand väljer de tidpunkter som passar en slutsats."
+     ],
+     [
+      "Lagren vägs aldrig ihop.",
+      "Formell makt, mandat och uppfattad makt kan röra sig åt olika håll. En sammanvägning döljer just det som är intressant."
+     ]
+    ],
+    "weaker": [
+     "Den har ingen skattning, ingen geometri och ingen modell för hur lagren påverkar varandra.",
+     "Den är experimentell och inte godkänd av institutet (grind B.6)."
+    ]
+   }
+  ],
+  "common_heading": "Gemensamt för alla fyra modellerna",
+  "common": [
+   "Ingången håller isär påstående, avsikt, förslag, beslut, genomförande och utfall. Många analyser blandar dessa nivåer, och då går det inte att se var i kedjan något brister.",
+   "Allt är reproducerbart. Varje modell har en referensimplementation, referensresultat och tester, och webbläsarversionerna räknar som referenskoden.",
+   "Statusen är uppdelad på fyra axlar: programvara, vetenskaplig validering, evidens och publicering. En fungerande simulator kan därför inte förväxlas med ett validerat resultat.",
+   "Kandidatkonstruktionen MCTG ska prövas mot etablerade teorier i en absorptionsprövning. Tillför den inget förklaringsvärde reduceras den till en beskrivande korsreferens."
+  ],
+  "path_heading": "Så går man vidare med forskningen",
+  "path_lead": "Stegen följer grindarna A–E. Inget steg hoppas över, och inget resultat förutsätts.",
+  "path": [
+   [
+    "Ägarbeslut (grind A och B)",
+    "Institutet godkänner forskningsbeskrivningen och tar ställning till de två experimentella modellerna."
+   ],
+   [
+    "Förregistrering",
+    "Hypoteserna H1–H6 registreras med falsifieringsvillkor, analysplan och konkurrerande förklaringar innan data samlas in. Underlaget finns redan i registret."
+   ],
+   [
+    "Empirisk pilot (grind C)",
+    "Primärkällor verifieras, kodningsprotokoll och urval fastställs, kodarnas överensstämmelse prövas och etik- och riskprövningen för Israelfallet genomförs. Piloten börjar med C2026, där mättillfällena redan är bestämda."
+   ],
+   [
+    "Metodutveckling",
+    "Skattningsmetoder som klarar mätfel, chocker och gränser tas fram, och parameteråtervinningen körs om för dem. Återhämtningsmodellen får en egen parameteråtervinning."
+   ],
+   [
+    "Validering (grind D)",
+    "Absorptionsprövning mot etablerade teorier, robusthetsprövning, jämförelse med konkurrerande modeller och prövning på data som modellen inte har anpassats till."
+   ],
+   [
+    "Publicering (grind E)",
+    "Vetenskaplig granskning, godkända data och institutets beslut att publicera."
+   ]
+  ],
+  "reproduce_heading": "För den som vill pröva själv",
+  "reproduce": [
+   "Koden, referensresultaten och testerna ligger i FSRI:s kodförråd under lab/political-power-institutional-resilience. Varje modell har en specifikation (MODEL.md) med definitioner och bevis.",
+   "Kommandot python lab/political-power-institutional-resilience/parameter-recovery/run.py --check kör om parameteråtervinningen och kontrollerar att protokollet inte har ändrats.",
+   "Exporten från varje simulator innehåller modellversion, datakategori och märkning, så att ett resultat kan spåras till sin version.",
+   "Förslag på ändringar i en modell eller ett kodningsprotokoll ska komma före datainsamlingen, så att ändringen inte styrs av resultaten."
+  ]
+ }
 }
