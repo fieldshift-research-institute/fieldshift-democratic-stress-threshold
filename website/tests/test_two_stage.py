@@ -229,13 +229,28 @@ class ToolPage(unittest.TestCase):
         b = Builder("production", TMP / "prod-unused")
         self.assertFalse(any(e["id"] == "FSRI-TOOL-TWO-STAGE" for e, _ in b.visible("tools")))
 
+    def test_result_page_text_is_consistent_with_the_lock(self):
+        res = json.loads((LAB / "test_results.json").read_text(encoding="utf-8"))["primary"]
+        self.assertEqual(res["DS2_H1"]["verdict"], "no_support")
+        for lang in ("en", "sv"):
+            t = read_json(ROOT / "website" / "content" / lang / "site.json")["pages"]["two_stage"]
+            text = json.dumps(t, ensure_ascii=False)
+            for n in (res["n_flagged"], res["events"]):
+                self.assertIn(str(n), text)
+            self.assertEqual(len(t["learned"]), 5)
+            self.assertIn("2025", t["nextstep"][1])  # the next hypothesis needs unseen years
+
     def test_hypothesis_board_lists_the_hypothesis(self):
         for name in ("index.html", "index_sv.html"):
             html = (ROOT / name).read_text(encoding="utf-8")
             board = html[html.index('<div class="lab-board">'):]
             first_col = board[:board.index('<div class="lab-col"', 30)]
-            self.assertIn("FSRI-DEM-004", first_col, name)
-            self.assertIn("not tested", first_col)
+            self.assertNotIn("FSRI-DEM-004", first_col, name)  # tested 2026-12-08: no support
+            i = board.index('<span lang="en">Not supported</span>')
+            not_supported = board[i:board.index('<div class="lab-col"', i)]
+            self.assertIn("FSRI-DEM-004", not_supported, name)
+            self.assertIn("Preregistered test on 2010–2019", not_supported)
+            self.assertEqual(html.count("FSRI-DEM-004"), 2)  # en and sv title of the one card
 
 
 class Register(unittest.TestCase):
