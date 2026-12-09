@@ -19,13 +19,13 @@ does not say PASS all stop the build).
 A synthetic stress test of whether the two-actor feedback estimator recovers known parameters. It says nothing about
 real actors.
 
-- The protocol `parameter-recovery/protocol.json` was committed (7723fce) before the first run; the runner records
+- The protocol `parameter-recovery/protocol.json` was committed in its own commit ("parameter-recovery protocol and runner, committed before the first run") before the first run; the runner records
   the protocol's sha256 in the result, and a test fails if the protocol changes afterwards.
 - Seed 20261209, 500 replications per condition, process noise sd 0.03, T = 30, OLS per equation, 95 % intervals
   from the normal approximation.
 - Ten conditions. Three decide the gate: baseline (|bias| ≤ 0.02, RMSE ≤ 0.065, coverage in [0.90, 0.99]),
   null feedback (false positives ≤ 0.10) and asymmetric feedback (false negatives ≤ 0.20).
-- Result (eb59531): PASS. Baseline bias 0.005, RMSE 0.045, coverage 0.942; null feedback false positives 0.05;
+- Result (commit "first parameter-recovery run, gate PASS"): PASS. Baseline bias 0.005, RMSE 0.045, coverage 0.942; null feedback false positives 0.05;
   asymmetric feedback false negatives 0.004.
 - The diagnostic conditions fail as expected and are reported as they are: measurement error (coverage 0.002),
   a structural shock (coverage 0.0) and clipping (no estimate in any of 500 replications: NOT_IDENTIFIED). The
