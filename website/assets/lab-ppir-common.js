@@ -52,6 +52,7 @@
     var head = [["# data_category", m.data_category], ["# label", m.label], ["# model_version", m.model_version],
                 ["# simulator", m.simulator], ["# empirical_data", String(m.empirical_data)]];
     if (m.seat_source) head.push(["# seat_source", m.seat_source]);
+    if (m.position_source) head.push(["# position_source", m.position_source]);
     return csv(head.concat(rows));
   }
 

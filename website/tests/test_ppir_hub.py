@@ -264,6 +264,87 @@ class BrowserPorts(unittest.TestCase):
         self.assertEqual(pct(got["bz"])[:5], [32.2, 20.3, 20.3, 6.8, 6.8])
         self.assertEqual(pct(got["fz"])[:3], [22.4, 10.3, 30.2])
 
+    def test_riksdag_2022_uses_the_official_seats(self):
+        """The Riksdag 2022 module uses the seats of Valmyndigheten's decision of 2022-09-17 (VAL-537)."""
+        data = json.loads((D / "riksdag-2022" / "seats.json").read_text(encoding="utf-8"))
+        seats = {x["abbr"]: x["seats"] for x in data["parties"]}
+        self.assertEqual(seats, {"S": 107, "SD": 73, "M": 68, "V": 24, "C": 24, "KD": 19, "MP": 18, "L": 16})
+        self.assertEqual(sum(seats.values()), data["total_seats"])
+        self.assertTrue(all(u.startswith(("https://www.val.se/", "https://val.se/")) for u in data["sources"]))
+        for x in data["parties"]:
+            self.assertEqual(set(x), {"abbr", "name_sv", "name_en", "seats", "vote_percent"}, "nothing else about the parties is coded")
+        for lang, name in (("en", "political-power-institutional-resilience-mandate-vs-power.html"),
+                           ("sv", "political-power-institutional-resilience-mandate-vs-power_sv.html")):
+            html = read("laboratory/" + name)
+            self.assertIn('id="rd22-tool"', html, lang)
+            for i, (abbr, n) in enumerate(seats.items()):
+                self.assertIn(f'id="rd22-w{i}" min="0" max="200" step="1" value="{n}"', html, (lang, abbr))
+        got = self.node("""const p=require('path'), m=require(p.join(process.argv[1],'lab-ppir-mandate.js'));
+            const W=[107,73,68,24,24,19,18,16], r=m.analyse(W,0.5,[]), f=m.analyse(W,0.5,[[0,2]]);
+            console.log(JSON.stringify({bz:r.indices.banzhaf, fz:f.indices.banzhaf}));""")
+        pct = lambda v: [round(100 * x, 1) for x in v]
+        # the figures quoted in the "try it yourself" texts
+        self.assertEqual(pct(got["bz"]), [34.5, 23.6, 23.6, 3.6, 3.6, 3.6, 3.6, 3.6])
+        self.assertEqual(pct(got["fz"])[:2], [23.4, 36.4])
+
+    def test_expert_positions_are_copied_unchanged(self):
+        """The party positions are the CHES 2024 means (version 2) for the Swedish parties, copied unchanged."""
+        d = json.loads((D / "party-positions" / "ches-2024-sweden.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["data_category"], "PUBLISHED_EXPERT_SURVEY")
+        self.assertEqual(d["doi"], "https://doi.org/10.1016/j.electstud.2025.102981")
+        self.assertEqual([p["abbr"] for p in d["parties"]], ["S", "SD", "M", "V", "C", "KD", "MP", "L"])
+        v = {p["abbr"]: p["values"] for p in d["parties"]}
+        # spot checks against CHES_2024_final_v2.csv (country 16)
+        self.assertEqual(v["S"]["lrecon"], 3.6842105)
+        self.assertEqual(v["SD"]["immigrate_policy"], 9.9473686)
+        self.assertEqual(v["MP"]["climate_change"], 0.375)
+        self.assertEqual(v["L"]["eu_position"], 6.8421054)
+        self.assertEqual(v["KD"]["galtan"], 7.7894735)
+        self.assertEqual(v["V"]["spendvtax"], 0.5)
+        self.assertEqual(v["C"]["urban_rural"], 6.7777777)
+        self.assertEqual(v["M"]["civlib_laworder"], 8.6999998)
+        for a in d["areas"]:
+            for p in d["parties"]:
+                lo, hi = (1, 7) if a["scale"] == "1-7" else (0, 10)
+                self.assertTrue(lo <= p["values"][a["variable"]] <= hi, (a["key"], p["abbr"]))
+                if a["salience"]:
+                    self.assertTrue(0 <= p["values"][a["salience"]] <= 10)
+        for lang, name in (("en", "political-power-institutional-resilience-mandate-vs-power.html"),
+                           ("sv", "political-power-institutional-resilience-mandate-vs-power_sv.html")):
+            html = read("laboratory/" + name)
+            self.assertIn('id="gv-tool"', html, lang)
+            self.assertIn("10.1016/j.electstud.2025.102981", html, lang)
+
+    def test_government_ranking_figures(self):
+        """The figures quoted in the government-formation texts come from the model with its default assumptions."""
+        got = self.node("""const p=require('path'), g=require(p.join(process.argv[1],'lab-ppir-government.js'));
+            const lab=%s, D=require(lab+'/party-positions/ches-2024-sweden.json'), P=g.prepare(D);
+            const ix=a=>P.names.indexOf(a), nm=l=>l.map(i=>P.names[i]).join('+');
+            function seats(y){const S=require(lab+'/riksdag-'+y+'/seats.json'), m={}; S.parties.forEach(x=>m[x.abbr]=x.seats); return P.names.map(a=>m[a]);}
+            function top(y,f){return g.rank(P,seats(y),f.map(q=>q.map(ix)),{},true);}
+            function at(L){return L.findIndex(c=>nm(c.gov)==='M+KD+L'&&nm(c.sup)==='SD')+1;}
+            function areas(y,G,S){const e=g.evaluate(P,seats(y),G.map(ix),S.map(ix),{}), o={};
+              e.areas.forEach(x=>o[x.key]=Math.round(1000*x.agreement)/10);
+              return {o:o, order:e.areas.slice().sort((a,b)=>b.agreement-a.agreement).map(x=>x.key)};}
+            const a26=top('2026',[]), b26=top('2026',[['S','M']]), a22=top('2022',[]), b22=top('2022',[['S','M'],['S','SD']]);
+            const r=x=>({c:nm(x.gov)+'|'+nm(x.sup), s:Math.round(10*x.score)/10});
+            const v=g.votes(seats('2022'), P.names.map(a=>['M','KD','L'].includes(a)?'gov':(a==='SD'?'sup':'against')));
+            console.log(JSON.stringify({a26:a26.slice(0,2).map(r), b26:b26.slice(0,2).map(r),
+              n22:a22.length, f22:at(a22), nb22:b22.length, fb22:at(b22), x26:areas('2026',['S','M'],['L']),
+              x22:areas('2022',['M','KD','L'],['SD']), v:v, w:a26.reduce((s,c)=>s+c.model_weight,0)}));""" % json.dumps(D.as_posix()))
+        self.assertEqual(got["a26"], [{"c": "S+M|L", "s": 60.1}, {"c": "S+M+L|", "s": 60.0}])
+        self.assertEqual(got["b26"], [{"c": "SD+M+KD|C", "s": 56.1}, {"c": "S+SD|L", "s": 56.0}])
+        self.assertEqual((got["n22"], got["f22"], got["nb22"], got["fb22"]), (533, 15, 335, 8))
+        self.assertEqual(got["x26"]["order"][:3], ["eu", "urban_rural", "immigration"])
+        self.assertEqual([got["x26"]["o"][k] for k in ("eu", "urban_rural", "immigration")], [90.8, 87.8, 84.7])
+        self.assertEqual(got["x26"]["order"][-3:], ["redistribution", "deregulation", "tax_services"])
+        self.assertEqual(got["x22"]["order"][:3], ["economy", "redistribution", "tax_services"])
+        self.assertEqual([got["x22"]["o"][k] for k in ("economy", "redistribution", "tax_services")], [92.1, 89.5, 85.0])
+        self.assertEqual(got["x22"]["order"][-3:], ["nationalism", "values", "eu"])
+        # 2022: M+KD+L with SD has 176 seats, 173 against: approved under negative parliamentarism
+        self.assertEqual((got["v"]["totals"]["against"], got["v"]["pm_approved"], got["v"]["budget"]), (173, True, "own_majority"))
+        self.assertAlmostEqual(got["w"], 1.0, places=9)
+
     def test_mandate_coalitions_and_export_guard(self):
         got = self.node("""const p=require('path'), m=require(p.join(process.argv[1],'lab-ppir-mandate.js')),
               u=require(p.join(process.argv[1],'lab-ppir-common.js'));

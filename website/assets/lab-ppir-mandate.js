@@ -49,7 +49,7 @@
   if (typeof document === "undefined") return;
 
   /* One simulator box: the invented parliament (prefix mp, parties A-F) or a box with real seats
-     (data-prefix, data-names and data-source set by the page; for example the Riksdag 2026). */
+     (data-prefix, data-names and data-source set by the page: the Riksdag 2026 and 2022). */
   function initBox(box) {
     var U = window.FSRIPPIR;
     var P = box.getAttribute("data-prefix") || "mp";
@@ -158,7 +158,7 @@
 
   function init() {
     if (!window.FSRIPPIR || !base) return;
-    ["mp-tool", "rd-tool"].forEach(function (id) { var box = document.getElementById(id); if (box) initBox(box); });
+    ["mp-tool", "rd-tool", "rd22-tool"].forEach(function (id) { var box = document.getElementById(id); if (box) initBox(box); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

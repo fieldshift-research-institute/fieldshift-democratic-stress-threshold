@@ -1,0 +1,74 @@
+{
+ "schema": "fsri-ppir-official-seats/1",
+ "data_category": "OFFICIAL_SEAT_DISTRIBUTION",
+ "election": "Riksdagsvalet 2022 (Swedish general election 2022)",
+ "result": "Valmyndighetens beslut 2022-09-17 (Dnr VAL-537), med rättelser 2022-09-23 som inte påverkar mandatfördelningen",
+ "sources": [
+  "https://www.val.se/english/election-results/elections-to-the-riksdag-and-regional-and-municipal-councils/election-results-2022",
+  "https://val.se/download/18.162047b519a91d0533112bab/1666619695452/riksdag-val-2022-beslut-med-tva-rattelser-samt-bilagor.pdf"
+ ],
+ "retrieved": "2026-12-09",
+ "total_seats": 349,
+ "votes_counted": 6477970,
+ "turnout_percent": 84.21,
+ "note": "Only the official seats and vote shares are recorded here. Nothing else about the parties is coded. The power indices computed from the seats are arithmetic, not measured influence.",
+ "parties": [
+  {
+   "abbr": "S",
+   "name_sv": "Arbetarepartiet-Socialdemokraterna",
+   "name_en": "Social Democrats",
+   "seats": 107,
+   "vote_percent": 30.33
+  },
+  {
+   "abbr": "SD",
+   "name_sv": "Sverigedemokraterna",
+   "name_en": "Sweden Democrats",
+   "seats": 73,
+   "vote_percent": 20.54
+  },
+  {
+   "abbr": "M",
+   "name_sv": "Moderaterna",
+   "name_en": "Moderate Party",
+   "seats": 68,
+   "vote_percent": 19.1
+  },
+  {
+   "abbr": "V",
+   "name_sv": "Vänsterpartiet",
+   "name_en": "Left Party",
+   "seats": 24,
+   "vote_percent": 6.75
+  },
+  {
+   "abbr": "C",
+   "name_sv": "Centerpartiet",
+   "name_en": "Centre Party",
+   "seats": 24,
+   "vote_percent": 6.71
+  },
+  {
+   "abbr": "KD",
+   "name_sv": "Kristdemokraterna",
+   "name_en": "Christian Democrats",
+   "seats": 19,
+   "vote_percent": 5.34
+  },
+  {
+   "abbr": "MP",
+   "name_sv": "Miljöpartiet de gröna",
+   "name_en": "Green Party",
+   "seats": 18,
+   "vote_percent": 5.08
+  },
+  {
+   "abbr": "L",
+   "name_sv": "Liberalerna (tidigare Folkpartiet)",
+   "name_en": "Liberals",
+   "seats": 16,
+   "vote_percent": 4.61
+  }
+ ],
+ "other_parties_vote_percent": 1.55
+}

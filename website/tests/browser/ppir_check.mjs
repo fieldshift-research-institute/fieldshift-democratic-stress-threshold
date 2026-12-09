@@ -22,6 +22,8 @@ const SUFFIX = { overview: "", mandate: "-mandate-vs-power", recovery: "-democra
   moving_map: "-moving-map-explorer", contribution: "-contribution-and-next-steps", development: "-model-development", glossary: "-glossary", evidence: "-evidence-validation", methodology: "-research-methodology", roadmap: "-research-roadmap" };
 const TOOLS = { mandate: { box: "mp-tool", result: "mp-result", table: "mp-table", slider: "mp-w0", prefix: "mp" },
   riksdag: { page: "mandate", official: true, box: "rd-tool", result: "rd-result", table: "rd-table", slider: "rd-w0", prefix: "rd" },
+  riksdag_2022: { page: "mandate", official: true, box: "rd22-tool", result: "rd22-result", table: "rd22-table", slider: "rd22-w0", prefix: "rd22" },
+  government: { page: "mandate", official: true, survey: true, box: "gv-tool", result: "gv-result", table: "gv-table", slider: "gv-support-weight", prefix: "gv" },
   recovery: { box: "rc-tool", result: "rc-result", table: "rc-table", slider: "rc-impl", prefix: "rc" },
   conflict: { box: "cs-tool", result: "cs-result", table: "cs-table", slider: "cs-b", prefix: "cs" },
   moving_map: { box: "mm-tool", result: "mm-coverage", table: "mm-table", slider: null, select: "mm-layer", prefix: "mm" } };
@@ -144,7 +146,12 @@ for (const [key, t] of Object.entries(TOOLS)) for (const lang of ["en", "sv"]) {
   else {
     let meta = null;
     try { meta = JSON.parse(ex[0].text).meta; } catch (e) { fail(`${current}: JSON export does not parse`); }
-    if (t.official) {
+    if (t.survey) {
+      // real seats and published expert-survey positions: both sources named, never the synthetic label
+      if (meta && (meta.data_category !== "OFFICIAL_SEATS_AND_PUBLISHED_EXPERT_SURVEY" || meta.label === LABEL.en || !/^https:\/\/www\.val\.se\//.test(meta.seat_source) || !/^https:\/\/doi\.org\//.test(meta.position_source)))
+        fail(`${current}: JSON export metadata ${JSON.stringify(meta)}`);
+      if (!ex[1].text.includes("OFFICIAL_SEATS_AND_PUBLISHED_EXPERT_SURVEY") || !ex[1].text.includes("doi.org")) fail(`${current}: CSV export lacks the metadata`);
+    } else if (t.official) {
       // real seats: the export says so and names the source, never the synthetic label
       if (meta && (meta.data_category !== "OFFICIAL_SEAT_DISTRIBUTION" || meta.empirical_data !== "OFFICIAL_SEATS_ONLY" || meta.label === LABEL.en || !/^https:\/\/www\.val\.se\//.test(meta.seat_source)))
         fail(`${current}: JSON export metadata ${JSON.stringify(meta)}`);
