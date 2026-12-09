@@ -319,30 +319,37 @@ class BrowserPorts(unittest.TestCase):
         """The figures quoted in the government-formation texts come from the model with its default assumptions."""
         got = self.node("""const p=require('path'), g=require(p.join(process.argv[1],'lab-ppir-government.js'));
             const lab=%s, D=require(lab+'/party-positions/ches-2024-sweden.json'), P=g.prepare(D);
-            const ix=a=>P.names.indexOf(a), nm=l=>l.map(i=>P.names[i]).join('+');
+            const ix=a=>P.names.indexOf(a), nm=l=>l.map(i=>P.names[i]).join('+'), key=l=>l.map(i=>P.names[i]).sort().join();
             function seats(y){const S=require(lab+'/riksdag-'+y+'/seats.json'), m={}; S.parties.forEach(x=>m[x.abbr]=x.seats); return P.names.map(a=>m[a]);}
-            function top(y,f){return g.rank(P,seats(y),f.map(q=>q.map(ix)),{},true);}
-            function at(L){return L.findIndex(c=>nm(c.gov)==='M+KD+L'&&nm(c.sup)==='SD')+1;}
-            function areas(y,G,S){const e=g.evaluate(P,seats(y),G.map(ix),S.map(ix),{}), o={};
+            function top(y,f,tol){return g.rank(P,seats(y),f.map(q=>q.map(ix)),{},true,tol!==false);}
+            function at(L,G,S,T){return L.findIndex(c=>key(c.gov)===G.sort().join()&&key(c.sup)===S.sort().join()&&key(c.tol)===T.sort().join())+1;}
+            function areas(y,G,S,T){const e=g.evaluate(P,seats(y),G.map(ix),S.map(ix),{},T.map(ix)), o={};
               e.areas.forEach(x=>o[x.key]=Math.round(1000*x.agreement)/10);
-              return {o:o, order:e.areas.slice().sort((a,b)=>b.agreement-a.agreement).map(x=>x.key)};}
-            const a26=top('2026',[]), b26=top('2026',[['S','M']]), a22=top('2022',[]), b22=top('2022',[['S','M'],['S','SD']]);
-            const r=x=>({c:nm(x.gov)+'|'+nm(x.sup), s:Math.round(10*x.score)/10});
-            const v=g.votes(seats('2022'), P.names.map(a=>['M','KD','L'].includes(a)?'gov':(a==='SD'?'sup':'against')));
-            console.log(JSON.stringify({a26:a26.slice(0,2).map(r), b26:b26.slice(0,2).map(r),
-              n22:a22.length, f22:at(a22), nb22:b22.length, fb22:at(b22), x26:areas('2026',['S','M'],['L']),
-              x22:areas('2022',['M','KD','L'],['SD']), v:v, w:a26.reduce((s,c)=>s+c.model_weight,0)}));""" % json.dumps(D.as_posix()))
-        self.assertEqual(got["a26"], [{"c": "S+M|L", "s": 60.1}, {"c": "S+M+L|", "s": 60.0}])
-        self.assertEqual(got["b26"], [{"c": "SD+M+KD|C", "s": 56.1}, {"c": "S+SD|L", "s": 56.0}])
-        self.assertEqual((got["n22"], got["f22"], got["nb22"], got["fb22"]), (533, 15, 335, 8))
-        self.assertEqual(got["x26"]["order"][:3], ["eu", "urban_rural", "immigration"])
-        self.assertEqual([got["x26"]["o"][k] for k in ("eu", "urban_rural", "immigration")], [90.8, 87.8, 84.7])
-        self.assertEqual(got["x26"]["order"][-3:], ["redistribution", "deregulation", "tax_services"])
+              return {o:o, score:Math.round(10*e.score)/10, order:e.areas.slice().sort((a,b)=>b.agreement-a.agreement).map(x=>x.key)};}
+            const a26=top('2026',[]), n26=top('2026',[],false), a22=top('2022',[]), b22=top('2022',[['S','M'],['S','SD']]);
+            const r=x=>({c:nm(x.gov)+'|'+nm(x.sup)+'|'+nm(x.tol), s:Math.round(10*x.score)/10});
+            const roles=(G,S,T)=>P.names.map(a=>G.includes(a)?'gov':S.includes(a)?'sup':T.includes(a)?'abstain':'against');
+            console.log(JSON.stringify({a26:a26.slice(0,2).map(r), n:a26.length, f26:at(a26,['M','C','KD','L'],[],['SD']),
+              f26off:at(n26,['M','C','KD','L'],[],['SD']), n22:a22.length, f22:at(a22,['M','KD','L'],['SD'],[]), nb22:b22.length,
+              fb22:at(b22,['M','KD','L'],['SD'],[]), x26:areas('2026',['M','C','KD','L'],[],['SD']), x22:areas('2022',['M','KD','L'],['SD'],[]),
+              v26:g.votes(seats('2026'),roles(['M','C','KD','L'],[],['SD'])), v22:g.votes(seats('2022'),roles(['M','KD','L'],['SD'],[])),
+              w:a26.reduce((s,c)=>s+c.model_weight,0)}));""" % json.dumps(D.as_posix()))
+        self.assertEqual(got["a26"], [{"c": "S+M|L|", "s": 60.1}, {"c": "S+M+L||", "s": 60.0}])
+        self.assertEqual((got["n"], got["f26"], got["x26"]["score"], got["f26off"]), (3943, 645, 40.6, 0))
+        self.assertEqual((got["n22"], got["f22"], got["nb22"], got["fb22"]), (3385, 57, 1975, 37))
+        self.assertEqual(got["x26"]["order"][:3], ["economy", "redistribution", "tax_services"])
+        self.assertEqual([got["x26"]["o"][k] for k in ("economy", "redistribution", "tax_services")], [93.7, 89.5, 85.0])
+        self.assertEqual(got["x26"]["order"][-3:], ["immigration", "integration", "law_order"])
         self.assertEqual(got["x22"]["order"][:3], ["economy", "redistribution", "tax_services"])
         self.assertEqual([got["x22"]["o"][k] for k in ("economy", "redistribution", "tax_services")], [92.1, 89.5, 85.0])
         self.assertEqual(got["x22"]["order"][-3:], ["nationalism", "values", "eu"])
-        # 2022: M+KD+L with SD has 176 seats, 173 against: approved under negative parliamentarism
-        self.assertEqual((got["v"]["totals"]["against"], got["v"]["pm_approved"], got["v"]["budget"]), (173, True, "own_majority"))
+        # the current government: SD abstains, 151 against, approved; no budget majority, S or SD decisive
+        v = got["v26"]
+        self.assertEqual((v["totals"]["gov"], v["totals"]["abstain"], v["totals"]["against"], v["pm_approved"], v["budget"]),
+                         (136, 62, 151, True, "falls"))
+        self.assertEqual(sorted(v["decisive"]), [0, 1], "S and SD (party order S, SD, M, ...)")
+        # 2022: M+KD+L with SD has 176 seats, 173 against: approved, own budget majority
+        self.assertEqual((got["v22"]["totals"]["against"], got["v22"]["pm_approved"], got["v22"]["budget"]), (173, True, "own_majority"))
         self.assertAlmostEqual(got["w"], 1.0, places=9)
 
     def test_mandate_coalitions_and_export_guard(self):

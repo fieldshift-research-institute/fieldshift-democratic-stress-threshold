@@ -392,8 +392,9 @@ class Hub:
                 raise ValueError(f"the parties of riksdag-{year} and the expert survey differ")
             formed = gv.get("formed", {}).get(str(year))
             elections[str(year)] = {"seats": seats, "source": d["sources"][0],
-                                    "formed": formed and {"gov": formed["gov"], "sup": formed["sup"],
-                                                          "label": {"sv": formed["label_sv"], "en": formed["label_en"]}}}
+                                    "formed": formed and {"gov": formed["gov"], "sup": formed["sup"], "tol": formed["tol"],
+                                                          "label": {"sv": formed["label_sv"], "en": formed["label_en"]},
+                                                          "badge": {"sv": formed["badge_sv"], "en": formed["badge_en"]}}}
         lang_name = "name_sv" if ctx.lang == "sv" else "name_en"
         js_pos = {"doi": pos["doi"], "dataset": pos["dataset"], "areas": pos["areas"],
                   "parties": [{"abbr": p["abbr"], "values": p["values"]} for p in pos["parties"]]}
@@ -407,6 +408,7 @@ class Hub:
         inner = (f'<article class="card"><h3>{esc(gv["controls_heading"])}</h3><p>{esc(gv["controls_text"])}</p>'
                  + self.select("gv-election", gv["election"], (("2026", gv["election_2026"]), ("2022", gv["election_2022"])), "2026")
                  + sl("gv-support-weight", gv["support_weight"], 0, 1, 0.05, 0.5)
+                 + sl("gv-tolerate-weight", gv["tolerate_weight"], 0, 1, 0.05, 0.25)
                  + sl("gv-share", gv["gov_share"], 0, 1, 0.05, 0.5)
                  + sl("gv-surplus", gv["surplus"], 0, 3, 0.1, 1)
                  + sl("gv-party-cost", gv["party_cost"], 0, 20, 1, 5)
@@ -414,6 +416,7 @@ class Hub:
                  + sl("gv-top", gv["top"], 5, 25, 1, 10)
                  + f'<p class="ws-control"><label><input type="checkbox" id="gv-salience" checked> {esc(gv["salience"])}</label></p>'
                  + f'<p class="ws-control"><label><input type="checkbox" id="gv-majority" checked> {esc(gv["majority"])}</label></p>'
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-tolerated" checked> {esc(gv["tolerated"])}</label></p>'
                  + f'<fieldset class="pi-pairs"><legend>{esc(gv["pairs_heading"])}</legend><p class="meta">{esc(gv["pairs_text"])}</p>{pairs}</fieldset>'
                  + self.buttons(ctx, "gv", gv["export_note"])
                  + f'<p id="gv-result" class="meta" aria-live="polite"></p></article>'

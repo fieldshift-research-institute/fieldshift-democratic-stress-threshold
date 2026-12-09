@@ -26,62 +26,84 @@
 
   function sum(list, f) { var s = 0; list.forEach(function (x) { s += f(x); }); return s; }
 
-  var DEFAULTS = { supportWeight: 0.5, salience: true, surplusPenalty: 1, partyCost: 0.05, govShare: 0.5, temperature: 3, maxGov: 4 };
+  var DEFAULTS = { supportWeight: 0.5, tolerateWeight: 0.25, salience: true, surplusPenalty: 1, partyCost: 0.05, govShare: 0.5,
+                   temperature: 3, maxGov: 4, maxTolerate: 2, maxSupportTolerated: 2 };
   function options(o) { var r = {}; for (var k in DEFAULTS) r[k] = o && o.hasOwnProperty(k) ? o[k] : DEFAULTS[k]; return r; }
 
-  /* One constellation: gov and sup are lists of party indices, seats the seats per party (same order as P.names).
-     Per area: the government's spread (largest minus smallest position) and the spread of the whole base (government
-     and support parties); agreement = 1 - max(government spread, supportWeight x base spread) / 10. The score
-     multiplies the salience-weighted mean agreement by three factors: surplus seats, number of parties and the
-     government's share of the base (a small government carried by much larger support parties scores lower). */
-  function evaluate(P, seats, gov, sup, opts) {
+  function widest(P, list, a) {
+    var lo = list[0], hi = list[0];
+    list.forEach(function (i) { if (P.pos[i][a] < P.pos[lo][a]) lo = i; if (P.pos[i][a] > P.pos[hi][a]) hi = i; });
+    return { lo: lo, hi: hi, d: P.pos[hi][a] - P.pos[lo][a] };
+  }
+
+  /* One constellation: gov, sup and tol are lists of party indices (government, support parties that vote for the
+     government, tolerating parties that abstain and so let it through); seats per party in the order of P.names.
+     Per area: the spread of the government, of the government with its support parties and of everyone who lets the
+     government through; agreement = 1 - max(government spread, supportWeight x spread with support,
+     tolerateWeight x spread with tolerating parties) / 10. The score multiplies the salience-weighted mean agreement
+     by four factors: surplus seats, number of parties, the government's share of everyone it relies on, and a
+     deduction when the government has no budget majority of its own (it then depends on the tolerating parties). */
+  function evaluate(P, seats, gov, sup, opts, tol) {
     var o = options(opts), total = sum(seats, function (s) { return s; }), need = Math.floor(total / 2) + 1;
-    var govSeats = sum(gov, function (i) { return seats[i]; }), base = gov.concat(sup);
-    var baseSeats = govSeats + sum(sup, function (i) { return seats[i]; });
+    tol = tol || [];
+    var seatsOf = function (l) { return sum(l, function (i) { return seats[i]; }); };
+    var govSeats = seatsOf(gov), base = gov.concat(sup), all = base.concat(tol);
+    var baseSeats = govSeats + seatsOf(sup), reliedSeats = baseSeats + seatsOf(tol);
     var areas = P.areas.map(function (key, a) {
-      var lo = gov[0], hi = gov[0];
-      gov.forEach(function (i) { if (P.pos[i][a] < P.pos[lo][a]) lo = i; if (P.pos[i][a] > P.pos[hi][a]) hi = i; });
-      var spread = P.pos[hi][a] - P.pos[lo][a];
-      // the widest pair in the whole base (government and support)
-      var pa = base[0], pb = base[0];
-      base.forEach(function (i) { if (P.pos[i][a] < P.pos[pa][a]) pa = i; if (P.pos[i][a] > P.pos[pb][a]) pb = i; });
-      var conflict = Math.max(spread, o.supportWeight * (P.pos[pb][a] - P.pos[pa][a]));
-      var sal = base.map(function (i) { return P.sal[i][a]; }).filter(function (v) { return v !== null; });
+      var g = widest(P, gov, a), b = widest(P, base, a), w = widest(P, all, a);
+      var conflict = Math.max(g.d, o.supportWeight * b.d, o.tolerateWeight * w.d);
+      var sal = all.map(function (i) { return P.sal[i][a]; }).filter(function (v) { return v !== null; });
       var meanSal = sal.length ? sum(sal, function (v) { return v; }) / sal.length : null;
       var topSal = null;
-      base.forEach(function (i) { var v = P.sal[i][a]; if (v !== null && (topSal === null || v > P.sal[topSal][a])) topSal = i; });
-      return { key: key, agreement: 1 - conflict / 10, gov_spread: spread, gov_low: lo, gov_high: hi, pair_low: pa, pair_high: pb, pair_distance: P.pos[pb][a] - P.pos[pa][a],
+      all.forEach(function (i) { var v = P.sal[i][a]; if (v !== null && (topSal === null || v > P.sal[topSal][a])) topSal = i; });
+      return { key: key, agreement: 1 - conflict / 10, gov_spread: g.d, gov_low: g.lo, gov_high: g.hi,
+               pair_low: w.lo, pair_high: w.hi, pair_distance: w.d,
                salience: meanSal, top_salience_party: topSal, weight: o.salience ? (meanSal === null ? 5 : meanSal) : 1 };
     });
     var wsum = sum(areas, function (x) { return x.weight; });
     var agreement = sum(areas, function (x) { return x.weight * x.agreement; }) / wsum;
-    var surplus = Math.max(0, baseSeats - need);
+    var surplus = Math.max(0, reliedSeats - need);
     var fSize = Math.max(0, 1 - o.surplusPenalty * surplus / total);
-    var fParties = Math.pow(1 - o.partyCost, gov.length - 1) * Math.pow(1 - o.partyCost / 2, sup.length);
-    var fShare = baseSeats > 0 ? Math.pow(govSeats / baseSeats, o.govShare) : 0;
-    return { gov: gov.slice(), sup: sup.slice(), gov_seats: govSeats, base_seats: baseSeats, need: need, total: total,
-             minority: govSeats < need, areas: areas, agreement: agreement, size_factor: fSize, party_factor: fParties,
-             share_factor: fShare, score: 100 * agreement * fSize * fParties * fShare };
+    var fParties = Math.pow(1 - o.partyCost, gov.length - 1) * Math.pow(1 - o.partyCost / 2, sup.length) * Math.pow(1 - o.partyCost / 2, tol.length);
+    var fShare = reliedSeats > 0 ? Math.pow(govSeats / reliedSeats, o.govShare) : 0;
+    var tolerated = baseSeats < need;
+    var fBudget = tolerated ? 1 - o.partyCost : 1;
+    return { gov: gov.slice(), sup: sup.slice(), tol: tol.slice(), gov_seats: govSeats, base_seats: baseSeats, relied_seats: reliedSeats,
+             need: need, total: total, minority: govSeats < need, tolerated: tolerated, areas: areas, agreement: agreement,
+             size_factor: fSize, party_factor: fParties, share_factor: fShare, budget_factor: fBudget,
+             score: 100 * agreement * fSize * fParties * fShare * fBudget };
   }
 
-  /* Every government (1 to maxGov parties) with a minimal set of support parties that together reach a majority.
-     A support set is minimal when every support party is needed; a majority government has no support parties.
-     Forbidden pairs (party indices) may not both be in the base. Sorted by score, with a softmax model weight. */
-  function rank(P, seats, forbidden, opts, includeMajority) {
+  /* Every government of 1 to maxGov parties that can take office:
+     - with its own budget majority: a minimal set of support parties (every one needed) reaching need seats, or none
+       for a majority government; no tolerating parties;
+     - tolerated: government and support parties below need, but with up to maxTolerate abstaining parties, every one of
+       them needed, fewer than need seats vote against, so the prime minister is approved (negative parliamentarism).
+     Forbidden pairs (party indices) may not both be among the parties the government relies on.
+     Sorted by score, with a softmax model weight. */
+  function rank(P, seats, forbidden, opts, includeMajority, includeTolerated) {
     var o = options(opts), n = P.names.length, out = [];
     var total = sum(seats, function (s) { return s; }), need = Math.floor(total / 2) + 1;
-    var combos = Math.pow(3, n);
+    var tolOn = includeTolerated !== false;
+    var combos = Math.pow(4, n);
     for (var code = 0; code < combos; code++) {
-      var gov = [], sup = [], c = code;
-      for (var i = 0; i < n; i++) { var r = c % 3; c = (c - r) / 3; if (r === 1) gov.push(i); else if (r === 2) sup.push(i); }
+      var gov = [], sup = [], tol = [], c = code;
+      for (var i = 0; i < n; i++) { var r = c % 4; c = (c - r) / 4; if (r === 1) gov.push(i); else if (r === 2) sup.push(i); else if (r === 3) tol.push(i); }
       if (!gov.length || gov.length > o.maxGov) continue;
       var gs = sum(gov, function (j) { return seats[j]; }), bs = gs + sum(sup, function (j) { return seats[j]; });
-      if (bs < need) continue;
-      if (gs >= need && (sup.length || !includeMajority)) continue;
-      if (sup.some(function (j) { return bs - seats[j] >= need; })) continue;
-      var inBase = gov.concat(sup);
-      if ((forbidden || []).some(function (p) { return inBase.indexOf(p[0]) >= 0 && inBase.indexOf(p[1]) >= 0; })) continue;
-      out.push(evaluate(P, seats, gov, sup, o));
+      if (bs >= need) {
+        if (tol.length) continue;
+        if (gs >= need && (sup.length || !includeMajority)) continue;
+        if (sup.some(function (j) { return bs - seats[j] >= need; })) continue;
+      } else {
+        if (!tolOn || !tol.length || tol.length > o.maxTolerate || sup.length > o.maxSupportTolerated) continue;
+        var ts = bs + sum(tol, function (j) { return seats[j]; });
+        if (ts < need) continue;
+        if (tol.some(function (j) { return ts - seats[j] >= need; })) continue;
+      }
+      var relied = gov.concat(sup, tol);
+      if ((forbidden || []).some(function (p) { return relied.indexOf(p[0]) >= 0 && relied.indexOf(p[1]) >= 0; })) continue;
+      out.push(evaluate(P, seats, gov, sup, o, tol));
     }
     out.sort(function (a, b) { return b.score - a.score || a.gov.length - b.gov.length; });
     var top = out.length ? out[0].score : 0, z = sum(out, function (x) { return Math.exp((x.score - top) / o.temperature); });
@@ -90,12 +112,14 @@
   }
 
   /* Votes under negative parliamentarism: a prime minister is rejected only if a majority of all members (at least
-     need) vote no. A budget has its own majority if the government and its support parties reach need. */
+     need) vote no. A budget has its own majority if the government and its support parties reach need; otherwise the
+     abstaining parties whose votes alone would give it a majority are decisive. */
   function votes(seats, roles) {
     var total = sum(seats, function (s) { return s; }), need = Math.floor(total / 2) + 1, t = { gov: 0, sup: 0, abstain: 0, against: 0 };
     roles.forEach(function (r, i) { t[r] += seats[i]; });
-    var yes = t.gov + t.sup;
-    return { totals: t, need: need, pm_approved: t.against < need,
+    var yes = t.gov + t.sup, decisive = [];
+    if (yes < need) roles.forEach(function (r, i) { if ((r === "abstain" || r === "against") && yes + seats[i] >= need) decisive.push(i); });
+    return { totals: t, need: need, pm_approved: t.against < need, decisive: decisive,
              budget: yes >= need ? "own_majority" : (yes > t.against ? "if_abstainers_abstain" : "falls") };
   }
 
@@ -116,7 +140,12 @@
     function f1(x) { return U.fmt(x, lang, 1); }
     function names(list) { return list.length ? list.map(function (i) { return P.names[i]; }).join(", ") : T.gv_none; }
     function areaName(key) { return T.gv_areas[key]; }
-    function cons(c) { return names(c.gov) + " " + (c.sup.length ? T.gv_with + " " + names(c.sup) : T.gv_alone); }
+    function weight(w) { return w > 0 && w < 0.0005 ? "< " + U.fmt(0.1, lang, 1) + " %" : f1(100 * w) + " %"; }
+    function cons(c) {
+      var t = names(c.gov) + " " + (c.sup.length ? T.gv_with + " " + names(c.sup) : (c.tol && c.tol.length ? "" : T.gv_alone));
+      if (c.tol && c.tol.length) t = t.replace(/ $/, "") + (c.sup.length ? ", " : " ") + T.gv_tolerated_by + " " + names(c.tol);
+      return t;
+    }
 
     function read() {
       var el = ELECTIONS[$("election").value];
@@ -126,27 +155,34 @@
         if (n.checked) forbidden.push(n.getAttribute("data-gvpair").split("-").map(function (a) { return P.names.indexOf(a); }));
       });
       var opts = { supportWeight: U.num("gv-support-weight"), salience: $("salience").checked, surplusPenalty: U.num("gv-surplus"),
-                   partyCost: U.num("gv-party-cost") / 100, govShare: U.num("gv-share"), temperature: U.num("gv-temperature") };
+                   partyCost: U.num("gv-party-cost") / 100, govShare: U.num("gv-share"), temperature: U.num("gv-temperature"),
+                   tolerateWeight: U.num("gv-tolerate-weight") };
       U.out("gv-support-weight-out", f1(opts.supportWeight));
+      U.out("gv-tolerate-weight-out", U.fmt(opts.tolerateWeight, lang, 2));
       U.out("gv-surplus-out", f1(opts.surplusPenalty));
       U.out("gv-party-cost-out", String(U.num("gv-party-cost")) + " %");
       U.out("gv-share-out", U.fmt(opts.govShare, lang, 2));
       U.out("gv-temperature-out", f1(opts.temperature));
       U.out("gv-top-out", String(U.num("gv-top")));
-      return { key: $("election").value, el: el, seats: seats, forbidden: forbidden, opts: opts, majority: $("majority").checked, top: U.num("gv-top") };
+      return { key: $("election").value, el: el, seats: seats, forbidden: forbidden, opts: opts, majority: $("majority").checked, tolerated: $("tolerated").checked, top: U.num("gv-top") };
     }
 
-    function rolesOf(c) { return P.names.map(function (_a, i) { return c.gov.indexOf(i) >= 0 ? "gov" : (c.sup.indexOf(i) >= 0 ? "sup" : "against"); }); }
+    function rolesOf(c) {
+      return P.names.map(function (_a, i) {
+        return c.gov.indexOf(i) >= 0 ? "gov" : (c.sup.indexOf(i) >= 0 ? "sup" : ((c.tol || []).indexOf(i) >= 0 ? "abstain" : "against"));
+      });
+    }
+    function formedRoles(f) { return P.names.map(function (a) { return f.gov.indexOf(a) >= 0 ? "gov" : (f.sup.indexOf(a) >= 0 ? "sup" : (f.tol.indexOf(a) >= 0 ? "abstain" : "against")); }); }
     function setRoles(roles) { roles.forEach(function (r, i) { $("role-" + i).value = r; }); }
     function isFormed(s, c) {
       var f = s.el.formed;
       if (!f) return false;
-      var g = c.gov.map(function (i) { return P.names[i]; }).sort().join(), u = c.sup.map(function (i) { return P.names[i]; }).sort().join();
-      return g === f.gov.slice().sort().join() && u === f.sup.slice().sort().join();
+      function key(l) { return l.map(function (i) { return P.names[i]; }).sort().join(); }
+      return key(c.gov) === f.gov.slice().sort().join() && key(c.sup) === f.sup.slice().sort().join() && key(c.tol || []) === f.tol.slice().sort().join();
     }
 
     function draw() {
-      var s = read(), list = rank(P, s.seats, s.forbidden, s.opts, s.majority);
+      var s = read(), list = rank(P, s.seats, s.forbidden, s.opts, s.majority, s.tolerated);
       var tbody = document.querySelector("#gv-table tbody");
       U.clear(tbody);
       if (!list.length) {
@@ -155,48 +191,56 @@
         analyse(s, null);
         return;
       }
-      var best = list[0];
+      var best = list[0], at = -1;
       var msg = U.fill(T.gv_result, { n: list.length, need: best.need, total: best.total, cons: cons(best),
                                       score: f1(best.score), weight: f1(100 * best.model_weight) });
       if (s.el.formed) {
-        var at = -1;
         list.forEach(function (c, k) { if (at < 0 && isFormed(s, c)) at = k; });
         msg += " " + (at >= 0 ? U.fill(T.gv_formed_rank, { rank: at + 1, n: list.length, label: s.el.formed.label[lang] })
                               : U.fill(T.gv_formed_absent, { label: s.el.formed.label[lang] }));
       }
       U.out("gv-result", msg);
-      list.slice(0, s.top).forEach(function (c, k) {
+      function row(c, k) {
         var tr = U.html("tr", null, tbody);
         U.html("th", String(k + 1), tr, { scope: "row" });
         var g = U.html("td", names(c.gov), tr);
-        if (isFormed(s, c)) U.html("span", " " + T.gv_formed_badge, g, { "class": "ppir-badge" });
-        [names(c.sup), String(c.base_seats) + " (" + String(c.gov_seats) + ")", c.minority ? T.gv_minority : T.gv_majority,
-         f1(100 * c.agreement), f1(c.score), f1(100 * c.model_weight) + " %"].forEach(function (v) { U.html("td", v, tr); });
+        if (isFormed(s, c)) U.html("strong", " " + s.el.formed.badge[lang], g, { "class": "ppir-badge" });
+        [names(c.sup), c.tol.length ? names(c.tol) : T.gv_none, String(c.relied_seats) + " (" + String(c.gov_seats) + ")",
+         c.minority ? (c.tolerated ? T.gv_tolerated_type : T.gv_minority) : T.gv_majority,
+         f1(100 * c.agreement), f1(c.score), weight(c.model_weight)].forEach(function (v) { U.html("td", v, tr); });
         var td = U.html("td", null, tr);
         var b = U.html("button", T.gv_analyse, td, { type: "button", "class": "ppir-button secondary", "aria-label": T.gv_analyse + " " + (k + 1) });
         b.addEventListener("click", function () { chosen = rolesOf(c); setRoles(chosen); analyse(read(), chosen); $("analysis").focus(); });
-      });
+      }
+      list.slice(0, s.top).forEach(row);
+      // the government that was actually formed is always shown, with its real place in the ranking
+      if (at >= s.top) {
+        var gap = U.html("tr", null, tbody);
+        U.html("td", U.fill(T.gv_gap, { from: s.top + 1, to: at }), gap, { colspan: "10", "class": "meta" });
+        row(list[at], at);
+      }
       last = { s: s, list: list, analysis: null };
-      if (!chosen) setRoles(rolesOf(best));
-      analyse(s, chosen || rolesOf(best));
+      var start = s.el.formed ? formedRoles(s.el.formed) : rolesOf(best);
+      if (!chosen) setRoles(start);
+      analyse(s, chosen || start);
     }
 
     function analyse(s, roles) {
       var svg = $("plot"), tb = document.querySelector("#gv-areas tbody"), conf = $("conflicts"), agree = $("agree");
       U.clear(svg, true); U.clear(tb); U.clear(conf); U.clear(agree);
       if (!roles) { U.out("gv-analysis", T.gv_no_base); return; }
-      var gov = [], sup = [];
-      roles.forEach(function (r, i) { if (r === "gov") gov.push(i); if (r === "sup") sup.push(i); });
+      var gov = [], sup = [], tol = [];
+      roles.forEach(function (r, i) { if (r === "gov") gov.push(i); if (r === "sup") sup.push(i); if (r === "abstain") tol.push(i); });
       var v = votes(s.seats, roles);
       if (!gov.length) { U.out("gv-analysis", T.gv_no_gov); if (last) last.analysis = null; return; }
-      var e = evaluate(P, s.seats, gov, sup, s.opts);
+      var e = evaluate(P, s.seats, gov, sup, s.opts, tol);
       if (last) last.analysis = { roles: roles, votes: v, result: e };
       U.out("gv-analysis", U.fill(T.gv_analysis, {
-        gov: names(gov), sup: names(sup), gov_seats: e.gov_seats, base: e.base_seats, need: v.need, total: e.total,
+        gov: names(gov), sup: names(sup), tol: names(tol), gov_seats: e.gov_seats, base: e.base_seats, need: v.need, total: e.total,
         type: e.minority ? T.gv_minority.toLowerCase() : T.gv_majority.toLowerCase(),
         against: v.totals.against, abstain: v.totals.abstain,
         pm: v.pm_approved ? T.gv_pm_yes : T.gv_pm_no, budget: T["gv_budget_" + v.budget],
-        agreement: f1(100 * e.agreement), score: f1(e.score) }));
+        agreement: f1(100 * e.agreement), score: f1(e.score) }) + (v.decisive.length ? " " + U.fill(T.gv_decisive, { p: names(v.decisive) }) : ""));
       var sorted = e.areas.slice().sort(function (a, b) { return b.agreement - a.agreement; });
       var W = 480, row = 18, L = 150, top = 8, H = top + row * sorted.length + 22;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -252,9 +296,9 @@
       if (!last) return;
       var s = last.s, nm = function (l) { return l.map(function (i) { return P.names[i]; }); };
       U.download("ppir-government-formation-" + s.key + ".json", "application/json", JSON.stringify({ meta: exportMeta(s), election: s.key,
-        seats: s.el.seats, options: s.opts, include_majority_governments: s.majority, forbidden_pairs: s.forbidden.map(nm),
-        ranking: last.list.slice(0, s.top).map(function (c, k) { return { rank: k + 1, government: nm(c.gov), support: nm(c.sup),
-          base_seats: c.base_seats, government_seats: c.gov_seats, minority: c.minority, agreement: c.agreement, score: c.score, model_weight: c.model_weight }; }),
+        seats: s.el.seats, options: s.opts, include_majority_governments: s.majority, include_tolerated_governments: s.tolerated, forbidden_pairs: s.forbidden.map(nm),
+        ranking: last.list.slice(0, s.top).map(function (c, k) { return { rank: k + 1, government: nm(c.gov), support: nm(c.sup), tolerating: nm(c.tol),
+          base_seats: c.base_seats, relied_seats: c.relied_seats, government_seats: c.gov_seats, minority: c.minority, tolerated: c.tolerated, agreement: c.agreement, score: c.score, model_weight: c.model_weight }; }),
         constellations_counted: last.list.length,
         analysis: last.analysis && { roles: last.analysis.roles, votes: last.analysis.votes, agreement: last.analysis.result.agreement,
           score: last.analysis.result.score, areas: last.analysis.result.areas.map(function (x) { return { area: x.key, agreement: x.agreement,
@@ -262,10 +306,10 @@
     });
     $("export-csv").addEventListener("click", function () {
       if (!last) return;
-      var s = last.s, rows = [["rank", "government", "support", "base_seats", "government_seats", "minority", "agreement", "score", "model_weight"]];
+      var s = last.s, rows = [["rank", "government", "support", "tolerating", "relied_seats", "government_seats", "minority", "tolerated", "agreement", "score", "model_weight"]];
       last.list.slice(0, s.top).forEach(function (c, k) {
         rows.push([k + 1, c.gov.map(function (i) { return P.names[i]; }).join(" "), c.sup.map(function (i) { return P.names[i]; }).join(" "),
-                   c.base_seats, c.gov_seats, c.minority, c.agreement, c.score, c.model_weight]);
+                   c.tol.map(function (i) { return P.names[i]; }).join(" "), c.relied_seats, c.gov_seats, c.minority, c.tolerated, c.agreement, c.score, c.model_weight]);
       });
       if (last.analysis) {
         rows.push([]); rows.push(["area", "agreement", "government_spread", "base_spread", "salience"]);

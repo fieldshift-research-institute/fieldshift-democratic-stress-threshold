@@ -382,18 +382,19 @@
   },
   "government": {
    "heading": "Government formation: minority and majority governments",
-   "lead": "Here you can try which governments can be formed after the 2026 and 2022 elections, both minority governments with support parties and majority governments. The model ranks the possible governments and shows, for each government, in which policy areas the parties stand close together and where the disagreements are largest.",
+   "lead": "Here you can try which governments can be formed after the 2026 and 2022 elections: majority governments, minority governments with support parties and minority governments let through by parties that abstain. The model ranks the possible governments and shows, for each government, in which policy areas the parties stand close together and where the disagreements are largest. The current government and the government formed in 2022 are always shown and marked.",
    "notice_heading": "Real seats and published expert judgements in this section.",
    "notice": "The seats come from the Swedish Election Authority. The party positions come from the Chapel Hill Expert Survey 2024, a published research survey in which political scientists judge where each party's leadership stood on different issues during 2024. The values are unchanged and not coded by FieldShift. The ranking, the scores and the model weight, on the other hand, are the model's computation under assumptions you can change. They are not a forecast and not a research finding. The model knows nothing about what the parties have said about each other, or about people, trust or negotiations.",
    "model_heading": "How the model computes",
    "model_points": [
-    "A government consists of one to four parties. Support parties stay outside the government but vote for it on the budget and on confidence. The government and its support parties together are called the parliamentary base.",
+    "A government consists of one to four parties. Support parties stay outside the government but vote for it on the budget and on confidence. Tolerating parties abstain instead of voting against and so let the government through. The government and its support parties together are called the parliamentary base.",
     "The model includes every government whose base has at least 175 of 349 seats and in which every support party is needed to get there. A government that has a majority on its own has no support parties.",
-    "For each policy area the model measures the distance between the parties' positions on the 0–10 scale: how far apart the government parties are and how far apart the whole base is. Agreement is 100 minus 10 times the larger of two numbers: the government's spread and the whole base's spread times the weight of the support parties.",
-    "The areas are combined according to how important they are to the parties in the base according to the survey. For areas where the survey does not measure importance, the midpoint 5 is used.",
-    "The score is the agreement times three factors: surplus (seats beyond 175 lower it), number of parties (each extra party lowers it) and the government's share of the base (a small government carried by much larger support parties lowers it).",
+    "The model also includes tolerated minority governments: the base has fewer than 175 seats, but one or two parties abstain so that fewer than 175 vote against the prime minister. Every tolerating party must be needed for that. Such a government has no budget majority of its own and so gets a small deduction in the score.",
+    "For each policy area the model measures the distance between the parties' positions on the 0–10 scale: how far apart the government parties are, how far apart the government and its support parties are and how far apart everyone who lets the government through is. Agreement is 100 minus 10 times the largest of three numbers: the government's spread, the spread with the support parties times their weight and the spread with the tolerating parties times their weight.",
+    "The areas are combined according to how important they are to the parties according to the survey. For areas where the survey does not measure importance, the midpoint 5 is used.",
+    "The score is the agreement times several factors: surplus (seats beyond 175 lower it), number of parties (each extra party lowers it), the government's share of all the seats it rests on (a small government carried by much larger parties lowers it) and the deduction for having no budget majority of its own.",
     "The model weight spreads 100 per cent over all possible governments according to their scores. It shows how clearly a government stands out in the model, not how likely it is in reality.",
-    "In the Riksdag a prime minister is approved if fewer than 175 members vote against (negative parliamentarism). This is computed in the analysis of a chosen government."
+    "In the Riksdag a prime minister is approved if fewer than 175 members vote against (negative parliamentarism). This is computed in the analysis of a chosen government, as is which parties decide the budget when the government has no majority of its own."
    ],
    "controls_heading": "Election and assumptions",
    "controls_text": "Choose an election and change the model's assumptions. The ranking and the analysis are recomputed at once.",
@@ -412,13 +413,14 @@
    "pairs_text": "Tick a pair to rule out every base that contains both parties, in government or as a support party. This is your own assumption, not a claim about what the parties have said.",
    "export_note": "The export contains the seats with their source, the source of the positions, your assumptions, the ranking and the analysis of the chosen government. Nothing is sent anywhere; the file is created in your browser.",
    "rank_heading": "Ranking of possible governments",
-   "rank_text": "From the highest to the lowest score. The seats are shown for the whole base and, in brackets, for the government itself. Choose Analyse to see a government's areas and disagreements.",
+   "rank_text": "From the highest to the lowest score. The seats are shown for everyone the government rests on (government, support parties and tolerating parties) and, in brackets, for the government itself. The current government and the government formed in 2022 are always shown, with their place, even when they rank lower. Choose Analyse to see a government's areas and disagreements.",
    "rank_caption": "Possible governments in descending order of the model's score",
    "rank_head": [
     "Rank",
     "Government",
     "Support parties",
-    "Seats: base (government)",
+    "Abstaining (tolerating)",
+    "Seats: all who let it through (government)",
     "Type",
     "Agreement (0–100)",
     "Score",
@@ -426,7 +428,7 @@
     "Analysis"
    ],
    "analysis_heading": "Analysis of a government",
-   "analysis_text": "At first the government at the top of the list is shown. You can also build your own by choosing a role for each party: government, supports, abstains or against.",
+   "analysis_text": "At first the government actually formed after the chosen election is shown. You can choose Analyse on a row of the list or build your own government by choosing a role for each party: government, supports, abstains or against.",
    "roles_heading": "The parties' roles",
    "role_label": "Role for",
    "roles": {
@@ -465,26 +467,44 @@
     "nationalism": "0 = cosmopolitan, 10 = nationalist",
     "urban_rural": "0 = urban interests, 10 = rural interests"
    },
-   "source": "Source of the positions: Rovny, Polk, Bakker, Hooghe, Jolly, Marks, Steenbergen and Vachudova (2025), \"The 2024 Chapel Hill Expert Survey on political party positioning in Europe: Twenty-five years of party positional data\", Electoral Studies 97, doi:10.1016/j.electstud.2025.102981. Data file CHES_2024_final_v2.csv and codebook (version 2, February 2025) from chesdata.eu. Retrieved 9 December 2026. Source of the seats: Swedish Election Authority (see the sections above). Source of the government formed in 2022: riksdagen.se, \"Ulf Kristersson approved as Prime Minister\" (17 October 2022).",
+   "source": "Source of the positions: Rovny, Polk, Bakker, Hooghe, Jolly, Marks, Steenbergen and Vachudova (2025), \"The 2024 Chapel Hill Expert Survey on political party positioning in Europe: Twenty-five years of party positional data\", Electoral Studies 97, doi:10.1016/j.electstud.2025.102981. Data file CHES_2024_final_v2.csv and codebook (version 2, February 2025) from chesdata.eu. Retrieved 9 December 2026. Source of the seats: Swedish Election Authority (see the sections above). Source of the government formed in 2022: riksdagen.se, \"Ulf Kristersson approved as Prime Minister\" (17 October 2022). Source of the current government: riksdagen.se, \"Ulf Kristersson (M) approved as Prime Minister\" (30 November 2026; 127 yes, 158 no, 63 abstained, 1 absent, SD abstained) and the Speaker's statement in the chamber the same day on a government of the Moderate Party, the Centre Party, the Christian Democrats and the Liberals.",
    "try_heading": "Try government formation yourself",
    "try": [
-    "Choose the 2026 election and read the list with the default settings. At the top come S and M in government supported by L (score 60.1), closely followed by S, M and L as a majority government (60.0). The model only sees the positions, and S and M stand close together on several issues. It does not know whether the parties want to cooperate.",
-    "Look at the analysis of the same government. It has the best chance of agreeing on European integration (90.8), urban vs rural interests (87.8) and immigration policy (84.7). The largest disagreements concern public services vs tax cuts, deregulation and redistribution, where S and M stand furthest apart.",
-    "Tick S–M as an assumption that the two parties cannot be in the same base. Then SD, M and KD supported by C come out on top (56.1), almost level with S and SD supported by L (56.0). Differences this small mean that the model cannot tell them apart.",
-    "Choose the 2022 election. The government that was actually formed, M, KD and L supported by SD, comes 15th of 533 with the default settings. Tick S–M and S–SD and it comes 8th of 335. The positions were judged in 2024, that is after the government was formed, so this is no test of the model's ability to predict.",
-    "Analyse that government (choose M, KD and L as Government and SD as Supports). It has the best chance of agreeing on economic left–right (92.1), redistribution (89.5) and public services vs tax cuts (85.0). The largest disagreements concern European integration, values and nationalism, where L and SD stand furthest apart.",
-    "Remove the ticks and untick Include majority governments to see only minority governments. Then change the weight of the support parties and see how much the ranking depends on that assumption."
+    "Choose the 2026 election. The current government, M, C, KD and L, let through by SD abstaining, is marked and analysed from the start. In the list it comes 645th of 3,943 possible governments (score 40.6). At the top come S and M supported by L (60.1). The model only sees the positions and does not know which parties want to cooperate.",
+    "Read the analysis of the current government. It has the best chance of agreeing on economic left–right (93.7), redistribution (89.5) and public services vs tax cuts (85.0). The largest disagreements concern law and order, integration and immigration policy, where C stands furthest from SD but also far from M and KD within the government.",
+    "Look at the votes in the analysis. With SD abstaining, 151 vote against, fewer than 175, so the prime minister is approved. The budget has no majority of its own: the government has 136 seats against 151. The analysis shows that S or SD decides the budget, since each of them alone can give a majority.",
+    "Untick Include minority governments let through by parties that abstain. The current government then disappears from the list, since it can only be formed when someone abstains. This shows why it depends on SD.",
+    "Choose the 2022 election. The government that was actually formed, M, KD and L supported by SD, comes 57th of 3,385. Tick S–M and S–SD and it comes 37th of 1,975. The positions were judged in 2024, that is after that government was formed, so this is no test of the model's ability to predict.",
+    "Analyse the 2022 government. It has the best chance of agreeing on economic left–right (92.1), redistribution (89.5) and public services vs tax cuts (85.0). The largest disagreements concern European integration, values and nationalism, where L and SD stand furthest apart.",
+    "Change the weight of the support parties and of the tolerating parties and see how much the ranking depends on those assumptions."
    ],
    "limits_heading": "What the government analysis does not capture",
    "limits": [
     "The positions are those of the party leaderships during 2024. For the 2026 election the parties may have changed their minds before or after the election. For the 2022 election the positions were judged two years after the election.",
     "The model knows nothing about which parties have said they do not want to cooperate, about candidates for prime minister, people, trust or negotiating skill. You can add such assumptions with the tick boxes.",
+    "Each party is assumed to vote as one. In the prime-minister vote of 30 November 2026 the members of C voted differently (16 yes, 7 no and 2 abstained according to the Riksdag), so the real number of no votes (158) differs from the model's 151.",
     "Each policy area is a single scale. Parties may agree on the goal but disagree on the means, and the other way round.",
     "The score rests on choices FieldShift has made: how distance is measured, how areas are weighted and how large the deductions are. Change them and see how sensitive the ranking is.",
     "The model weight is not a probability. It only says how clearly a government stands out among the possible governments in the model.",
     "The budget vote is simplified: a base with at least 175 seats counts as its own majority. The Riksdag's procedure for setting budget proposals against each other is not modelled in detail."
    ],
    "formed": {
+    "2026": {
+     "gov": [
+      "M",
+      "C",
+      "KD",
+      "L"
+     ],
+     "sup": [],
+     "tol": [
+      "SD"
+     ],
+     "label_sv": "Dagens regering (M, C, KD och L, tolererad av SD)",
+     "label_en": "The current government (M, C, KD and L, tolerated by SD)",
+     "badge_sv": "(dagens regering)",
+     "badge_en": "(current government)"
+    },
     "2022": {
      "gov": [
       "M",
@@ -494,8 +514,11 @@
      "sup": [
       "SD"
      ],
+     "tol": [],
      "label_sv": "Regeringen som bildades 2022 (M, KD och L med stöd av SD)",
-     "label_en": "The government formed in 2022 (M, KD and L, supported by SD)"
+     "label_en": "The government formed in 2022 (M, KD and L, supported by SD)",
+     "badge_sv": "(bildades 2022)",
+     "badge_en": "(formed in 2022)"
     }
    },
    "js": {
@@ -578,7 +601,7 @@
       "rural interests"
      ]
     },
-    "gv_result": "{n} possible governments with a base of at least {need} of {total} seats. At the top: {cons} (score {score}, model weight {weight} %). The ranking is model arithmetic, not a forecast.",
+    "gv_result": "{n} possible governments the Riksdag can approve ({total} seats, a majority needs {need}). At the top: {cons} (score {score}, model weight {weight} %). The ranking is model arithmetic, not a forecast.",
     "gv_formed_rank": "{label} comes {rank} of {n}.",
     "gv_formed_absent": "{label} is not among the possible governments under these assumptions.",
     "gv_formed_badge": "(formed in 2022)",
@@ -587,7 +610,7 @@
     "gv_analyse": "Analyse",
     "gv_no_base": "No government reaches a base of at least 175 seats under these assumptions.",
     "gv_no_gov": "Choose at least one party as Government to see an analysis.",
-    "gv_analysis": "Government: {gov} ({gov_seats} seats, {type} government). Support parties: {sup}. Base: {base} of {total} seats, a majority needs {need}. Against: {against} seats, abstaining: {abstain}. Prime minister vote: {pm}. Budget: {budget}. Agreement {agreement} of 100, score {score}.",
+    "gv_analysis": "Government: {gov} ({gov_seats} seats, {type} government). Support parties: {sup}. Abstaining: {tol}. Government and support parties: {base} of {total} seats, a majority needs {need}. Against: {against} seats, abstaining: {abstain}. Prime minister vote: {pm}. Budget: {budget}. Agreement {agreement} of 100, score {score}.",
     "gv_pm_yes": "approved, since fewer than 175 vote against",
     "gv_pm_no": "not approved, since at least 175 vote against",
     "gv_budget_own_majority": "own majority with the support parties",
@@ -599,8 +622,14 @@
     "gv_salient": "The issue is very important to {p} (importance {s} of 10).",
     "gv_agree_item": "{area}: agreement {agreement} of 100, largest distance {d} steps.",
     "gv_with": "supported by",
-    "gv_alone": "without support parties"
-   }
+    "gv_alone": "without support parties",
+    "gv_tolerated_by": "let through by",
+    "gv_tolerated_type": "Minority, tolerated",
+    "gv_gap": "Places {from}–{to} are not shown.",
+    "gv_decisive": "Decisive for the budget: {p} (each of them alone can give the government a majority)."
+   },
+   "tolerate_weight": "Weight of the tolerating parties (0 = their positions do not matter, 1 = as much as the government parties)",
+   "tolerated": "Include minority governments let through by parties that abstain"
   }
  },
  "recovery": {
