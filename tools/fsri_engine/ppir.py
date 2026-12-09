@@ -150,7 +150,7 @@ class Hub:
         lab_t = ctx.t["pages"]["laboratory"]
         t = self.T(ctx)
         return section("practical-value", lab_t["pv_heading"],
-                       f'<p class="meta">{esc(lab_t["pv_presumptive"])}</p>{_ul(t["practical_value"])}'
+                       f'<p class="meta">{esc(t["pv_presumptive"])}</p>{_ul(t["practical_value"])}'
                        f'<p class="meta">{esc(lab_t["pv_motto"])}</p>')
 
     def frame(self, ctx, key, body_sections, first_extra=""):
@@ -486,7 +486,7 @@ class Hub:
         cases = "".join(f"<li>{esc(x['title'])}</li>" for x in t["cases"])
         return (f'<div class="card ppir-card" id="ppir-hub-card"><h4>{esc(t["module_name"])}</h4>'
                 f'<p class="meta">{esc(c["meta"])}</p>'
-                f'<div class="practical-value"><h4>{esc(lab_t["pv_heading"])}</h4><p class="meta">{esc(lab_t["pv_presumptive"])}</p>'
+                f'<div class="practical-value"><h4>{esc(lab_t["pv_heading"])}</h4><p class="meta">{esc(t["pv_presumptive"])}</p>'
                 f'{_ul(t["practical_value"])}<p class="meta">{esc(lab_t["pv_motto"])}</p></div>'
                 f'<p>{esc(t["ingress"])}</p><p><strong>{esc(t["status_label"])}</strong></p>'
                 f'<p>{esc(c["connections"])}</p><ul class="stack">{cases}</ul><p class="meta">{esc(c["validation"])}</p>'

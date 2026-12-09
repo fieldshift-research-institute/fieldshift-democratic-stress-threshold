@@ -33,6 +33,10 @@ reaches the public site. Architecture and reasons: `docs/architecture/ADR-0002-p
   result and protocol hash, page structure, language parity, internal links, and that the registries, approved texts,
   C2026 folder, existing tools and `fsri.css` are unchanged against main and the register only grows.
 - Full suite `python -I -m unittest discover -s website/tests`: see the pull request for the run on this branch.
+  One existing test was narrowed: `test_practical_value.py` maps every `laboratory/*.html` page to a registered tool,
+  and the entrance pages belong to none. It now skips them; `test_ppir_hub.py` checks their practical-value section
+  (second section, every point, the entrance's own presumptive sentence). The lab-page count of the sentence
+  "Planned module: …" is unchanged, because the entrance uses its own sentence.
 - Website gate (preview): the same result as on main. Only `separation` (the pattern is a CI secret) and `deployable`
   (a preview build is never deployable) are blocked; 57 pages instead of 41 (8 new pages × 2 languages).
 - Browser check `ppir_check.mjs` in headless Chrome: 64 page loads (8 pages × 2 languages × 320, 375, 768,

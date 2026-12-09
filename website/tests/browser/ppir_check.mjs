@@ -52,7 +52,13 @@ ws.addEventListener("message", (ev) => {
   if (msg.id && pending.has(msg.id)) { const { ok, bad } = pending.get(msg.id); pending.delete(msg.id); msg.error ? bad(new Error(JSON.stringify(msg.error))) : ok(msg.result); }
   else listeners.forEach((l) => l(msg));
 });
-const send = (method, params = {}) => new Promise((ok, bad) => { const id = ++seq; pending.set(id, { ok, bad }); ws.send(JSON.stringify({ id, method, params })); });
+// Every call has a time limit, so a hung page fails the check instead of stalling it.
+const send = (method, params = {}) => new Promise((ok, bad) => {
+  const id = ++seq;
+  const t = setTimeout(() => { pending.delete(id); bad(new Error(`${method} timed out on ${current}`)); }, 30000);
+  pending.set(id, { ok: (r) => { clearTimeout(t); ok(r); }, bad: (e) => { clearTimeout(t); bad(e); } });
+  ws.send(JSON.stringify({ id, method, params }));
+});
 const evalJS = async (expr) => (await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true })).result.value;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let current = "";
@@ -79,6 +85,7 @@ async function shot(name, selector) {
 // Capture downloads instead of writing files: the export text goes through FSRIPPIR.download.
 const captureExports = `(() => { window.__exports = []; const U = window.FSRIPPIR; U.download = (n, m, t) => window.__exports.push({ name: n, mime: m, text: t }); return true; })()`;
 
+process.on("unhandledRejection", (e) => { console.error(String(e && e.message || e)); try { proc.kill(); } catch {} process.exit(4); });
 const report = { pages: {}, tools: {}, keyboard: null, dark: null, errors, failures: [] };
 const fail = (m) => report.failures.push(m);
 

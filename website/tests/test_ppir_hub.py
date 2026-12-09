@@ -7,6 +7,7 @@ and the order section 17 evidence fields in the shared case register, the parame
 the C2026 case and the registries are unchanged.
 """
 import copy
+from html import escape
 import hashlib
 import json
 import re
@@ -331,6 +332,10 @@ class Pages(unittest.TestCase):
                 html = read(f"{p}{lang}.html")
                 ids = re.findall(r'<section[^>]* id="([^"]+)"', html)
                 self.assertEqual(ids[:2], ["about-module", "practical-value"], p + lang)
+                t = json.loads((D / f"text/{lang[1:] or 'en'}.json").read_text(encoding="utf-8"))
+                sec = html.split('id="practical-value"', 1)[1].split("</section>", 1)[0]
+                for point in t["practical_value"] + [t["pv_presumptive"]]:
+                    self.assertIn(escape(point, quote=True), sec, p + lang)
                 self.assertEqual(html.count("<h1"), 1)
                 self.assertNotIn("style=", html)
                 self.assertNotRegex(html, r"<script(?![^>]*\ssrc=)", "no inline script")
