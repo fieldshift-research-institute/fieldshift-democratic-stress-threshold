@@ -116,6 +116,18 @@
    "title": "Contribution, limits and further research",
    "lead": "What the models can establish, what they only show with synthetic data, how to build on them with real data and how they differ from established models.",
    "description": "Established, synthetic and not yet tested, model by model, with a comparison to established models and a way forward."
+  },
+  "development": {
+   "nav": "How the models improve",
+   "title": "Work in progress: how the models are improved",
+   "lead": "The models here are first versions. This page shows in practice how each one can be improved, how the improvements are tested and how FSRI works to make the pieces fit into a larger map.",
+   "description": "Concrete improvements for each model, how they are tested, how the models fit together and how FSRI works on improvements."
+  },
+  "glossary": {
+   "nav": "Glossary",
+   "title": "Glossary",
+   "lead": "Explanations of technical and internal terms used in the research entrance, in alphabetical order.",
+   "description": "Every term in the research entrance, explained so that someone who is not an expert can follow."
   }
  },
  "card": {
@@ -790,10 +802,10 @@
  "pv_presumptive": "Research entrance under development: the value below is presumptive and depends on research that has not been done yet.",
  "contribution": {
   "sim_link_heading": "What the model can show and how to go further",
-  "sim_link_text": "What is established, what is only shown with synthetic data, how the model differs from established models and how to build on it with real data is collected on a page of its own.",
+  "sim_link_text": "What the model can and cannot show, how it differs from established models and how to build on it with real data is on the page Contribution, limits and further research. How the model can be improved in practice, and how FSRI works on that, is on the page How the models improve.",
   "sim_link": "Read more about this model under Contribution, limits and further research",
   "legend_heading": "How to read this page",
-  "legend_lead": "Every statement about the models belongs to one of four categories. The categories keep apart what a model says about itself and what it could say about the world.",
+  "legend_lead": "Every statement about the models belongs to one of four categories. The categories keep two things apart: what we know about the model itself, and what the model could say about the world. Words that are not common knowledge are explained at the foot of the page and in the glossary.",
   "legend": [
    [
     "Established",
@@ -837,15 +849,18 @@
    "contributes": "What the model contributes and may do better",
    "motivation": "Reason",
    "weaker": "Where established models are better",
-   "open_sim": "Open the simulator"
+   "open_sim": "Open the simulator",
+   "intro": "What the model does, in plain words",
+   "development_link": "How the model can be improved"
   },
   "models": [
    {
     "key": "mandate",
+    "intro": "The simulator works out how much power a party has in an invented parliament, measured as how often the party can decide whether a majority forms. A party with 30 per cent of the seats can have more or less than 30 per cent of that power. It depends on how the seats are spread and on which parties refuse to cooperate with each other. The model makes the difference between seats and power visible.",
     "summary": [
-     "Exact power indices with and without restrictions; seat share and decisiveness are different quantities.",
-     "How large the gap between seat share and decisiveness is in a given parliament.",
-     "Which restrictions actually applied, and whether decisiveness goes with realized influence."
+     "The measures of power are computed exactly. Parties refusing to cooperate can change how power is shared, and a smaller party can then have more power than a larger one.",
+     "How large the difference between seats and power is in a given parliament. The seats in the simulator are invented.",
+     "Which parties actually refused to cooperate after a real election, and whether power by these measures goes with what the parties then achieved."
     ],
     "established": [
      "The Banzhaf and Shapley–Shubik indices are computed exactly by listing every coalition. The browser version gives the same values as the reference implementation.",
@@ -870,24 +885,24 @@
     ],
     "compare": [
      [
-      "Shapley–Shubik (1954) and Banzhaf (1965)",
-      "A priori voting power, where every coalition that reaches the quota is taken as possible.",
-      "The same indices, but computed both with and without explicit restrictions, side by side."
+      "The Shapley–Shubik index (1954) and the Banzhaf index (1965)",
+      "The two most common ways of measuring power in an assembly. Both count how often a party can decide whether a majority forms, and both assume that every party can cooperate with every other.",
+      "The same two measures, but computed twice: once when everyone can cooperate and once when some parties refuse. The results are shown side by side, so one can see what the refusal means for power."
      ],
      [
-      "Myerson's graph-restricted games and Owen's coalition structure value (both 1977)",
-      "Restrict cooperation through a cooperation graph or through fixed blocs.",
-      "The restriction here is simpler: a forbidden pair. It is close to how parties rule each other out before an election, but it cannot express everything a graph can."
+      "Myerson's and Owen's models (1977)",
+      "Two ways of counting power when not everyone can cooperate. Myerson lets only those actors cooperate that are linked in a network of relations. Owen counts with blocs, for example fixed alliances, set in advance.",
+      "Here a refusal is given as a pair: two parties that cannot be in the same coalition. This is close to how parties say no to each other before an election, but it is cruder than a full network of relations."
      ],
      [
       "Spatial models and veto player theory",
-      "Use positions and distances to decide which coalitions are possible and stable.",
-      "The model uses no positions. It is easier to inspect but says less about which coalitions actually form."
+      "Place the parties on policy scales, for example left–right, and use the distances to decide which forms of cooperation are possible and how hard it is to change policy.",
+      "The model knows nothing about what the parties think. This makes it easier to inspect, but it cannot say which coalitions actually form."
      ],
      [
-      "Bargaining models (for example Baron and Ferejohn 1989) and portfolio allocation models",
-      "Model who gets what in a negotiation.",
-      "The model does not bargain. Bargaining power is stated explicitly as “not modelled” instead of letting the indices stand for it."
+      "Bargaining models (for example Baron and Ferejohn 1989) and models of how ministerial posts are shared",
+      "Describe how parties negotiate over policy and posts, and who gets most out of the negotiation.",
+      "The model describes no negotiation. Bargaining power is stated explicitly as not modelled, so that no one takes the measures of power to measure it."
      ]
     ],
     "contributes": [
@@ -911,16 +926,17 @@
    },
    {
     "key": "recovery",
+    "intro": "The simulator shows how a democracy could recover after a period of weakening, split into ten areas, for example the independence of the courts and of the media. For each area three things are followed separately: what the laws say, how the institutions actually work and how people see the situation. The point is that the three can move in different directions. A law can change without anything happening in practice, and new leadership can change the mood without the institutions changing.",
     "summary": [
-     "The series stay between 0 and 1; without implementation capacity, practice does not change; no composite index.",
-     "Five stylised paths, for example a change of leader that moves only perception.",
-     "Whether any scenario resembles a real path, and how large the parameters are."
+     "The values always stay between 0 and 1. Without the ability to carry out reforms, practice does not change, however much the laws change. The model never adds the areas into a single rating.",
+     "Five invented paths, for example new leadership that changes how people see the situation but not how the institutions work.",
+     "Whether any of the paths resembles what has happened in a real country, and how fast the changes then are."
     ],
     "established": [
-     "Every series stays in the interval 0–1 (Sats 1).",
-     "Without implementation capacity (γ = 0) and without shocks, practice does not change, however much the formal rules change (Sats 2).",
-     "If the rules stay fixed and the implementation capacity is above zero, practice approaches the rules (Sats 3).",
-     "The model never adds the dimensions or the series into an index."
+     "All values stay between 0 and 1, whatever settings you choose (Sats 1).",
+     "If the ability to carry out reforms is zero (γ = 0) and no shocks occur, practice does not change at all, however much the laws change (Sats 2).",
+     "If the laws stay fixed and the ability to carry out reforms is above zero, practice moves step by step towards what the laws say (Sats 3).",
+     "The model never adds the areas or the three curves into a single rating."
     ],
     "synthetic": [
      "How a change of leader can move perception without any change in practice, and how perception then falls back.",
@@ -943,23 +959,23 @@
     "compare": [
      [
       "V-Dem (Varieties of Democracy)",
-      "Expert-coded indicators and indices for many countries over a long time, with data on episodes of autocratization and democratization.",
-      "This model has no data and no coverage. It does, however, keep formal rules, practice and perception apart in every dimension, and it has no composite index."
+      "A large dataset in which experts assess the state of democracy in almost every country, year by year, split into many separate indicators. It also has data on periods when democracies weakened or grew stronger.",
+      "This model has no data at all. What it adds is a way to keep apart, for each area, what the laws say, how things work in practice and how people see it, and never to add it all into one rating."
      ],
      [
       "Freedom House and Polity",
-      "Composite ratings or scales per country and year.",
-      "A composite measure can hide that the rules change while practice stands still. Here that gap is visible at once."
+      "Give each country a summary rating or value per year.",
+      "A summary rating can hide that the laws have changed while practice stands still. Here that difference is visible at once."
      ],
      [
       "Research on democratic backsliding and recovery",
-      "Describes and compares paths that have actually occurred.",
-      "The model gives a formal language for what such paths can look like and which parameters set them apart. This can be tested against the documented episodes."
+      "Describes and compares real periods when democracies weakened or recovered.",
+      "The model gives a mathematical language for what such paths can look like and which numbers set them apart, for example how fast practice follows new laws. This can be tested against the real periods."
      ],
      [
       "Institutional theory of formal and informal institutions",
-      "Distinguishes rules on paper from rules in practice.",
-      "The model turns the distinction into two series with an explicit speed of adjustment, so the gap can be measured over time instead of only described."
+      "Distinguishes rules on paper from how things are actually done.",
+      "The model makes the difference measurable: laws and practice are two separate curves, and one number says how fast practice follows."
      ]
     ],
     "contributes": [
@@ -984,23 +1000,24 @@
    },
    {
     "key": "conflict",
+    "intro": "The simulator shows two actors whose levels, for example of conflict intensity, affect each other. If one rises the other reacts, and that reaction in turn affects the first. You set how strongly they react. The model works out whether the system calms down by itself or escalates, and shows what sudden outside events and institutional limits do.",
     "summary": [
-     "Stability is decided by the spectral radius; bounds and shocks are reported separately; estimation works under the model's own assumptions.",
-     "How mutual feedback and shocks can shape the levels of two actors.",
-     "Whether real actors follow the pattern and how large the coefficients are; needs better estimation methods."
+     "A number worked out from the model, the spectral radius, decides whether the system calms down by itself. Values hitting a ceiling are reported separately and do not count as the conflict calming down. The estimation method works on invented data that follow the model's own assumptions.",
+     "How two actors can escalate or damp each other, and how a sudden event spreads.",
+     "Whether real actors behave like this and how strongly they react. This needs better estimation methods, because the tests show that the present method gives wrong answers on data with measurement error."
     ],
     "established": [
-     "The stability of the linear part is decided by the spectral radius ρ(M): ρ < 1 means stable (Sats 2). Shocks do not change the eigenvalues.",
-     "Clipping at 0 or at the upper bound U can make a path stop or level off even when the linear part is unstable. This is reported separately and is never called stability.",
-     "With no shocks and U = 1, the model gives exactly the same path as the FSRI-B31 model (Sats 1).",
-     "The parameter recovery shows that the coefficients can be estimated correctly under the model's own assumptions: 500 replications with coverage 0.94–0.95 in the three acceptance conditions."
+     "Whether the system calms down by itself is decided by a number worked out from the model's coefficients: the spectral radius ρ(M). If it is below 1, deviations die out and the linear part is called stable (Sats 2). Sudden events (shocks) do not change that number.",
+     "A ceiling or a floor (clipping at 0 or at the upper bound U) can make a curve stop or level off even when the system itself would escalate. The model reports this separately and never calls it stability.",
+     "With no shocks and no ceiling (U = 1), the model gives exactly the same curves as the institute's existing conflict feedback tool (FSRI-B31, Sats 1).",
+     "The test of the estimation method (the parameter recovery) shows that the method finds the right values when the data follow the model's own assumptions. In 500 repeats the uncertainty intervals were right in 94–95 per cent of cases, which is what one should expect of a 95 per cent interval."
     ],
     "synthetic": [
      "How mutual feedback can amplify or damp the levels of two actors, and how a shock travels through the system."
     ],
     "not_yet": [
-     "Whether the series of two real actors follow such a pattern, and how large the coefficients are.",
-     "The parameter recovery already shows that the estimates mislead under measurement error (coverage 0.002), under an unmodelled external shock (coverage 0) and when clipping is not modelled. Real event data have all three problems, so the method cannot be used on real cases in its present form."
+     "Whether two real actors behave like this, and how strongly they then react to each other.",
+     "The same test shows that the method gives wrong answers in three cases: with measurement error the intervals were right in only 0.2 per cent of cases, when an unexpected outside event is missing from the model they were never right, and when the ceiling is left out of the estimation the method cannot be used. Real event data have all three problems, so the method cannot be used on real cases in its present form."
     ],
     "never": [
      "Intentions, responsibility or coordination between actors. Feedback in the model is statistical co-movement, not deliberate cooperation or blame.",
@@ -1015,23 +1032,23 @@
     "compare": [
      [
       "Richardson's arms race model (1960)",
-      "Two actors that react linearly to each other's levels.",
-      "The same basic form. The additions here are shocks, an institutional upper bound, a split between linear stability and clipping, and a pre-registered parameter recovery."
+      "A classic model of two countries that arm in response to each other's arms.",
+      "The same basic idea. Here there are also sudden events, a ceiling that institutions can set, a clear difference between the system calming by itself and hitting the ceiling, and a test of the estimation method that was written down before it was run."
      ],
      [
-      "Vector autoregressive (VAR) models on event data",
-      "Estimate mutual feedback with several lags and more actors.",
-      "This model has one lag and two actors. It is simpler and easier to inspect, and it is a first step, not an alternative."
+      "VAR models on event data",
+      "Statistical models in which several time series, for example how many conflictual events each actor accounts for per month, are explained by their own and each other's earlier values, often several months back.",
+      "This model looks only one step back and has only two actors. It is simpler and easier to inspect. It is a first step towards such models, not an alternative to them."
      ],
      [
-      "Game-theoretic bargaining models of conflict (for example Fearon 1995)",
-      "Explain conflict from information, commitment and strategic choice.",
-      "The model has no strategy and no intentions. It describes dynamics, not why actors choose conflict."
+      "Game-theoretic models of conflict (for example Fearon 1995)",
+      "Explain why conflicts arise although they are costly, for example because the actors do not know what the other side is ready to do or cannot trust each other's promises.",
+      "The model has no intentions or strategic choices. It describes how the levels move, not why the actors choose conflict."
      ],
      [
       "Early warning systems",
-      "Predict the probability of violence from large amounts of data.",
-      "The model predicts nothing and is not meant to."
+      "Use large amounts of data to work out how likely it is that violence breaks out in a given place.",
+      "The model predicts nothing and is not made for that."
      ]
     ],
     "contributes": [
@@ -1055,16 +1072,17 @@
    },
    {
     "key": "moving_map",
+    "intro": "The explorer shows invented values for four actors on eight different aspects of power, for example formal power, electoral mandate and perceived power, at several points in time. It is built to show uncertainty and gaps honestly. Where there are no data it says that data are missing, instead of filling in an invented value or a zero.",
     "summary": [
-     "Gaps stay gaps; layers are never combined; the C2026 occasions are fixed in advance.",
-     "How eight layers, uncertainty and gaps can be shown together.",
-     "All real values; whether the layers can be measured reliably."
+     "Missing data stay marked as missing and are never turned into zero. The eight aspects of power are never added together. The dates on which the Swedish case C2026 is to be measured are fixed in advance.",
+     "How eight aspects of power, uncertainty and gaps can be shown together without being mixed. The values are invented.",
+     "All real values, and whether the eight aspects can be measured reliably."
     ],
     "established": [
-     "A missing or unknown cell stays missing or unknown through every computation. It never becomes zero (Sats 1).",
-     "No computation combines two layers (Sats 2).",
-     "The uncertainty of a difference is counted conservatively, as the sum of the two half-widths.",
-     "The C2026 occasions are fixed in advance from the verified government vote of 30 November 2026: 30 days (2026-12-30), 90 days (2027-02-28) and 180 days (2027-05-29). They are planned, not observed."
+     "A value that is missing or unknown stays marked as MISSING or UNKNOWN through every computation. It never becomes zero (Sats 1).",
+     "No computation mixes two aspects of power (layers) with each other (Sats 2).",
+     "When two points in time are compared, the uncertainty is counted cautiously: the uncertainties at both points are added.",
+     "The dates of the measurements in C2026 are fixed in advance from the Riksdag's vote on the government on 30 November 2026: after 30 days (2026-12-30), 90 days (2027-02-28) and 180 days (2027-05-29). They are planned, not carried out."
     ],
     "synthetic": [
      "How eight layers, uncertainty and gaps can be shown together without being mixed. The values come from a formula with no empirical meaning."
@@ -1085,18 +1103,18 @@
     "compare": [
      [
       "Party positions from manifestos and expert surveys",
-      "Place parties on policy scales.",
-      "The explorer places no actor on a scale. It keeps eight layers of power apart instead and shows the gaps."
+      "Place parties on policy scales, either by coding what their manifestos say or by asking experts.",
+      "The explorer places no one on a scale. Instead it keeps eight aspects of power apart and shows where data are missing."
      ],
      [
       "Ideal point models from roll-call votes (for example NOMINATE)",
-      "Estimate positions from voting patterns.",
-      "The explorer estimates nothing; it is a presentation model. Roll-call votes could become a source for the layer realized policy influence."
+      "Work out each member's or party's position from how they have voted in parliament.",
+      "The explorer works out no position; it is a way of showing values. Roll-call votes could become a source for the aspect realized policy influence."
      ],
      [
       "Research on pledge fulfilment",
-      "Measures whether parties carry out their pledges.",
-      "The explorer makes pledge fulfilment one of several layers and ties it to occasions fixed in advance."
+      "Studies how large a part of their election pledges parties carry out.",
+      "The explorer makes fulfilled pledges one of several aspects and ties them to dates fixed in advance."
      ]
     ],
     "contributes": [
@@ -1160,6 +1178,953 @@
    "The command python lab/political-power-institutional-resilience/parameter-recovery/run.py --check reruns the parameter recovery and checks that the protocol has not changed.",
    "The export from every simulator carries the model version, the data category and the label, so a result can be traced to its version.",
    "Proposed changes to a model or a coding protocol should come before data collection, so that the change is not driven by the results."
+  ],
+  "sim_link_development": "Read how this model can be improved"
+ },
+ "development": {
+  "ongoing_heading": "Research in progress",
+  "ongoing": [
+   "The models on these pages are not finished. They have version number 0.1.0, which means a first version. Research is ongoing work: a model is tested, the test shows where it falls short, the model is improved and tested again. Often an improvement in one model shows what needs to change in another.",
+   "FSRI's motto is Expanding Humanity's Atlas: every module should add a tested piece to the shared map of how societies and systems change. The models here are such pieces. None of them alone explains how power, institutions and conflicts change. Together they can show how the parts fit, but only if each piece is tested on its own.",
+   "This also means that what is written here will change. That is the intention, not a sign that something has gone wrong. Every change gets a new version, so one can always see what changed and why."
+  ],
+  "puzzle_heading": "How the pieces fit together",
+  "puzzle_lead": "The entrance links three of FSRI's research tracks. The links below are ideas to be tested, not results.",
+  "puzzle": [
+   [
+    "CapacityShift",
+    "asks how large the difference is between formal power and the real capacity to act, check and correct. The mandate simulator is part of that question: it shows the difference between having seats and being able to decide outcomes. The conflict simulator builds on an existing CapacityShift tool and shows how two actors can lock each other in."
+   ],
+   [
+    "DemShift",
+    "measures institutional stress in democracies to give early warning. The recovery model asks the reverse question: what does it look like when institutions instead grow stronger again, and does it show first in the laws, in practice or in how people see the situation?"
+   ],
+   [
+    "Moving Map",
+    "builds on the idea that not only the actors move, but also the yardsticks we judge them by. The Moving Map Explorer is a first attempt to show several aspects of power over time without mixing them."
+   ]
+  ],
+  "questions_heading": "Questions that can only be answered when the pieces are put together",
+  "questions": [
+   "Do the areas where DemShift measures stress follow the same pattern as practice in the recovery model, or do laws and practice move in different directions there too?",
+   "Does the mandate model's measure of power give a better value for the aspect coalition capacity in Moving Map than the party's share of seats does?",
+   "Can the recovery model's curve for practice be used as the aspect institutional resilience in Moving Map?",
+   "Does an escalating conflict go with a weakening of institutional practice, and if so in which order?"
+  ],
+  "plan_heading": "Concrete improvements, model by model",
+  "plan_lead": "For each model the page states what can be improved, why and how the improvement is tested. No improvement counts as done until it has been tested.",
+  "plan_labels": {
+   "why": "Why",
+   "test": "How it is tested"
+  },
+  "plan": {
+   "mandate": [
+    [
+     "Refusal to cooperate as a degree instead of yes or no",
+     "In reality a refusal to cooperate is seldom absolute; parties change their minds. A probability for each pair captures this better than a ban.",
+     "Compare the results with what the parties actually did after the election, and report how much the results change when the probabilities change."
+    ],
+    [
+     "Policy positions as an option",
+     "Parties that stand far apart seldom cooperate, even when no one has said no.",
+     "Compare the model with and without positions: do the positions explain the forming of the government better?"
+    ],
+    [
+     "Real seats and real refusals for C2026",
+     "Only with real data can anything be said about Swedish politics.",
+     "Needs gate C. The distribution of seats is verified in the Riksdag's own records. Refusals to cooperate must be coded from sources by two independent coders."
+    ],
+    [
+     "Faster computation for large assemblies",
+     "Going through every possible coalition becomes unmanageable when every member counts as an actor.",
+     "Use known faster methods and check them against the full computation for small cases."
+    ],
+    [
+     "A link to what the parties actually achieved",
+     "Power by these measures is only interesting if it goes with real influence.",
+     "A pre-registered test against the 48 pledges in C2026, without changing the sample."
+    ]
+   ],
+   "recovery": [
+    [
+     "A test of the estimation method (parameter recovery)",
+     "Before the model is used on real data it must be shown that its numbers can be estimated from data, also with measurement error.",
+     "The same kind of test as for the conflict model, written down and locked before it is run."
+    ],
+    [
+     "Links between the areas",
+     "Free media can strengthen the courts, and strong courts can protect the media. Today the areas do not affect each other.",
+     "Add the links one at a time and test whether they explain real paths better than the model without them."
+    ],
+    [
+     "Uncertainty in the model",
+     "Real paths are not smooth. A version with chance can show how certain the conclusions are.",
+     "Check that the new version gives the same averages as the present one when chance is removed."
+    ],
+    [
+     "Setting against documented periods",
+     "Research has described real periods of backsliding and recovery. The model's numbers can be set against them.",
+     "Set the model on some of the periods and test it on the others."
+    ],
+    [
+     "Comparison with DemShift",
+     "DemShift measures stress, the model describes recovery. They should be able to contradict or support each other.",
+     "A pre-registered comparison of the same countries and years, with conditions set in advance for what counts as agreement."
+    ]
+   ],
+   "conflict": [
+    [
+     "Estimation that withstands measurement error",
+     "The test shows that the present method gives wrong answers when events are miscoded.",
+     "Run the test again: the intervals should be right in about 95 per cent of cases also with measurement error."
+    ],
+    [
+     "Sudden events in the estimation",
+     "When an unexpected outside event was missing from the model, the intervals were never right.",
+     "Put known events into the estimation and run the test again for that condition."
+    ],
+    [
+     "The ceiling in the estimation",
+     "When values hit a ceiling the present method cannot be used.",
+     "Use a model that takes the ceiling into account (a censored model) and run the test again."
+    ],
+    [
+     "More actors and more steps back",
+     "Real actors are not uniform, and reactions can come after more than one step.",
+     "Split actors when the sources show different behaviour, and compare with the simpler model on data that were not used to set it up."
+    ],
+    [
+     "Ethics and risk review first",
+     "The model must never be used to assign responsibility or blame in a real conflict.",
+     "No use on the Israel case before the review has been done and approved."
+    ]
+   ],
+   "moving_map": [
+    [
+     "A coding protocol for every aspect",
+     "Without written rules, two people can give the same actor different values.",
+     "Two independent coders; Krippendorff's alpha must be at least 0.80."
+    ],
+    [
+     "The first real measurement for C2026",
+     "The dates are already fixed. Once they have passed, the first real values can be recorded.",
+     "Needs gate C. Missing data are recorded as MISSING, never as zero."
+    ],
+    [
+     "Testing that the aspects really are different things",
+     "If two aspects always move alike, they may measure the same thing.",
+     "Test discriminant validity before the aspects are compared with each other."
+    ],
+    [
+     "Values from the other models",
+     "The mandate model can give values for coalition capacity and the recovery model for institutional resilience.",
+     "Compare the computed values with the coded ones and report the difference."
+    ],
+    [
+     "A real map with distances",
+     "Only when the aspects are measured and tested can distances between actors be defined.",
+     "Define the distance mathematically, publish the definition and test it before it is used."
+    ]
+   ]
+  },
+  "method_heading": "How FSRI works to improve the models",
+  "method_lead": "These are working methods that already apply to the models in the entrance.",
+  "method": [
+   [
+    "Versions",
+    "Every model has a version number. A change gives a new version with new reference results, so one can always see what changed and which version a result comes from."
+   ],
+   [
+    "Automatic checks",
+    "Every version is checked automatically: the browser version must compute exactly like the reference code, and the mathematical results are checked in tests."
+   ],
+   [
+    "Tests written down before they are run",
+    "The test of the estimation method was written down and locked before it was run. The results are reported even when they are poor, as for the conflict model."
+   ],
+   [
+    "Hypotheses with conditions for being wrong",
+    "Hypotheses H1–H6 have conditions for what would show them to be wrong. They are to be pre-registered before any data are collected."
+   ],
+   [
+    "Gates and separate status",
+    "No model moves on without passing gates A–E, and the status is reported on four separate axes."
+   ],
+   [
+    "Testing against established research",
+    "New concepts are tested against established theories. If they add nothing, this is said openly, and the concept is used only as a description."
+   ],
+   [
+    "A register that only grows",
+    "Claims about real events go into the case register with an evidence status. New entries are added and old ones are never overwritten."
+   ],
+   [
+    "Open code",
+    "The code, the tests and the reference results are open, so others can repeat the work, improve it or show where it fails."
+   ]
+  ],
+  "contribute_heading": "How you can contribute",
+  "contribute": [
+   "Repeat a run and compare it with the reference results. A result that differs is valuable.",
+   "Show where a model fails. A well-documented failure is a contribution to the map, not a setback.",
+   "Propose an improvement before data are collected, so that the proposal is not driven by the results.",
+   "Test an established theory against the same material. If it explains as much with fewer assumptions, that is an important result."
+  ]
+ },
+ "glossary": {
+  "box_heading": "Words and concepts on this page",
+  "box_lead": "Terms used on this page that are not common knowledge, explained in plain words.",
+  "box_link": "The full glossary",
+  "list_heading": "All terms",
+  "terms": [
+   {
+    "id": "c2026",
+    "exact": true,
+    "term": "C2026",
+    "text": "FSRI's label for the case of Sweden after the 2026 general election. The case follows the forming of the government, the Riksdag's vote on the prime minister on 30 November 2026, the budget process and a sample of 48 election pledges. The sample is frozen, that is locked, so that it cannot be changed afterwards once the outcomes are known.",
+    "match": [
+     "C2026"
+    ]
+   },
+   {
+    "id": "israel-case",
+    "exact": false,
+    "term": "Israel case",
+    "text": "Case 02 of the entrance: change of power, institutional recovery and conflict feedback in Israel. The label PROVISIONAL-IL-POWER-2026 is temporary until the register has been checked. No data of our own may be collected until an ethics and risk review has been done.",
+    "match": [
+     "Israel",
+     "PROVISIONAL-IL"
+    ]
+   },
+   {
+    "id": "fsri",
+    "exact": true,
+    "term": "FSRI",
+    "text": "FieldShift Research Institute, the institute behind this website.",
+    "match": [
+     "FSRI"
+    ]
+   },
+   {
+    "id": "atlas",
+    "exact": false,
+    "term": "Expanding Humanity's Atlas",
+    "text": "FSRI's motto: every module should add a tested piece to the shared map of how societies and systems change.",
+    "match": [
+     "Humanity's Atlas",
+     "Humanity’s Atlas"
+    ]
+   },
+   {
+    "id": "capacityshift",
+    "exact": false,
+    "term": "CapacityShift",
+    "text": "One of FSRI's research tracks. It is about the difference between formal power and the real capacity to act, check and correct. This entrance is a deepening of CapacityShift.",
+    "match": [
+     "CapacityShift"
+    ]
+   },
+   {
+    "id": "demshift",
+    "exact": false,
+    "term": "DemShift",
+    "text": "FSRI's track for early warning of institutional stress in democracies (CDRS Early Warning). It measures five dimensions of institutional stress on a scale from 0 to 1.",
+    "match": [
+     "DemShift"
+    ]
+   },
+   {
+    "id": "moving-map",
+    "exact": false,
+    "term": "Moving Map",
+    "text": "One of FSRI's tracks, so far at the level of a hypothesis. The idea is that not only the actors move, but also our own view, our sense of what is normal and the limit of what is acceptable. Moving Map should keep these apart instead of guessing intent. The Moving Map Explorer on these pages is a presentation model, not a finished Moving Map model.",
+    "match": [
+     "Moving Map"
+    ]
+   },
+   {
+    "id": "decisions",
+    "exact": true,
+    "term": "FSRI-B31, FSRI-B39 and so on",
+    "text": "Labels for the institute's decisions. B31 covers the existing tools for power indices and conflict feedback, and B39 covers this research entrance.",
+    "match": [
+     "FSRI-B"
+    ]
+   },
+   {
+    "id": "preview",
+    "exact": false,
+    "term": "Preview",
+    "text": "A version of the website shown only for review. It is not published. The public website is built separately and contains none of this.",
+    "match": [
+     "preview"
+    ]
+   },
+   {
+    "id": "owner",
+    "exact": false,
+    "term": "Owner and owner review",
+    "text": "The institute's owner reviews and takes the decisions on approval, status and publication. Nothing here is approved until the owner has decided so.",
+    "match": [
+     "owner"
+    ]
+   },
+   {
+    "id": "synthetic",
+    "exact": false,
+    "term": "Synthetic data",
+    "text": "Invented values, made to show how a model works. They describe no real actor or event.",
+    "match": [
+     "synthetic"
+    ]
+   },
+   {
+    "id": "empirical",
+    "exact": false,
+    "term": "Empirical data",
+    "text": "Data that come from observing the world, for example votes, legal texts or surveys.",
+    "match": [
+     "empirical",
+     "real data"
+    ]
+   },
+   {
+    "id": "primary-source",
+    "exact": false,
+    "term": "Primary source",
+    "text": "The original source, for example the parliament's own record, rather than a newspaper article about it.",
+    "match": [
+     "primary source"
+    ]
+   },
+   {
+    "id": "gates",
+    "exact": false,
+    "term": "Gate (gates A–E)",
+    "text": "A checkpoint. The work moves to the next step only when the gate's conditions are met and, where needed, the owner has decided. A: the research description is approved. B: the model is approved as an experimental model. C: an empirical pilot with verified sources. D: validation. E: scientific publication.",
+    "match": [
+     "gate"
+    ]
+   },
+   {
+    "id": "status-axes",
+    "exact": false,
+    "term": "Status axes",
+    "text": "The research status is given on four separate axes: software (does the code work), scientific validation (has the model been tested), evidence (are there sources) and publication (is it published). A working simulator therefore does not mean that the model has been tested.",
+    "match": [
+     "axes",
+     "axis"
+    ]
+   },
+   {
+    "id": "coding",
+    "exact": false,
+    "term": "Coding, coding protocol and coders",
+    "text": "Coding means turning a source into fixed categories or numbers by written rules, for example deciding whether an election pledge has been kept. The coding protocol is the rules. Two independent coders code the same material separately, so that one can see how well they agree.",
+    "match": [
+     "coding",
+     "coder",
+     "code "
+    ]
+   },
+   {
+    "id": "krippendorff",
+    "exact": false,
+    "term": "Krippendorff's alpha",
+    "text": "A measure of how well different coders agree, corrected for the agreement that would arise by chance. 1 means full agreement and 0 no better than chance. The target here is at least 0.80.",
+    "match": [
+     "Krippendorff"
+    ]
+   },
+   {
+    "id": "preregistration",
+    "exact": false,
+    "term": "Pre-registration",
+    "text": "Writing down and locking the hypotheses, the method and the analysis plan before any data are collected. Then the question cannot be fitted to the answer afterwards.",
+    "match": [
+     "pre-regist",
+     "registered in advance"
+    ]
+   },
+   {
+    "id": "hypotheses",
+    "exact": false,
+    "term": "Hypotheses H1–H6",
+    "text": "The entrance's provisional assumptions, PPIR-H1 to PPIR-H6, for example that a change of leader does not in itself change how institutions work (H4). None of them has been tested.",
+    "match": [
+     "hypothes"
+    ]
+   },
+   {
+    "id": "falsification",
+    "exact": false,
+    "term": "Falsification",
+    "text": "Stating in advance which outcome would show that a hypothesis is wrong. A hypothesis that cannot be shown to be wrong cannot be tested.",
+    "match": [
+     "falsif"
+    ]
+   },
+   {
+    "id": "parameter",
+    "exact": false,
+    "term": "Parameter",
+    "text": "A number in a model that controls how it behaves, for example how fast practice follows new laws.",
+    "match": [
+     "parameter"
+    ]
+   },
+   {
+    "id": "estimate",
+    "exact": false,
+    "term": "Estimate and estimation",
+    "text": "Working out an unknown value, for example a parameter, from data.",
+    "match": [
+     "estimat"
+    ]
+   },
+   {
+    "id": "parameter-recovery",
+    "exact": false,
+    "term": "Parameter recovery",
+    "text": "A test of an estimation method. One makes synthetic data with known parameters, lets the method estimate them and checks whether it gets the right values back. If the method fails here, where the answer is known, it cannot be trusted with real data.",
+    "match": [
+     "parameter recovery"
+    ]
+   },
+   {
+    "id": "replication",
+    "exact": false,
+    "term": "Replication",
+    "text": "A repeat of the same test with new random data. 500 replications means that the test was run 500 times.",
+    "match": [
+     "replication"
+    ]
+   },
+   {
+    "id": "coverage",
+    "exact": false,
+    "term": "Coverage",
+    "text": "How often an uncertainty interval actually contains the right value. A 95 per cent interval should be right about 95 times in 100, that is the coverage should be about 0.95. A coverage of 0.002 means that the interval was almost never right.",
+    "match": [
+     "coverage"
+    ]
+   },
+   {
+    "id": "least-squares",
+    "exact": false,
+    "term": "Least squares",
+    "text": "A common estimation method that chooses the parameters that make the squared errors as small as possible in total. Among other things it assumes that the explanatory values are measured without error.",
+    "match": [
+     "least squares"
+    ]
+   },
+   {
+    "id": "measurement-error",
+    "exact": false,
+    "term": "Measurement error",
+    "text": "The difference between the measured and the true value, for example when an event is coded as more or less severe than it was.",
+    "match": [
+     "measurement error"
+    ]
+   },
+   {
+    "id": "state-space",
+    "exact": false,
+    "term": "State-space model",
+    "text": "A statistical model that tells apart the true, unseen state and the error-prone measurements of it. It suits data with measurement error.",
+    "match": [
+     "state-space"
+    ]
+   },
+   {
+    "id": "censored",
+    "exact": false,
+    "term": "Censored model",
+    "text": "A model for data where values at a bound have been cut off. One then knows that the true value lies at or beyond the bound, but not exactly where.",
+    "match": [
+     "censored"
+    ]
+   },
+   {
+    "id": "shock",
+    "exact": false,
+    "term": "Shock",
+    "text": "A sudden outside event that moves a level, for example a crisis. In the simulator it is added at a step you choose.",
+    "match": [
+     "shock"
+    ]
+   },
+   {
+    "id": "clipping",
+    "exact": false,
+    "term": "Clipping and upper bound",
+    "text": "Keeping values within an interval: anything below 0 is set to 0 and anything above the bound is set to the bound. The upper bound U stands for an institutional limit, for example a ceiling set by laws or courts.",
+    "match": [
+     "clip",
+     "upper bound"
+    ]
+   },
+   {
+    "id": "spectral",
+    "exact": false,
+    "term": "Spectral radius and eigenvalue",
+    "text": "Eigenvalues are numbers worked out from the model's coefficients that decide whether a deviation grows or shrinks from step to step. The spectral radius ρ is the largest of their absolute values. If it is below 1, deviations shrink and the linear part is called stable. If it is above 1, they grow.",
+    "match": [
+     "spectral radius",
+     "eigenvalue"
+    ]
+   },
+   {
+    "id": "linear",
+    "exact": false,
+    "term": "Linear",
+    "text": "A relation in which a cause twice as large gives an effect twice as large.",
+    "match": [
+     "linear"
+    ]
+   },
+   {
+    "id": "feedback",
+    "exact": false,
+    "term": "Feedback",
+    "text": "When two quantities affect each other in a loop: a change in one gives a change in the other, which in turn affects the first.",
+    "match": [
+     "feedback"
+    ]
+   },
+   {
+    "id": "lag",
+    "exact": false,
+    "term": "Lag",
+    "text": "How far back in time earlier values are allowed to have an effect. One lag means that only the previous step counts.",
+    "match": [
+     " lag",
+     "lags"
+    ]
+   },
+   {
+    "id": "sats",
+    "exact": false,
+    "term": "Sats and proof",
+    "text": "A Sats (theorem) is a mathematical statement about the model that has been proved. It therefore holds for every allowed value, not only for the runs that have been tested.",
+    "match": [
+     "(Sats",
+     "Sats 1",
+     "Sats 2",
+     "Sats 3"
+    ]
+   },
+   {
+    "id": "reference",
+    "exact": false,
+    "term": "Reference implementation and reference results",
+    "text": "The version of the model that counts as the answer key, written in Python, and the results it gives. The browser version and the tests are compared with it.",
+    "match": [
+     "reference implementation",
+     "reference result",
+     "reference code"
+    ]
+   },
+   {
+    "id": "validity",
+    "exact": false,
+    "term": "Validity",
+    "text": "That a measure measures what it is meant to measure. Convergent validity: the measure agrees with other measures of the same thing. Discriminant validity: the measure differs from measures of other things.",
+    "match": [
+     "validity"
+    ]
+   },
+   {
+    "id": "absorption",
+    "exact": false,
+    "term": "Absorption test",
+    "text": "A planned test of whether FSRI's new concepts add anything. One tests whether established theories already explain the same thing. If they do, the new concept is absorbed, that is it is used only as a descriptive cross-reference.",
+    "match": [
+     "absorption",
+     "absorb"
+    ]
+   },
+   {
+    "id": "mctg",
+    "exact": true,
+    "term": "MCTG",
+    "text": "A candidate construct, that is a proposed concept that has not yet been tested. It has three parts. M, communicated mandate: the distance between an explicit, documented commitment and what is then done. C, realized capacity: the difference between the formal and the actual capacity to act politically. T, communicative transparency: how well one can see who actually holds power. G stands for the gaps to be measured, for example between perceived and observed power.",
+    "match": [
+     "MCTG"
+    ]
+   },
+   {
+    "id": "power-index",
+    "exact": false,
+    "term": "Power index and a priori",
+    "text": "A power index measures how often an actor can decide an outcome, given only the seats and the decision rules. A priori means beforehand: the measure does not depend on what the parties want or actually do.",
+    "match": [
+     "power index",
+     "power indices",
+     "a priori"
+    ]
+   },
+   {
+    "id": "banzhaf",
+    "exact": false,
+    "term": "Banzhaf index",
+    "text": "A power index that counts how often a party is decisive, that is how often a winning coalition loses its majority if the party leaves it. The party's count is divided by the total for all parties.",
+    "match": [
+     "Banzhaf"
+    ]
+   },
+   {
+    "id": "shapley",
+    "exact": false,
+    "term": "Shapley–Shubik index",
+    "text": "A power index. Imagine the parties joining a coalition in every possible order. The index is the share of orders in which that party is the one that takes the coalition over the majority line.",
+    "match": [
+     "Shapley"
+    ]
+   },
+   {
+    "id": "decisive",
+    "exact": false,
+    "term": "Decisive, swing and decisiveness",
+    "text": "A party is decisive in a coalition if the coalition wins with the party but loses without it. Such a case is called a swing. Decisiveness is how often the party has that role.",
+    "match": [
+     "decisive",
+     "swing"
+    ]
+   },
+   {
+    "id": "quota",
+    "exact": false,
+    "term": "Quota",
+    "text": "The share of the seats needed to win a decision, for example 51 per cent.",
+    "match": [
+     "quota"
+    ]
+   },
+   {
+    "id": "restriction",
+    "exact": false,
+    "term": "Coalition restriction and forbidden pair",
+    "text": "A coalition restriction rules out some forms of cooperation. In the simulator it is given as a forbidden pair: two parties that cannot be in the same coalition, for example because they have promised not to cooperate.",
+    "match": [
+     "restriction",
+     "forbidden"
+    ]
+   },
+   {
+    "id": "spatial",
+    "exact": false,
+    "term": "Spatial models",
+    "text": "Models that place parties as points on one or more policy scales, for example left–right, and use the distances between them to explain which forms of cooperation are likely.",
+    "match": [
+     "spatial"
+    ]
+   },
+   {
+    "id": "veto",
+    "exact": false,
+    "term": "Veto player theory",
+    "text": "A theory that policy becomes harder to change the more actors must say yes (veto players) and the further apart they stand.",
+    "match": [
+     "veto player"
+    ]
+   },
+   {
+    "id": "myerson-owen",
+    "exact": false,
+    "term": "Myerson's and Owen's models",
+    "text": "Two game-theoretic ways of counting power when not everyone can cooperate. Myerson lets only those actors cooperate that are linked in a network of relations. Owen counts with blocs, for example fixed alliances, that are set in advance.",
+    "match": [
+     "Myerson",
+     "Owen"
+    ]
+   },
+   {
+    "id": "bargaining",
+    "exact": false,
+    "term": "Bargaining models and portfolio allocation",
+    "text": "Bargaining models describe how parties negotiate over policy and posts and who gets most out of the negotiation. Baron and Ferejohn (1989) is a well-known example. Portfolio allocation models are about how the ministerial posts are shared out.",
+    "match": [
+     "bargaining",
+     "Baron",
+     "portfolio"
+    ]
+   },
+   {
+    "id": "game-theory",
+    "exact": false,
+    "term": "Game theory",
+    "text": "Mathematical theory of strategic choice, in which each actor's best choice depends on what the others choose. Fearon (1995) uses it to explain why conflicts arise although they are costly.",
+    "match": [
+     "game-theor",
+     "game theor",
+     "Fearon"
+    ]
+   },
+   {
+    "id": "richardson",
+    "exact": false,
+    "term": "Richardson's model",
+    "text": "A classic model from 1960 of an arms race, in which two countries arm in response to each other's arms.",
+    "match": [
+     "Richardson"
+    ]
+   },
+   {
+    "id": "var",
+    "exact": true,
+    "term": "VAR model",
+    "text": "Vector autoregressive model: a statistical model in which several time series are explained by their own and each other's earlier values.",
+    "match": [
+     "VAR",
+     "autoregressive"
+    ]
+   },
+   {
+    "id": "early-warning",
+    "exact": false,
+    "term": "Early warning systems",
+    "text": "Systems that use large amounts of data to work out how likely it is that, for example, violence breaks out, in order to give a warning in time.",
+    "match": [
+     "early warning",
+     "early-warning"
+    ]
+   },
+   {
+    "id": "democracy-data",
+    "exact": false,
+    "term": "V-Dem, Freedom House and Polity",
+    "text": "Established datasets that measure democracy in the countries of the world. V-Dem builds on the assessments of many experts per country and year and reports many separate indicators. Freedom House and Polity give a summary rating or value per country and year.",
+    "match": [
+     "V-Dem",
+     "Freedom House",
+     "Polity"
+    ]
+   },
+   {
+    "id": "composite",
+    "exact": false,
+    "term": "Composite index",
+    "text": "A single number added up from several measures with weights. It is easy to compare, but it can hide that the parts move in different directions.",
+    "match": [
+     "composite"
+    ]
+   },
+   {
+    "id": "rules-practice",
+    "exact": false,
+    "term": "Formal rules, practice and perception",
+    "text": "Formal rules are what laws and decisions say (de jure, by law). Practice is how the institution actually works (de facto, in fact). Perception is how people see the situation. The three can differ.",
+    "match": [
+     "formal rules",
+     "practice",
+     "de jure",
+     "de facto"
+    ]
+   },
+   {
+    "id": "implementation",
+    "exact": false,
+    "term": "Implementation capacity (γ)",
+    "text": "The ability to turn new rules into practice, in the simulator a number between 0 and 1 written γ (gamma). At 0 a reform has no effect in practice.",
+    "match": [
+     "implementation capacity",
+     "γ"
+    ]
+   },
+   {
+    "id": "adjustment",
+    "exact": true,
+    "term": "Speed of adjustment (r_P and r_Q)",
+    "text": "How large a part of the distance to the target is made up at each step. r_P is for practice, which moves towards the rules, and r_Q for perception, which moves towards practice.",
+    "match": [
+     "r_P",
+     "r_Q",
+     "adjust"
+    ]
+   },
+   {
+    "id": "backsliding",
+    "exact": false,
+    "term": "Democratic backsliding and recovery",
+    "text": "Backsliding (also called autocratization) is when democratic institutions weaken over time. Recovery is when they grow stronger again.",
+    "match": [
+     "backsliding",
+     "autocratiz"
+    ]
+   },
+   {
+    "id": "layer",
+    "exact": false,
+    "term": "Layer",
+    "text": "One of eight separate aspects of power in the Moving Map Explorer, for example formal institutional power, electoral mandate or perceived power. The layers are never added together.",
+    "match": [
+     "layer"
+    ]
+   },
+   {
+    "id": "half-width",
+    "exact": false,
+    "term": "Half-width",
+    "text": "The uncertainty around a value. The value 0.6 with a half-width of 0.1 means somewhere between 0.5 and 0.7.",
+    "match": [
+     "half-width"
+    ]
+   },
+   {
+    "id": "missing",
+    "exact": true,
+    "term": "MISSING and UNKNOWN",
+    "text": "MISSING means that no observation was made or kept. UNKNOWN means that an observation exists but cannot be coded. Neither is turned into zero, because zero is a value and not a gap.",
+    "match": [
+     "MISSING",
+     "UNKNOWN",
+     "gap",
+     "Gap"
+    ]
+   },
+   {
+    "id": "occasion",
+    "exact": false,
+    "term": "Measurement occasion",
+    "text": "A point in time fixed in advance at which the values are to be recorded, for example 30, 90 and 180 days after the government vote in C2026.",
+    "match": [
+     "occasion"
+    ]
+   },
+   {
+    "id": "ideal-point",
+    "exact": false,
+    "term": "Ideal point models and NOMINATE",
+    "text": "Statistical models that work out each member's or party's position from how they have voted. NOMINATE is a well-known such model.",
+    "match": [
+     "ideal point",
+     "NOMINATE"
+    ]
+   },
+   {
+    "id": "pledges",
+    "exact": false,
+    "term": "Pledge fulfilment",
+    "text": "Research into how far parties carry out what they promised in the election.",
+    "match": [
+     "pledge"
+    ]
+   },
+   {
+    "id": "positions",
+    "exact": false,
+    "term": "Manifestos and expert surveys",
+    "text": "Two ways of measuring where parties stand: by coding what their election manifestos say or by asking experts.",
+    "match": [
+     "manifesto",
+     "expert survey"
+    ]
+   },
+   {
+    "id": "deterministic",
+    "exact": false,
+    "term": "Deterministic",
+    "text": "The same input always gives the same result. There is no chance in the model.",
+    "match": [
+     "deterministic"
+    ]
+   },
+   {
+    "id": "stylised",
+    "exact": false,
+    "term": "Stylised",
+    "text": "Simplified on purpose, to show a mechanism clearly instead of copying a real course of events.",
+    "match": [
+     "stylised"
+    ]
+   },
+   {
+    "id": "robust",
+    "exact": false,
+    "term": "Robustness",
+    "text": "That a result holds when the assumptions, the data or the method are changed a little.",
+    "match": [
+     "robust"
+    ]
+   },
+   {
+    "id": "out-of-sample",
+    "exact": false,
+    "term": "Testing on new data",
+    "text": "Testing a model on data that were not used when it was set up, to see whether it works on new material and has not only been fitted to the old.",
+    "match": [
+     "not fitted",
+     "out-of-sample",
+     "outside the calibration"
+    ]
+   },
+   {
+    "id": "register",
+    "exact": false,
+    "term": "Case register and evidence status",
+    "text": "The institute's shared list of cases, claims and hypotheses. Every entry has an evidence status that shows how well it is supported, for example whether the primary source has been verified. New entries are added and old ones are never overwritten (append-only).",
+    "match": [
+     "register",
+     "evidence status",
+     "append-only"
+    ]
+   },
+   {
+    "id": "version",
+    "exact": false,
+    "term": "Version number",
+    "text": "Every model has a version number, for example 0.1.0, which means a first version. A change gives a new version, so that one can always see which version a result comes from.",
+    "match": [
+     "version"
+    ]
+   },
+   {
+    "id": "export",
+    "exact": true,
+    "term": "JSON and CSV",
+    "text": "File formats for data. The export lets you save the simulator's values and open them in other programs, for example a spreadsheet.",
+    "match": [
+     "JSON",
+     "CSV"
+    ]
+   },
+   {
+    "id": "causal",
+    "exact": false,
+    "term": "Causal relation",
+    "text": "A relation of cause and effect. That two things go together does not prove that one causes the other.",
+    "match": [
+     "causal"
+    ]
+   },
+   {
+    "id": "ethics",
+    "exact": false,
+    "term": "Ethics and risk review",
+    "text": "A review, before the research starts, of whether it could harm people, for example sources or participants in a conflict setting, and how any risk is to be handled.",
+    "match": [
+     "ethic"
+    ]
+   },
+   {
+    "id": "exploratory",
+    "exact": false,
+    "term": "Exploratory",
+    "text": "Searching: meant to produce questions and ideas, not to test them.",
+    "match": [
+     "exploratory"
+    ]
+   },
+   {
+    "id": "experimental",
+    "exact": false,
+    "term": "Experimental model",
+    "text": "A model that is under development and not yet approved by the institute. The recovery model and the Moving Map Explorer are experimental and wait for the owner's decision at gate B.",
+    "match": [
+     "experimental"
+    ]
+   }
   ]
  }
 }

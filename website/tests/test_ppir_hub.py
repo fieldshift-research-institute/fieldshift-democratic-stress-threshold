@@ -352,12 +352,16 @@ class Pages(unittest.TestCase):
             if isinstance(x, dict):
                 return {k2 for k, v in x.items() for k2 in keys(v, f"{pre}.{k}")} | {pre}
             if isinstance(x, list):
+                if pre.endswith(".match"):  # glossary match strings are language-specific detection keys
+                    return {pre}
                 return {k2 for i, v in enumerate(x) for k2 in keys(v, f"{pre}[{i}]")} | {pre}
             return {pre}
         self.assertEqual(keys(en), keys(sv))
         for p in PAGES:
             a = re.findall(r' id="([^"]+)"', read(f"{p}.html"))
             b = re.findall(r' id="([^"]+)"', read(f"{p}_sv.html"))
+            if p == ppir.path_of("-glossary"):  # alphabetical order differs by language
+                a, b = sorted(a), sorted(b)
             self.assertEqual(a, b, p)
 
     def test_contribution_page_covers_every_model(self):
@@ -391,6 +395,56 @@ class Pages(unittest.TestCase):
                 self.assertIn(f'{page.split("/")[-1]}{sfx}.html#{anchor}"', sim_html, (lang, m["key"]))
             for sid in ("how-to-read", "summary", "common", "research-path", "reproduce"):
                 self.assertIn(f'id="{sid}"', html, (lang, sid))
+
+    def test_glossary_explains_terms_on_every_page(self):
+        """The glossary page lists every term in both languages, every other page explains the terms it uses,
+        and every term is used somewhere in the entrance."""
+        gpage = ppir.path_of("-glossary")
+        en = json.loads((D / "text/en.json").read_text(encoding="utf-8"))["glossary"]["terms"]
+        sv = json.loads((D / "text/sv.json").read_text(encoding="utf-8"))["glossary"]["terms"]
+        self.assertEqual([x["id"] for x in en], [x["id"] for x in sv])
+        self.assertEqual(len({x["id"] for x in en}), len(en))
+        for lang, terms in (("en", en), ("sv", sv)):
+            sfx = "_sv" if lang == "sv" else ""
+            html = read(f"{gpage}{sfx}.html")
+            for term in terms:
+                self.assertTrue(term["text"] and term["match"], (lang, term["id"]))
+                self.assertIn(f'id="term-{term["id"]}"', html)
+                self.assertIn(escape(term["text"], quote=True), html)
+            used = set()
+            for p in PAGES:
+                if p == gpage:
+                    continue
+                page = read(f"{p}{sfx}.html")
+                self.assertIn('id="terms"', page, p + sfx)
+                box = page.split('id="terms"', 1)[1].split("</section>", 1)[0]
+                for term in terms:
+                    if escape(term["text"], quote=True) in box:
+                        used.add(term["id"])
+            self.assertEqual(used, {x["id"] for x in terms}, f"{lang}: terms used on no page")
+        for p in PAGES:
+            if "C2026" in ppir.Hub._visible(read(f"{p}_sv.html").split('id="terms"', 1)[0]):
+                self.assertIn("FSRI:s beteckning för fallet Sverige", read(f"{p}_sv.html"), p)
+
+    def test_development_page_has_a_plan_for_every_model(self):
+        page = ppir.path_of("-model-development")
+        sims = [(k, s) for k, s, sim in ppir.PAGES if sim]
+        for lang in ("en", "sv"):
+            t = json.loads((D / f"text/{lang}.json").read_text(encoding="utf-8"))
+            dv = t["development"]
+            sfx = "_sv" if lang == "sv" else ""
+            html = read(f"{page}{sfx}.html")
+            self.assertEqual(sorted(dv["plan"]), sorted(k for k, _s in sims))
+            for key, suffix in sims:
+                anchor = "plan-" + key.replace("_", "-")
+                self.assertIn(f'id="{anchor}"', html)
+                self.assertGreaterEqual(len(dv["plan"][key]), 3)
+                for what, why, test in dv["plan"][key]:
+                    self.assertTrue(what and why and test)
+                    self.assertIn(escape(test, quote=True), html)
+                self.assertIn(f'{page.split("/")[-1]}{sfx}.html#{anchor}"', read(f"{ppir.path_of(suffix)}{sfx}.html"))
+            for sid in ("ongoing", "puzzle", "plan", "method", "contribute"):
+                self.assertIn(f'id="{sid}"', html)
 
     def test_card_sits_inside_capacityshift_on_the_preview_lab_page(self):
         html = read("laboratory/index.html")

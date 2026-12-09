@@ -12,8 +12,10 @@ a registry entry (FSRI-B31 (1), FSRI-B32 (1)). Everything here is preview only:
 The page generator reads only committed, versioned files (models, reference results, the shared CapacityShift case
 register, status, gates, MCTG plan, parameter-recovery results). Every value passes through esc().
 """
+import html as _html
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 from .components import link, page_head, section
@@ -29,8 +31,9 @@ FLAGS = ("PPIR_HUB_PREVIEW", "PPIR_SIMULATORS_PREVIEW", "PPIR_EMPIRICAL_DATA")
 # page key, file suffix, is a simulator page
 PAGES = (("overview", "", False), ("mandate", "-mandate-vs-power", True), ("recovery", "-democratic-recovery", True),
          ("conflict", "-conflict-feedback", True), ("moving_map", "-moving-map-explorer", True),
-         ("contribution", "-contribution-and-next-steps", False), ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
-         ("roadmap", "-research-roadmap", False))
+         ("contribution", "-contribution-and-next-steps", False), ("development", "-model-development", False),
+         ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
+         ("roadmap", "-research-roadmap", False), ("glossary", "-glossary", False))
 ASSET_FILES = ("lab-ppir.css", "lab-ppir-common.js", "lab-ppir-mandate.js", "lab-ppir-recovery.js",
                "lab-ppir-conflict.js", "lab-ppir-moving-map.js")
 # lab-ppir-common.js comes first: it lets the page take the model object of an existing, unchanged tool script
@@ -171,6 +174,8 @@ class Hub:
         parts += body_sections
         if key in PAGE_SCRIPTS:
             parts.append(self.next_steps(ctx, key))
+        if key != "glossary":
+            parts.append(self.terms_box(ctx, "".join(parts)))
         for js in PAGE_SCRIPTS.get(key, ()):
             parts.append(f'<script src="{esc(ctx.root)}assets/{esc(js)}" defer></script>')
         return p["title"], p["description"], "".join(parts)
@@ -180,9 +185,52 @@ class Hub:
         if not any(k == "contribution" for k, _s, _sim in self.pages):
             return ""
         co = self.T(ctx)["contribution"]
-        href = ctx.href(self.url(ctx, "-contribution-and-next-steps")) + f"#model-{key.replace('_', '-')}"
-        return section("next-steps", co["sim_link_heading"],
-                       f'<p>{esc(co["sim_link_text"])}</p><p><a href="{href}">{esc(co["sim_link"])}</a></p>')
+        anchor = f"#model-{key.replace('_', '-')}"
+        links = [f'<li><a href="{ctx.href(self.url(ctx, "-contribution-and-next-steps")) + anchor}">{esc(co["sim_link"])}</a></li>']
+        if any(k == "development" for k, _s, _sim in self.pages):
+            links.append(f'<li><a href="{ctx.href(self.url(ctx, "-model-development")) + "#plan-" + key.replace("_", "-")}">'
+                         f'{esc(co["sim_link_development"])}</a></li>')
+        return section("next-steps", co["sim_link_heading"], f'<p>{esc(co["sim_link_text"])}</p><ul class="stack">{"".join(links)}</ul>')
+
+    # ---------- glossary ----------
+    @staticmethod
+    def _visible(html):
+        text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S)
+        text = re.sub(r"<[^>]+>", " ", text)
+        return _html.unescape(text)
+
+    def terms_on(self, ctx, html):
+        """Glossary terms whose match strings occur in the page's visible text (case-insensitive unless exact)."""
+        text = self._visible(html)
+        low = text.lower()
+        found = []
+        for term in self.T(ctx)["glossary"]["terms"]:
+            hay = text if term["exact"] else low
+            if any((m if term["exact"] else m.lower()) in hay for m in term["match"]):
+                found.append(term)
+        return found
+
+    @staticmethod
+    def _sorted_terms(terms, lang):
+        order = str.maketrans({"å": "{", "ä": "|", "ö": "}", "Å": "{", "Ä": "|", "Ö": "}"}) if lang == "sv" else {}
+        return sorted(terms, key=lambda x: x["term"].lower().translate(order))
+
+    def term_list(self, ctx, terms, link_ids=True):
+        items = []
+        for term in self._sorted_terms(terms, ctx.lang):
+            tid = f' id="term-{esc(term["id"])}"' if link_ids else ""
+            items.append(f'<dt{tid}>{esc(term["term"])}</dt><dd>{esc(term["text"])}</dd>')
+        return f'<dl class="bs-glossary">{"".join(items)}</dl>'
+
+    def terms_box(self, ctx, html):
+        gl = self.T(ctx)["glossary"]
+        terms = self.terms_on(ctx, html)
+        if not terms:
+            return ""
+        link_html = ""
+        if any(k == "glossary" for k, _s, _sim in self.pages):
+            link_html = f'<p><a href="{ctx.href(self.url(ctx, "-glossary"))}">{esc(gl["box_link"])}</a></p>'
+        return section("terms", gl["box_heading"], self.term_list(ctx, terms, link_ids=False) + link_html, lead=gl["box_lead"])
 
     def tool_box(self, ctx, tool_id, inner, key, extra=None):
         t = self.T(ctx)
@@ -488,7 +536,7 @@ class Hub:
                         lead=co["summary_lead"])]
         for m in co["models"]:
             key = m["key"]
-            parts = []
+            parts = [f'<h3>{esc(lb["intro"])}</h3><p>{esc(m["intro"])}</p>']
             for field in ("established", "synthetic", "not_yet", "never"):
                 parts.append(f'<h3>{esc(lb[field])}</h3>{_ul(m[field])}')
             parts.append(f'<h3>{esc(lb["real_data"])}</h3><ol class="steps">'
@@ -497,14 +545,44 @@ class Hub:
             contrib = "".join(f'<li><strong>{esc(a)}</strong> {esc(lb["motivation"])}: {esc(b)}</li>' for a, b in m["contributes"])
             parts.append(f'<h3>{esc(lb["contributes"])}</h3><ul class="stack">{contrib}</ul>')
             parts.append(f'<h3>{esc(lb["weaker"])}</h3>{_ul(m["weaker"])}')
+            links = []
             if key in sims:
-                parts.append(f'<p><a href="{ctx.href(self.url(ctx, sims[key]))}">{esc(lb["open_sim"])}: {esc(t["pages"][key]["title"])}</a></p>')
+                links.append(f'<li><a href="{ctx.href(self.url(ctx, sims[key]))}">{esc(lb["open_sim"])}: {esc(t["pages"][key]["title"])}</a></li>')
+            if "development" in sims:
+                links.append(f'<li><a href="{ctx.href(self.url(ctx, sims["development"]))}#plan-{key.replace("_", "-")}">'
+                             f'{esc(lb["development_link"])}</a></li>')
+            if links:
+                parts.append(f'<ul class="stack">{"".join(links)}</ul>')
             body.append(section(f"model-{key.replace('_', '-')}", t["pages"][key]["title"], "".join(parts)))
         body.append(section("common", co["common_heading"], _ul(co["common"])))
         steps = "".join(f"<li><strong>{esc(a)}</strong>: {esc(b)}</li>" for a, b in co["path"])
         body.append(section("research-path", co["path_heading"], f'<ol class="steps">{steps}</ol>', lead=co["path_lead"]))
         body.append(section("reproduce", co["reproduce_heading"], _ul(co["reproduce"])))
         return self.frame(ctx, "contribution", body)
+
+    def development(self, ctx):
+        t = self.T(ctx)
+        dv = t["development"]
+        pl = dv["plan_labels"]
+        puzzle = "".join(f"<li><strong>{esc(a)}</strong> {esc(b)}</li>" for a, b in dv["puzzle"])
+        body = [section("ongoing", dv["ongoing_heading"], "".join(f"<p>{esc(x)}</p>" for x in dv["ongoing"])),
+                section("puzzle", dv["puzzle_heading"], f'<ul class="stack">{puzzle}</ul>'
+                        f'<h3>{esc(dv["questions_heading"])}</h3>{_ul(dv["questions"])}', lead=dv["puzzle_lead"])]
+        plans = []
+        for key in ("mandate", "recovery", "conflict", "moving_map"):
+            steps = "".join(f'<li><strong>{esc(a)}</strong><br>{esc(pl["why"])}: {esc(b)}<br>{esc(pl["test"])}: {esc(c)}</li>'
+                            for a, b, c in dv["plan"][key])
+            plans.append(f'<article class="card" id="plan-{key.replace("_", "-")}"><h3>{esc(t["pages"][key]["title"])}</h3>'
+                         f'<ol class="steps">{steps}</ol></article>')
+        body.append(section("plan", dv["plan_heading"], f'<div class="stack">{"".join(plans)}</div>', lead=dv["plan_lead"]))
+        method = "".join(f"<li><strong>{esc(a)}</strong>: {esc(b)}</li>" for a, b in dv["method"])
+        body.append(section("method", dv["method_heading"], f'<ul class="stack">{method}</ul>', lead=dv["method_lead"]))
+        body.append(section("contribute", dv["contribute_heading"], _ul(dv["contribute"])))
+        return self.frame(ctx, "development", body)
+
+    def glossary(self, ctx):
+        gl = self.T(ctx)["glossary"]
+        return self.frame(ctx, "glossary", [section("all-terms", gl["list_heading"], self.term_list(ctx, gl["terms"]))])
 
     def roadmap(self, ctx):
         t = self.T(ctx)
@@ -537,7 +615,8 @@ class Hub:
     def build(self):
         b = self.b
         fns = {"overview": self.overview, "mandate": self.mandate, "recovery": self.recovery, "conflict": self.conflict,
-               "moving_map": self.moving_map, "contribution": self.contribution, "evidence": self.evidence, "methodology": self.methodology,
+               "moving_map": self.moving_map, "contribution": self.contribution, "development": self.development,
+               "glossary": self.glossary, "evidence": self.evidence, "methodology": self.methodology,
                "roadmap": self.roadmap}
         if not self.pages:
             return []
