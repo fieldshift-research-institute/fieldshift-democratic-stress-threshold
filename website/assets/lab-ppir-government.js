@@ -137,7 +137,16 @@
     var nojs = box.parentNode.querySelector(".ws-nojs");
     if (nojs) nojs.hidden = true;
     var T = U.texts(box), lang = U.lang(), reset = U.defaults(box), chosen = null, last = null;
-    function f1(x) { return U.fmt(x, lang, 1); }
+    /* One fixed decimal (85,0 / 85.0), so that columns and lists read alike. */
+    function f1(x) { var t = U.fmt(x, lang, 1); return /^[−-]?\d+$/.test(t) ? t + (lang === "sv" ? ",0" : ".0") : t; }
+    /* Whole numbers with thousands grouping: 3 943 / 3,943. */
+    function count(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "sv" ? " " : ","); }
+    /* Place in English as an ordinal (645th); Swedish "plats 645" needs none. */
+    function place(n) {
+      if (lang === "sv") return count(n);
+      var t = n % 100, e = n % 10, suf = t >= 11 && t <= 13 ? "th" : e === 1 ? "st" : e === 2 ? "nd" : e === 3 ? "rd" : "th";
+      return count(n) + suf;
+    }
     function names(list) { return list.length ? list.map(function (i) { return P.names[i]; }).join(", ") : T.gv_none; }
     function areaName(key) { return T.gv_areas[key]; }
     function weight(w) { return w > 0 && w < 0.0005 ? "< " + U.fmt(0.1, lang, 1) + " %" : f1(100 * w) + " %"; }
@@ -192,11 +201,11 @@
         return;
       }
       var best = list[0], at = -1;
-      var msg = U.fill(T.gv_result, { n: list.length, need: best.need, total: best.total, cons: cons(best),
+      var msg = U.fill(T.gv_result, { n: count(list.length), need: best.need, total: best.total, cons: cons(best),
                                       score: f1(best.score), weight: f1(100 * best.model_weight) });
       if (s.el.formed) {
         list.forEach(function (c, k) { if (at < 0 && isFormed(s, c)) at = k; });
-        msg += " " + (at >= 0 ? U.fill(T.gv_formed_rank, { rank: at + 1, n: list.length, label: s.el.formed.label[lang] })
+        msg += " " + (at >= 0 ? U.fill(T.gv_formed_rank, { rank: place(at + 1), n: count(list.length), label: s.el.formed.label[lang] })
                               : U.fill(T.gv_formed_absent, { label: s.el.formed.label[lang] }));
       }
       U.out("gv-result", msg);
