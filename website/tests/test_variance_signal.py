@@ -21,7 +21,7 @@ class Preregistration(unittest.TestCase):
     def test_only_locked_aggregates_are_in_the_folder(self):
         names = sorted(p.name for p in LAB.iterdir() if p.name != "__pycache__")
         self.assertEqual(names, ["DEVIATIONS.md", "PREREGISTRATION.md", "VERSION", "calibrate.py", "calibration.json",
-                                 "calibration.lock", "cohort_2025.lock", "prereg.lock"])
+                                 "calibration.lock", "cohort_2025.lock", "prereg.lock", "zenodo.json"])
         self.assertFalse(list(ROOT.rglob("cohort_*.json")))       # §5: cohort files stay outside the repository
 
     def test_plan_fixes_the_rules(self):
@@ -88,6 +88,14 @@ class Calibration(unittest.TestCase):
             self.assertIn("Hypothesis, preregistered", col)
             self.assertIn("AUC 0.49", col)
             self.assertEqual(html.count("FSRI-DEM-005"), 2)
+
+
+class Archive(unittest.TestCase):
+    def test_zenodo_files_match_the_repository(self):
+        z = json.loads((LAB / "zenodo.json").read_text(encoding="utf-8"))
+        self.assertEqual(z["doi"], f"10.5281/zenodo.{z['zenodo_record']}")
+        for name, md5 in z["files_md5"].items():
+            self.assertEqual(hashlib.md5((LAB / name).read_bytes()).hexdigest(), md5, name)
 
 
 if __name__ == "__main__":

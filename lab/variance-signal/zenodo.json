@@ -1,0 +1,19 @@
+{
+ "study": "FSRI-DEM-005",
+ "version": "1.0.0",
+ "zenodo_record": 25007941,
+ "doi": "10.5281/zenodo.25007941",
+ "concept_doi": "10.5281/zenodo.25007940",
+ "url": "https://doi.org/10.5281/zenodo.25007941",
+ "published": "2026-12-09",
+ "files_md5": {
+  "PREREGISTRATION.md": "e4dc28fa43482fe50974057b81693f40",
+  "prereg.lock": "510ba55ffb974e5c6981f1396badfb6f",
+  "DEVIATIONS.md": "c70f4782d2759e2a22f44f83e1c1ba42",
+  "calibrate.py": "0e8233b2f677f57a771bd632a31e498b",
+  "calibration.json": "4075075328d1d59966eec895ae916efc",
+  "calibration.lock": "0df81b17c5fa61f1b70aeb31a92d4a1b",
+  "cohort_2025.lock": "9d1f7accd0e836f4730c4624d096d8bf"
+ },
+ "decision": "FSRI-B41"
+}
