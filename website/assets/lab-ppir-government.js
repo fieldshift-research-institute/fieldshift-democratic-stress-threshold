@@ -79,9 +79,45 @@
        for a majority government; no tolerating parties;
      - tolerated: government and support parties below need, but with up to maxTolerate abstaining parties, every one of
        them needed, fewer than need seats vote against, so the prime minister is approved (negative parliamentarism).
-     Forbidden pairs (party indices) may not both be among the parties the government relies on.
+     Forbidden pairs (party indices) may not both be among the parties the government relies on. With rules (compiled
+     pre-election statements), constellations that go against any of them are left out.
      Sorted by score, with a softmax model weight. */
-  function rank(P, seats, forbidden, opts, includeMajority, includeTolerated) {
+  /* Statements (riksdag-2026/statements.json) as rules on party indices: those made before the election, or, with
+     after, also those made after it, with the statements they replaced (superseded_on) dropped. */
+  function compile(statements, names, after) {
+    return (statements || []).filter(function (st) {
+      return st.type !== "no_rule" && (after ? !st.superseded_on : st.phase !== "after");
+    }).map(function (st) {
+      return { id: st.id, type: st.type, parties: st.parties.map(function (a) { return names.indexOf(a); }),
+               target: st.target === null || st.target === undefined ? -1 : names.indexOf(st.target) };
+    });
+  }
+
+  /* The statements a constellation goes against; roles per party: gov, sup, abstain or against.
+     no_cooperation: never both in government or support, and the party votes against a government the target is in; votes_no_if_in_government: the party votes against every
+     government with the target; government_or_no: the party is in the government or votes against it. */
+  function breaches(rules, roles) {
+    var out = [];
+    (rules || []).forEach(function (r) {
+      var broken = r.parties.some(function (p) {
+        if (r.type === "no_cooperation") return ((roles[p] === "gov" || roles[p] === "sup") && (roles[r.target] === "gov" || roles[r.target] === "sup")) ||
+                                                (roles[r.target] === "gov" && roles[p] !== "against");
+        if (r.type === "votes_no_if_in_government") return roles[r.target] === "gov" && roles[p] !== "against";
+        if (r.type === "government_or_no") return roles[p] !== "gov" && roles[p] !== "against";
+        if (r.type === "not_in_government_together") return roles[p] === "gov" && roles[r.target] === "gov";
+        return false;
+      });
+      if (broken) out.push(r.id);
+    });
+    return out;
+  }
+  function rolesFor(n, gov, sup, tol) {
+    var r = [];
+    for (var i = 0; i < n; i++) r.push(gov.indexOf(i) >= 0 ? "gov" : sup.indexOf(i) >= 0 ? "sup" : tol.indexOf(i) >= 0 ? "abstain" : "against");
+    return r;
+  }
+
+  function rank(P, seats, forbidden, opts, includeMajority, includeTolerated, rules) {
     var o = options(opts), n = P.names.length, out = [];
     var total = sum(seats, function (s) { return s; }), need = Math.floor(total / 2) + 1;
     var tolOn = includeTolerated !== false;
@@ -103,6 +139,7 @@
       }
       var relied = gov.concat(sup, tol);
       if ((forbidden || []).some(function (p) { return relied.indexOf(p[0]) >= 0 && relied.indexOf(p[1]) >= 0; })) continue;
+      if (rules && rules.length && breaches(rules, rolesFor(n, gov, sup, tol)).length) continue;
       out.push(evaluate(P, seats, gov, sup, o, tol));
     }
     out.sort(function (a, b) { return b.score - a.score || a.gov.length - b.gov.length; });
@@ -123,7 +160,8 @@
              budget: yes >= need ? "own_majority" : (yes > t.against ? "if_abstainers_abstain" : "falls") };
   }
 
-  var model = { VERSION: VERSION, ROLES: ROLES, scaled: scaled, prepare: prepare, evaluate: evaluate, rank: rank, votes: votes, DEFAULTS: DEFAULTS };
+  var model = { VERSION: VERSION, ROLES: ROLES, scaled: scaled, prepare: prepare, evaluate: evaluate, rank: rank, votes: votes,
+                compile: compile, breaches: breaches, rolesFor: rolesFor, DEFAULTS: DEFAULTS };
   if (typeof module !== "undefined" && module.exports) { module.exports = model; return; }
   if (typeof document === "undefined") return;
 
@@ -173,7 +211,14 @@
       U.out("gv-share-out", U.fmt(opts.govShare, lang, 2));
       U.out("gv-temperature-out", f1(opts.temperature));
       U.out("gv-top-out", String(U.num("gv-top")));
-      return { key: $("election").value, el: el, seats: seats, forbidden: forbidden, opts: opts, majority: $("majority").checked, tolerated: $("tolerated").checked, top: U.num("gv-top") };
+      var st = $("statements"), has = !!(el.statements && el.statements.length);
+      st.disabled = !has;
+      U.out("gv-statements-note", has ? "" : T.gv_statements_none);
+      var after = $("after");
+      after.disabled = !has;
+      var rules = has ? compile(el.statements, P.names, after.checked) : [];
+      return { key: $("election").value, el: el, seats: seats, forbidden: forbidden, opts: opts, majority: $("majority").checked,
+               tolerated: $("tolerated").checked, top: U.num("gv-top"), rules: rules, filter: has && st.checked };
     }
 
     function rolesOf(c) {
@@ -191,9 +236,10 @@
     }
 
     function draw() {
-      var s = read(), list = rank(P, s.seats, s.forbidden, s.opts, s.majority, s.tolerated);
+      var s = read(), list = rank(P, s.seats, s.forbidden, s.opts, s.majority, s.tolerated, s.filter ? s.rules : null);
       var tbody = document.querySelector("#gv-table tbody");
       U.clear(tbody);
+      compare(s, list);
       if (!list.length) {
         U.out("gv-result", T.gv_no_base);
         last = { s: s, list: list, analysis: null };
@@ -206,7 +252,7 @@
       if (s.el.formed) {
         list.forEach(function (c, k) { if (at < 0 && isFormed(s, c)) at = k; });
         msg += " " + (at >= 0 ? U.fill(T.gv_formed_rank, { rank: place(at + 1), n: count(list.length), label: s.el.formed.label[lang] })
-                              : U.fill(T.gv_formed_absent, { label: s.el.formed.label[lang] }));
+                              : U.fill(T.gv_formed_absent, { label: s.el.formed.label[lang] }) + breachText(s, formedRoles(s.el.formed)));
       }
       U.out("gv-result", msg);
       function row(c, k) {
@@ -234,6 +280,68 @@
       analyse(s, chosen || start);
     }
 
+    function shortOf(s, id) {
+      var st = (s.el.statements || []).filter(function (x) { return x.id === id; })[0];
+      return st ? st.short[lang] : id;
+    }
+    function breachText(s, roles) {
+      if (!s.filter) return "";
+      var b = breaches(s.rules, roles);
+      return b.length ? " " + U.fill(T.gv_breach, { list: b.map(function (id) { return shortOf(s, id); }).join("; ") }) : "";
+    }
+
+    /* The alternatives to the government that was formed (from the sources in statements.json), each with its votes,
+       its place among all governments and its place among those that agree with the pre-election statements. */
+    function compare(s, shown) {
+      var tb = document.querySelector("#gv-compare tbody");
+      if (!tb) return;
+      U.clear(tb);
+      var alts = s.el.alternatives || (s.el.formed ? [{ gov: s.el.formed.gov, sup: s.el.formed.sup, tol: s.el.formed.tol, label: s.el.formed.label, basis: null, url: null }] : []);
+      if (!alts.length) return;
+      var all = s.filter ? rank(P, s.seats, s.forbidden, s.opts, s.majority, s.tolerated) : shown;
+      var kept = s.rules.length ? (s.filter ? shown : rank(P, s.seats, s.forbidden, s.opts, s.majority, s.tolerated, s.rules)) : null;
+      function key(l) { return l.map(function (i) { return P.names[i]; }).sort().join(); }
+      function placeIn(L, e) {
+        var k = -1;
+        L.forEach(function (c, j) { if (k < 0 && key(c.gov) === key(e.gov) && key(c.sup) === key(e.sup) && key(c.tol) === key(e.tol)) k = j; });
+        return k;
+      }
+      function wouldBe(L, e) { return 1 + L.filter(function (c) { return c.score > e.score; }).length; }
+      alts.forEach(function (a) {
+        var gov = a.gov.map(function (x) { return P.names.indexOf(x); }), sup = a.sup.map(function (x) { return P.names.indexOf(x); }),
+            tol = a.tol.map(function (x) { return P.names.indexOf(x); });
+        var e = evaluate(P, s.seats, gov, sup, s.opts, tol), roles = rolesFor(N, gov, sup, tol), v = votes(s.seats, roles);
+        var tr = U.html("tr", null, tb), th = U.html("th", null, tr, { scope: "row" });
+        U.html("span", a.label[lang], th);
+        if (a.basis) {
+          U.html("br", null, th);
+          var m = U.html("span", null, th, { "class": "meta" });
+          if (a.url) U.html("a", a.basis[lang], m, { href: a.url, rel: "noopener noreferrer" }); else m.textContent = a.basis[lang];
+        }
+        var pm = v.pm_approved ? U.fill(T.gv_cmp_pm_yes, { against: v.totals.against }) : U.fill(T.gv_cmp_pm_no, { against: v.totals.against });
+        var at = placeIn(all, e), whereAll;
+        if (!v.pm_approved) whereAll = T.gv_cmp_cannot;
+        else if (at >= 0) whereAll = U.fill(T.gv_cmp_place, { rank: place(at + 1), n: count(all.length) });
+        else whereAll = U.fill(gov.length > s.opts.maxGov || gov.length > DEFAULTS.maxGov ? T.gv_cmp_too_many : T.gv_cmp_outside, { rank: place(wouldBe(all, e)) });
+        var whereKept = "–";
+        if (kept) {
+          var b = breaches(s.rules, roles);
+          if (b.length) whereKept = U.fill(T.gv_cmp_breach, { list: b.map(function (id) { return shortOf(s, id); }).join("; ") });
+          else if (!v.pm_approved) whereKept = T.gv_cmp_cannot;
+          else {
+            var k = placeIn(kept, e);
+            whereKept = k >= 0 ? U.fill(T.gv_cmp_place, { rank: place(k + 1), n: count(kept.length) })
+                               : U.fill(T.gv_cmp_outside, { rank: place(wouldBe(kept, e)) });
+          }
+        }
+        [String(e.relied_seats) + " (" + String(e.gov_seats) + ")", pm, T["gv_cmp_budget_" + v.budget], f1(100 * e.agreement), v.pm_approved ? f1(e.score) : "–", whereAll, whereKept]
+          .forEach(function (x) { U.html("td", x, tr); });
+        var td = U.html("td", null, tr);
+        var btn = U.html("button", T.gv_analyse, td, { type: "button", "class": "ppir-button secondary", "aria-label": T.gv_analyse + " " + a.label[lang] });
+        btn.addEventListener("click", function () { chosen = roles; setRoles(roles); analyse(read(), roles); $("analysis").focus(); });
+      });
+    }
+
     function analyse(s, roles) {
       var svg = $("plot"), tb = document.querySelector("#gv-areas tbody"), conf = $("conflicts"), agree = $("agree");
       U.clear(svg, true); U.clear(tb); U.clear(conf); U.clear(agree);
@@ -249,7 +357,9 @@
         type: e.minority ? T.gv_minority.toLowerCase() : T.gv_majority.toLowerCase(),
         against: v.totals.against, abstain: v.totals.abstain,
         pm: v.pm_approved ? T.gv_pm_yes : T.gv_pm_no, budget: T["gv_budget_" + v.budget],
-        agreement: f1(100 * e.agreement), score: f1(e.score) }) + (v.decisive.length ? " " + U.fill(T.gv_decisive, { p: names(v.decisive) }) : ""));
+        agreement: f1(100 * e.agreement), score: f1(e.score) }) + (v.decisive.length ? " " + U.fill(T.gv_decisive, { p: names(v.decisive) }) : "")
+        + (s.rules.length ? (function () { var b = breaches(s.rules, roles);
+             return " " + (b.length ? U.fill(T.gv_breach, { list: b.map(function (id) { return shortOf(s, id); }).join("; ") }) : T.gv_no_breach); })() : ""));
       var sorted = e.areas.slice().sort(function (a, b) { return b.agreement - a.agreement; });
       var W = 480, row = 18, L = 150, top = 8, H = top + row * sorted.length + 22;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -306,6 +416,7 @@
       var s = last.s, nm = function (l) { return l.map(function (i) { return P.names[i]; }); };
       U.download("ppir-government-formation-" + s.key + ".json", "application/json", JSON.stringify({ meta: exportMeta(s), election: s.key,
         seats: s.el.seats, options: s.opts, include_majority_governments: s.majority, include_tolerated_governments: s.tolerated, forbidden_pairs: s.forbidden.map(nm),
+        pre_election_statements_applied: s.filter, pre_election_statements: s.filter ? (s.el.statements || []).map(function (x) { return x.id; }) : [],
         ranking: last.list.slice(0, s.top).map(function (c, k) { return { rank: k + 1, government: nm(c.gov), support: nm(c.sup), tolerating: nm(c.tol),
           base_seats: c.base_seats, relied_seats: c.relied_seats, government_seats: c.gov_seats, minority: c.minority, tolerated: c.tolerated, agreement: c.agreement, score: c.score, model_weight: c.model_weight }; }),
         constellations_counted: last.list.length,

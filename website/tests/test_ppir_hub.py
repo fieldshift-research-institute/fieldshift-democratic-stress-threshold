@@ -352,6 +352,54 @@ class BrowserPorts(unittest.TestCase):
         self.assertEqual((got["v22"]["totals"]["against"], got["v22"]["pm_approved"], got["v22"]["budget"]), (173, True, "own_majority"))
         self.assertAlmostEqual(got["w"], 1.0, places=9)
 
+    def test_government_statements_filter_figures(self):
+        """The pre-election statements (2026) as a filter: the figures quoted in the texts and the comparison table."""
+        got = self.node("""const p=require('path'), g=require(p.join(process.argv[1],'lab-ppir-government.js'));
+            const lab=%s, D=require(lab+'/party-positions/ches-2024-sweden.json'), P=g.prepare(D), ST=require(lab+'/riksdag-2026/statements.json');
+            const ix=a=>P.names.indexOf(a), key=l=>l.map(i=>P.names[i]).sort().join(), nm=l=>l.map(i=>P.names[i]).join('+');
+            const S=require(lab+'/riksdag-2026/seats.json'), m={}; S.parties.forEach(x=>m[x.abbr]=x.seats); const se=P.names.map(a=>m[a]);
+            const all=g.rank(P,se,[],{},true,true), before=g.rank(P,se,[],{},true,true,g.compile(ST.statements,P.names,false)),
+                  RA=g.compile(ST.statements,P.names,true), after=g.rank(P,se,[],{},true,true,RA);
+            const out={n:[all.length,before.length,after.length], top:nm(before[0].gov)+'|'+nm(before[0].sup)+'|'+nm(before[0].tol), alt:{}};
+            ST.alternatives.forEach(a=>{const G=a.gov.map(ix),Su=a.sup.map(ix),T=a.tol.map(ix), e=g.evaluate(P,se,G,Su,{},T), roles=g.rolesFor(P.names.length,G,Su,T);
+              const at=L=>L.findIndex(c=>key(c.gov)===key(G)&&key(c.sup)===key(Su)&&key(c.tol)===key(T))+1, would=L=>1+L.filter(c=>c.score>e.score).length;
+              out.alt[a.id]={all:at(all), before:at(before), after:at(after), would_all:would(all), would_before:would(before), score:Math.round(10*e.score)/10,
+                agreement:Math.round(1000*e.agreement)/10, against:g.votes(se,roles).totals.against, breach_before:g.breaches(g.compile(ST.statements,P.names,false),roles),
+                breach_after:g.breaches(RA,roles)};});
+            console.log(JSON.stringify(out));""" % json.dumps(D.as_posix()))
+        self.assertEqual(got["n"], [3943, 383, 796])
+        self.assertEqual(got["top"], "M+KD||S")
+        a = got["alt"]
+        self.assertEqual((a["current"]["all"], a["current"]["before"], a["current"]["would_before"], a["current"]["after"]), (645, 0, 23, 55))
+        self.assertEqual(a["current"]["breach_before"], ["sd-government-or-no"])
+        self.assertEqual(a["current"]["breach_after"], [])
+        self.assertEqual((a["s-c-mp-v"]["all"], a["s-c-mp-v"]["score"], a["s-c-mp-v"]["agreement"], a["s-c-mp-v"]["against"]), (153, 49.7, 62.2, 173))
+        self.assertEqual(a["s-c-mp-v"]["breach_before"], ["v-government-or-no"])
+        self.assertEqual((a["centre"]["all"], a["centre"]["would_all"]), (0, 767))
+        self.assertEqual(a["centre"]["breach_before"], ["tido-no-andersson", "kd-no-andersson"])
+        self.assertEqual((a["s-alone"]["against"], a["tido-four"]["against"]), (250, 176))
+
+    def test_government_statements_are_sourced(self):
+        """Every statement and alternative names a party of the Riksdag, a known rule and an https source; dates are ISO dates."""
+        d = json.loads((D / "riksdag-2026" / "statements.json").read_text(encoding="utf-8"))
+        self.assertEqual((d["schema"], d["data_category"]), ("fsri-ppir-cooperation-statements/1", "PUBLISHED_STATEMENTS"))
+        parties = {"S", "SD", "M", "V", "C", "KD", "MP", "L"}
+        ids = set()
+        for st in d["statements"]:
+            self.assertNotIn(st["id"], ids); ids.add(st["id"])
+            self.assertLessEqual(set(st["parties"]), parties)
+            self.assertIn(st["type"], d["rule_types"])
+            self.assertIn(st["phase"], ("before", "after"))
+            if st["phase"] == "before":
+                self.assertLess(st["date"], d["election_date"], st["id"])
+            self.assertRegex(st["date"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertTrue(st["source"]["url"].startswith("https://"), st["id"])
+            for k in ("summary_sv", "summary_en", "short_sv", "short_en"):
+                self.assertTrue(st[k].strip(), (st["id"], k))
+        for a in d["alternatives"]:
+            self.assertLessEqual(set(a["gov"] + a["sup"] + a["tol"]), parties)
+            self.assertTrue(a["url"].startswith("https://"))
+
     def test_mandate_coalitions_and_export_guard(self):
         got = self.node("""const p=require('path'), m=require(p.join(process.argv[1],'lab-ppir-mandate.js')),
               u=require(p.join(process.argv[1],'lab-ppir-common.js'));

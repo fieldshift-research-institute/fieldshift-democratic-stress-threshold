@@ -144,6 +144,13 @@ class Hub:
 
     def notice(self, ctx, simulator):
         t = self.T(ctx)
+        if simulator == "mandate":
+            # owner request 2026-12-10: the synthetic simulator and the sections on real elections are told apart
+            n = t["mandate_notice"]
+            links = " · ".join(f'<a href="#{k}">{esc(v)}</a>' for k, v in n["links"].items())
+            return (f'<div class="ppir-notice"><p><strong>{esc(n["heading"])}</strong></p><ul class="stack">'
+                    f'<li>{esc(n["synthetic"])} <strong>{esc(t["synthetic_heading"])}</strong> {esc(t["label"])}</li>'
+                    f'<li>{esc(n["real"])}</li></ul><p>{esc(n["jump"])} {links}</p></div>')
         parts = [f'<p class="ppir-notice"><strong>{esc(t["synthetic_heading"])}</strong> {esc(t["label"])}</p>']
         if simulator in ("recovery", "moving_map"):
             parts.append(f'<p class="ppir-notice">{esc(t["experimental_notice"])}</p>')
@@ -262,6 +269,14 @@ class Hub:
                 f'<button type="button" class="ppir-button secondary" id="{prefix}-export-json">{esc(t["export_json"])}</button> '
                 f'<button type="button" class="ppir-button secondary" id="{prefix}-export-csv">{esc(t["export_csv"])}</button></p>'
                 f'<p class="meta">{esc(note or t["export_note"])}</p>')
+
+    MONTHS = {"sv": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
+              "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+    def date(self, ctx, iso):
+        """ISO date as words: 8 september 2026 / 8 September 2026."""
+        y, m, d = (int(x) for x in iso.split("-"))
+        return f'{d} {self.MONTHS["sv" if ctx.lang == "sv" else "en"][m - 1]} {y}'
 
     def num(self, ctx, x, digits=3):
         if x is None:
@@ -391,7 +406,20 @@ class Hub:
             if set(seats) != set(names):
                 raise ValueError(f"the parties of riksdag-{year} and the expert survey differ")
             formed = gv.get("formed", {}).get(str(year))
-            elections[str(year)] = {"seats": seats, "source": d["sources"][0],
+            stf = DIR / f"riksdag-{year}" / "statements.json"
+            sd = read_json(stf) if stf.exists() else None
+            if sd:
+                for st in sd["statements"]:
+                    if not set(st["parties"]) <= set(names) or (st["target"] is not None and st["target"] not in names):
+                        raise ValueError(f"statement {st['id']} names a party outside the Riksdag")
+                    if st["type"] not in sd["rule_types"]:
+                        raise ValueError(f"statement {st['id']} has an unknown rule type")
+            elections[str(year)] = {"statements": sd and [{"id": st["id"], "parties": st["parties"], "type": st["type"], "target": st["target"],
+                                                          "phase": st["phase"], "superseded_on": st.get("superseded_on"),
+                                                          "short": {"sv": st["short_sv"], "en": st["short_en"]}} for st in sd["statements"]],
+                                    "alternatives": sd and [{"gov": a["gov"], "sup": a["sup"], "tol": a["tol"], "url": a["url"],
+                                                             "label": {"sv": a["label_sv"], "en": a["label_en"]},
+                                                             "basis": {"sv": a["basis_sv"], "en": a["basis_en"]}} for a in sd["alternatives"]],"seats": seats, "source": d["sources"][0],
                                     "formed": formed and {"gov": formed["gov"], "sup": formed["sup"], "tol": formed["tol"],
                                                           "label": {"sv": formed["label_sv"], "en": formed["label_en"]},
                                                           "badge": {"sv": formed["badge_sv"], "en": formed["badge_en"]}}}
@@ -404,6 +432,7 @@ class Hub:
         pairs = "".join(f'<label class="pi-pair"><input type="checkbox" data-gvpair="{names[i]}-{names[j]}"> {names[i]}–{names[j]}</label> '
                         for i in range(len(names)) for j in range(i + 1, len(names)))
         rank_cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["rank_head"])
+        cmp_cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["compare_head"])
         area_cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["areas_head"])
         inner = (f'<article class="card"><h3>{esc(gv["controls_heading"])}</h3><p>{esc(gv["controls_text"])}</p>'
                  + self.select("gv-election", gv["election"], (("2026", gv["election_2026"]), ("2022", gv["election_2022"])), "2026")
@@ -417,11 +446,16 @@ class Hub:
                  + f'<p class="ws-control"><label><input type="checkbox" id="gv-salience" checked> {esc(gv["salience"])}</label></p>'
                  + f'<p class="ws-control"><label><input type="checkbox" id="gv-majority" checked> {esc(gv["majority"])}</label></p>'
                  + f'<p class="ws-control"><label><input type="checkbox" id="gv-tolerated" checked> {esc(gv["tolerated"])}</label></p>'
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-statements"> {esc(gv["statements_filter"])}</label></p>'
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-after"> {esc(gv["after_filter"])}</label></p>'
+                 + f'<p id="gv-statements-note" class="meta" aria-live="polite"></p>'
                  + f'<fieldset class="pi-pairs"><legend>{esc(gv["pairs_heading"])}</legend><p class="meta">{esc(gv["pairs_text"])}</p>{pairs}</fieldset>'
                  + self.buttons(ctx, "gv", gv["export_note"])
                  + f'<p id="gv-result" class="meta" aria-live="polite"></p></article>'
                  f'<article class="card"><h3>{esc(gv["rank_heading"])}</h3><p class="meta">{esc(gv["rank_text"])}</p>'
                  f'<div class="table-wrap"><table id="gv-table"><caption>{esc(gv["rank_caption"])}</caption><thead><tr>{rank_cols}</tr></thead><tbody></tbody></table></div></article>'
+                 f'<article class="card"><h3>{esc(gv["compare_heading"])}</h3><p class="meta">{esc(gv["compare_text"])}</p>'
+                 f'<div class="table-wrap"><table id="gv-compare"><caption>{esc(gv["compare_caption"])}</caption><thead><tr>{cmp_cols}</tr></thead><tbody></tbody></table></div></article>'
                  f'<article class="card"><h3>{esc(gv["analysis_heading"])}</h3><p>{esc(gv["analysis_text"])}</p>'
                  f'<fieldset class="pi-pairs"><legend>{esc(gv["roles_heading"])}</legend>{role_sel}</fieldset>'
                  f'<p id="gv-analysis" class="ppir-stability" tabindex="-1" aria-live="polite"></p>'
@@ -441,9 +475,33 @@ class Hub:
         ends = "".join(f'<li><strong>{esc(gv["js"]["gv_areas"][a["key"]])}</strong>: {esc(gv["ends_text"][a["key"]])}</li>' for a in pos["areas"])
         party_names = "; ".join(f'{p["abbr"]} = {x[lang_name]}' for p in pos["parties"]
                                 for x in read_json(DIR / "riksdag-2026" / "seats.json")["parties"] if x["abbr"] == p["abbr"])
+        sd26 = read_json(DIR / "riksdag-2026" / "statements.json")
+        lk = "sv" if ctx.lang == "sv" else "en"
+        st_rows = []
+        for st in sd26["statements"]:
+            src = st["source"]
+            def ref(x, when=None):
+                ctxt = x.get(f"context_{lk}")
+                extra = ", ".join(v for v in (ctxt, when and self.date(ctx, when)) if v)
+                return (f'<a href="{esc(x["url"])}" rel="noopener noreferrer">{esc(x["publisher"])}: {esc(x["title"])}</a>'
+                        + (f' ({esc(extra)})' if extra else ""))
+            cite = ref(src)
+            if st.get("also"):
+                cite += "; " + ref(st["also"], st["also"]["date"])
+            later = esc(st.get(f"later_{lk}", "")) or "–"
+            st_rows.append("<tr>" + "".join(f"<td>{x}</td>" for x in (
+                esc(", ".join(st["parties"])), esc(st[f"summary_{lk}"]), esc(gv["rule_names"][st["type"]].format(t=st["target"] or "")),
+                esc(self.date(ctx, st["date"])), cite, later)) + "</tr>")
+        st_head = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["statements_head"])
+        statements = (f'<h3 id="gv-statements-heading">{esc(gv["statements_heading"])}</h3><p>{esc(gv["statements_text"])}</p>'
+                      f'<div class="table-wrap"><table><caption>{esc(gv["statements_caption"])}</caption><thead><tr>{st_head}</tr></thead>'
+                      f'<tbody>{"".join(st_rows)}</tbody></table></div>'
+                      f'<p class="meta">{esc(sd26["not_ruled_out"][lk])}</p>')
         body = (f'<p class="ppir-notice"><strong>{esc(gv["notice_heading"])}</strong> {esc(gv["notice"])}</p>'
+                + f'<h3>{esc(gv["meaning_heading"])}</h3>{_ul(gv["meaning_points"])}'
                 + f'<h3>{esc(gv["model_heading"])}</h3>{_ul(gv["model_points"])}'
                 + box
+                + statements
                 + f'<h3>{esc(gv["positions_heading"])}</h3><p>{esc(gv["positions_text"])}</p>'
                 + _table(head, rows, caption=gv["positions_caption"])
                 + f'<p class="meta">{esc(party_names)}</p>'
