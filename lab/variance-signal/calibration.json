@@ -1,0 +1,73 @@
+{
+ "study": "FSRI-DEM-005",
+ "preregistration_sha256": "f38d12630ff21290b067ab22e30951dc522925b74e9d1acb5e51a9df70ce6516",
+ "deviations_sha256": "08272774afd5a562ab82214e31339298f30051adc0fea99b442a8b765fb94b46",
+ "code_sha256": "b99303e8534b9735a015f949f2d4d623d9e4c8c6dbd187b122d284ccac3c6520",
+ "dem004_code_sha256": {
+  "test.py": "744cfd1507a9d5775c96514100a7eb7f854fa25199d5f0854676b6754c02e438",
+  "calibrate.py": "2def6ec1984bfd07178d0415749a175535fad3613b554c4d6ee49d02b81f8327"
+ },
+ "inputs_sha256": {
+  "vdem": "d65f32bacb7b358c58ca9c908424444170058fc283acb625f3a6bce74faa1994",
+  "cdrs": "805c0fea80de1d18be808d0821e432e2451572e1454db6eb355c6923bc5892f1"
+ },
+ "years_read": [
+  1946,
+  2009
+ ],
+ "sample": {
+  "t": [
+   1996,
+   2006
+  ],
+  "h": 3,
+  "W": 0.263,
+  "population_country_years": 932,
+  "population_events": 57,
+  "flagged_country_years": 357,
+  "flagged_events": 51,
+  "flagged_without_signal": 51,
+  "flagged_without_signal_events": 11,
+  "fit_country_years": 306,
+  "fit_events": 40,
+  "fit_countries": 53
+ },
+ "logit_p_v": {
+  "a_v": -1.9035135654603663,
+  "b_v": -0.09983102280411651
+ },
+ "logit_p_c": {
+  "a_c": -4.288666632105675,
+  "b_c": 7.08375037574396
+ },
+ "logit_p_cv": {
+  "a": -4.291619939490718,
+  "b": 7.0669294881499125,
+  "c": -0.09816455761578263
+ },
+ "DS5_H2": {
+  "label": "secondary, retrospective; a check of the motivation on older data, never evidence for DS5-H1",
+  "auc_roc_tau_v": 0.4857142857142857,
+  "ci95": [
+   0.3426541159099299,
+   0.6241689808970798
+  ],
+  "draws": 2000,
+  "seed": 20261209,
+  "undefined_draws": 0,
+  "met": false,
+  "mean_tau_v_events": -0.11055555555555556,
+  "mean_tau_v_non_events": -0.06758563074352548,
+  "n_events": 40,
+  "n_non_events": 266
+ },
+ "in_sample": {
+  "label": "in-sample, calibration data; not a test result",
+  "base_rate_pi": 0.13071895424836602,
+  "brier_p_v": 0.11358658942455466,
+  "brier_p_c": 0.11199953205097568,
+  "brier_p_cv": 0.11207226161917354,
+  "auc_pr_tau_v": 0.12449651887780559,
+  "auc_pr_cdrs": 0.18763310372555192
+ }
+}

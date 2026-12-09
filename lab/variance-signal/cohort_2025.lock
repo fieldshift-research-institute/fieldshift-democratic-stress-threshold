@@ -1,0 +1,20 @@
+{
+ "file": "cohort_2025.json",
+ "kept": "outside the repository until the confirmatory test (\u00a75)",
+ "sha256": "23fdabea367fc5381e98f85c7611a0607fc17596ea36b5b52d14fcea96b70df8",
+ "locked_utc": "2026-12-09T10:23:00Z",
+ "study": "FSRI-DEM-005",
+ "cohort": 2025,
+ "calibration_sha256": "70684bcad3f55d0c8067df60ff8c42633cfd37e797927944c80d03716dcc17f6",
+ "code_sha256": "b99303e8534b9735a015f949f2d4d623d9e4c8c6dbd187b122d284ccac3c6520",
+ "inputs_sha256": {
+  "vdem": "d65f32bacb7b358c58ca9c908424444170058fc283acb625f3a6bce74faa1994",
+  "cdrs": "805c0fea80de1d18be808d0821e432e2451572e1454db6eb355c6923bc5892f1"
+ },
+ "counts": {
+  "population_democracies_with_cdrs": 84,
+  "flagged": 40,
+  "flagged_with_signal": 40,
+  "flagged_without_signal": 0
+ }
+}
