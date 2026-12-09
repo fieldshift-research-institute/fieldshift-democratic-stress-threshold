@@ -325,7 +325,7 @@
   "dimension": "Dimension som visas",
   "time": "Steg som visas i tabellen",
   "plot": "Formella regler, praktik och uppfattning över tid för den valda dimensionen",
-  "plot_key": "Heldragen mörk linje: formella regler. Streckad guldlinje: praktik. Prickad blågrön linje: uppfattning. Den lodräta linjen markerar ledarbytet vid steg 6.",
+  "plot_key": "Heldragen linje: formella regler. Streckad guldlinje: praktik. Prickad blågrön linje: uppfattning. Den lodräta linjen markerar ledarbytet vid steg 6.",
   "table_heading": "Alla tio dimensioner vid ett steg",
   "table_caption": "Formella regler, praktik och uppfattning per dimension, och skillnaderna mellan dem (syntetiskt)",
   "table_head": [
@@ -380,7 +380,7 @@
   "store": "Spara som scenario 1 för jämförelse",
   "series_heading": "Tidsserier",
   "series_plot": "A:s och B:s kapacitet över tid",
-  "series_key": "Heldragen mörk linje: A. Streckad guldlinje: B. Tunna grå linjer: det sparade jämförelsescenariot.",
+  "series_key": "Heldragen linje: A. Streckad guldlinje: B. Tunna grå linjer: det sparade jämförelsescenariot.",
   "phase_heading": "Fasdiagram",
   "phase_plot": "Systemets bana i planet med A mot B",
   "graph_heading": "Återkopplingsgraf",

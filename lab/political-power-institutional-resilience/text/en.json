@@ -325,7 +325,7 @@
   "dimension": "Dimension shown",
   "time": "Step shown in the table",
   "plot": "Formal rules, practice and perception over time for the chosen dimension",
-  "plot_key": "Solid dark line: formal rules. Dashed gold line: practice. Dotted teal line: perception. The vertical line marks the change of leader at step 6.",
+  "plot_key": "Solid line: formal rules. Dashed gold line: practice. Dotted teal line: perception. The vertical line marks the change of leader at step 6.",
   "table_heading": "All ten dimensions at one step",
   "table_caption": "Formal rules, practice and perception per dimension, and the gaps between them (synthetic)",
   "table_head": [
@@ -380,7 +380,7 @@
   "store": "Keep as scenario 1 for comparison",
   "series_heading": "Time series",
   "series_plot": "Capacity of A and B over time",
-  "series_key": "Solid dark line: A. Dashed gold line: B. Thin grey lines: the kept comparison scenario.",
+  "series_key": "Solid line: A. Dashed gold line: B. Thin grey lines: the kept comparison scenario.",
   "phase_heading": "Phase diagram",
   "phase_plot": "Path of the system in the plane of A against B",
   "graph_heading": "Feedback graph",
