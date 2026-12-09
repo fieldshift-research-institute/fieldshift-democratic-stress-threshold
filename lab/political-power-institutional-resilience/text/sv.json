@@ -72,8 +72,8 @@
   "mandate": {
    "nav": "Mandat och makt",
    "title": "Mandat och makt",
-   "lead": "Hur mycket makt ger mandaten egentligen? Simulatorn visar att ett partis andel av makten kan vara både större och mindre än dess andel av mandaten, och att det ändras när partier vägrar samarbeta.",
-   "description": "Två etablerade maktmått, räknade med och utan partier som vägrar samarbeta, på påhittade mandat."
+   "lead": "Hur mycket makt ger mandaten egentligen? Simulatorn visar att ett partis andel av makten kan vara både större och mindre än dess andel av mandaten, och att det ändras när partier vägrar samarbeta. Längre ned räknas samma frågor på riksdagsvalen 2026 och 2022, och du kan jämföra dagens regering med de alternativ som prövades.",
+   "description": "Två etablerade maktmått på påhittade mandat, samma mått på riksdagsvalen 2026 och 2022, och regeringsbildning med partiernas positioner och besked."
   },
   "recovery": {
    "nav": "Demokratisk återhämtning",
@@ -196,7 +196,7 @@
  },
  "mandate": {
   "concepts_heading": "Åtta sorters makt, hållna isär",
-  "concepts_lead": "Makt kan betyda många olika saker. Bara de tre första räknas ut här, och bara på påhittade mandat. De andra fem kräver verkliga uppgifter och modelleras inte, vilket står uttryckligen så att ingen ska tro att simulatorn mäter dem.",
+  "concepts_lead": "Makt kan betyda många olika saker. Bara de tre första räknas ut här: på påhittade mandat och, längre ner, på riksdagens verkliga mandat 2026. De andra fem kräver kodade uppgifter och modelleras inte, vilket står uttryckligen så att ingen ska tro att simulatorn mäter dem.",
   "concepts_head": [
    "Sorts makt",
    "I simulatorn",
@@ -304,6 +304,392 @@
     "Kryssa i A–B med standardinställningarna. Parti C, med hälften så många mandat som A, får då ett högre Banzhaf-index än A (25,9 mot 22,2 procent), och B:s index halveras från 23,2 till 11,1 procent. Vägran att samarbeta flyttar makt till de partier som båda kan samarbeta med.",
     "Ta bort krysset och höj kvoten till 67 procent. C och D får då samma Banzhaf-index (13,6 procent) trots 15 respektive 12 mandat. Det som räknas är hur ofta ett parti behövs, inte hur stort det är.",
     "Ge ett parti mycket få mandat och se om det någon gång blir avgörande. Simulatorn säger till om ett parti har mandat men aldrig behövs för en majoritet."
+   ]
+  },
+  "riksdag": {
+   "heading": "Sveriges riksdag 2026: verkliga mandat",
+   "lead": "Samma simulator som ovan, men med riksdagspartiernas verkliga mandat efter riksdagsvalet 2026 i stället för de påhittade partierna A till F. Allt annat fungerar likadant: du kan ändra mandaten, kvoten och vilka partier som inte kan samarbeta.",
+   "notice_heading": "Verkliga mandat i det här avsnittet.",
+   "notice": "Här gäller inte sidans märkning om påhittade värden för mandaten: de är verkliga och kommer från Valmyndighetens slutliga resultat, fastställt den 19 september 2026. Maktmåtten är samma räkning som ovan, alltså aritmetik på mandaten. De mäter inte verkligt inflytande och säger ingenting om vad partierna vill eller vilka som faktiskt samarbetar.",
+   "results_heading": "Officiellt valresultat",
+   "results_head": [
+    "Parti",
+    "Förkortning",
+    "Andel av rösterna",
+    "Mandat"
+   ],
+   "results_caption": "Riksdagsvalet 2026, slutligt resultat (källa: Valmyndigheten)",
+   "total": "Totalt",
+   "results_note": "Övriga partier fick tillsammans 1,58 procent av rösterna och inga mandat. Valdeltagandet var 84,89 procent. Andelarna är avrundade och blir därför inte exakt 100 tillsammans.",
+   "source": "Källa: Valmyndigheten, pressmeddelandet ”Valresultat fastställt i 2026 års riksdagsval” (19 september 2026) och val.se:s resultatsida för riksdagsvalet 2026, slutlig räkning. Hämtat 9 december 2026.",
+   "controls_heading": "Riksdagen i simulatorn",
+   "controls_text": "Reglagen startar på de verkliga mandaten och kvoten 50 procent. Med 349 mandat betyder det att en majoritet kräver minst 175 mandat. Du kan ändra allt precis som i det påhittade parlamentet ovan, och Återställ tar dig tillbaka till valresultatet.",
+   "pairs_text": "Kryssa i ett par för att pröva vad som händer om de två partierna inte kan sitta i samma koalition. Det är ditt eget antagande i ett tankeexperiment, inte ett påstående om vad partierna har sagt eller gjort.",
+   "plot": "Staplar per riksdagsparti: andel av mandaten, Banzhaf-index och Shapley–Shubik-index",
+   "table_caption": "Andel av mandaten, gånger avgörande och maktindex per riksdagsparti (verkliga mandat, aritmetiska mått)",
+   "real_result": "{n} möjliga majoriteter med minst {need} av {total} mandat. Mandaten är verkliga (Valmyndigheten), maktmåtten är aritmetik.",
+   "try_heading": "Prova själv med riksdagen",
+   "try": [
+    "Läs tabellen med standardinställningarna. M och SD får samma Banzhaf-index (20,3 procent) trots 70 respektive 62 mandat, och V och C får samma (6,8 procent) trots 30 respektive 25 mandat. Det som räknas är hur ofta ett parti behövs för att nå 175 mandat, inte hur stort det är.",
+    "Kryssa i S–M som ett tankeexperiment. SD:s Banzhaf-index stiger då från 20,3 till 30,2 procent och blir högre än S:s (22,4 procent). Om de två största partierna inte kan samarbeta flyttas makt till det tredje största.",
+    "Ta bort krysset och höj kvoten till 67 procent, ungefär två tredjedelar. S:s Banzhaf-index sjunker bara från 32,2 till 30,2 procent, medan SD:s sjunker från 20,3 till 14,8 procent."
+   ],
+   "limits_heading": "Vad riksdagsexemplet inte fångar",
+   "limits": [
+    "Modellen räknar bara koalitioner med minst 175 mandat. I Sverige blir en statsminister godkänd så länge inte en majoritet av ledamöterna, alltså minst 175, röstar emot. Det kallas negativ parlamentarism och fångas inte här.",
+    "Varje parti antas rösta samlat. Ledamöter som röstar annorlunda än sitt parti räknas inte.",
+    "Mandaten gäller valresultatet. Förändringar under mandatperioden, till exempel ledamöter som lämnar sitt parti, finns inte med.",
+    "Maktmåtten säger ingenting om vilken regering som bildades eller borde bildas, eller om vilka partier som faktiskt kan tänka sig att samarbeta."
+   ],
+   "export_note": "Exporten innehåller de verkliga mandaten med källa, de aritmetiska maktmåtten, datakategori och modellversion. Inget skickas någonstans; filen skapas i din webbläsare."
+  },
+  "riksdag_2022": {
+   "heading": "Sveriges riksdag 2022: verkliga mandat",
+   "lead": "Samma simulator med riksdagspartiernas verkliga mandat efter riksdagsvalet 2022. Allt fungerar som i avsnitten ovan: du kan ändra mandaten, kvoten och vilka partier som inte kan samarbeta.",
+   "notice_heading": "Verkliga mandat i det här avsnittet.",
+   "notice": "Här gäller inte sidans märkning om påhittade värden för mandaten: de är verkliga och kommer från Valmyndighetens beslut den 17 september 2022 om fördelningen av mandat i riksdagen. Maktmåtten är aritmetik på mandaten. De mäter inte verkligt inflytande och säger ingenting om vad partierna vill eller vilka som faktiskt samarbetar.",
+   "results_heading": "Officiellt valresultat",
+   "results_head": [
+    "Parti",
+    "Förkortning",
+    "Andel av rösterna",
+    "Mandat"
+   ],
+   "results_caption": "Riksdagsvalet 2022, slutligt resultat (källa: Valmyndigheten)",
+   "total": "Totalt",
+   "results_note": "Övriga partier fick tillsammans 1,55 procent av rösterna och inga mandat. Valdeltagandet var 84,21 procent. Andelarna är avrundade.",
+   "source": "Källa: Valmyndighetens beslut 2022-09-17 (Dnr VAL-537) om fördelning av mandat i riksdagen, med rättelser den 23 september 2022 som inte påverkar mandatfördelningen, och val.se:s sida om valresultatet 2022. Hämtat 9 december 2026.",
+   "controls_heading": "Riksdagen i simulatorn",
+   "controls_text": "Reglagen startar på mandaten efter valet 2022 och kvoten 50 procent, alltså minst 175 av 349 mandat. Återställ tar dig tillbaka till valresultatet.",
+   "pairs_text": "Kryssa i ett par för att pröva vad som händer om de två partierna inte kan sitta i samma koalition. Det är ditt eget antagande i ett tankeexperiment, inte ett påstående om vad partierna har sagt eller gjort.",
+   "plot": "Staplar per riksdagsparti 2022: andel av mandaten, Banzhaf-index och Shapley–Shubik-index",
+   "table_caption": "Andel av mandaten, gånger avgörande och maktindex per riksdagsparti 2022 (verkliga mandat, aritmetiska mått)",
+   "real_result": "{n} möjliga majoriteter med minst {need} av {total} mandat. Mandaten är verkliga (Valmyndigheten), maktmåtten är aritmetik.",
+   "try_heading": "Prova själv med riksdagen 2022",
+   "try": [
+    "Läs tabellen med standardinställningarna. SD och M får samma Banzhaf-index (23,6 procent) trots 73 respektive 68 mandat, och alla fem mindre partier får samma (3,6 procent) trots att de har mellan 16 och 24 mandat.",
+    "Kryssa i S–M som ett tankeexperiment. SD:s Banzhaf-index stiger då från 23,6 till 36,4 procent och blir högre än S:s (23,4 procent).",
+    "Jämför med 2026 ovan. S har färre mandat 2026 än 2022 (99 mot 107), och S:s Banzhaf-index är lägre (32,2 mot 34,5 procent)."
+   ],
+   "limits_heading": "Vad riksdagsexemplet inte fångar",
+   "limits": [
+    "Modellen räknar bara koalitioner med minst 175 mandat. I Sverige blir en statsminister godkänd så länge inte en majoritet av ledamöterna, alltså minst 175, röstar emot. Det kallas negativ parlamentarism och fångas inte här.",
+    "Varje parti antas rösta samlat. Ledamöter som röstar annorlunda än sitt parti räknas inte.",
+    "Mandaten gäller valresultatet. Förändringar under mandatperioden, till exempel ledamöter som lämnar sitt parti, finns inte med.",
+    "Maktmåtten säger ingenting om vilken regering som bildades eller borde bildas, eller om vilka partier som faktiskt kan tänka sig att samarbeta."
+   ],
+   "export_note": "Exporten innehåller de verkliga mandaten med källa, de aritmetiska maktmåtten, datakategori och modellversion. Inget skickas någonstans; filen skapas i din webbläsare."
+  },
+  "government": {
+   "heading": "Regeringsbildning: minoritets- och majoritetsregeringar",
+   "lead": "Här kan du pröva vilka regeringar som går att bilda efter valen 2026 och 2022: majoritetsregeringar, minoritetsregeringar med stödpartier och minoritetsregeringar som släpps fram av partier som avstår. Modellen rangordnar möjliga regeringar och visar för varje regering inom vilka politikområden partierna står nära varandra och var motsättningarna är störst. Dagens regering och regeringen som bildades 2022 visas alltid och är markerade.",
+   "notice_heading": "Verkliga mandat och publicerade expertbedömningar i det här avsnittet.",
+   "notice": "Mandaten kommer från Valmyndigheten. Partiernas positioner kommer från Chapel Hill Expert Survey 2024, en publicerad forskningsenkät där statsvetare bedömer var varje partis ledning stod i olika frågor under 2024. Värdena är oförändrade och inte kodade av FieldShift. Rangordningen, poängen och modellvikten är däremot modellens räkning med antaganden som du kan ändra. De är ingen prognos och inget forskningsresultat. Modellen vet ingenting om vad partierna har sagt om varandra, om personer, förtroende eller förhandlingar.",
+   "model_heading": "Så räknar modellen",
+   "model_points": [
+    "En regering består av ett till fyra partier. Stödpartier står utanför regeringen men röstar för den i budget- och förtroendefrågor. Toleranta partier avstår i stället för att rösta emot och släpper på så sätt fram regeringen. Regeringen och stödpartierna kallas tillsammans regeringsunderlaget.",
+    "Modellen tar med varje regering vars underlag har minst 175 av 349 mandat och där varje stödparti behövs för att nå dit. Är regeringen själv i majoritet har den inga stödpartier.",
+    "Modellen tar också med minoritetsregeringar som är tolererade: underlaget har färre än 175 mandat, men ett eller två partier avstår så att färre än 175 röstar emot statsministern. Varje tolerant parti måste behövas för det. En sådan regering har ingen egen majoritet för sin budget och avdras därför lite i poängen.",
+    "Med filtret för partiernas besked tas regeringar bort som strider mot ett besked som partierna gav före valet 2026, till exempel att V antingen sitter i regeringen eller röstar emot, eller att M, KD, SD och L röstar nej till Magdalena Andersson. Beskeden och källorna finns i tabellen under verktyget. Du kan också räkna med de besked som kom efter valet.",
+    "För varje politikområde mäts avståndet mellan partiernas positioner på skalan 0–10: hur långt isär regeringspartierna står, hur långt isär regeringen och stödpartierna står och hur långt isär alla som släpper fram regeringen står. Överensstämmelsen är 100 minus 10 gånger det största av tre tal: regeringens spridning, spridningen med stödpartierna gånger stödpartiernas vikt och spridningen med de toleranta partierna gånger deras vikt.",
+    "Områdena vägs samman efter hur viktiga de är för partierna enligt enkäten. För områden där enkäten inte mäter vikten används mittvärdet 5.",
+    "Poängen är överensstämmelsen gånger flera faktorer: överskott (mandat utöver 175 drar ned), antal partier (varje extra parti drar ned), regeringens andel av alla mandat den vilar på (en liten regering som bärs av mycket större partier drar ned) och avdraget för saknad egen budgetmajoritet.",
+    "Modellvikten fördelar 100 procent över alla möjliga regeringar efter poängen. Den visar hur tydligt en regering sticker ut i modellen, inte hur sannolik den är i verkligheten.",
+    "I riksdagen godkänns en statsminister om färre än 175 röstar emot (negativ parlamentarism). Det räknas i analysen av en vald regering, liksom vilka partier som avgör budgeten när regeringen saknar egen majoritet."
+   ],
+   "controls_heading": "Val och antaganden",
+   "controls_text": "Välj val och ändra modellens antaganden. Rangordningen och analysen räknas om direkt.",
+   "election": "Val",
+   "election_2026": "Riksdagsvalet 2026",
+   "election_2022": "Riksdagsvalet 2022",
+   "support_weight": "Stödpartiernas vikt (0 = deras positioner spelar ingen roll, 1 = lika stor som regeringspartiernas)",
+   "gov_share": "Krav på att regeringen bär underlaget (0 = inget, 1 = starkt)",
+   "surplus": "Avdrag för överskottsmandat",
+   "party_cost": "Avdrag per extra parti i regeringen",
+   "temperature": "Spridning av modellvikten (lågt = toppen får nästan allt, högt = jämnare)",
+   "top": "Antal regeringar i listan",
+   "salience": "Vikta områdena efter hur viktiga de är för partierna",
+   "majority": "Ta med majoritetsregeringar",
+   "pairs_heading": "Partier som inte kan ingå i samma underlag",
+   "pairs_text": "Kryssa i ett par för att utesluta alla underlag där båda partierna finns med, i regeringen eller som stödparti. Det är ditt eget antagande, inte ett påstående om vad partierna har sagt.",
+   "export_note": "Exporten innehåller mandaten med källa, källan till positionerna, dina antaganden, rangordningen och analysen av den valda regeringen. Inget skickas någonstans; filen skapas i din webbläsare.",
+   "rank_heading": "Rangordning av möjliga regeringar",
+   "rank_text": "Från högst till lägst poäng. Mandaten visas som alla mandat regeringen vilar på (regering, stödpartier och toleranta partier) och, inom parentes, regeringens egna mandat. Dagens regering och regeringen som bildades 2022 visas alltid, med sin plats, även när de ligger längre ned. Välj Analysera för att se en regerings områden och motsättningar.",
+   "rank_caption": "Möjliga regeringar i fallande ordning efter modellens poäng",
+   "rank_head": [
+    "Plats",
+    "Regering",
+    "Stödpartier",
+    "Avstår (tolererar)",
+    "Mandat: alla som släpper fram (regering)",
+    "Typ",
+    "Överensstämmelse (0–100)",
+    "Poäng",
+    "Modellvikt",
+    "Analys"
+   ],
+   "analysis_heading": "Analys av en regering",
+   "analysis_text": "Från början visas den regering som faktiskt bildades efter det valda valet. Du kan välja Analysera på en rad i listan eller bygga en egen regering genom att välja roll för varje parti: regering, stöder, avstår eller emot.",
+   "roles_heading": "Partiernas roller",
+   "role_label": "Roll för",
+   "roles": {
+    "gov": "Regering",
+    "sup": "Stöder",
+    "abstain": "Avstår",
+    "against": "Emot"
+   },
+   "conflicts_heading": "Största motsättningarna",
+   "agree_heading": "Störst chans att komma överens",
+   "plot": "Staplar per politikområde: överensstämmelse 0–100 för den valda regeringen, i fallande ordning",
+   "areas_caption": "Politikområden i fallande ordning efter överensstämmelse för den valda regeringen",
+   "areas_head": [
+    "Politikområde",
+    "Överensstämmelse (0–100)",
+    "Spridning i regeringen",
+    "Ytterpunkter i underlaget (avstånd)",
+    "Betydelse för partierna (0–10)"
+   ],
+   "positions_heading": "Partiernas positioner enligt expertenkäten",
+   "positions_text": "Tabellen visar de publicerade medelvärdena oförändrade. Varje värde är experternas genomsnittliga bedömning av var partiets ledning stod under 2024.",
+   "positions_area": "Politikområde (skala)",
+   "positions_caption": "Chapel Hill Expert Survey 2024, medelvärden för de svenska riksdagspartierna",
+   "ends_heading": "Vad skalorna betyder",
+   "ends_text": {
+    "economy": "0 = vänster, 10 = höger",
+    "redistribution": "0 = för omfördelning, 10 = mot omfördelning",
+    "tax_services": "0 = bättre offentlig service, 10 = lägre skatter",
+    "deregulation": "0 = mot avreglering, 10 = för avreglering",
+    "immigration": "0 = generös, 10 = restriktiv",
+    "integration": "0 = mångkultur, 10 = assimilering",
+    "climate": "0 = klimatpolitik före tillväxt, 10 = tillväxt före klimatpolitik",
+    "law_order": "0 = fri- och rättigheter, 10 = hårdare tag mot brott",
+    "values": "0 = frihetliga, 10 = traditionella",
+    "eu": "1 = starkt emot, 7 = starkt för. I modellen räknas skalan om till 0–10 (0 = starkt emot, 10 = starkt för).",
+    "nationalism": "0 = kosmopolitisk, 10 = nationalistisk",
+    "urban_rural": "0 = stadens intressen, 10 = landsbygdens intressen"
+   },
+   "source": "Källa för positionerna: Rovny, Polk, Bakker, Hooghe, Jolly, Marks, Steenbergen och Vachudova (2025), ”The 2024 Chapel Hill Expert Survey on political party positioning in Europe: Twenty-five years of party positional data”, Electoral Studies 97, doi:10.1016/j.electstud.2025.102981. Datafilen CHES_2024_final_v2.csv och kodboken (version 2, februari 2025) från chesdata.eu. Hämtat 9 december 2026. Källa för mandaten: Valmyndigheten (se avsnitten ovan). Källa för regeringen som bildades 2022: riksdagen.se, ”Ulf Kristersson godkändes som statsminister” (17 oktober 2022). Källa för dagens regering: riksdagen.se, ”Ulf Kristersson (M) godkändes som statsminister” (30 november 2026; 127 ja, 158 nej, 63 avstod, 1 frånvarande, SD avstod) och talmannens besked i kammaren samma dag om en regering av Moderaterna, Centerpartiet, Kristdemokraterna och Liberalerna.",
+   "try_heading": "Prova själv med regeringsbildningen",
+   "try": [
+    "Välj valet 2026. Dagens regering, M, C, KD och L som SD släpper fram genom att avstå, är markerad och analyseras från början. Utan filter hamnar den på plats 645 av 3 943 möjliga regeringar (poäng 40,6). Överst hamnar S och M med stöd av L (60,1), men det är en regering som partierna inte har talat för.",
+    "Läs jämförelsen med alternativen. S, C och MP med V som stödparti får poängen 49,7 och hamnar på plats 153. Den har egen majoritet för budgeten (176 mandat) men lägre överensstämmelse än dagens regering (62,2 mot 66,1). Den strider mot V:s besked före valet: V ville sitta i regeringen eller rösta emot.",
+    "Kryssa i filtret för partiernas besked före valet. Då återstår 383 regeringar, och dagens regering försvinner, eftersom SD före valet sade att partiet antingen sitter i regeringen eller röstar emot. Den skulle ha hamnat på plats 23.",
+    "Kryssa också i beskeden efter valet. Då gäller SD:s besked från den 6 november att partiet tolererar regeringen, och Kristerssons nej till en regering med S och M. 796 regeringar återstår, och dagens regering hamnar på plats 55.",
+    "Med filtren på hamnar M och KD som S släpper fram genom att avstå överst. I de källor som kontrollerats finns inget besked före valet om att S inte skulle göra det, men S röstade nej den 30 november 2026. Kryssa i S–M som omöjligt par för att se listan utan sådana regeringar.",
+    "Mittenregeringen med C, S, KD, MP och L har fem partier och finns därför inte i listan; den skulle ha hamnat på plats 767. Den strider mot KD:s och L:s nej till Magdalena Andersson. S ensamt kan inte godkännas (250 röstar emot), och M, KD, L och SD i regering kan inte godkännas utan att något parti avstår (176 röstar emot).",
+    "Läs analysen av dagens regering. Störst chans att komma överens har den om ekonomisk vänster–höger (93,7), omfördelning (89,5) och välfärd kontra skattesänkningar (85,0). De största motsättningarna gäller lag och ordning, integration och invandringspolitik, där C står längst från SD men också långt från M och KD inom regeringen.",
+    "Titta på omröstningarna i analysen. Med SD som avstår röstar 151 emot, färre än 175, så statsministern godkänns. Budgeten har ingen egen majoritet: regeringen har 136 mandat mot 151. S eller SD avgör budgeten, eftersom vart och ett av dem ensamt kan ge en majoritet.",
+    "Välj valet 2022. Regeringen som faktiskt bildades, M, KD och L med stöd av SD, hamnar på plats 57 av 3 385. Kryssa i S–M och S–SD, så hamnar den på plats 37 av 1 975. Positionerna är bedömda 2024, alltså efter den regeringsbildningen, så det här är ingen prövning av modellens förmåga att förutsäga. Partiernas besked finns bara för valet 2026.",
+    "Ändra stödpartiernas och de toleranta partiernas vikt och se hur mycket rangordningen beror på de antagandena."
+   ],
+   "limits_heading": "Vad regeringsanalysen inte fångar",
+   "limits": [
+    "Positionerna gäller partiledningarnas hållning under 2024. För valet 2026 kan partierna ha ändrat sig före eller efter valet. För valet 2022 är positionerna bedömda två år efter valet.",
+    "Modellen vet ingenting om vilka partier som har sagt att de inte vill samarbeta, om statsministerkandidater, personer, förtroende eller förhandlingsskicklighet. Sådana antaganden kan du lägga in med kryssrutorna.",
+    "Varje parti antas rösta samlat. I statsministeromröstningen den 30 november 2026 röstade C:s ledamöter olika (16 ja, 7 nej och 2 avstod enligt riksdagen), så det verkliga antalet nej (158) skiljer sig från modellens 151.",
+    "Partiernas besked är offentliga uttalanden som FieldShift har översatt till regler; en annan läsning av samma källa kan ge en annan regel. Beskeden säger ofta vad ett parti inte vill, sällan vad det gör om ingenting annat går. Partier kan också ändra sig, vilket SD och C gjorde efter valet 2026.",
+    "Varje politikområde är en enda skala. Partier kan vara överens om målet men oense om medlen, och tvärtom.",
+    "Poängen bygger på val som FieldShift har gjort: hur avstånd mäts, hur områden vägs och hur stora avdragen är. Ändra dem och se hur känslig rangordningen är.",
+    "Modellvikten är ingen sannolikhet. Den säger bara hur tydligt en regering sticker ut bland de möjliga regeringarna i modellen.",
+    "Budgetomröstningen förenklas: ett underlag med minst 175 mandat räknas som egen majoritet. Riksdagens ordning för att ställa budgetförslag mot varandra modelleras inte i detalj."
+   ],
+   "formed": {
+    "2026": {
+     "gov": [
+      "M",
+      "C",
+      "KD",
+      "L"
+     ],
+     "sup": [],
+     "tol": [
+      "SD"
+     ],
+     "label_sv": "Dagens regering (M, C, KD och L, tolererad av SD)",
+     "label_en": "The current government (M, C, KD and L, tolerated by SD)",
+     "badge_sv": "(dagens regering)",
+     "badge_en": "(current government)"
+    },
+    "2022": {
+     "gov": [
+      "M",
+      "KD",
+      "L"
+     ],
+     "sup": [
+      "SD"
+     ],
+     "tol": [],
+     "label_sv": "Regeringen som bildades 2022 (M, KD och L med stöd av SD)",
+     "label_en": "The government formed in 2022 (M, KD and L, supported by SD)",
+     "badge_sv": "(bildades 2022)",
+     "badge_en": "(formed in 2022)"
+    }
+   },
+   "js": {
+    "gv_none": "inga",
+    "gv_areas": {
+     "economy": "Ekonomisk vänster–höger",
+     "redistribution": "Omfördelning",
+     "tax_services": "Välfärd kontra skattesänkningar",
+     "deregulation": "Avreglering av marknader",
+     "immigration": "Invandringspolitik",
+     "integration": "Integration (mångkultur kontra assimilering)",
+     "climate": "Klimatpolitik",
+     "law_order": "Lag och ordning kontra medborgerliga fri- och rättigheter",
+     "values": "Värderingar (frihetliga kontra traditionella, GAL–TAN)",
+     "eu": "EU-integration",
+     "nationalism": "Nationalism kontra kosmopolitism",
+     "urban_rural": "Stad kontra landsbygd"
+    },
+    "gv_short": {
+     "economy": "Ekonomi",
+     "redistribution": "Omfördelning",
+     "tax_services": "Välfärd/skatt",
+     "deregulation": "Avreglering",
+     "immigration": "Invandring",
+     "integration": "Integration",
+     "climate": "Klimat",
+     "law_order": "Lag och ordning",
+     "values": "Värderingar",
+     "eu": "EU",
+     "nationalism": "Nationalism",
+     "urban_rural": "Stad/land"
+    },
+    "gv_ends": {
+     "economy": [
+      "vänster",
+      "höger"
+     ],
+     "redistribution": [
+      "för omfördelning",
+      "mot omfördelning"
+     ],
+     "tax_services": [
+      "bättre offentlig service",
+      "lägre skatter"
+     ],
+     "deregulation": [
+      "mot avreglering",
+      "för avreglering"
+     ],
+     "immigration": [
+      "generös",
+      "restriktiv"
+     ],
+     "integration": [
+      "mångkultur",
+      "assimilering"
+     ],
+     "climate": [
+      "klimatpolitik före tillväxt",
+      "tillväxt före klimatpolitik"
+     ],
+     "law_order": [
+      "fri- och rättigheter",
+      "hårdare tag mot brott"
+     ],
+     "values": [
+      "frihetliga",
+      "traditionella"
+     ],
+     "eu": [
+      "emot",
+      "för"
+     ],
+     "nationalism": [
+      "kosmopolitisk",
+      "nationalistisk"
+     ],
+     "urban_rural": [
+      "stadens intressen",
+      "landsbygdens intressen"
+     ]
+    },
+    "gv_result": "{n} möjliga regeringar som riksdagen kan godkänna ({total} mandat, en majoritet kräver {need}). Överst: {cons} (poäng {score}, modellvikt {weight} %). Rangordningen är modellräkning, ingen prognos.",
+    "gv_formed_rank": "{label} hamnar på plats {rank} av {n}.",
+    "gv_formed_absent": "{label} finns inte bland de möjliga regeringarna med dessa antaganden.",
+    "gv_formed_badge": "(bildades 2022)",
+    "gv_minority": "Minoritet",
+    "gv_majority": "Majoritet",
+    "gv_analyse": "Analysera",
+    "gv_no_base": "Ingen regering når ett underlag på minst 175 mandat med dessa antaganden.",
+    "gv_no_gov": "Välj minst ett parti som Regering för att se en analys.",
+    "gv_analysis": "Regering: {gov} ({gov_seats} mandat, {type}sregering). Stödpartier: {sup}. Avstår: {tol}. Regering och stödpartier: {base} av {total} mandat, majoritet kräver {need}. Emot: {against} mandat, avstår: {abstain}. Statsministeromröstningen: {pm}. Budget: {budget}. Överensstämmelse {agreement} av 100, poäng {score}.",
+    "gv_pm_yes": "godkänd, eftersom färre än 175 röstar emot",
+    "gv_pm_no": "inte godkänd, eftersom minst 175 röstar emot",
+    "gv_budget_own_majority": "egen majoritet med stödpartierna",
+    "gv_budget_if_abstainers_abstain": "kan gå igenom om de som avstår fortsätter att avstå",
+    "gv_budget_falls": "faller om de som röstar emot enas om ett gemensamt förslag",
+    "gv_no_salience": "mäts inte",
+    "gv_conflict": "{area}: {a} ({av}) och {b} ({bv}) står {d} steg isär på skalan där 0 är {low} och 10 är {high}.",
+    "gv_conflict_none": "{area}: inga skillnader mellan partierna i underlaget.",
+    "gv_salient": "Frågan är mycket viktig för {p} (betydelse {s} av 10).",
+    "gv_agree_item": "{area}: överensstämmelse {agreement} av 100, största avstånd {d} steg.",
+    "gv_with": "med stöd av",
+    "gv_alone": "utan stödpartier",
+    "gv_tolerated_by": "som släpps fram av",
+    "gv_tolerated_type": "Minoritet, tolererad",
+    "gv_gap": "Plats {from}–{to} visas inte.",
+    "gv_decisive": "Avgörande för budgeten: {p} (vart och ett kan ensamt ge regeringen majoritet).",
+    "gv_statements_none": "Partiernas besked finns bara för valet 2026.",
+    "gv_breach": "Strider mot: {list}.",
+    "gv_no_breach": "Strider inte mot något av partiernas besked som används.",
+    "gv_cmp_pm_yes": "Godkänd ({against} emot)",
+    "gv_cmp_pm_no": "Inte godkänd ({against} emot)",
+    "gv_cmp_cannot": "Finns inte: kan inte godkännas",
+    "gv_cmp_place": "{rank} av {n}",
+    "gv_cmp_too_many": "Finns inte: fler än fyra regeringspartier (skulle hamna på plats {rank})",
+    "gv_cmp_outside": "Finns inte med dessa inställningar (skulle hamna på plats {rank})",
+    "gv_cmp_breach": "Finns inte: strider mot {list}",
+    "gv_cmp_budget_own_majority": "Egen majoritet",
+    "gv_cmp_budget_if_abstainers_abstain": "Klarar sig om de som avstår fortsätter avstå",
+    "gv_cmp_budget_falls": "Faller om de som röstar emot enas"
+   },
+   "tolerate_weight": "De toleranta partiernas vikt (0 = deras positioner spelar ingen roll, 1 = lika stor som regeringspartiernas)",
+   "tolerated": "Ta med minoritetsregeringar som släpps fram av partier som avstår",
+   "statements_filter": "Ta bara med regeringar som stämmer med partiernas besked före valet 2026 (källor under verktyget)",
+   "after_filter": "Räkna också med beskeden efter valet (SD:s tolerans 6 november och Kristerssons nej till S och M 17 november)",
+   "compare_heading": "Dagens regering jämförd med alternativen",
+   "compare_text": "Regeringar som faktiskt prövats eller förhandlats om efter valet 2026, med källa. Platsen räknas med de inställningar du har valt. En regering som inte finns i listan visas med den plats den skulle ha fått och skälet till att den saknas. Poängen visas inte för en regering som inte kan godkännas.",
+   "compare_caption": "Alternativ, omröstningar, budget, poäng och plats",
+   "compare_head": [
+    "Regering och källa",
+    "Mandat: alla som släpper fram (regering)",
+    "Statsministeromröstningen",
+    "Budget",
+    "Överensstämmelse (0–100)",
+    "Poäng",
+    "Plats bland alla",
+    "Plats med partiernas besked",
+    "Analys"
+   ],
+   "statements_heading": "Partiernas besked om regeringsfrågan 2026",
+   "statements_text": "Varje besked är översatt till en regel i modellen. Regeln är FieldShifts läsning av källan och står bredvid. Beskeden efter valet används bara om du kryssar i det. Källorna är kontrollerade den 10 december 2026.",
+   "statements_caption": "Besked, regel, datum och källa",
+   "statements_head": [
+    "Parti",
+    "Besked",
+    "Regel i modellen",
+    "Datum",
+    "Källa",
+    "Senare"
+   ],
+   "rule_names": {
+    "no_cooperation": "Inte i regering eller som stödparti tillsammans med {t}; röstar emot en regering där {t} ingår",
+    "votes_no_if_in_government": "Röstar emot varje regering där {t} ingår",
+    "government_or_no": "Sitter i regeringen eller röstar emot; aldrig stödparti, avstår aldrig",
+    "not_in_government_together": "Aldrig i samma regering som {t}",
+    "no_rule": "Ingen egen regel; ersätter partiets tidigare besked"
+   },
+   "meaning_heading": "Vad betyder platsen i listan?",
+   "meaning_points": [
+    "Platsen är en jämförelse. Plats 645 betyder att 644 andra möjliga regeringar får högre poäng i modellen, med samma antaganden.",
+    "Poängen väger samman fyra saker: hur nära regeringspartierna står varandra i sakfrågorna, hur många partier som måste hålla ihop, hur stor del av sitt underlag regeringen själv har och om den har egen majoritet för budgeten.",
+    "Lägre poäng betyder alltså en svagare grund i modellens mening: större inre motsättningar, fler partier, större beroende av partier utanför regeringen och ingen egen budgetmajoritet. Sådant kan göra det svårare för en regering att hålla ihop under mandatperioden.",
+    "Modellen är inte prövad mot hur länge svenska regeringar faktiskt har suttit. Platsen säger därför inte att regeringen kommer att falla, bara att den vilar på en smalare grund än många andra tänkbara regeringar.",
+    "Listan utan filter tar med alla regeringar som mandaten räcker till, även sådana som partierna har sagt nej till. Därför hamnar S och M högt. Med filtret för partiernas besked försvinner de regeringar som strider mot vad partierna sade.",
+    "Dagens regering har överensstämmelsen 66,1, högre än S, C och MP med V som stödparti (62,2). Poängen dras ned av att fyra partier ska hålla ihop, att regeringen har 136 av de 198 mandat den vilar på och att den saknar egen budgetmajoritet: där kan S eller SD avgöra."
    ]
   }
  },
@@ -2204,7 +2590,81 @@
     "match": [
      "experimentell"
     ]
+   },
+   {
+    "id": "negative_parliamentarism",
+    "exact": false,
+    "term": "Negativ parlamentarism",
+    "text": "Regeln i Sverige att en statsminister godkänns så länge inte en majoritet av riksdagens ledamöter röstar emot. Regeringen behöver alltså inte ha en majoritet för sig, bara inte en majoritet emot sig.",
+    "match": [
+     "negativ parlamentarism"
+    ]
+   },
+   {
+    "id": "valmyndigheten",
+    "exact": false,
+    "term": "Valmyndigheten",
+    "text": "Den svenska myndighet som ansvarar för de allmänna valen och fastställer det slutliga resultatet och mandatfördelningen i riksdagsvalet.",
+    "match": [
+     "Valmyndigheten"
+    ]
+   },
+   {
+    "id": "minority_government",
+    "exact": false,
+    "term": "Minoritetsregering",
+    "text": "En regering vars partier tillsammans har färre än hälften av mandaten i riksdagen. Den behöver stöd eller att andra partier avstår för att få igenom sin budget och sina förslag.",
+    "match": [
+     "minoritetsregering"
+    ]
+   },
+   {
+    "id": "support_party",
+    "exact": false,
+    "term": "Stödparti",
+    "text": "Ett parti som inte sitter i regeringen men har lovat att rösta för den i viktiga frågor som budget och förtroende.",
+    "match": [
+     "stödparti"
+    ]
+   },
+   {
+    "id": "parliamentary_base",
+    "exact": false,
+    "term": "Regeringsunderlag",
+    "text": "Regeringspartierna och deras stödpartier tillsammans. Underlagets mandat avgör om regeringen kan få egen majoritet för sin budget.",
+    "match": [
+     "regeringsunderlag"
+    ]
+   },
+   {
+    "id": "ches",
+    "exact": true,
+    "term": "Chapel Hill Expert Survey (CHES)",
+    "text": "En publicerad forskningsenkät där statsvetare bedömer var Europas partier står i olika frågor. Medelvärdena för 2024 används här som partiernas positioner.",
+    "match": [
+     "Chapel Hill"
+    ]
+   },
+   {
+    "id": "model_weight",
+    "exact": false,
+    "term": "Modellvikt",
+    "text": "Hur stor del av 100 procent en möjlig regering får i modellen utifrån sin poäng. Den visar hur tydligt regeringen sticker ut i modellen, inte hur sannolik den är i verkligheten.",
+    "match": [
+     "modellvikt"
+    ]
    }
   ]
+ },
+ "mandate_notice": {
+  "heading": "Två slags underlag på den här sidan.",
+  "synthetic": "Simulatorn med partierna A–F överst:",
+  "real": "Avsnitten om riksdagen 2026 och 2022 och om regeringsbildning bygger på verkliga uppgifter: officiella mandat (Valmyndigheten), publicerade expertbedömningar av partiernas positioner (Chapel Hill Expert Survey 2024) och partiernas offentliga besked, med källa för varje uppgift. Rangordningar och poäng där är modellräkning under angivna antaganden, inte prognoser, och modellen är inte prövad mot hur länge regeringar faktiskt sitter.",
+  "jump": "Gå direkt till:",
+  "links": {
+   "riksdag": "Riksdagen 2026",
+   "riksdag-2022": "Riksdagen 2022",
+   "government": "Regeringsbildning"
+  }
  }
 }

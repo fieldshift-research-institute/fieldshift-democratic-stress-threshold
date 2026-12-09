@@ -34,11 +34,11 @@ PAGES = (("overview", "", False), ("mandate", "-mandate-vs-power", True), ("reco
          ("contribution", "-contribution-and-next-steps", False), ("development", "-model-development", False),
          ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
          ("roadmap", "-research-roadmap", False), ("glossary", "-glossary", False))
-ASSET_FILES = ("lab-ppir.css", "lab-ppir-common.js", "lab-ppir-mandate.js", "lab-ppir-recovery.js",
+ASSET_FILES = ("lab-ppir.css", "lab-ppir-common.js", "lab-ppir-mandate.js", "lab-ppir-government.js", "lab-ppir-recovery.js",
                "lab-ppir-conflict.js", "lab-ppir-moving-map.js")
 # lab-ppir-common.js comes first: it lets the page take the model object of an existing, unchanged tool script
 # (FSRI-B31) without editing that script, so the production assets stay byte-identical.
-PAGE_SCRIPTS = {"mandate": ("lab-ppir-common.js", "lab-power-index.js", "lab-ppir-mandate.js"),
+PAGE_SCRIPTS = {"mandate": ("lab-ppir-common.js", "lab-power-index.js", "lab-ppir-mandate.js", "lab-ppir-government.js"),
                 "recovery": ("lab-ppir-common.js", "lab-ppir-recovery.js"),
                 "conflict": ("lab-ppir-common.js", "lab-conflict-feedback.js", "lab-ppir-conflict.js"),
                 "moving_map": ("lab-ppir-common.js", "lab-ppir-moving-map.js")}
@@ -144,6 +144,13 @@ class Hub:
 
     def notice(self, ctx, simulator):
         t = self.T(ctx)
+        if simulator == "mandate":
+            # owner request 2026-12-10: the synthetic simulator and the sections on real elections are told apart
+            n = t["mandate_notice"]
+            links = " · ".join(f'<a href="#{k}">{esc(v)}</a>' for k, v in n["links"].items())
+            return (f'<div class="ppir-notice"><p><strong>{esc(n["heading"])}</strong></p><ul class="stack">'
+                    f'<li>{esc(n["synthetic"])} <strong>{esc(t["synthetic_heading"])}</strong> {esc(t["label"])}</li>'
+                    f'<li>{esc(n["real"])}</li></ul><p>{esc(n["jump"])} {links}</p></div>')
         parts = [f'<p class="ppir-notice"><strong>{esc(t["synthetic_heading"])}</strong> {esc(t["label"])}</p>']
         if simulator in ("recovery", "moving_map"):
             parts.append(f'<p class="ppir-notice">{esc(t["experimental_notice"])}</p>')
@@ -237,11 +244,12 @@ class Hub:
             link_html = f'<p><a href="{ctx.href(self.url(ctx, "-glossary"))}">{esc(gl["box_link"])}</a></p>'
         return section("terms", gl["box_heading"], self.term_list(ctx, terms, link_ids=False) + link_html, lead=gl["box_lead"])
 
-    def tool_box(self, ctx, tool_id, inner, key, extra=None):
+    def tool_box(self, ctx, tool_id, inner, key, extra=None, attrs=None):
         t = self.T(ctx)
         texts = dict(t[key]["js"], **(extra or {}))
         data = esc(json.dumps({k: texts[k] for k in sorted(texts)}, ensure_ascii=False, sort_keys=True))
-        return (f'<div id="{tool_id}" class="stack ppir-tool" hidden data-text="{data}">{inner}</div>'
+        more = "".join(f' {k}="{esc(v)}"' for k, v in (attrs or {}).items())
+        return (f'<div id="{tool_id}" class="stack ppir-tool" hidden data-text="{data}"{more}>{inner}</div>'
                 f'<p class="meta ws-nojs">{esc(t["nojs"])}</p>')
 
     @staticmethod
@@ -255,12 +263,20 @@ class Hub:
         opts = "".join(f'<option value="{esc(k)}"{" selected" if k == value else ""}>{esc(v)}</option>' for k, v in options)
         return f'<p class="ws-control"><label for="{sid}">{esc(text)}</label> <select id="{sid}">{opts}</select></p>'
 
-    def buttons(self, ctx, prefix):
+    def buttons(self, ctx, prefix, note=None):
         t = self.T(ctx)["controls"]
         return (f'<p class="ppir-buttons"><button type="button" class="ppir-button" id="{prefix}-reset">{esc(t["reset"])}</button> '
                 f'<button type="button" class="ppir-button secondary" id="{prefix}-export-json">{esc(t["export_json"])}</button> '
                 f'<button type="button" class="ppir-button secondary" id="{prefix}-export-csv">{esc(t["export_csv"])}</button></p>'
-                f'<p class="meta">{esc(t["export_note"])}</p>')
+                f'<p class="meta">{esc(note or t["export_note"])}</p>')
+
+    MONTHS = {"sv": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
+              "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+    def date(self, ctx, iso):
+        """ISO date as words: 8 september 2026 / 8 September 2026."""
+        y, m, d = (int(x) for x in iso.split("-"))
+        return f'{d} {self.MONTHS["sv" if ctx.lang == "sv" else "en"][m - 1]} {y}'
 
     def num(self, ctx, x, digits=3):
         if x is None:
@@ -326,10 +342,174 @@ class Hub:
         body = [
             section("concepts", m["concepts_heading"], _table(m["concepts_head"], concept_rows), lead=m["concepts_lead"]),
             section("tool", m["tool_heading"], self.tool_box(ctx, "mp-tool", inner, "mandate")),
+            self.riksdag(ctx, 2026),
+            self.riksdag(ctx, 2022),
+            self.government(ctx),
             section("assumptions", m["assumptions_heading"], _ul(m["assumptions"]) +
                     f'<p>{link(ctx, "laboratory/power-index.html", m["existing_tool"], "laboratory/power-index_sv.html")}</p>'),
         ]
         return self.frame(ctx, "mandate", body)
+
+    def riksdag(self, ctx, year):
+        """The same mandate simulator on the official seats of the Swedish Riksdag 2026 or 2022 (Valmyndigheten, final
+        result). Only seats and vote shares are recorded; the power indices are arithmetic on the seats."""
+        t = self.T(ctx)
+        P = "rd" if year == 2026 else f"rd{year % 100}"
+        m, rd = t["mandate"], t["mandate"]["riksdag" if year == 2026 else f"riksdag_{year}"]
+        data = read_json(DIR / f"riksdag-{year}" / "seats.json")
+        parties = data["parties"]
+        names = [x["abbr"] for x in parties]
+        n = len(names)
+        nm = "name_sv" if ctx.lang == "sv" else "name_en"
+        pct = lambda x: (f"{x:.2f}".replace(".", ",") if ctx.lang == "sv" else f"{x:.2f}") + " %"
+        rows = [(x[nm], x["abbr"], pct(x["vote_percent"]), str(x["seats"])) for x in parties]
+        rows.append((rd["total"], "", "", str(data["total_seats"])))
+        sliders = "".join(self.slider(f"{P}-w{i}", f'{m["actor"]} {names[i]}', 0, 200, 1, parties[i]["seats"]) for i in range(n))
+        pairs = "".join(f'<label class="pi-pair"><input type="checkbox" data-pair="{i}-{j}"> {names[i]}–{names[j]}</label> '
+                        for i in range(n) for j in range(i + 1, n))
+        cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in m["table_head"])
+        inner = (f'<article class="card"><h3>{esc(rd["controls_heading"])}</h3><p>{esc(rd["controls_text"])}</p>{sliders}'
+                 + self.slider(f"{P}-quota", m["quota"], 34, 90, 1, 50)
+                 + f'<fieldset class="pi-pairs"><legend>{esc(m["pairs_heading"])}</legend><p class="meta">{esc(rd["pairs_text"])}</p>{pairs}</fieldset>'
+                 + self.buttons(ctx, P, rd["export_note"])
+                 + f'<p class="ppir-buttons"><button type="button" class="ppir-button secondary" id="{P}-store">{esc(m["store"])}</button></p>'
+                 + f'<svg id="{P}-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-labelledby="{P}-plot-title"><title id="{P}-plot-title">{esc(rd["plot"])}</title></svg>'
+                 f'<p class="meta">{esc(m["plot_key"])}</p>'
+                 f'<p id="{P}-result" class="meta" aria-live="polite"></p></article>'
+                 f'<article class="card"><h3>{esc(m["table_heading"])}</h3>'
+                 f'<div class="table-wrap"><table id="{P}-table"><caption>{esc(rd["table_caption"])}</caption><thead><tr>{cols}</tr></thead><tbody></tbody></table></div>'
+                 f'<h3>{esc(m["coalitions_heading"])}</h3><p class="meta">{esc(m["coalitions_text"])}</p><ul id="{P}-coalitions" class="stack"></ul>'
+                 f'<h3>{esc(m["compare_heading"])}</h3><p id="{P}-compare" class="meta" aria-live="polite">{esc(m["compare_empty"])}</p></article>')
+        box = self.tool_box(ctx, f"{P}-tool", inner, "mandate", {"real_result": rd["real_result"]},
+                            {"data-prefix": P, "data-names": json.dumps(names), "data-source": data["sources"][0]})
+        body = (f'<p class="ppir-notice"><strong>{esc(rd["notice_heading"])}</strong> {esc(rd["notice"])}</p>'
+                + f'<h3>{esc(rd["results_heading"])}</h3>'
+                + _table(rd["results_head"], rows, caption=rd["results_caption"])
+                + f'<p class="meta">{esc(rd["results_note"])}</p><p class="meta">{esc(rd["source"])}</p>'
+                + box
+                + f'<h3>{esc(rd["try_heading"])}</h3>{_ul(rd["try"])}'
+                + f'<h3>{esc(rd["limits_heading"])}</h3>{_ul(rd["limits"])}')
+        return section("riksdag" if year == 2026 else f"riksdag-{year}", rd["heading"], body, lead=rd["lead"])
+
+    def government(self, ctx):
+        """Government formation in the Riksdag (owner request): minority and majority governments ranked on the
+        official seats (2026, 2022) and the party positions of the Chapel Hill Expert Survey 2024. The ranking and the
+        agreement per policy area are model arithmetic under adjustable assumptions, not a forecast."""
+        t = self.T(ctx)
+        m, gv = t["mandate"], t["mandate"]["government"]
+        pos = read_json(DIR / "party-positions" / "ches-2024-sweden.json")
+        names = [p["abbr"] for p in pos["parties"]]
+        elections = {}
+        for year in (2026, 2022):
+            d = read_json(DIR / f"riksdag-{year}" / "seats.json")
+            seats = {x["abbr"]: x["seats"] for x in d["parties"]}
+            if set(seats) != set(names):
+                raise ValueError(f"the parties of riksdag-{year} and the expert survey differ")
+            formed = gv.get("formed", {}).get(str(year))
+            stf = DIR / f"riksdag-{year}" / "statements.json"
+            sd = read_json(stf) if stf.exists() else None
+            if sd:
+                for st in sd["statements"]:
+                    if not set(st["parties"]) <= set(names) or (st["target"] is not None and st["target"] not in names):
+                        raise ValueError(f"statement {st['id']} names a party outside the Riksdag")
+                    if st["type"] not in sd["rule_types"]:
+                        raise ValueError(f"statement {st['id']} has an unknown rule type")
+            elections[str(year)] = {"statements": sd and [{"id": st["id"], "parties": st["parties"], "type": st["type"], "target": st["target"],
+                                                          "phase": st["phase"], "superseded_on": st.get("superseded_on"),
+                                                          "short": {"sv": st["short_sv"], "en": st["short_en"]}} for st in sd["statements"]],
+                                    "alternatives": sd and [{"gov": a["gov"], "sup": a["sup"], "tol": a["tol"], "url": a["url"],
+                                                             "label": {"sv": a["label_sv"], "en": a["label_en"]},
+                                                             "basis": {"sv": a["basis_sv"], "en": a["basis_en"]}} for a in sd["alternatives"]],"seats": seats, "source": d["sources"][0],
+                                    "formed": formed and {"gov": formed["gov"], "sup": formed["sup"], "tol": formed["tol"],
+                                                          "label": {"sv": formed["label_sv"], "en": formed["label_en"]},
+                                                          "badge": {"sv": formed["badge_sv"], "en": formed["badge_en"]}}}
+        lang_name = "name_sv" if ctx.lang == "sv" else "name_en"
+        js_pos = {"doi": pos["doi"], "dataset": pos["dataset"], "areas": pos["areas"],
+                  "parties": [{"abbr": p["abbr"], "values": p["values"]} for p in pos["parties"]]}
+        sl = self.slider
+        roles = [(r, gv["roles"][r]) for r in ("gov", "sup", "abstain", "against")]
+        role_sel = "".join(self.select(f"gv-role-{i}", f'{gv["role_label"]} {a}', roles, "against") for i, a in enumerate(names))
+        pairs = "".join(f'<label class="pi-pair"><input type="checkbox" data-gvpair="{names[i]}-{names[j]}"> {names[i]}–{names[j]}</label> '
+                        for i in range(len(names)) for j in range(i + 1, len(names)))
+        rank_cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["rank_head"])
+        cmp_cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["compare_head"])
+        area_cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["areas_head"])
+        inner = (f'<article class="card"><h3>{esc(gv["controls_heading"])}</h3><p>{esc(gv["controls_text"])}</p>'
+                 + self.select("gv-election", gv["election"], (("2026", gv["election_2026"]), ("2022", gv["election_2022"])), "2026")
+                 + sl("gv-support-weight", gv["support_weight"], 0, 1, 0.05, 0.5)
+                 + sl("gv-tolerate-weight", gv["tolerate_weight"], 0, 1, 0.05, 0.25)
+                 + sl("gv-share", gv["gov_share"], 0, 1, 0.05, 0.5)
+                 + sl("gv-surplus", gv["surplus"], 0, 3, 0.1, 1)
+                 + sl("gv-party-cost", gv["party_cost"], 0, 20, 1, 5)
+                 + sl("gv-temperature", gv["temperature"], 0.5, 10, 0.5, 3)
+                 + sl("gv-top", gv["top"], 5, 25, 1, 10)
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-salience" checked> {esc(gv["salience"])}</label></p>'
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-majority" checked> {esc(gv["majority"])}</label></p>'
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-tolerated" checked> {esc(gv["tolerated"])}</label></p>'
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-statements"> {esc(gv["statements_filter"])}</label></p>'
+                 + f'<p class="ws-control"><label><input type="checkbox" id="gv-after"> {esc(gv["after_filter"])}</label></p>'
+                 + f'<p id="gv-statements-note" class="meta" aria-live="polite"></p>'
+                 + f'<fieldset class="pi-pairs"><legend>{esc(gv["pairs_heading"])}</legend><p class="meta">{esc(gv["pairs_text"])}</p>{pairs}</fieldset>'
+                 + self.buttons(ctx, "gv", gv["export_note"])
+                 + f'<p id="gv-result" class="meta" aria-live="polite"></p></article>'
+                 f'<article class="card"><h3>{esc(gv["rank_heading"])}</h3><p class="meta">{esc(gv["rank_text"])}</p>'
+                 f'<div class="table-wrap"><table id="gv-table"><caption>{esc(gv["rank_caption"])}</caption><thead><tr>{rank_cols}</tr></thead><tbody></tbody></table></div></article>'
+                 f'<article class="card"><h3>{esc(gv["compare_heading"])}</h3><p class="meta">{esc(gv["compare_text"])}</p>'
+                 f'<div class="table-wrap"><table id="gv-compare"><caption>{esc(gv["compare_caption"])}</caption><thead><tr>{cmp_cols}</tr></thead><tbody></tbody></table></div></article>'
+                 f'<article class="card"><h3>{esc(gv["analysis_heading"])}</h3><p>{esc(gv["analysis_text"])}</p>'
+                 f'<fieldset class="pi-pairs"><legend>{esc(gv["roles_heading"])}</legend>{role_sel}</fieldset>'
+                 f'<p id="gv-analysis" class="ppir-stability" tabindex="-1" aria-live="polite"></p>'
+                 f'<h4>{esc(gv["conflicts_heading"])}</h4><ul id="gv-conflicts" class="stack"></ul>'
+                 f'<h4>{esc(gv["agree_heading"])}</h4><ul id="gv-agree" class="stack"></ul>'
+                 f'<svg id="gv-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-labelledby="gv-plot-title"><title id="gv-plot-title">{esc(gv["plot"])}</title></svg>'
+                 f'<div class="table-wrap"><table id="gv-areas"><caption>{esc(gv["areas_caption"])}</caption><thead><tr>{area_cols}</tr></thead><tbody></tbody></table></div></article>')
+        box = self.tool_box(ctx, "gv-tool", inner, "mandate", gv["js"],
+                            {"data-positions": json.dumps(js_pos, ensure_ascii=False, sort_keys=True),
+                             "data-elections": json.dumps(elections, ensure_ascii=False, sort_keys=True)})
+        # static table of the published positions, unchanged (eu_position on its own 1-7 scale)
+        head = [gv["positions_area"]] + names
+        rows = []
+        for a in pos["areas"]:
+            label = f'{gv["js"]["gv_areas"][a["key"]]} ({a["scale"].replace("-", "–")})'
+            rows.append([label] + [self.num(ctx, p["values"][a["variable"]], 1) for p in pos["parties"]])
+        ends = "".join(f'<li><strong>{esc(gv["js"]["gv_areas"][a["key"]])}</strong>: {esc(gv["ends_text"][a["key"]])}</li>' for a in pos["areas"])
+        party_names = "; ".join(f'{p["abbr"]} = {x[lang_name]}' for p in pos["parties"]
+                                for x in read_json(DIR / "riksdag-2026" / "seats.json")["parties"] if x["abbr"] == p["abbr"])
+        sd26 = read_json(DIR / "riksdag-2026" / "statements.json")
+        lk = "sv" if ctx.lang == "sv" else "en"
+        st_rows = []
+        for st in sd26["statements"]:
+            src = st["source"]
+            def ref(x, when=None):
+                ctxt = x.get(f"context_{lk}")
+                extra = ", ".join(v for v in (ctxt, when and self.date(ctx, when)) if v)
+                return (f'<a href="{esc(x["url"])}" rel="noopener noreferrer">{esc(x["publisher"])}: {esc(x["title"])}</a>'
+                        + (f' ({esc(extra)})' if extra else ""))
+            cite = ref(src)
+            if st.get("also"):
+                cite += "; " + ref(st["also"], st["also"]["date"])
+            later = esc(st.get(f"later_{lk}", "")) or "–"
+            st_rows.append("<tr>" + "".join(f"<td>{x}</td>" for x in (
+                esc(", ".join(st["parties"])), esc(st[f"summary_{lk}"]), esc(gv["rule_names"][st["type"]].format(t=st["target"] or "")),
+                esc(self.date(ctx, st["date"])), cite, later)) + "</tr>")
+        st_head = "".join(f'<th scope="col">{esc(c)}</th>' for c in gv["statements_head"])
+        statements = (f'<h3 id="gv-statements-heading">{esc(gv["statements_heading"])}</h3><p>{esc(gv["statements_text"])}</p>'
+                      f'<div class="table-wrap"><table><caption>{esc(gv["statements_caption"])}</caption><thead><tr>{st_head}</tr></thead>'
+                      f'<tbody>{"".join(st_rows)}</tbody></table></div>'
+                      f'<p class="meta">{esc(sd26["not_ruled_out"][lk])}</p>')
+        body = (f'<p class="ppir-notice"><strong>{esc(gv["notice_heading"])}</strong> {esc(gv["notice"])}</p>'
+                + f'<h3>{esc(gv["meaning_heading"])}</h3>{_ul(gv["meaning_points"])}'
+                + f'<h3>{esc(gv["model_heading"])}</h3>{_ul(gv["model_points"])}'
+                + box
+                + statements
+                + f'<h3>{esc(gv["positions_heading"])}</h3><p>{esc(gv["positions_text"])}</p>'
+                + _table(head, rows, caption=gv["positions_caption"])
+                + f'<p class="meta">{esc(party_names)}</p>'
+                + f'<h4>{esc(gv["ends_heading"])}</h4><ul class="stack">{ends}</ul>'
+                + f'<p class="meta">{esc(gv["source"])}</p>'
+                + f'<h3>{esc(gv["try_heading"])}</h3>{_ul(gv["try"])}'
+                + f'<h3>{esc(gv["limits_heading"])}</h3>{_ul(gv["limits"])}')
+        return section("government", gv["heading"], body, lead=gv["lead"])
 
     def recovery(self, ctx):
         t = self.T(ctx)

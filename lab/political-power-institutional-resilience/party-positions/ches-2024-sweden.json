@@ -1,0 +1,297 @@
+{
+ "schema": "fsri-ppir-expert-positions/1",
+ "data_category": "PUBLISHED_EXPERT_SURVEY",
+ "dataset": "Chapel Hill Expert Survey (CHES) 2024, means file, version 2",
+ "citation": "Rovny, Jan, Jonathan Polk, Ryan Bakker, Liesbet Hooghe, Seth Jolly, Gary Marks, Marco Steenbergen and Milada Anna Vachudova. 2025. \"The 2024 Chapel Hill Expert Survey on political party positioning in Europe: Twenty-five years of party positional data.\" Electoral Studies 97. doi:10.1016/j.electstud.2025.102981",
+ "doi": "https://doi.org/10.1016/j.electstud.2025.102981",
+ "data_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES_2024_final_v2.csv",
+ "codebook_url": "https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/CHES.2024.Codebook.pdf",
+ "landing_page": "https://www.chesdata.eu/ches-europe/",
+ "retrieved": "2026-12-09",
+ "measures": "Expert judgements of the positions of each party's leadership during 2024 (survey fielded 10 October to 20 November 2024 for EU-West countries, Sweden included). Mean over the experts; values copied unchanged from the means file.",
+ "note": "Values are published expert judgements, not FieldShift codings. Sweden is country 16; S is labelled SAP in the file. eu_position runs from 1 to 7, every other variable from 0 to 10.",
+ "areas": [
+  {
+   "key": "economy",
+   "variable": "lrecon",
+   "salience": "lrecon_salience",
+   "scale": "0-10"
+  },
+  {
+   "key": "redistribution",
+   "variable": "redistribution",
+   "salience": "redist_salience",
+   "scale": "0-10"
+  },
+  {
+   "key": "tax_services",
+   "variable": "spendvtax",
+   "salience": null,
+   "scale": "0-10"
+  },
+  {
+   "key": "deregulation",
+   "variable": "deregulation",
+   "salience": null,
+   "scale": "0-10"
+  },
+  {
+   "key": "immigration",
+   "variable": "immigrate_policy",
+   "salience": "immigrate_salience",
+   "scale": "0-10"
+  },
+  {
+   "key": "integration",
+   "variable": "multiculturalism",
+   "salience": "multicult_salience",
+   "scale": "0-10"
+  },
+  {
+   "key": "climate",
+   "variable": "climate_change",
+   "salience": "climate_change_salience",
+   "scale": "0-10"
+  },
+  {
+   "key": "law_order",
+   "variable": "civlib_laworder",
+   "salience": null,
+   "scale": "0-10"
+  },
+  {
+   "key": "values",
+   "variable": "galtan",
+   "salience": "galtan_salience",
+   "scale": "0-10"
+  },
+  {
+   "key": "eu",
+   "variable": "eu_position",
+   "salience": "eu_salience",
+   "scale": "1-7"
+  },
+  {
+   "key": "nationalism",
+   "variable": "nationalism",
+   "salience": null,
+   "scale": "0-10"
+  },
+  {
+   "key": "urban_rural",
+   "variable": "urban_rural",
+   "salience": null,
+   "scale": "0-10"
+  }
+ ],
+ "parties": [
+  {
+   "abbr": "S",
+   "ches_party_id": 1602,
+   "ches_label": "SAP",
+   "values": {
+    "civlib_laworder": 6.4000001,
+    "climate_change": 3.1111112,
+    "climate_change_salience": 6.1111112,
+    "deregulation": 3.6666667,
+    "eu_position": 5.7368422,
+    "eu_salience": 3.6315789,
+    "galtan": 4.7368422,
+    "galtan_salience": 5.0526314,
+    "immigrate_policy": 6.9473686,
+    "immigrate_salience": 5.5789475,
+    "lrecon": 3.6842105,
+    "lrecon_salience": 7.3684211,
+    "multicult_salience": 6.0,
+    "multiculturalism": 5.4444447,
+    "nationalism": 4.5,
+    "redist_salience": 7.7894735,
+    "redistribution": 3.0,
+    "spendvtax": 2.5,
+    "urban_rural": 4.8888888
+   }
+  },
+  {
+   "abbr": "SD",
+   "ches_party_id": 1610,
+   "ches_label": "SD",
+   "values": {
+    "civlib_laworder": 9.3000002,
+    "climate_change": 8.1111107,
+    "climate_change_salience": 5.5555553,
+    "deregulation": 4.5714288,
+    "eu_position": 2.6842105,
+    "eu_salience": 4.4210525,
+    "galtan": 9.0,
+    "galtan_salience": 9.2631578,
+    "immigrate_policy": 9.9473686,
+    "immigrate_salience": 9.9473686,
+    "lrecon": 6.3157897,
+    "lrecon_salience": 3.8421052,
+    "multicult_salience": 9.6842108,
+    "multiculturalism": 9.8947372,
+    "nationalism": 9.5,
+    "redist_salience": 3.8888888,
+    "redistribution": 5.3684211,
+    "spendvtax": 5.5,
+    "urban_rural": 7.1111112
+   }
+  },
+  {
+   "abbr": "M",
+   "ches_party_id": 1605,
+   "ches_label": "M",
+   "values": {
+    "civlib_laworder": 8.6999998,
+    "climate_change": 6.1111112,
+    "climate_change_salience": 4.5555553,
+    "deregulation": 8.2666664,
+    "eu_position": 5.7368422,
+    "eu_salience": 4.5263157,
+    "galtan": 6.4736843,
+    "galtan_salience": 6.7368422,
+    "immigrate_policy": 8.4736843,
+    "immigrate_salience": 8.2105265,
+    "lrecon": 7.8947368,
+    "lrecon_salience": 7.4736843,
+    "multicult_salience": 8.0,
+    "multiculturalism": 8.0526314,
+    "nationalism": 7.0999999,
+    "redist_salience": 5.8947368,
+    "redistribution": 7.3157897,
+    "spendvtax": 8.0,
+    "urban_rural": 3.6666667
+   }
+  },
+  {
+   "abbr": "V",
+   "ches_party_id": 1601,
+   "ches_label": "V",
+   "values": {
+    "civlib_laworder": 2.0999999,
+    "climate_change": 2.2222223,
+    "climate_change_salience": 7.0,
+    "deregulation": 0.86666667,
+    "eu_position": 3.3157895,
+    "eu_salience": 3.3333333,
+    "galtan": 2.4210527,
+    "galtan_salience": 6.2777777,
+    "immigrate_policy": 3.0526316,
+    "immigrate_salience": 5.5789475,
+    "lrecon": 1.8947369,
+    "lrecon_salience": 7.4210525,
+    "multicult_salience": 6.3157897,
+    "multiculturalism": 2.1578948,
+    "nationalism": 2.0999999,
+    "redist_salience": 9.1578951,
+    "redistribution": 1.3684211,
+    "spendvtax": 0.5,
+    "urban_rural": 4.8888888
+   }
+  },
+  {
+   "abbr": "C",
+   "ches_party_id": 1603,
+   "ches_label": "C",
+   "values": {
+    "civlib_laworder": 3.0999999,
+    "climate_change": 2.8888888,
+    "climate_change_salience": 7.2222223,
+    "deregulation": 8.5333338,
+    "eu_position": 6.1052632,
+    "eu_salience": 4.5263157,
+    "galtan": 2.9473684,
+    "galtan_salience": 6.6315789,
+    "immigrate_policy": 3.4210527,
+    "immigrate_salience": 6.1578946,
+    "lrecon": 7.8421054,
+    "lrecon_salience": 7.0,
+    "multicult_salience": 6.0,
+    "multiculturalism": 3.3157895,
+    "nationalism": 2.9000001,
+    "redist_salience": 5.3684211,
+    "redistribution": 6.5789475,
+    "spendvtax": 7.5,
+    "urban_rural": 6.7777777
+   }
+  },
+  {
+   "abbr": "KD",
+   "ches_party_id": 1606,
+   "ches_label": "KD",
+   "values": {
+    "civlib_laworder": 7.9000001,
+    "climate_change": 5.8888888,
+    "climate_change_salience": 5.4444447,
+    "deregulation": 6.8000002,
+    "eu_position": 5.352941,
+    "eu_salience": 4.2105265,
+    "galtan": 7.7894735,
+    "galtan_salience": 7.8421054,
+    "immigrate_policy": 8.2631578,
+    "immigrate_salience": 8.0,
+    "lrecon": 7.2631578,
+    "lrecon_salience": 5.5789475,
+    "multicult_salience": 7.6842103,
+    "multiculturalism": 8.5789471,
+    "nationalism": 7.1999998,
+    "redist_salience": 4.7368422,
+    "redistribution": 6.5789475,
+    "spendvtax": 6.5,
+    "urban_rural": 5.3333335
+   }
+  },
+  {
+   "abbr": "MP",
+   "ches_party_id": 1607,
+   "ches_label": "MP",
+   "values": {
+    "civlib_laworder": 1.6,
+    "climate_change": 0.375,
+    "climate_change_salience": 9.7777777,
+    "deregulation": 3.4666667,
+    "eu_position": 5.3157897,
+    "eu_salience": 4.7368422,
+    "galtan": 1.9473684,
+    "galtan_salience": 7.4210525,
+    "immigrate_policy": 2.1578948,
+    "immigrate_salience": 6.1052632,
+    "lrecon": 3.1578948,
+    "lrecon_salience": 4.6842103,
+    "multicult_salience": 6.4736843,
+    "multiculturalism": 1.4736842,
+    "nationalism": 1.7,
+    "redist_salience": 6.4736843,
+    "redistribution": 2.8947368,
+    "spendvtax": 2.75,
+    "urban_rural": 4.0
+   }
+  },
+  {
+   "abbr": "L",
+   "ches_party_id": 1604,
+   "ches_label": "L",
+   "values": {
+    "civlib_laworder": 5.6999998,
+    "climate_change": 4.1111112,
+    "climate_change_salience": 6.2222223,
+    "deregulation": 7.3333335,
+    "eu_position": 6.8421054,
+    "eu_salience": 6.9473686,
+    "galtan": 4.4736843,
+    "galtan_salience": 5.8421054,
+    "immigrate_policy": 6.7894735,
+    "immigrate_salience": 5.9473686,
+    "lrecon": 7.3157897,
+    "lrecon_salience": 6.4736843,
+    "multicult_salience": 6.6842103,
+    "multiculturalism": 6.1578946,
+    "nationalism": 3.9000001,
+    "redist_salience": 5.4210525,
+    "redistribution": 6.2631578,
+    "spendvtax": 6.75,
+    "urban_rural": 3.875
+   }
+  }
+ ]
+}

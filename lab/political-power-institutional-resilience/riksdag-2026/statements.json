@@ -1,0 +1,355 @@
+{
+ "schema": "fsri-ppir-cooperation-statements/1",
+ "data_category": "PUBLISHED_STATEMENTS",
+ "election": "2026",
+ "election_date": "2026-09-13",
+ "note": "Public statements by the parties before the 2026 Riksdag election about which governments they would form, support, let through or vote against, as reported by the cited sources. Each statement is translated into one rule of the government-formation model; the wording of the rule is FieldShift's reading of the source and is shown next to it. Statements made after the election have phase 'after' and are applied only when the user chooses to; a statement with 'superseded_on' is then dropped. Statements that changed after the election are also described in 'later'. Sources were opened and checked on 2026-12-10.",
+ "rule_types": {
+  "no_cooperation": "The two parties are never both in the government or among its support parties, and the party votes against every government the target party sits in. The target party abstaining, without an agreement, so that a government with the party is let through is not covered: no party can stop another from abstaining.",
+  "votes_no_if_in_government": "The party votes against every government that includes the target party.",
+  "government_or_no": "The party either sits in the government or votes against it; it is never a support party and never abstains.",
+  "not_in_government_together": "The two parties never sit in the same government.",
+  "no_rule": "No rule: the statement only replaces an earlier one."
+ },
+ "statements": [
+  {
+   "id": "s-sd",
+   "parties": [
+    "S"
+   ],
+   "type": "no_cooperation",
+   "target": "SD",
+   "date": "2026-04-09",
+   "source": {
+    "publisher": "Börsvärlden",
+    "title": "Magdalena Andersson: Socialdemokraterna går till val som ett enskilt parti",
+    "url": "https://borsvarlden.com/artiklar/magdalena-andersson-socialdemokraterna-gar-till-val-som-ett-enskilt-parti",
+    "context_sv": "efter en intervju i Dagens Nyheter",
+    "context_en": "after an interview in Dagens Nyheter"
+   },
+   "summary_sv": "S går till val som eget parti och kan samarbeta och förhandla med alla partier utom SD.",
+   "summary_en": "S goes to the election as a party of its own and can cooperate and negotiate with all parties except SD.",
+   "short_sv": "S: inget samarbete med SD",
+   "short_en": "S: no cooperation with SD",
+   "phase": "before"
+  },
+  {
+   "id": "tido-no-andersson",
+   "parties": [
+    "M",
+    "KD",
+    "SD",
+    "L"
+   ],
+   "type": "votes_no_if_in_government",
+   "target": "S",
+   "date": "2026-04-28",
+   "source": {
+    "publisher": "SVT",
+    "title": "Tidöledarna röstar nej om Andersson prövas",
+    "url": "https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=d8bcdf54d9b22530da999a4f5eb51af4",
+    "context_sv": "direktrapport om valet 2026, om en debattartikel i Aftonbladet",
+    "context_en": "live report on the 2026 election, on an opinion piece in Aftonbladet"
+   },
+   "summary_sv": "Ledarna för M, KD, SD och L skriver att alla fyra partier röstar nej om Magdalena Andersson prövas som statsminister efter valet.",
+   "summary_en": "The leaders of M, KD, SD and L write that all four parties will vote no if Magdalena Andersson is put forward as prime minister after the election.",
+   "short_sv": "M, KD, SD och L: nej till Andersson (S)",
+   "short_en": "M, KD, SD and L: no to Andersson (S)",
+   "phase": "before"
+  },
+  {
+   "id": "kd-no-andersson",
+   "parties": [
+    "KD"
+   ],
+   "type": "votes_no_if_in_government",
+   "target": "S",
+   "date": "2026-06-05",
+   "source": {
+    "publisher": "SVT",
+    "title": "Busch: Hellre nyval än Andersson som statsminister",
+    "url": "https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=ef4a031e56b5a7fd9c6b7255ac5f2e5c",
+    "context_sv": "direktrapport om valet 2026, om en intervju i Dagens industri",
+    "context_en": "live report on the 2026 election, on an interview in Dagens industri"
+   },
+   "summary_sv": "KD röstar nej till Magdalena Andersson som statsminister och går hellre till nyval.",
+   "summary_en": "KD will vote no to Magdalena Andersson as prime minister and would rather have a new election.",
+   "short_sv": "KD: nej till Andersson (S)",
+   "short_en": "KD: no to Andersson (S)",
+   "phase": "before"
+  },
+  {
+   "id": "v-government-or-no",
+   "parties": [
+    "V"
+   ],
+   "type": "government_or_no",
+   "target": null,
+   "date": "2025-09-30",
+   "source": {
+    "publisher": "SVT",
+    "title": "Kravet från Vänsterpartiet: Ministerposter eller röd knapp",
+    "url": "https://www.svt.se/nyheter/inrikes/kravet-fran-vansterpartiet-ministerposter-eller-rod-knapp"
+   },
+   "also": {
+    "publisher": "Sveriges Radio",
+    "title": "Vänsterpartiet står fast vid krav på ministerposter",
+    "url": "https://www.sverigesradio.se/artikel/vansterpartiet-star-fast-vid-regeringskrav",
+    "date": "2026-04-18"
+   },
+   "summary_sv": "V röstar emot alla regeringar där V inte ingår. Kravet på ministerposter står fast enligt partikongressen i april 2026.",
+   "summary_en": "V will vote against every government it is not part of. The demand for cabinet posts was confirmed by the party congress in April 2026.",
+   "short_sv": "V: i regeringen eller nej",
+   "short_en": "V: in government or no",
+   "phase": "before"
+  },
+  {
+   "id": "mp-government-or-no",
+   "parties": [
+    "MP"
+   ],
+   "type": "government_or_no",
+   "target": null,
+   "date": "2026-06-25",
+   "source": {
+    "publisher": "TV4",
+    "title": "Helldéns känga mot Busch: ”Visar att de inte ska sitta i regering”",
+    "url": "https://www.tv4.se/artikel/Jjwd8jNDcSNPT9pZTYbze/helldens-kaenga-mot-busch-visar-att-de-inte-ska-sitta-i-regering"
+   },
+   "also": {
+    "publisher": "Kvartal",
+    "title": "MP kräver att ingå i S-regering",
+    "url": "https://kvartal.se/nyheter/artiklar/mp-kraver-att-inga-i-s-regering/cG9zdDo4MDM1Ng",
+    "date": "2026-03-14",
+    "context_sv": "efter en intervju i Svenska Dagbladet",
+    "context_en": "after an interview in Svenska Dagbladet"
+   },
+   "summary_sv": "MP ska sitta i nästa regering och blir inte stödparti till någon regeringsbildare. Enligt TV4 röstar MP inte ja till Magdalena Andersson om MP inte bjuds in att regera; i mars sade Daniel Helldén att MP är berett att rösta ner Andersson om S försöker bilda en ren S-regering.",
+   "summary_en": "MP will sit in the next government and will not be a support party to anyone forming a government. According to TV4, MP will not vote yes to Magdalena Andersson unless MP is invited to govern; in March Daniel Helldén said MP was ready to vote Andersson down if S tried to form a pure S government.",
+   "short_sv": "MP: i regeringen eller nej",
+   "short_en": "MP: in government or no",
+   "phase": "before"
+  },
+  {
+   "id": "c-no-v",
+   "parties": [
+    "C"
+   ],
+   "type": "votes_no_if_in_government",
+   "target": "V",
+   "date": "2026-09-08",
+   "source": {
+    "publisher": "SVT",
+    "title": "Thand Ringqvist: Hellre extraval än V i regering",
+    "url": "https://www.svt.se/nyheter/inrikes/thand-ringqvist-hellre-extraval-an-v-i-regering"
+   },
+   "summary_sv": "C säger tydligt nej till V i regeringen och går hellre till extraval.",
+   "summary_en": "C clearly says no to V in government and would rather have an extra election.",
+   "short_sv": "C: nej till V i regeringen",
+   "short_en": "C: no to V in government",
+   "phase": "before"
+  },
+  {
+   "id": "c-sd",
+   "parties": [
+    "C"
+   ],
+   "type": "no_cooperation",
+   "target": "SD",
+   "date": "2026-09-08",
+   "source": {
+    "publisher": "SVT",
+    "title": "Thand Ringqvist: Hellre extraval än V i regering",
+    "url": "https://www.svt.se/nyheter/inrikes/thand-ringqvist-hellre-extraval-an-v-i-regering"
+   },
+   "summary_sv": "C kan inte tänka sig att samarbeta med SD.",
+   "summary_en": "C cannot consider cooperating with SD.",
+   "later_sv": "Efter valet, den 6 november 2026, sade C att partiet kan släppa fram det alternativ som har bäst politik och att SD ska ha så lite makt som möjligt (Sveriges Radio, ”SD och C gav nya besked om regeringen”). C röstade ja till Ulf Kristersson den 30 november 2026, i en regering som SD släpper fram utan avtal.",
+   "later_en": "After the election, on 6 November 2026, C said it could let through the alternative with the best policy and that SD should have as little power as possible (Sveriges Radio). C voted yes to Ulf Kristersson on 30 November 2026, in a government that SD lets through without an agreement.",
+   "later_url": "https://www.sverigesradio.se/artikel/sd-och-c-gav-nya-besked-om-regeringen",
+   "short_sv": "C: inget samarbete med SD",
+   "short_en": "C: no cooperation with SD",
+   "phase": "before"
+  },
+  {
+   "id": "c-no-sd-government",
+   "parties": [
+    "C"
+   ],
+   "type": "votes_no_if_in_government",
+   "target": "SD",
+   "date": "2026-08-11",
+   "source": {
+    "publisher": "Centerpartiet",
+    "title": "Elisabeth Thand Ringqvist: Åkesson visar varför SD inte hör hemma i en svensk regering",
+    "url": "https://www.centerpartiet.se/nyheter/arkiv-2026/2026-08-11-elisabeth-thand-ringqvist-akesson-visar-varfor-sd-inte-hor-hemma-i-en-svensk-regering"
+   },
+   "summary_sv": "C:s partiledare skriver att SD inte hör hemma i en svensk regering. I modellen betyder det att C röstar emot en regering där SD ingår.",
+   "summary_en": "C's party leader writes that SD does not belong in a Swedish government. In the model this means that C votes against a government that includes SD.",
+   "short_sv": "C: SD hör inte hemma i regeringen",
+   "short_en": "C: SD does not belong in government",
+   "phase": "before"
+  },
+  {
+   "id": "sd-government-or-no",
+   "parties": [
+    "SD"
+   ],
+   "type": "government_or_no",
+   "target": null,
+   "date": "2025-10-10",
+   "source": {
+    "publisher": "SVT",
+    "title": "Åkesson: Måste ändra sig – annars väntar nyval",
+    "url": "https://www.svt.se/nyheter/inrikes/akesson-maste-andra-sig-annars-vantar-nyval"
+   },
+   "also": {
+    "publisher": "SVT",
+    "title": "Jimmie Åkesson (SD) släpper kravet på att sitta i regering",
+    "url": "https://www.svt.se/nyheter/lokalt/blekinge/jimmie-akesson-sd-slapper-kravet-pa-att-sitta-i-regering",
+    "date": "2026-11-06"
+   },
+   "summary_sv": "SD kräver att sitta i en borgerlig regering. Enligt SVT var Åkessons linje fast: antingen sitter SD i regeringen eller röstar partiet rött och går i opposition.",
+   "summary_en": "SD demands to sit in a centre-right government. According to SVT, Åkesson's line was fixed: either SD sits in the government or the party votes red (no) and goes into opposition.",
+   "later_sv": "Den 6 november 2026 släppte SD kravet och sade att partiet tolererar Ulf Kristersson genom att avstå i statsministeromröstningen (SVT). SD avstod den 30 november 2026.",
+   "later_en": "On 6 November 2026 SD dropped the demand and said it would tolerate Ulf Kristersson by abstaining in the prime-minister vote (SVT). SD abstained on 30 November 2026.",
+   "later_url": "https://www.svt.se/nyheter/lokalt/blekinge/jimmie-akesson-sd-slapper-kravet-pa-att-sitta-i-regering",
+   "short_sv": "SD: i regeringen eller nej",
+   "short_en": "SD: in government or no",
+   "phase": "before",
+   "superseded_on": "2026-11-06"
+  },
+  {
+   "id": "m-no-s-government",
+   "parties": [
+    "M"
+   ],
+   "type": "not_in_government_together",
+   "target": "S",
+   "phase": "after",
+   "date": "2026-11-17",
+   "source": {
+    "publisher": "SVT",
+    "title": "Kristersson om S- och M-regering: ”Kommer inte hända”",
+    "url": "https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=00f7ccd6ce9309e68019b9a3394e2db4",
+    "context_sv": "direktrapport om valet 2026",
+    "context_en": "live report on the 2026 election"
+   },
+   "summary_sv": "Efter valet avvisar Ulf Kristersson en regering med S och M; en samlingsregering är förbehållen krig eller krigsfara.",
+   "summary_en": "After the election Ulf Kristersson rejects a government of S and M; a grand coalition is reserved for war or the threat of war.",
+   "short_sv": "M: ingen regering med S (efter valet)",
+   "short_en": "M: no government with S (after the election)"
+  },
+  {
+   "id": "sd-tolerates",
+   "parties": [
+    "SD"
+   ],
+   "type": "no_rule",
+   "target": null,
+   "phase": "after",
+   "date": "2026-11-06",
+   "source": {
+    "publisher": "SVT",
+    "title": "Jimmie Åkesson (SD) släpper kravet på att sitta i regering",
+    "url": "https://www.svt.se/nyheter/lokalt/blekinge/jimmie-akesson-sd-slapper-kravet-pa-att-sitta-i-regering"
+   },
+   "summary_sv": "SD släpper kravet på regeringsplats och tolererar Ulf Kristersson i en borgerlig fyrpartiregering genom att avstå. Beskedet ersätter SD:s tidigare linje.",
+   "summary_en": "SD drops the demand for cabinet posts and tolerates Ulf Kristersson in a four-party centre-right government by abstaining. This replaces SD's earlier line.",
+   "short_sv": "SD: tolererar genom att avstå (efter valet)",
+   "short_en": "SD: tolerates by abstaining (after the election)"
+  }
+ ],
+ "not_ruled_out": {
+  "sv": "L svängde den 13 mars 2026 och godtar SD i regeringen efter valet (Liberalerna, ”Sverigelöftet”; SVT, ”L och SD överens – här är alla punkter”), så L har inget hinder mot SD i modellen. För M hittades inget besked före valet om S utöver Tidöledarnas gemensamma nej till Andersson. Kristerssons nej till en regering med S och M kom efter valet (SVT:s direktrapport, 17 november 2026) och ingår därför inte.",
+  "en": "L changed its line on 13 March 2026 and accepts SD in government after the election (Liberalerna, \"Sverigelöftet\"; SVT), so L has no rule against SD in the model. For M no pre-election statement on S beyond the Tidö leaders' joint no to Andersson. Kristersson's no to an S and M government came after the election (SVT live report, 17 November 2026) and is therefore not included.",
+  "urls": [
+   "https://www.liberalerna.se/nyheter/sverigeloftet",
+   "https://www.svt.se/nyheter/inrikes/l-och-sd-overens-har-ar-alla-punkter",
+   "https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=00f7ccd6ce9309e68019b9a3394e2db4"
+  ]
+ },
+ "alternatives": [
+  {
+   "id": "current",
+   "gov": [
+    "M",
+    "C",
+    "KD",
+    "L"
+   ],
+   "sup": [],
+   "tol": [
+    "SD"
+   ],
+   "label_sv": "Dagens regering: M, C, KD och L, som SD släpper fram",
+   "label_en": "The current government: M, C, KD and L, let through by SD",
+   "basis_sv": "Godkänd av riksdagen 30 november 2026",
+   "basis_en": "Approved by the Riksdag on 30 November 2026",
+   "url": "https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/"
+  },
+  {
+   "id": "s-c-mp-v",
+   "gov": [
+    "S",
+    "C",
+    "MP"
+   ],
+   "sup": [
+    "V"
+   ],
+   "tol": [],
+   "label_sv": "S, C och MP med V som stödparti",
+   "label_en": "S, C and MP with V as support party",
+   "basis_sv": "S, C och MP lade ett nytt bud till V utan ministerposter (SVT, 22 november 2026)",
+   "basis_en": "S, C and MP made a new offer to V without cabinet posts (SVT, 22 November 2026)",
+   "url": "https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=3748c33a96d398787a8806627915be61"
+  },
+  {
+   "id": "centre",
+   "gov": [
+    "C",
+    "S",
+    "KD",
+    "MP",
+    "L"
+   ],
+   "sup": [],
+   "tol": [],
+   "label_sv": "Mittenregering: C, S, KD, MP och L",
+   "label_en": "Centre government: C, S, KD, MP and L",
+   "basis_sv": "Talmannens förslag med Elisabeth Thand Ringqvist (C), prövat 3 november 2026",
+   "basis_en": "The Speaker's proposal with Elisabeth Thand Ringqvist (C), put to the vote on 3 November 2026",
+   "url": "https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/okt/29/talmannen-lagger-fram-elisabeth-thand-ringqvist_cmsde7b2cc3-ca41-472b-b946-7715715b2f5fsv/"
+  },
+  {
+   "id": "s-alone",
+   "gov": [
+    "S"
+   ],
+   "sup": [],
+   "tol": [],
+   "label_sv": "S ensamt",
+   "label_en": "S alone",
+   "basis_sv": "Magdalena Andersson (S) prövad 15 oktober 2026; alla andra partier röstade nej",
+   "basis_en": "Magdalena Andersson (S) put to the vote on 15 October 2026; all other parties voted no",
+   "url": "https://www.sverigesradio.se/artikel/alla-andra-partier-rostade-nej-till-andersson-s-som-statsminister"
+  },
+  {
+   "id": "tido-four",
+   "gov": [
+    "SD",
+    "M",
+    "KD",
+    "L"
+   ],
+   "sup": [],
+   "tol": [],
+   "label_sv": "M, KD, L och SD i regering",
+   "label_en": "M, KD, L and SD in government",
+   "basis_sv": "Målet i Sverigelöftet mellan L och SD, 13 mars 2026",
+   "basis_en": "The aim of the Sverigelöftet agreement between L and SD, 13 March 2026",
+   "url": "https://www.liberalerna.se/nyheter/sverigeloftet"
+  }
+ ]
+}
