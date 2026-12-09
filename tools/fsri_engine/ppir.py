@@ -237,11 +237,12 @@ class Hub:
             link_html = f'<p><a href="{ctx.href(self.url(ctx, "-glossary"))}">{esc(gl["box_link"])}</a></p>'
         return section("terms", gl["box_heading"], self.term_list(ctx, terms, link_ids=False) + link_html, lead=gl["box_lead"])
 
-    def tool_box(self, ctx, tool_id, inner, key, extra=None):
+    def tool_box(self, ctx, tool_id, inner, key, extra=None, attrs=None):
         t = self.T(ctx)
         texts = dict(t[key]["js"], **(extra or {}))
         data = esc(json.dumps({k: texts[k] for k in sorted(texts)}, ensure_ascii=False, sort_keys=True))
-        return (f'<div id="{tool_id}" class="stack ppir-tool" hidden data-text="{data}">{inner}</div>'
+        more = "".join(f' {k}="{esc(v)}"' for k, v in (attrs or {}).items())
+        return (f'<div id="{tool_id}" class="stack ppir-tool" hidden data-text="{data}"{more}>{inner}</div>'
                 f'<p class="meta ws-nojs">{esc(t["nojs"])}</p>')
 
     @staticmethod
@@ -255,12 +256,12 @@ class Hub:
         opts = "".join(f'<option value="{esc(k)}"{" selected" if k == value else ""}>{esc(v)}</option>' for k, v in options)
         return f'<p class="ws-control"><label for="{sid}">{esc(text)}</label> <select id="{sid}">{opts}</select></p>'
 
-    def buttons(self, ctx, prefix):
+    def buttons(self, ctx, prefix, note=None):
         t = self.T(ctx)["controls"]
         return (f'<p class="ppir-buttons"><button type="button" class="ppir-button" id="{prefix}-reset">{esc(t["reset"])}</button> '
                 f'<button type="button" class="ppir-button secondary" id="{prefix}-export-json">{esc(t["export_json"])}</button> '
                 f'<button type="button" class="ppir-button secondary" id="{prefix}-export-csv">{esc(t["export_csv"])}</button></p>'
-                f'<p class="meta">{esc(t["export_note"])}</p>')
+                f'<p class="meta">{esc(note or t["export_note"])}</p>')
 
     def num(self, ctx, x, digits=3):
         if x is None:
@@ -326,10 +327,51 @@ class Hub:
         body = [
             section("concepts", m["concepts_heading"], _table(m["concepts_head"], concept_rows), lead=m["concepts_lead"]),
             section("tool", m["tool_heading"], self.tool_box(ctx, "mp-tool", inner, "mandate")),
+            self.riksdag(ctx),
             section("assumptions", m["assumptions_heading"], _ul(m["assumptions"]) +
                     f'<p>{link(ctx, "laboratory/power-index.html", m["existing_tool"], "laboratory/power-index_sv.html")}</p>'),
         ]
         return self.frame(ctx, "mandate", body)
+
+    def riksdag(self, ctx):
+        """The same mandate simulator on the official seats of the Swedish Riksdag 2026 (Valmyndigheten, final result).
+        Only seats and vote shares are recorded; the power indices are arithmetic on the seats."""
+        t = self.T(ctx)
+        m, rd = t["mandate"], t["mandate"]["riksdag"]
+        data = read_json(DIR / "riksdag-2026" / "seats.json")
+        parties = data["parties"]
+        names = [x["abbr"] for x in parties]
+        n = len(names)
+        nm = "name_sv" if ctx.lang == "sv" else "name_en"
+        pct = lambda x: (f"{x:.2f}".replace(".", ",") if ctx.lang == "sv" else f"{x:.2f}") + " %"
+        rows = [(x[nm], x["abbr"], pct(x["vote_percent"]), str(x["seats"])) for x in parties]
+        rows.append((rd["total"], "", "", str(data["total_seats"])))
+        sliders = "".join(self.slider(f"rd-w{i}", f'{m["actor"]} {names[i]}', 0, 200, 1, parties[i]["seats"]) for i in range(n))
+        pairs = "".join(f'<label class="pi-pair"><input type="checkbox" data-pair="{i}-{j}"> {names[i]}–{names[j]}</label> '
+                        for i in range(n) for j in range(i + 1, n))
+        cols = "".join(f'<th scope="col">{esc(c)}</th>' for c in m["table_head"])
+        inner = (f'<article class="card"><h3>{esc(rd["controls_heading"])}</h3><p>{esc(rd["controls_text"])}</p>{sliders}'
+                 + self.slider("rd-quota", m["quota"], 34, 90, 1, 50)
+                 + f'<fieldset class="pi-pairs"><legend>{esc(m["pairs_heading"])}</legend><p class="meta">{esc(rd["pairs_text"])}</p>{pairs}</fieldset>'
+                 + self.buttons(ctx, "rd", rd["export_note"])
+                 + f'<p class="ppir-buttons"><button type="button" class="ppir-button secondary" id="rd-store">{esc(m["store"])}</button></p>'
+                 + f'<svg id="rd-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-labelledby="rd-plot-title"><title id="rd-plot-title">{esc(rd["plot"])}</title></svg>'
+                 f'<p class="meta">{esc(m["plot_key"])}</p>'
+                 f'<p id="rd-result" class="meta" aria-live="polite"></p></article>'
+                 f'<article class="card"><h3>{esc(m["table_heading"])}</h3>'
+                 f'<div class="table-wrap"><table id="rd-table"><caption>{esc(rd["table_caption"])}</caption><thead><tr>{cols}</tr></thead><tbody></tbody></table></div>'
+                 f'<h3>{esc(m["coalitions_heading"])}</h3><p class="meta">{esc(m["coalitions_text"])}</p><ul id="rd-coalitions" class="stack"></ul>'
+                 f'<h3>{esc(m["compare_heading"])}</h3><p id="rd-compare" class="meta" aria-live="polite">{esc(m["compare_empty"])}</p></article>')
+        box = self.tool_box(ctx, "rd-tool", inner, "mandate", {"real_result": rd["real_result"]},
+                            {"data-prefix": "rd", "data-names": json.dumps(names), "data-source": data["sources"][0]})
+        body = (f'<p class="ppir-notice"><strong>{esc(rd["notice_heading"])}</strong> {esc(rd["notice"])}</p>'
+                + f'<h3>{esc(rd["results_heading"])}</h3>'
+                + _table(rd["results_head"], rows, caption=rd["results_caption"])
+                + f'<p class="meta">{esc(rd["results_note"])}</p><p class="meta">{esc(rd["source"])}</p>'
+                + box
+                + f'<h3>{esc(rd["try_heading"])}</h3>{_ul(rd["try"])}'
+                + f'<h3>{esc(rd["limits_heading"])}</h3>{_ul(rd["limits"])}')
+        return section("riksdag", rd["heading"], body, lead=rd["lead"])
 
     def recovery(self, ctx):
         t = self.T(ctx)

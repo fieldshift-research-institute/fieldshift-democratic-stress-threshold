@@ -196,7 +196,7 @@
  },
  "mandate": {
   "concepts_heading": "Eight kinds of power, kept apart",
-  "concepts_lead": "Power can mean many different things. Only the first three are worked out here, and only on invented seats. The other five need real data and are not modelled, which is stated explicitly so that no one thinks the simulator measures them.",
+  "concepts_lead": "Power can mean many different things. Only the first three are worked out here: on invented seats and, further down, on the real seats of the Riksdag 2026. The other five need coded data and are not modelled, which is stated explicitly so that no one thinks the simulator measures them.",
   "concepts_head": [
    "Kind of power",
    "In the simulator",
@@ -305,6 +305,43 @@
     "Untick the pair and raise the quota to 67 per cent. C and D then get the same Banzhaf index (13.6 per cent) despite having 15 and 12 seats. What counts is how often a party is needed, not how large it is.",
     "Give a party very few seats and see whether it is ever decisive. The simulator tells you when a party has seats but is never needed for a majority."
    ]
+  },
+  "riksdag": {
+   "heading": "The Swedish Riksdag 2026: real seats",
+   "lead": "The same simulator as above, but with the real seats of the parties in the Riksdag (the Swedish parliament) after the 2026 general election instead of the invented parties A to F. Everything else works the same way: you can change the seats, the quota and which parties cannot cooperate.",
+   "notice_heading": "Real seats in this section.",
+   "notice": "Here the page's label about invented values does not apply to the seats: they are real and come from the final result confirmed by the Swedish Election Authority (Valmyndigheten) on 19 September 2026. The measures of power are the same computation as above, that is arithmetic on the seats. They do not measure real influence and say nothing about what the parties want or which of them actually cooperate.",
+   "results_heading": "Official election result",
+   "results_head": [
+    "Party",
+    "Abbreviation",
+    "Share of the votes",
+    "Seats"
+   ],
+   "results_caption": "Swedish general election 2026, final result (source: Swedish Election Authority)",
+   "total": "Total",
+   "results_note": "Other parties together got 1.58 per cent of the votes and no seats. Turnout was 84.89 per cent. The shares are rounded and so do not add up to exactly 100.",
+   "source": "Source: Swedish Election Authority (Valmyndigheten), press release on the confirmed result of the 2026 Riksdag election (19 September 2026), and the result page for the 2026 Riksdag election on val.se, final count. Retrieved 9 December 2026.",
+   "controls_heading": "The Riksdag in the simulator",
+   "controls_text": "The sliders start at the real seats and a quota of 50 per cent. With 349 seats this means that a majority needs at least 175 seats. You can change everything just as in the invented parliament above, and Reset takes you back to the election result.",
+   "pairs_text": "Tick a pair to try what happens if the two parties cannot be in the same coalition. This is your own assumption in a thought experiment, not a claim about what the parties have said or done.",
+   "plot": "Bars per Riksdag party: share of the seats, Banzhaf index and Shapley–Shubik index",
+   "table_caption": "Share of the seats, times decisive and power indices per Riksdag party (real seats, arithmetic measures)",
+   "real_result": "{n} possible majorities with at least {need} of {total} seats. The seats are real (Swedish Election Authority), the measures of power are arithmetic.",
+   "try_heading": "Try it yourself with the Riksdag",
+   "try": [
+    "Read the table with the default settings. M and SD get the same Banzhaf index (20.3 per cent) despite 70 and 62 seats, and V and C get the same (6.8 per cent) despite 30 and 25 seats. What counts is how often a party is needed to reach 175 seats, not how large it is.",
+    "Tick S–M as a thought experiment. SD's Banzhaf index then rises from 20.3 to 30.2 per cent and becomes higher than that of S (22.4 per cent). If the two largest parties cannot cooperate, power moves to the third largest.",
+    "Untick the pair and raise the quota to 67 per cent, about two thirds. The Banzhaf index of S only falls from 32.2 to 30.2 per cent, while that of SD falls from 20.3 to 14.8 per cent."
+   ],
+   "limits_heading": "What the Riksdag example does not capture",
+   "limits": [
+    "The model only counts coalitions with at least 175 seats. In Sweden a prime minister is approved as long as a majority of the members, that is at least 175, do not vote against. This is called negative parliamentarism and is not captured here.",
+    "Each party is assumed to vote as one. Members who vote differently from their party are not counted.",
+    "The seats are those of the election result. Changes during the term, for example members who leave their party, are not included.",
+    "The measures of power say nothing about which government was formed or should be formed, or about which parties are actually willing to cooperate."
+   ],
+   "export_note": "The export contains the real seats with their source, the arithmetic measures of power, the data category and the model version. Nothing is sent anywhere; the file is created in your browser."
   }
  },
  "recovery": {
@@ -2200,6 +2237,24 @@
     "text": "A model that is under development and not yet approved by the institute. The recovery model and the Moving Map Explorer are experimental and wait for the owner's decision at gate B.",
     "match": [
      "experimental"
+    ]
+   },
+   {
+    "id": "negative_parliamentarism",
+    "exact": false,
+    "term": "Negative parliamentarism",
+    "text": "The Swedish rule that a prime minister is approved as long as a majority of the members of the Riksdag do not vote against. The government does not need a majority for it, only no majority against it.",
+    "match": [
+     "negative parliamentarism"
+    ]
+   },
+   {
+    "id": "valmyndigheten",
+    "exact": false,
+    "term": "Swedish Election Authority (Valmyndigheten)",
+    "text": "The Swedish public authority responsible for general elections. It confirms the final result and the distribution of seats in the Riksdag election.",
+    "match": [
+     "Election Authority"
     ]
    }
   ]

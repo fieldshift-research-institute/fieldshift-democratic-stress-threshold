@@ -50,7 +50,8 @@
   /* The CSV export starts with the same metadata as comment-like rows, so a spreadsheet never loses the label. */
   function csvWithMeta(m, rows) {
     var head = [["# data_category", m.data_category], ["# label", m.label], ["# model_version", m.model_version],
-                ["# simulator", m.simulator], ["# empirical_data", "false"]];
+                ["# simulator", m.simulator], ["# empirical_data", String(m.empirical_data)]];
+    if (m.seat_source) head.push(["# seat_source", m.seat_source]);
     return csv(head.concat(rows));
   }
 

@@ -1,0 +1,26 @@
+{
+ "schema": "fsri-ppir-official-seats/1",
+ "data_category": "OFFICIAL_SEAT_DISTRIBUTION",
+ "election": "Riksdagsvalet 2026 (Swedish general election 2026)",
+ "result": "Slutligt resultat, fastställt av Valmyndighetens nämnd 2026-09-19",
+ "sources": [
+  "https://www.val.se/servicelankar/servicelankar/pressrum/nyheter--pressmeddelanden/pressmeddelande-nya/2026-09-19-valresultat-faststallt-i-2026-ars-riksdagsval",
+  "https://resultat.val.se/val2026/RD?r=S"
+ ],
+ "retrieved": "2026-12-09",
+ "total_seats": 349,
+ "votes_counted": 6834413,
+ "turnout_percent": 84.89,
+ "note": "Only the official seats and vote shares are recorded here. Nothing else about the parties is coded. The power indices computed from the seats are arithmetic, not measured influence.",
+ "parties": [
+  {"abbr": "S", "name_sv": "Arbetarepartiet-Socialdemokraterna", "name_en": "Social Democrats", "seats": 99, "vote_percent": 28.02},
+  {"abbr": "M", "name_sv": "Moderaterna", "name_en": "Moderate Party", "seats": 70, "vote_percent": 19.85},
+  {"abbr": "SD", "name_sv": "Sverigedemokraterna", "name_en": "Sweden Democrats", "seats": 62, "vote_percent": 17.48},
+  {"abbr": "V", "name_sv": "Vänsterpartiet", "name_en": "Left Party", "seats": 30, "vote_percent": 8.40},
+  {"abbr": "C", "name_sv": "Centerpartiet", "name_en": "Centre Party", "seats": 25, "vote_percent": 7.03},
+  {"abbr": "KD", "name_sv": "Kristdemokraterna", "name_en": "Christian Democrats", "seats": 22, "vote_percent": 6.17},
+  {"abbr": "MP", "name_sv": "Miljöpartiet de gröna", "name_en": "Green Party", "seats": 22, "vote_percent": 6.12},
+  {"abbr": "L", "name_sv": "Liberalerna (tidigare Folkpartiet)", "name_en": "Liberals", "seats": 19, "vote_percent": 5.34}
+ ],
+ "other_parties_vote_percent": 1.58
+}

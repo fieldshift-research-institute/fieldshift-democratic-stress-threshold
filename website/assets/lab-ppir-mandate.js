@@ -48,32 +48,36 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = model; return; }
   if (typeof document === "undefined") return;
 
-  var NAMES = "ABCDEF";
-
-  function init() {
-    var U = window.FSRIPPIR, box = document.getElementById("mp-tool");
-    if (!U || !box || !base) return;
+  /* One simulator box: the invented parliament (prefix mp, parties A-F) or a box with real seats
+     (data-prefix, data-names and data-source set by the page; for example the Riksdag 2026). */
+  function initBox(box) {
+    var U = window.FSRIPPIR;
+    var P = box.getAttribute("data-prefix") || "mp";
+    var NAMES = box.getAttribute("data-names") ? JSON.parse(box.getAttribute("data-names")) : "ABCDEF".split("");
+    var N = NAMES.length, SOURCE = box.getAttribute("data-source");
+    function $(id) { return document.getElementById(P + "-" + id); }
     box.hidden = false;
     var nojs = box.parentNode.querySelector(".ws-nojs");
     if (nojs) nojs.hidden = true;
     var T = U.texts(box), lang = U.lang(), reset = U.defaults(box), last = null, stored = null;
-    var compareEmpty = document.getElementById("mp-compare").textContent;
+    var compareEmpty = $("compare").textContent;
     function pct(x) { return U.fmt(100 * x, lang, 1) + " %"; }
+    function idx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
 
     function draw() {
-      var weights = [0, 1, 2, 3, 4, 5].map(function (i) { var v = Math.round(U.num("mp-w" + i)); U.out("mp-w" + i + "-out", String(v)); return v; });
-      var q = U.num("mp-quota");
-      U.out("mp-quota-out", String(q) + " %");
+      var weights = idx().map(function (i) { var v = Math.round(U.num(P + "-w" + i)); U.out(P + "-w" + i + "-out", String(v)); return v; });
+      var q = U.num(P + "-quota");
+      U.out(P + "-quota-out", String(q) + " %");
       var forbidden = [];
       box.querySelectorAll("input[data-pair]").forEach(function (n) {
         if (n.checked) forbidden.push(n.getAttribute("data-pair").split("-").map(Number));
       });
-      var svg = document.getElementById("mp-plot"), tbody = document.querySelector("#mp-table tbody"), ul = document.getElementById("mp-coalitions");
+      var svg = $("plot"), tbody = document.querySelector("#" + P + "-table tbody"), ul = $("coalitions");
       U.clear(svg, true); U.clear(tbody); U.clear(ul);
-      if (!(weights.reduce(function (a, b) { return a + b; }, 0) > 0)) { U.out("mp-result", T.no_weight); last = null; return; }
+      if (!(weights.reduce(function (a, b) { return a + b; }, 0) > 0)) { U.out(P + "-result", T.no_weight); last = null; return; }
       var r = analyse(weights, q / 100, forbidden), I = r.indices;
       last = { weights: weights, quota_share: q / 100, forbidden: forbidden, result: r };
-      var W = 480, H = 260, L = 36, top = 12, B = 28, group = (W - L - 12) / 6, bw = group / 4;
+      var W = 480, H = 260, L = 36, top = 12, B = 28, group = (W - L - 12) / N, bw = group / 4;
       var max = Math.max(0.5, Math.max.apply(null, I.weight_share.concat(I.banzhaf, I.shapley_shubik)));
       function Y(x) { return top + (1 - x / max) * (H - top - B); }
       U.svg("rect", { x: L, y: top, width: W - L - 12, height: H - top - B, "class": "ws-frame" }, svg);
@@ -82,17 +86,20 @@
           U.svg("rect", { x: (L + j * group + (k + 0.5) * bw).toFixed(1), y: Y(x).toFixed(1), width: (bw - 1).toFixed(1), height: (Y(0) - Y(x)).toFixed(1), "class": s[1] }, svg);
         });
       });
-      for (var j = 0; j < 6; j++) {
+      for (var j = 0; j < N; j++) {
         var t = U.svg("text", { x: L + j * group + group / 2, y: H - 8, "text-anchor": "middle", "class": "ws-label" }, svg);
         t.textContent = NAMES[j];
       }
-      if (!r.coalitions.winning.length) U.out("mp-result", T.no_majority);
+      var seats = weights.reduce(function (a, b) { return a + b; }, 0);
+      var need = Math.ceil(r.quota - 1e-9);
+      if (!r.coalitions.winning.length) U.out(P + "-result", T.no_majority);
       else {
         var msg = U.fill(T.result, { n: r.coalitions.winning.length });
+        if (SOURCE && T.real_result) msg = U.fill(T.real_result, { n: r.coalitions.winning.length, need: need, total: seats });
         if (I.dummies.length) msg += " " + U.fill(T.dummy, { p: I.dummies.map(function (i) { return NAMES[i]; }).join(", ") });
-        U.out("mp-result", msg);
+        U.out(P + "-result", msg);
       }
-      for (var i = 0; i < 6; i++) {
+      for (var i = 0; i < N; i++) {
         var tr = U.html("tr", null, tbody);
         U.html("th", T.actor + " " + NAMES[i], tr, { scope: "row" });
         [pct(I.weight_share[i]), String(I.swings[i]), pct(I.banzhaf[i]), pct(I.shapley_shubik[i]), pct(r.unrestricted.banzhaf[i]),
@@ -101,7 +108,7 @@
       if (!r.coalitions.minimal.length) U.html("li", T.none, ul);
       r.coalitions.minimal.forEach(function (m) {
         var members = [], seats = 0;
-        for (var i = 0; i < 6; i++) if (m >> i & 1) { members.push(NAMES[i]); seats += weights[i]; }
+        for (var i = 0; i < N; i++) if (m >> i & 1) { members.push(NAMES[i]); seats += weights[i]; }
         U.html("li", members.join(" + ") + " (" + seats + ")", ul);
       });
       if (stored) {
@@ -109,34 +116,49 @@
           var d = 100 * (b - stored.banzhaf[i]);
           return NAMES[i] + " " + (d > 0 ? "+" : "") + U.fmt(d, lang, 1) + " pp";
         });
-        U.out("mp-compare", U.fill(T.compare, { list: list.join(", ") }));
+        U.out(P + "-compare", U.fill(T.compare, { list: list.join(", ") }));
       }
     }
 
-    function exportMeta() { return U.meta("mandate_vs_power", VERSION, { base_model: "lab/power-index", bargaining_power: "NOT_MODELLED" }); }
+    function exportMeta() {
+      var extra = { base_model: "lab/power-index", bargaining_power: "NOT_MODELLED" };
+      if (SOURCE) {
+        extra.data_category = "OFFICIAL_SEAT_DISTRIBUTION";
+        extra.seat_source = SOURCE;
+        extra.label = "Seats: official result. Power indices: arithmetic on the seats, not measured influence or a research finding.";
+        extra.empirical_data = "OFFICIAL_SEATS_ONLY";
+      }
+      return U.meta("mandate_vs_power", VERSION, extra);
+    }
+    var file = P === "mp" ? "ppir-mandate-vs-power" : "ppir-mandate-vs-power-" + P;
     box.querySelectorAll("input").forEach(function (n) { n.addEventListener("input", draw); n.addEventListener("change", draw); });
-    document.getElementById("mp-reset").addEventListener("click", function () { reset(); stored = null; U.out("mp-compare", compareEmpty); draw(); });
-    document.getElementById("mp-store").addEventListener("click", function () {
+    $("reset").addEventListener("click", function () { reset(); stored = null; U.out(P + "-compare", compareEmpty); draw(); });
+    $("store").addEventListener("click", function () {
       if (!last) return;
       stored = { banzhaf: last.result.indices.banzhaf.slice(), weights: last.weights.slice() };
-      U.out("mp-compare", T.stored);
+      U.out(P + "-compare", T.stored);
     });
-    document.getElementById("mp-export-json").addEventListener("click", function () {
+    $("export-json").addEventListener("click", function () {
       if (!last) return;
       var r = last.result;
-      U.download("ppir-mandate-vs-power.json", "application/json", JSON.stringify({ meta: exportMeta(), weights: last.weights,
+      U.download(file + ".json", "application/json", JSON.stringify({ meta: exportMeta(), actors: NAMES, weights: last.weights,
         quota_share: last.quota_share, forbidden_pairs: last.forbidden, indices: r.indices, banzhaf_without_restrictions: r.unrestricted.banzhaf,
-        minimal_winning_coalitions: r.coalitions.minimal.map(function (m) { return NAMES.split("").filter(function (_n, i) { return m >> i & 1; }); }),
+        minimal_winning_coalitions: r.coalitions.minimal.map(function (m) { return NAMES.filter(function (_n, i) { return m >> i & 1; }); }),
         bargaining_power: null, time_point_1: stored }, null, 1));
     });
-    document.getElementById("mp-export-csv").addEventListener("click", function () {
+    $("export-csv").addEventListener("click", function () {
       if (!last) return;
       var r = last.result, rows = [["actor", "seats", "seat_share", "swings", "banzhaf", "shapley_shubik", "banzhaf_without_restrictions", "in_possible_majorities", "bargaining_power"]];
-      for (var i = 0; i < 6; i++) rows.push([NAMES[i], last.weights[i], r.indices.weight_share[i], r.indices.swings[i], r.indices.banzhaf[i],
+      for (var i = 0; i < N; i++) rows.push([NAMES[i], last.weights[i], r.indices.weight_share[i], r.indices.swings[i], r.indices.banzhaf[i],
         r.indices.shapley_shubik[i], r.unrestricted.banzhaf[i], r.coalitions.membership[i], "NOT_MODELLED"]);
-      U.download("ppir-mandate-vs-power.csv", "text/csv", U.csvWithMeta(exportMeta(), rows));
+      U.download(file + ".csv", "text/csv", U.csvWithMeta(exportMeta(), rows));
     });
     draw();
+  }
+
+  function init() {
+    if (!window.FSRIPPIR || !base) return;
+    ["mp-tool", "rd-tool"].forEach(function (id) { var box = document.getElementById(id); if (box) initBox(box); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

@@ -237,6 +237,33 @@ class BrowserPorts(unittest.TestCase):
             close(self, r["path_at"], e["path_at"], c["name"] + ".path")
         close(self, got["sens"], ref["sensitivity_b"], "sensitivity_b")
 
+    def test_riksdag_2026_uses_the_official_seats(self):
+        """The Riksdag module uses the official final seats (Valmyndigheten, 2026-09-19) and only seats and vote shares."""
+        import json as _json
+        data = _json.loads((ROOT / "lab" / "political-power-institutional-resilience" / "riksdag-2026" / "seats.json").read_text(encoding="utf-8"))
+        seats = {x["abbr"]: x["seats"] for x in data["parties"]}
+        self.assertEqual(seats, {"S": 99, "M": 70, "SD": 62, "V": 30, "C": 25, "KD": 22, "MP": 22, "L": 19})
+        self.assertEqual(sum(seats.values()), data["total_seats"])
+        self.assertTrue(data["sources"][0].startswith("https://www.val.se/"))
+        for x in data["parties"]:
+            self.assertEqual(set(x), {"abbr", "name_sv", "name_en", "seats", "vote_percent"}, "nothing else about the parties is coded")
+        for lang, name in (("en", "political-power-institutional-resilience-mandate-vs-power.html"),
+                           ("sv", "political-power-institutional-resilience-mandate-vs-power_sv.html")):
+            html = read("laboratory/" + name)
+            self.assertIn('id="rd-tool"', html, lang)
+            self.assertIn('data-prefix="rd"', html, lang)
+            for i, (abbr, n) in enumerate(seats.items()):
+                self.assertIn(f'id="rd-w{i}" min="0" max="200" step="1" value="{n}"', html, (lang, abbr))
+            self.assertIn('id="rd-quota" min="34" max="90" step="1" value="50"', html, lang)
+        got = self.node("""const p=require('path'), m=require(p.join(process.argv[1],'lab-ppir-mandate.js'));
+            const W=[99,70,62,30,25,22,22,19], r=m.analyse(W,0.5,[]), f=m.analyse(W,0.5,[[0,1]]);
+            console.log(JSON.stringify({quota:r.quota, bz:r.indices.banzhaf, fz:f.indices.banzhaf}));""")
+        self.assertAlmostEqual(got["quota"], 174.5)
+        pct = lambda v: [round(100 * x, 1) for x in v]
+        # the figures quoted in the "try it yourself" texts
+        self.assertEqual(pct(got["bz"])[:5], [32.2, 20.3, 20.3, 6.8, 6.8])
+        self.assertEqual(pct(got["fz"])[:3], [22.4, 10.3, 30.2])
+
     def test_mandate_coalitions_and_export_guard(self):
         got = self.node("""const p=require('path'), m=require(p.join(process.argv[1],'lab-ppir-mandate.js')),
               u=require(p.join(process.argv[1],'lab-ppir-common.js'));
