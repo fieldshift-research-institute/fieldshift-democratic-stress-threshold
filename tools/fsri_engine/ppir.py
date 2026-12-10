@@ -386,6 +386,14 @@ class Hub:
         ]
         return self.frame(ctx, "overview", body)
 
+    def index_explainer(self, ctx):
+        """Plain-language box next to every chart key on the mandate page: what the three bars measure and why there
+        are two power indices. One component, used by the invented parliament and by the Riksdag 2026 and 2022."""
+        e = self.T(ctx)["mandate"]["explain"]
+        items = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in e["items"])
+        return (f'<aside class="ppir-explain" aria-label="{esc(e["heading"])}"><h4>{esc(e["heading"])}</h4>'
+                f'<dl>{items}</dl><p>{esc(e["example"])}</p><p class="meta">{esc(e["sources"])}</p></aside>')
+
     def mandate(self, ctx):
         t = self.T(ctx)
         m = t["mandate"]
@@ -401,7 +409,7 @@ class Hub:
                  + self.buttons(ctx, "mp")
                  + f'<p class="ppir-buttons"><button type="button" class="ppir-button secondary" id="mp-store">{esc(m["store"])}</button></p>'
                  + f'<svg id="mp-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-labelledby="mp-plot-title"><title id="mp-plot-title">{esc(m["plot"])}</title></svg>'
-                 f'<p class="meta">{esc(m["plot_key"])}</p>'
+                 f'<p class="meta">{esc(m["plot_key"])}</p>' + self.index_explainer(ctx) +
                  f'<p id="mp-result" class="meta" aria-live="polite"></p></article>'
                  f'<article class="card"><h3>{esc(m["table_heading"])}</h3>'
                  f'<div class="table-wrap"><table id="mp-table"><caption>{esc(m["table_caption"])}</caption><thead><tr>{cols}</tr></thead><tbody></tbody></table></div>'
@@ -445,7 +453,7 @@ class Hub:
                  + self.buttons(ctx, P, rd["export_note"])
                  + f'<p class="ppir-buttons"><button type="button" class="ppir-button secondary" id="{P}-store">{esc(m["store"])}</button></p>'
                  + f'<svg id="{P}-plot" class="ws-plot" viewBox="0 0 480 260" role="img" aria-labelledby="{P}-plot-title"><title id="{P}-plot-title">{esc(rd["plot"])}</title></svg>'
-                 f'<p class="meta">{esc(m["plot_key"])}</p>'
+                 f'<p class="meta">{esc(m["plot_key"])}</p>' + self.index_explainer(ctx) +
                  f'<p id="{P}-result" class="meta" aria-live="polite"></p></article>'
                  f'<article class="card"><h3>{esc(m["table_heading"])}</h3>'
                  f'<div class="table-wrap"><table id="{P}-table"><caption>{esc(rd["table_caption"])}</caption><thead><tr>{cols}</tr></thead><tbody></tbody></table></div>'

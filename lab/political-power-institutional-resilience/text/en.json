@@ -256,6 +256,17 @@
   "store": "Keep as time point 1 for comparison",
   "plot": "Bars per party: share of the seats, Banzhaf index and Shapley–Shubik index",
   "plot_key": "Grey bar: share of the seats. Dark bar: Banzhaf index. Gold bar: Shapley–Shubik index. The same numbers are in the table below.",
+  "explain": {
+   "heading": "What do the bars mean?",
+   "items": [
+    ["Share of the seats (grey)", "The party's seats divided by all seats in the assembly."],
+    ["Banzhaf index (dark)", "Go through every coalition that reaches a majority. A party is decisive in a coalition if the majority is lost when the party leaves it. The index is the number of times the party is decisive, divided by the sum for all parties."],
+    ["Shapley–Shubik index (gold)", "Imagine the parties joining one at a time, in every possible order. The party whose joining makes the coalition reach a majority is decisive in that order. The index is the share of orders in which the party has that role."],
+    ["Why two measures?", "They count in different ways. When they give roughly the same picture, the result is robust. When they differ, the conclusion depends on which assumption one makes. Both measure how often a party is needed, not how much influence it actually gets."]
+   ],
+   "example": "Example from the Riksdag 2026: M and SD get the same index, 20.3 per cent with Banzhaf and 20.0 per cent with Shapley–Shubik, despite 70 and 62 seats. They are needed equally often to reach 175 seats.",
+   "sources": "Sources: Shapley and Shubik (1954), \"A Method for Evaluating the Distribution of Power in a Committee System\", American Political Science Review 48(3), pp. 787–792. Banzhaf (1965), \"Weighted Voting Doesn't Work: A Mathematical Analysis\", Rutgers Law Review 19(2), pp. 317–343."
+  },
   "table_heading": "Measures of power per party",
   "table_caption": "Share of the seats, how often the party is decisive and power indices per party (invented seats)",
   "table_head": [
