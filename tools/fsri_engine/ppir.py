@@ -1,9 +1,16 @@
 """Political Power, Institutional Resilience & Conflict Dynamics: the shared entrance under CapacityShift (FSRI-B39).
 
 Technical key lab.political_power_institutional_resilience. It is not an FSRI identifier, not a lab module and not
-a registry entry (FSRI-B31 (1), FSRI-B32 (1)). Everything here is preview only:
+a registry entry (FSRI-B31 (1), FSRI-B32 (1)). Everything here is preview only, with one exception:
 
-  * the production build renders nothing from this module, whatever the flags say (fail-closed);
+  * the production build renders nothing from this module, whatever the flags say (fail-closed), except the
+    pages listed in PRODUCTION_PAGES (owner request 2026-12-10, only Mandat och makt). Such a page reaches production
+    only when ALL of these hold: its registry tool entry passes the publication policy in production (status
+    APPROVED_FOR_PUBLICATION and an owner approval bound to the entry's SHA-256); the entry's page_content_sha256
+    equals the SHA-256 of the page's inputs now (page_inputs_sha256), so any change to the texts, data, scripts or
+    this generator withdraws the page until the owner approves again; and the module's publication axis in
+    governance/status.json is in a production state (an owner transition, R2). Links to pages that are not in the
+    build are left out, and the builder refuses a production build with a broken internal link;
   * the preview build renders it only when the flags in lab/political-power-institutional-resilience/
     feature_flags.json allow it; the empirical-data flag must be off, or the build stops;
   * texts come from that folder (text/en.json, text/sv.json). They are not interface text approved under
@@ -12,6 +19,7 @@ a registry entry (FSRI-B31 (1), FSRI-B32 (1)). Everything here is preview only:
 The page generator reads only committed, versioned files (models, reference results, the shared CapacityShift case
 register, status, gates, MCTG plan, parameter-recovery results). Every value passes through esc().
 """
+import hashlib
 import html as _html
 import importlib.util
 import json
@@ -34,6 +42,17 @@ PAGES = (("overview", "", False), ("mandate", "-mandate-vs-power", True), ("reco
          ("contribution", "-contribution-and-next-steps", False), ("development", "-model-development", False),
          ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
          ("roadmap", "-research-roadmap", False), ("glossary", "-glossary", False))
+# Pages that may reach a production build, each bound to its registry tool entry (owner request 2026-12-10).
+PRODUCTION_PAGES = {"mandate": "FSRI-TOOL-PPIR-MANDATE"}
+# Files whose content makes up a production page: texts, data, scripts, style and this generator. Their SHA-256
+# is recorded in the tool entry (page_content_sha256), so an approval of the entry is an approval of exactly them.
+PAGE_INPUTS = {"mandate": (
+    f"lab/{SLUG}/text/en.json", f"lab/{SLUG}/text/sv.json",
+    f"lab/{SLUG}/riksdag-2026/seats.json", f"lab/{SLUG}/riksdag-2026/statements.json",
+    f"lab/{SLUG}/riksdag-2022/seats.json", f"lab/{SLUG}/party-positions/ches-2024-sweden.json",
+    "website/assets/lab-ppir.css", "website/assets/lab-ppir-common.js", "website/assets/lab-power-index.js",
+    "website/assets/lab-ppir-mandate.js", "website/assets/lab-ppir-government.js",
+    "tools/fsri_engine/ppir.py")}
 ASSET_FILES = ("lab-ppir.css", "lab-ppir-common.js", "lab-ppir-mandate.js", "lab-ppir-government.js", "lab-ppir-recovery.js",
                "lab-ppir-conflict.js", "lab-ppir-moving-map.js")
 # lab-ppir-common.js comes first: it lets the page take the model object of an existing, unchanged tool script
@@ -63,9 +82,42 @@ def load_flags(path=None):
     return flags
 
 
-def enabled_pages(mode, flags):
-    """Pages this build may render. Production: none (fail-closed)."""
-    if mode != "preview" or not flags["PPIR_HUB_PREVIEW"]:
+def page_inputs_sha256(key, root=ROOT):
+    """SHA-256 over the inputs of one production page: path and SHA-256 of each file, in a fixed order.
+    Line endings are normalised to LF so that the hash is the same on every checkout."""
+    h = hashlib.sha256()
+    for rel in PAGE_INPUTS[key]:
+        data = (Path(root) / rel).read_bytes().replace(b"\r\n", b"\n")
+        h.update(f"{rel}\n{hashlib.sha256(data).hexdigest()}\n".encode())
+    return h.hexdigest()
+
+
+def production_pages(builder, status_now, root=ROOT):
+    """(pages, reasons): the PRODUCTION_PAGES this production build may render, and why the others may not."""
+    from .policy import PRODUCTION_STATES
+    pages, reasons = [], {}
+    for key, tool_id in PRODUCTION_PAGES.items():
+        entry = builder.reg.get(tool_id)
+        if entry is None:
+            reasons[key] = f"no registry entry {tool_id}"
+            continue
+        d = builder.decide(entry)
+        if not d.publish:
+            reasons[key] = f"{tool_id}: {d.reason}"
+        elif entry.get("page_content_sha256") != page_inputs_sha256(key, root):
+            reasons[key] = f"{tool_id}: the page's inputs changed after the approval (page_content_sha256)"
+        elif status_now.get("publication") not in PRODUCTION_STATES:
+            reasons[key] = f"module publication status is {status_now.get('publication')} (owner transition needed)"
+        else:
+            pages.append(key)
+    return tuple(p for p in PAGES if p[0] in pages), reasons
+
+
+def enabled_pages(mode, flags, production=()):
+    """Pages this build may render. Production: only the approved PRODUCTION_PAGES passed in (fail-closed)."""
+    if mode == "production":
+        return tuple(p for p in PAGES if p[0] in PRODUCTION_PAGES and p in production)
+    if not flags["PPIR_HUB_PREVIEW"]:
         return ()
     return tuple(p for p in PAGES if not p[2] or flags["PPIR_SIMULATORS_PREVIEW"])
 
@@ -100,11 +152,15 @@ class Hub:
     def __init__(self, builder):
         self.b = builder
         self.flags = load_flags()
-        self.pages = enabled_pages(builder.mode, self.flags)
         self.text = {lang: read_json(DIR / "text" / f"{lang}.json") for lang in ("en", "sv")}
         self.status = read_json(DIR / "governance" / "status.json")
         self.gates = _module("ppir_gates", "governance/gates.py").evaluate()
         self.status_now = _module("ppir_status", "governance/status_machine.py").current(self.status)
+        self.production_reasons = {}
+        approved = ()
+        if builder.mode == "production":
+            approved, self.production_reasons = production_pages(builder, self.status_now)
+        self.pages = enabled_pages(builder.mode, self.flags, approved)
         self.mctg = read_json(DIR / "mctg.json")
         self.recovery_ref = read_json(DIR / "recovery" / "reference_results.json")
         self.map_ref = read_json(DIR / "moving-map" / "reference_results.json")
@@ -120,6 +176,9 @@ class Hub:
 
     def url(self, ctx, suffix):
         return ctx.page_url(path_of(suffix))
+
+    def has(self, key):
+        return any(k == key for k, _s, _sim in self.pages)
 
     def subnav(self, ctx, current):
         t = self.T(ctx)
@@ -171,7 +230,7 @@ class Hub:
         crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
                   (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools")),
                   (lab_t["title"], ctx.page_url("laboratory/index"))]
-        if key != "overview":
+        if key != "overview" and self.has("overview"):
             crumbs.append((t["module_name"], self.url(ctx, "")))
         first = (self.status_block(ctx) + self.notice(ctx, key) + first_extra + self.subnav(ctx, key))
         parts = [page_head(ctx, p["title"], p["lead"], crumbs),
@@ -346,7 +405,9 @@ class Hub:
             self.riksdag(ctx, 2022),
             self.government(ctx),
             section("assumptions", m["assumptions_heading"], _ul(m["assumptions"]) +
-                    f'<p>{link(ctx, "laboratory/power-index.html", m["existing_tool"], "laboratory/power-index_sv.html")}</p>'),
+                    (f'<p>{link(ctx, "laboratory/power-index.html", m["existing_tool"], "laboratory/power-index_sv.html")}</p>'
+                     if self.b.mode == "preview" or any(e["id"] == "FSRI-TOOL-POWER-INDEX" for e, _d in self.b.visible("tools"))
+                     else "")),
         ]
         return self.frame(ctx, "mandate", body)
 
@@ -794,7 +855,9 @@ class Hub:
                 f'{_ul(t["practical_value"])}<p class="meta">{esc(lab_t["pv_motto"])}</p></div>'
                 f'<p>{esc(t["ingress"])}</p><p><strong>{esc(t["status_label"])}</strong></p>'
                 f'<p>{esc(c["connections"])}</p><ul class="stack">{cases}</ul><p class="meta">{esc(c["validation"])}</p>'
-                f'<p><a href="{ctx.href(self.url(ctx, ""))}">{esc(c["enter"])}</a></p></div>')
+                + (f'<p><a href="{ctx.href(self.url(ctx, ""))}">{esc(c["enter"])}</a></p></div>' if self.has("overview") else
+                   "".join(f'<p><a href="{ctx.href(self.url(ctx, s))}">{esc(t["pages"][k]["title"])}</a></p>' for k, s, _x in self.pages)
+                   + "</div>"))
 
     # ---------- build ----------
     def build(self):

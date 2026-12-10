@@ -121,6 +121,18 @@ class Builder:
             if state in pol.NEVER_PUBLIC:
                 raise BuildBlocked(f"interface text content/{lang}/site.json is {state}")
 
+    def check_ppir_links(self):
+        """Production: every relative link on a PPIR page must point to a file of this build (no 404 for readers)."""
+        import posixpath
+        import re as _re
+        for p, data in self.files.items():
+            if ppirmod.SLUG not in p or not p.endswith(".html"):
+                continue
+            for ref in _re.findall(rb'(?:href|src)="([^"#:]+)(?:#[^"]*)?"', data):
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(p), ref.decode()))
+                if target not in self.files:
+                    raise BuildBlocked(f"FSRI-B39: {p} links to {target}, which is not in this production build")
+
     # ---------- output ----------
     def emit(self, rel, data):
         if isinstance(data, str):
@@ -967,8 +979,9 @@ class Builder:
     # ---------- run ----------
     def build(self):
         self.check_content()
-        # FSRI-B39: preview only. The production build never loads or renders the PPIR entrance.
-        self.ppir = ppirmod.Hub(self) if self.mode == "preview" else None
+        # FSRI-B39: preview only, except the pages in ppir.PRODUCTION_PAGES that pass the owner's approval, the
+        # page-content hash and the module's publication status (owner request 2026-12-10). The hub decides.
+        self.ppir = ppirmod.Hub(self)
         # FSRI-B20: the start pages are kept byte for byte from the repository when the allowlist says so,
         # and the engine then generates no start page of its own.
         kept = set(self.allow.get("kept_start_pages", {}).get("files", []))
@@ -1006,9 +1019,16 @@ class Builder:
         self.emit("assets/fsri-theme.js", (ASSETS / "fsri-theme.js").read_bytes())
         self.emit("favicon.svg", FAVICON)
         generated_pages = sorted(p for p in self.files if p.endswith(".html") and p != "404.html")
-        if self.mode == "production" and any(ppirmod.SLUG in p or p.startswith("assets/lab-ppir") for p in self.files):
-            raise BuildBlocked("FSRI-B39: the PPIR entrance is preview only and must not reach a production build")
+        if self.mode == "production":
+            allowed = {f"{ppirmod.path_of(s)}{lang}.html" for _k, s, _x in self.ppir.pages for lang in ("", "_sv")}
+            allowed |= {f"assets/{a}" for k, _s, _x in self.ppir.pages for a in ppirmod.PAGE_SCRIPTS.get(k, ())}
+            allowed |= {"assets/lab-ppir.css"} if self.ppir.pages else set()
+            stray = [p for p in self.files if (ppirmod.SLUG in p or p.startswith("assets/lab-ppir")) and p not in allowed]
+            if stray:
+                raise BuildBlocked(f"FSRI-B39: PPIR files without an owner approval in a production build: {sorted(stray)[:3]}")
         self.legacy()
+        if self.mode == "production":
+            self.check_ppir_links()
         base = self.site["base_url"]
         urls = "".join(f"<url><loc>{esc(base if p == 'index.html' else base + p)}</loc></url>\n"
                        for p in sorted(kept) + generated_pages)

@@ -466,6 +466,66 @@ class FlagsAndProduction(unittest.TestCase):
         with self.assertRaises(BuildBlocked):
             b.build()
 
+    def test_production_page_is_bound_to_its_inputs(self):
+        """FSRI-B39 lifted for one page only (owner request 2026-12-10): the tool entry records the SHA-256 of the page's
+        inputs. If this fails, a text, data file, script or the generator changed: record the new hash in
+        website/registry/tools.json, which also withdraws any earlier owner approval of the entry."""
+        tools = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))["entries"]
+        e = next(x for x in tools if x["id"] == ppir.PRODUCTION_PAGES["mandate"])
+        self.assertEqual(e["page_content_sha256"], ppir.page_inputs_sha256("mandate"))
+        self.assertEqual(e["url"], f"laboratory/{ppir.SLUG}-mandate-vs-power.html")
+        self.assertEqual(set(ppir.PRODUCTION_PAGES), {"mandate"}, "no other PPIR page may reach production")
+        for rel in ppir.PAGE_INPUTS["mandate"]:
+            self.assertTrue((ROOT / rel).is_file(), rel)
+
+    def _approved_build(self, out, inputs_hash=None, publication="APPROVED_FOR_PUBLICATION"):
+        """A production build as it would be after the owner's three steps, simulated in memory only: the module's
+        publication transition, the tool entry's status and an approval bound to it. Nothing is written to the registry."""
+        from fsri_engine import policy as pol
+        orig_module, orig_decide, orig_hash = ppir._module, Builder.decide, ppir.page_inputs_sha256
+
+        def module(name, rel):
+            m = orig_module(name, rel)
+            if rel == "governance/status_machine.py":
+                class S:
+                    def __init__(self, m): self.m = m
+                    def current(self, doc=None): return dict(self.m.current(doc), publication=publication)
+                return S(m)
+            return m
+
+        def decide(self, entry):
+            if entry["id"] == ppir.PRODUCTION_PAGES["mandate"]:
+                return pol.Decision(entry["id"], True, False, "approved (simulated in the test)", "APPROVED_FOR_PUBLICATION")
+            return orig_decide(self, entry)
+        ppir._module, Builder.decide = module, decide
+        if inputs_hash:
+            ppir.page_inputs_sha256 = lambda key, root=None: inputs_hash
+        try:
+            build("production", out)
+        finally:
+            ppir._module, Builder.decide, ppir.page_inputs_sha256 = orig_module, orig_decide, orig_hash
+        return sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
+
+    def test_production_after_owner_approval_has_only_the_mandate_page(self):
+        files = self._approved_build(TMP / "prod-approved")
+        ours = [f for f in files if ppir.SLUG in f or f.startswith("assets/lab-ppir")]
+        page = f"laboratory/{ppir.SLUG}-mandate-vs-power"
+        self.assertEqual(sorted(f for f in ours if f.endswith(".html")), [f"{page}.html", f"{page}_sv.html"])
+        self.assertEqual(sorted(f for f in ours if f.startswith("assets/")),
+                         ["assets/lab-ppir-common.js", "assets/lab-ppir-government.js", "assets/lab-ppir-mandate.js", "assets/lab-ppir.css"])
+        self.assertIn("assets/lab-power-index.js", files)
+        sv = (TMP / "prod-approved" / f"{page}_sv.html").read_text(encoding="utf-8")
+        self.assertNotIn(f"{ppir.SLUG}_sv.html", sv, "no link to the preview-only overview")
+        self.assertNotIn("power-index_sv.html", sv, "no link to a tool that is not published")
+        self.assertIn('id="government"', sv)
+        lab = (TMP / "prod-approved" / "laboratory/index_sv.html").read_text(encoding="utf-8")
+        self.assertIn(f"{page}_sv.html", lab, "the CapacityShift card links to the page")
+
+    def test_production_withholds_the_page_when_inputs_changed_or_status_not_raised(self):
+        for out, kw in (("prod-changed", {"inputs_hash": "0" * 64}), ("prod-status", {"publication": "OWNER_REVIEW"})):
+            files = self._approved_build(TMP / out, **kw)
+            self.assertFalse([f for f in files if ppir.SLUG in f or f.startswith("assets/lab-ppir")], out)
+
     def test_simulators_off_means_no_simulator_pages(self):
         original = ppir.load_flags
         ppir.load_flags = lambda path=None: {"PPIR_HUB_PREVIEW": True, "PPIR_SIMULATORS_PREVIEW": False,
@@ -747,9 +807,20 @@ class Unchanged(unittest.TestCase):
             if r.returncode != 0:
                 self.skipTest("origin/main is not available")
             return r.stdout.split()
-        self.assertEqual(changed(["website/registry", "website/text", "lab/capacityshift-cases/c2026",
-                                  "lab/power-index", "lab/conflict-feedback", "website/assets/fsri.css",
-                                  "website/assets/lab-power-index.js", "website/assets/lab-conflict-feedback.js"]), [])
+        self.assertEqual([p for p in changed(["website/registry", "website/text", "lab/capacityshift-cases/c2026",
+                                              "lab/power-index", "lab/conflict-feedback", "website/assets/fsri.css",
+                                              "website/assets/lab-power-index.js", "website/assets/lab-conflict-feedback.js"])
+                          if p != "website/registry/tools.json"], [])
+        # tools.json: only the entries of the PPIR production pages may differ (owner request 2026-12-10)
+        r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/tools.json"],
+                           capture_output=True, text=True, encoding="utf-8")
+        if r.returncode == 0:
+            ours = set(ppir.PRODUCTION_PAGES.values())
+            old = [e for e in json.loads(r.stdout)["entries"] if e["id"] not in ours]
+            new = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))
+            self.assertEqual([e for e in new["entries"] if e["id"] not in ours], old)
+            self.assertEqual({k: v for k, v in new.items() if k != "entries"},
+                             {k: v for k, v in json.loads(r.stdout).items() if k != "entries"})
 
     def test_register_only_grows(self):
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:lab/capacityshift-cases/register.jsonl"],
