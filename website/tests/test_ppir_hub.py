@@ -699,7 +699,10 @@ class Governance(unittest.TestCase):
     def test_committed_status(self):
         s = SM.current()
         self.assertEqual(s["scientific"], "CONCEPT")
-        self.assertEqual(s["publication"], "OWNER_REVIEW")
+        # FSRI-B42 (owner decision 2026-12-10): the publication axis is approved, for the page Mandat och makt only
+        self.assertEqual(s["publication"], "APPROVED_FOR_PUBLICATION")
+        self.assertEqual([h["approval"]["reference"] for h in self.doc()["history"] if h["axis"] == "publication"], ["FSRI-B42"])
+        self.assertEqual(set(ppir.PRODUCTION_PAGES), {"mandate"})
         self.assertEqual(s["evidence"], "NO_VERIFIED_EVIDENCE")
 
     def test_status_negative_transitions(self):
