@@ -518,6 +518,14 @@ class FlagsAndProduction(unittest.TestCase):
         self.assertNotIn(f"{ppir.SLUG}_sv.html", sv, "no link to the preview-only overview")
         self.assertNotIn("power-index_sv.html", sv, "no link to a tool that is not published")
         self.assertIn('id="government"', sv)
+        # the status sentence follows the publication axis: no "preview only" text on the public page (FSRI-B42)
+        for name, lang in ((f"{page}_sv.html", "sv"), (f"{page}.html", "en")):
+            html_ = (TMP / "prod-approved" / name).read_text(encoding="utf-8")
+            text = ppir.Hub._visible(html_).lower()
+            t = json.loads((D / f"text/{lang}.json").read_text(encoding="utf-8"))
+            self.assertIn(escape(t["status_detail_approved"], quote=False), html_.replace("&#x27;", "'"))
+            for bad in (("förhandsv", "ägargranskning (endast") if lang == "sv" else ("preview", "owner review (")):
+                self.assertNotIn(bad, text, (name, bad))
         lab = (TMP / "prod-approved" / "laboratory/index_sv.html").read_text(encoding="utf-8")
         self.assertIn(f"{page}_sv.html", lab, "the CapacityShift card links to the page")
 
