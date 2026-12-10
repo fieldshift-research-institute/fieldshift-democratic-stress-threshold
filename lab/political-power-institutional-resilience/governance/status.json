@@ -15,6 +15,11 @@
    "evidence": ["tools/fsri_engine/ppir.py", "website/tests/test_ppir_hub.py",
                 "lab/political-power-institutional-resilience/recovery/reference_results.json",
                 "lab/political-power-institutional-resilience/moving-map/reference_results.json",
-                "lab/political-power-institutional-resilience/conflict-scenarios/reference_results.json"]}
+                "lab/political-power-institutional-resilience/conflict-scenarios/reference_results.json"]},
+  {"seq": 3, "axis": "publication", "from": "OWNER_REVIEW", "to": "APPROVED_FOR_PUBLICATION", "date": "2026-12-10",
+   "by": "Thomas Hedlund Leijon",
+   "approval": {"approved_by": "Thomas Hedlund Leijon", "reference": "FSRI-B42"},
+   "note": "FSRI-B42: only the page Mandat och makt (ppir.PRODUCTION_PAGES) may reach production; every other PPIR page stays preview only.",
+   "evidence": ["website/registry/tools.json"]}
  ]
 }
