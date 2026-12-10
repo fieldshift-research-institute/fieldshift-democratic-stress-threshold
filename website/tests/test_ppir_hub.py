@@ -451,14 +451,20 @@ class FlagsAndProduction(unittest.TestCase):
         self.assertTrue(no_sims and not any(sim for _k, _s, sim in no_sims))
         self.assertEqual(len(ppir.enabled_pages("preview", on)), len(ppir.PAGES))
 
-    def test_production_build_has_nothing_from_the_entrance(self):
+    def test_production_build_has_only_the_approved_page(self):
+        """FSRI-B42: with the owner's hash-bound approval only Mandat och makt reaches production; without a
+        matching approval nothing from the entrance does."""
         files = [p.relative_to(PROD).as_posix() for p in PROD.rglob("*") if p.is_file()]
-        self.assertFalse([f for f in files if ppir.SLUG in f or f.startswith("assets/lab-ppir")])
+        ours = sorted(f for f in files if ppir.SLUG in f or f.startswith("assets/lab-ppir"))
+        page = f"laboratory/{ppir.SLUG}-mandate-vs-power"
+        approved = [f"assets/lab-ppir-common.js", "assets/lab-ppir-government.js", "assets/lab-ppir-mandate.js",
+                    "assets/lab-ppir.css", f"{page}.html", f"{page}_sv.html"]
+        self.assertIn(ours, ([], approved))
+        allowed_html = {f"{page}.html", f"{page}_sv.html", "laboratory/index.html", "laboratory/index_sv.html",
+                        "data-tools.html", "data-tools_sv.html"}  # the approved tool's card, as for the other lab tools
         for f in files:
-            if f.endswith(".html"):
-                text = read(f, PROD)
-                self.assertNotIn("ppir-hub-card", text, f)
-                self.assertNotIn(ppir.SLUG, text, f)
+            if f.endswith(".html") and f not in allowed_html:
+                self.assertNotIn(ppir.SLUG, read(f, PROD), f)
 
     def test_production_guard(self):
         b = Builder("production", TMP / "guard")
@@ -821,7 +827,18 @@ class Unchanged(unittest.TestCase):
         self.assertEqual([p for p in changed(["website/registry", "website/text", "lab/capacityshift-cases/c2026",
                                               "lab/power-index", "lab/conflict-feedback", "website/assets/fsri.css",
                                               "website/assets/lab-power-index.js", "website/assets/lab-conflict-feedback.js"])
-                          if p != "website/registry/tools.json"], [])
+                          if p not in ("website/registry/tools.json", "website/registry/approvals.json")], [])
+        # approvals.json: only owner approvals of the PPIR production pages may be added; nothing else changes
+        r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/approvals.json"],
+                           capture_output=True, text=True, encoding="utf-8")
+        if r.returncode == 0:
+            ours = set(ppir.PRODUCTION_PAGES.values())
+            old = json.loads(r.stdout)["approvals"]
+            new = json.loads((ROOT / "website/registry/approvals.json").read_text(encoding="utf-8"))["approvals"]
+            self.assertEqual([x for x in new if x["entry_id"] not in ours], [x for x in old if x["entry_id"] not in ours])
+            for x in new:
+                if x["entry_id"] in ours:
+                    self.assertEqual((x["approved_by"], x["kind"]), ("Thomas Hedlund Leijon", "OWNER_DECISION"))
         # tools.json: only the entries of the PPIR production pages may differ (owner request 2026-12-10)
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/tools.json"],
                            capture_output=True, text=True, encoding="utf-8")
