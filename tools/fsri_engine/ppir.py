@@ -191,13 +191,23 @@ class Hub:
                 items.append(f'<li><a href="{ctx.href(self.url(ctx, suffix))}">{esc(label)}</a></li>')
         return (f'<nav class="ppir-subnav" aria-label="{esc(t["subnav_label"])}"><ul>{"".join(items)}</ul></nav>')
 
+    def status_texts(self, ctx):
+        """Status label and sentence that follow the module's publication axis (FSRI-B42), so the text never
+        contradicts the status table."""
+        from .policy import PRODUCTION_STATES
+        t = self.T(ctx)
+        if self.status_now.get("publication") in PRODUCTION_STATES:
+            return t["status_label_approved"], t["status_detail_approved"]
+        return t["status_label"], t["status_detail"]
+
     def status_block(self, ctx):
         t = self.T(ctx)
         s = self.status_now
         rows = [(t["status"]["axes"][axis], t["status"]["values"].get(s[axis], s[axis])) for axis in
                 ("software", "scientific", "evidence", "publication")]
-        return (f'<p class="ppir-status"><strong>{esc(t["status_label"])}</strong></p>'
-                f'<p>{esc(t["status_detail"])}</p>'
+        label, detail = self.status_texts(ctx)
+        return (f'<p class="ppir-status"><strong>{esc(label)}</strong></p>'
+                f'<p>{esc(detail)}</p>'
                 + _table((t["status"]["axis"], t["status"]["value"]), rows, caption=t["status"]["caption"])
                 + f'<p class="meta">{esc(t["status"]["note"])}</p>')
 
@@ -853,7 +863,7 @@ class Hub:
                 f'<p class="meta">{esc(c["meta"])}</p>'
                 f'<div class="practical-value"><h4>{esc(lab_t["pv_heading"])}</h4><p class="meta">{esc(t["pv_presumptive"])}</p>'
                 f'{_ul(t["practical_value"])}<p class="meta">{esc(lab_t["pv_motto"])}</p></div>'
-                f'<p>{esc(t["ingress"])}</p><p><strong>{esc(t["status_label"])}</strong></p>'
+                f'<p>{esc(t["ingress"])}</p><p><strong>{esc(self.status_texts(ctx)[0])}</strong></p>'
                 f'<p>{esc(c["connections"])}</p><ul class="stack">{cases}</ul><p class="meta">{esc(c["validation"])}</p>'
                 + (f'<p><a href="{ctx.href(self.url(ctx, ""))}">{esc(c["enter"])}</a></p></div>' if self.has("overview") else
                    "".join(f'<p><a href="{ctx.href(self.url(ctx, s))}">{esc(t["pages"][k]["title"])}</a></p>' for k, s, _x in self.pages)
