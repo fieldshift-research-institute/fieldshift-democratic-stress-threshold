@@ -607,6 +607,15 @@
   {
    "approved_by": "Thomas Hedlund Leijon",
    "change_category": "F",
+   "content_sha256": "8a0d446136cc7158e3ed536f78c76842f8c9823a5a3aedfee2a81e3a275de6a1",
+   "date": "2026-12-10",
+   "entry_id": "FSRI-TOOL-PPIR-MANDATE",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B42"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
    "content_sha256": "8cf89dff98a2bdc2413300bb61cd479db7f6fadfcc1a531ba0a75e34511d5365",
    "date": "2026-12-10",
    "entry_id": "FSRI-TOOL-PPIR-MANDATE",
