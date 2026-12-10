@@ -256,6 +256,17 @@
   "store": "Spara som tidpunkt 1 för jämförelse",
   "plot": "Staplar per parti: andel av mandaten, Banzhaf-index och Shapley–Shubik-index",
   "plot_key": "Grå stapel: andel av mandaten. Mörk stapel: Banzhaf-index. Guldstapel: Shapley–Shubik-index. Samma tal står i tabellen nedan.",
+  "explain": {
+   "heading": "Vad betyder staplarna?",
+   "items": [
+    ["Andel av mandaten (grå)", "Partiets mandat delat med alla mandat i församlingen."],
+    ["Banzhaf-index (mörk)", "Tänk igenom alla koalitioner som når majoritet. Ett parti är avgörande i en koalition om majoriteten faller när partiet lämnar den. Indexet är hur många gånger partiet är avgörande, delat med summan för alla partier."],
+    ["Shapley–Shubik-index (guld)", "Tänk att partierna ansluter ett i taget, i alla tänkbara ordningar. Det parti vars anslutning gör att majoriteten nås är avgörande i den ordningen. Indexet är andelen ordningar där partiet har den rollen."],
+    ["Varför två mått?", "De räknar på olika sätt. När de ger ungefär samma bild är resultatet robust. När de skiljer sig beror slutsatsen på vilket antagande man gör. Båda mäter hur ofta ett parti behövs, inte hur mycket inflytande det faktiskt får."]
+   ],
+   "example": "Exempel ur riksdagen 2026: M och SD får samma index, 20,3 procent med Banzhaf och 20,0 procent med Shapley–Shubik, trots 70 respektive 62 mandat. De behövs lika ofta för att nå 175 mandat.",
+   "sources": "Källor: Shapley och Shubik (1954), ”A Method for Evaluating the Distribution of Power in a Committee System”, American Political Science Review 48(3), s. 787–792. Banzhaf (1965), ”Weighted Voting Doesn’t Work: A Mathematical Analysis”, Rutgers Law Review 19(2), s. 317–343."
+  },
   "table_heading": "Maktmått per parti",
   "table_caption": "Andel av mandaten, hur ofta partiet är avgörande och maktindex per parti (påhittade mandat)",
   "table_head": [

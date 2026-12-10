@@ -43,3 +43,7 @@
 @media (max-width: 40rem) {
   .ppir-subnav a { padding: 0.35rem 0.55rem; }
 }
+.ppir-explain { border-left: 4px solid var(--gold); background: rgba(184, 146, 42, 0.07); padding: 0.5rem 0.9rem; margin: 0.6rem 0; }
+.ppir-explain h4 { margin: 0.2rem 0 0.4rem; }
+.ppir-explain dt { font-weight: 600; margin-top: 0.4rem; }
+.ppir-explain dd { margin: 0.1rem 0 0; }
