@@ -77,7 +77,8 @@ TYPES = {
                                     "domain-transfer-test", "index"]},
                   "maturity_code": {"enum": MATURITY}}),
     "studies": ("study", ["programme", "project", "study_stage", "summary"], {"study_stage": {"enum": STAGES}}),
-    "tools": ("tool", ["url"], {}),
+    # FSRI-B39 (owner request 2026-12-10): a generated page bound to the SHA-256 of its inputs (tools/fsri_engine/ppir.py)
+    "tools": ("tool", ["url"], {"page_content_sha256": {"type": "string", "pattern": r"^[0-9a-f]{64}$"}}),
     "works": ("publication", ["kind", "summary"],
               {"kind": {"enum": ["manuscript", "book", "report", "dataset", "working-paper"]},
                "subtitle": {"$ref": "#/$defs/bilingual"}, "citation": {"$ref": "#/$defs/bilingual"},
