@@ -8,11 +8,12 @@
  "status_detail": "A shared entrance under CapacityShift, not a module of its own. Publication status: owner review (preview only). Scientific level: Concept, as for CapacityShift. Empirical validation has not been done.",
  "status_label_approved": "Research under development",
  "status_detail_approved": "A shared entrance under CapacityShift, not a module of its own. Publication status: the page Mandate vs. Power is approved for publication (owner decision 2026-12-10). The entrance's other pages are not yet published. Scientific level: Concept, as for CapacityShift. Empirical validation has not been done.",
+ "status_detail_all": "A shared entrance under CapacityShift, not a module of its own. Publication status: the entrance's pages are approved for publication (owner decisions 2026-12-10 and 2026-12-11). The simulators Democratic Recovery, Conflict Feedback and Moving Map Explorer run on synthetic data and are experimental. Scientific level: Concept, as for CapacityShift. Empirical validation has not been done.",
  "about_heading": "Status and navigation",
  "subnav_label": "Parts of this research entrance",
  "synthetic_heading": "Synthetic demonstration.",
  "label": "Synthetic demonstration model. Parameters are illustrative and do not represent empirical estimates of real-world political actors.",
- "experimental_notice": "Experimental: this simulator is a preview for review. Its model has not been approved by the institute, and it is not shown on the public site.",
+ "experimental_notice": "Experimental: this simulator is a demonstration that runs on invented data. It is published as experimental (owner decision 2026-12-11), but the institute has not yet approved the model as a research model.",
  "nojs": "The interactive simulator needs JavaScript. The tables on this page show the same model without it.",
  "na": "not applicable",
  "tokens": {
@@ -133,7 +134,7 @@
   }
  },
  "card": {
-  "meta": "Deepening of CapacityShift · two case studies · preview only",
+  "meta": "Deepening of CapacityShift · two case studies",
   "connections": "Connects CapacityShift, DemShift and Moving Map. Case studies:",
   "validation": "Empirical validation has not been done. The simulators use synthetic data only.",
   "enter": "Open the research entrance"
@@ -779,7 +780,7 @@
    "There is no summary democracy rating. Such a rating would need a theoretical reason for how the areas should be weighted, documented weights and a test of how much the result changes when the weights change.",
    "Public trust is only a perception; there is no law or practice for it. Trust follows the practice of accountability. That choice is made to illustrate, not a research finding.",
    "The start and target levels are invented for the demonstration.",
-   "The institute has not approved the model, and it exists only in the preview."
+   "The institute has not yet approved the model as a research model. The page is shown as an experimental demonstration."
   ],
   "js": {
    "na": "not applicable",
@@ -1256,7 +1257,7 @@
   "decisions": [
    "Approve the research description and interface texts of the entrance (gate A).",
    "Approve, or not, the Democratic Recovery and Moving Map models (gate B, FSRI-B39 (2)).",
-   "Decide whether and when anything here is shown on the public site.",
+   "Approve every change to the pages before it is shown on the public site.",
    "Decide any permanent identifier, for example for the Israeli case."
   ],
   "not_now_heading": "Deliberately not done",
@@ -1916,15 +1917,6 @@
     "text": "Labels for the institute's decisions. B31 covers the existing tools for power indices and conflict feedback, and B39 covers this research entrance.",
     "match": [
      "FSRI-B"
-    ]
-   },
-   {
-    "id": "preview",
-    "exact": false,
-    "term": "Preview",
-    "text": "A version of the website shown only for review. It is not published. The public website is built separately and contains none of this.",
-    "match": [
-     "preview"
     ]
    },
    {

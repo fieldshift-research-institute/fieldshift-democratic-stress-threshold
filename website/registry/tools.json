@@ -59,8 +59,15 @@
    "url": "laboratory/political-power-institutional-resilience-mandate-vs-power.html",
    "url_sv": "laboratory/political-power-institutional-resilience-mandate-vs-power_sv.html",
    "name": {"en": "Mandate vs power: the Riksdag and government formation", "sv": "Mandat och makt: riksdagen och regeringsbildning"}, "verbatim": [],
-   "source_refs": ["FSRI-B39"], "page_content_sha256": "4043f8b99d3e84cb41a3664d50f07dff69a0b64b8a2fe37d23139ec58ac446d5",
+   "source_refs": ["FSRI-B39"], "page_content_sha256": "4a8461037096b56b63ef1b414915d6ba0502a35af3a068d7d92e052795c6d815",
    "publication_status": "APPROVED_FOR_PUBLICATION", "change_category": "F",
-   "last_verified": "2026-12-10"}
+   "last_verified": "2026-12-10"},
+  {"id": "FSRI-TOOL-PPIR-ENTRANCE", "type": "tool", "order": 101, "project": "FSRI-PRJ-CAPACITYSHIFT",
+   "url": "laboratory/political-power-institutional-resilience.html",
+   "url_sv": "laboratory/political-power-institutional-resilience_sv.html",
+   "name": {"en": "Political Power, Institutional Resilience & Conflict Dynamics (synthetic simulators)", "sv": "Politisk makt, institutionell motståndskraft och konfliktdynamik (syntetiska simulatorer)"}, "verbatim": [],
+   "source_refs": ["FSRI-B39"], "page_content_sha256": "7fc072181231a58eb5d0dd25660c993bc31af41fd4f012212a4da2193e7ffef7",
+   "publication_status": "APPROVED_FOR_PUBLICATION", "change_category": "F",
+   "last_verified": "2026-12-11"}
  ]
 }

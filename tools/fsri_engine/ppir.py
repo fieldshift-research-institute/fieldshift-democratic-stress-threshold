@@ -42,8 +42,10 @@ PAGES = (("overview", "", False), ("mandate", "-mandate-vs-power", True), ("reco
          ("contribution", "-contribution-and-next-steps", False), ("development", "-model-development", False),
          ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
          ("roadmap", "-research-roadmap", False), ("glossary", "-glossary", False))
-# Pages that may reach a production build, each bound to its registry tool entry (owner request 2026-12-10).
-PRODUCTION_PAGES = {"mandate": "FSRI-TOOL-PPIR-MANDATE"}
+# Pages that may reach a production build, each bound to its registry tool entry: Mandat och makt (FSRI-B42) and,
+# under one entry, every other page of the entrance (FSRI-B43).
+ENTRANCE_TOOL = "FSRI-TOOL-PPIR-ENTRANCE"
+PRODUCTION_PAGES = {key: ("FSRI-TOOL-PPIR-MANDATE" if key == "mandate" else ENTRANCE_TOOL) for key, _s, _x in PAGES}
 # Files whose content makes up a production page: texts, data, scripts, style and this generator. Their SHA-256
 # is recorded in the tool entry (page_content_sha256), so an approval of the entry is an approval of exactly them.
 PAGE_INPUTS = {"mandate": (
@@ -55,6 +57,24 @@ PAGE_INPUTS = {"mandate": (
     "tools/fsri_engine/ppir.py")}
 ASSET_FILES = ("lab-ppir.css", "lab-ppir-common.js", "lab-ppir-mandate.js", "lab-ppir-government.js", "lab-ppir-recovery.js",
                "lab-ppir-conflict.js", "lab-ppir-moving-map.js")
+
+
+def _tree(rel):
+    """Every file under a lab folder (bytecode caches left out), as sorted repository paths."""
+    base = ROOT / rel
+    return tuple(sorted(p.relative_to(ROOT).as_posix() for p in base.rglob("*")
+                        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"))
+
+
+# FSRI-B43: the other pages read the whole entrance folder, the CapacityShift case register and every PPIR script,
+# so their approval covers all of it.
+ENTRANCE_INPUTS = (_tree(f"lab/{SLUG}")
+                   + tuple(sorted(f"lab/capacityshift-cases/{p.name}" for p in (ROOT / "lab" / "capacityshift-cases").iterdir()
+                                  if p.is_file()))
+                   + tuple(f"website/assets/{a}" for a in ASSET_FILES + ("lab-power-index.js", "lab-conflict-feedback.js"))
+                   + ("tools/fsri_engine/ppir.py",))
+PAGE_INPUTS.update({key: ENTRANCE_INPUTS for key, tool in PRODUCTION_PAGES.items() if tool == ENTRANCE_TOOL})
+
 # lab-ppir-common.js comes first: it lets the page take the model object of an existing, unchanged tool script
 # (FSRI-B31) without editing that script, so the production assets stay byte-identical.
 PAGE_SCRIPTS = {"mandate": ("lab-ppir-common.js", "lab-power-index.js", "lab-ppir-mandate.js", "lab-ppir-government.js"),
@@ -177,6 +197,11 @@ class Hub:
     def url(self, ctx, suffix):
         return ctx.page_url(path_of(suffix))
 
+    def tool_visible(self, tool_id):
+        """A link to a stand-alone tool page only where that page exists: always in preview, in production only
+        when the tool itself is published (no 404 for readers)."""
+        return self.b.mode == "preview" or any(e["id"] == tool_id for e, _d in self.b.visible("tools"))
+
     def has(self, key):
         return any(k == key for k, _s, _sim in self.pages)
 
@@ -197,7 +222,9 @@ class Hub:
         from .policy import PRODUCTION_STATES
         t = self.T(ctx)
         if self.status_now.get("publication") in PRODUCTION_STATES:
-            return t["status_label_approved"], t["status_detail_approved"]
+            # FSRI-B43: the sentence says "all pages" only when the build carries every page (preview always does)
+            everything = self.b.mode != "production" or len(self.pages) == len(PAGES)
+            return t["status_label_approved"], t["status_detail_all" if everything else "status_detail_approved"]
         return t["status_label"], t["status_detail"]
 
     def status_block(self, ctx):
@@ -424,8 +451,7 @@ class Hub:
             self.government(ctx),
             section("assumptions", m["assumptions_heading"], _ul(m["assumptions"]) +
                     (f'<p>{link(ctx, "laboratory/power-index.html", m["existing_tool"], "laboratory/power-index_sv.html")}</p>'
-                     if self.b.mode == "preview" or any(e["id"] == "FSRI-TOOL-POWER-INDEX" for e, _d in self.b.visible("tools"))
-                     else "")),
+                     if self.tool_visible("FSRI-TOOL-POWER-INDEX") else "")),
         ]
         return self.frame(ctx, "mandate", body)
 
@@ -670,7 +696,8 @@ class Hub:
             section("reference", cf["reference_heading"], _table(cf["reference_head"], rows, caption=cf["reference_caption"]),
                     lead=cf["reference_lead"]),
             section("limits", cf["limits_heading"], _ul(cf["limits"]) +
-                    f'<p>{link(ctx, "laboratory/conflict-feedback.html", cf["existing_tool"], "laboratory/conflict-feedback_sv.html")}</p>'),
+                    (f'<p>{link(ctx, "laboratory/conflict-feedback.html", cf["existing_tool"], "laboratory/conflict-feedback_sv.html")}</p>'
+                     if self.tool_visible("FSRI-TOOL-CONFLICT-FEEDBACK") else "")),
         ]
         return self.frame(ctx, "conflict", body)
 
