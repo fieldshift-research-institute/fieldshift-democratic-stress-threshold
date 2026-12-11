@@ -452,16 +452,20 @@ class FlagsAndProduction(unittest.TestCase):
         self.assertEqual(len(ppir.enabled_pages("preview", on)), len(ppir.PAGES))
 
     def test_production_build_has_only_the_approved_page(self):
-        """FSRI-B42: with the owner's hash-bound approval only Mandat och makt reaches production; without a
-        matching approval nothing from the entrance does."""
+        """FSRI-B42 and FSRI-B43: only pages with the owner's hash-bound approval reach production: none, Mandat och
+        makt alone, the other pages alone, or all of them. Nothing else from the entrance does."""
         files = [p.relative_to(PROD).as_posix() for p in PROD.rglob("*") if p.is_file()]
         ours = sorted(f for f in files if ppir.SLUG in f or f.startswith("assets/lab-ppir"))
-        page = f"laboratory/{ppir.SLUG}-mandate-vs-power"
-        approved = [f"assets/lab-ppir-common.js", "assets/lab-ppir-government.js", "assets/lab-ppir-mandate.js",
-                    "assets/lab-ppir.css", f"{page}.html", f"{page}_sv.html"]
-        self.assertIn(ours, ([], approved))
-        allowed_html = {f"{page}.html", f"{page}_sv.html", "laboratory/index.html", "laboratory/index_sv.html",
-                        "data-tools.html", "data-tools_sv.html"}  # the approved tool's card, as for the other lab tools
+        html_ = {f"laboratory/{ppir.SLUG}{s}{lang}.html": k for k, s, _x in ppir.PAGES for lang in ("", "_sv")}
+        published = {html_[f] for f in ours if f in html_}
+        mandate, rest = {"mandate"}, set(ppir.PRODUCTION_PAGES) - {"mandate"}
+        self.assertIn(published, (set(), mandate, rest, mandate | rest))
+        expected = {f for f, k in html_.items() if k in published}
+        expected |= {f"assets/{a}" for k in published for a in ppir.PAGE_SCRIPTS.get(k, ()) if a.startswith("lab-ppir")}
+        expected |= {"assets/lab-ppir.css"} if published else set()
+        self.assertEqual(set(ours), expected)
+        allowed_html = set(expected) | {"laboratory/index.html", "laboratory/index_sv.html",
+                                        "data-tools.html", "data-tools_sv.html"}  # the approved tools' cards
         for f in files:
             if f.endswith(".html") and f not in allowed_html:
                 self.assertNotIn(ppir.SLUG, read(f, PROD), f)
@@ -477,14 +481,23 @@ class FlagsAndProduction(unittest.TestCase):
         inputs. If this fails, a text, data file, script or the generator changed: record the new hash in
         website/registry/tools.json, which also withdraws any earlier owner approval of the entry."""
         tools = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))["entries"]
-        e = next(x for x in tools if x["id"] == ppir.PRODUCTION_PAGES["mandate"])
-        self.assertEqual(e["page_content_sha256"], ppir.page_inputs_sha256("mandate"))
-        self.assertEqual(e["url"], f"laboratory/{ppir.SLUG}-mandate-vs-power.html")
-        self.assertEqual(set(ppir.PRODUCTION_PAGES), {"mandate"}, "no other PPIR page may reach production")
-        for rel in ppir.PAGE_INPUTS["mandate"]:
-            self.assertTrue((ROOT / rel).is_file(), rel)
+        # FSRI-B43: every page reaches production through one of two entries; the standalone tools do not
+        self.assertEqual(set(ppir.PRODUCTION_PAGES), {k for k, _s, _x in ppir.PAGES})
+        self.assertEqual(set(ppir.PRODUCTION_PAGES.values()), {"FSRI-TOOL-PPIR-MANDATE", ppir.ENTRANCE_TOOL})
+        for key, url in (("mandate", f"laboratory/{ppir.SLUG}-mandate-vs-power.html"), ("overview", f"laboratory/{ppir.SLUG}.html")):
+            e = next(x for x in tools if x["id"] == ppir.PRODUCTION_PAGES[key])
+            self.assertEqual(e["page_content_sha256"], ppir.page_inputs_sha256(key), key)
+            self.assertEqual(e["url"], url)
+        for key in ppir.PRODUCTION_PAGES:
+            self.assertEqual(ppir.page_inputs_sha256(key), ppir.page_inputs_sha256("mandate" if key == "mandate" else "overview"))
+            for rel in ppir.PAGE_INPUTS[key]:
+                self.assertTrue((ROOT / rel).is_file(), rel)
+        # the entrance approval covers every text, data file and script the pages read
+        for rel in (f"lab/{ppir.SLUG}/text/sv.json", f"lab/{ppir.SLUG}/mctg.json", f"lab/{ppir.SLUG}/governance/status.json",
+                    "website/assets/lab-ppir-recovery.js", "website/assets/lab-conflict-feedback.js", "tools/fsri_engine/ppir.py"):
+            self.assertIn(rel, ppir.ENTRANCE_INPUTS)
 
-    def _approved_build(self, out, inputs_hash=None, publication="APPROVED_FOR_PUBLICATION"):
+    def _approved_build(self, out, inputs_hash=None, publication="APPROVED_FOR_PUBLICATION", approved=None):
         """A production build as it would be after the owner's three steps, simulated in memory only: the module's
         publication transition, the tool entry's status and an approval bound to it. Nothing is written to the registry."""
         from fsri_engine import policy as pol
@@ -500,7 +513,7 @@ class FlagsAndProduction(unittest.TestCase):
             return m
 
         def decide(self, entry):
-            if entry["id"] == ppir.PRODUCTION_PAGES["mandate"]:
+            if entry["id"] in (approved or set(ppir.PRODUCTION_PAGES.values())):
                 return pol.Decision(entry["id"], True, False, "approved (simulated in the test)", "APPROVED_FOR_PUBLICATION")
             return orig_decide(self, entry)
         ppir._module, Builder.decide = module, decide
@@ -512,28 +525,48 @@ class FlagsAndProduction(unittest.TestCase):
             ppir._module, Builder.decide, ppir.page_inputs_sha256 = orig_module, orig_decide, orig_hash
         return sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
 
-    def test_production_after_owner_approval_has_only_the_mandate_page(self):
+    def test_production_after_owner_approval_has_every_page(self):
         files = self._approved_build(TMP / "prod-approved")
         ours = [f for f in files if ppir.SLUG in f or f.startswith("assets/lab-ppir")]
-        page = f"laboratory/{ppir.SLUG}-mandate-vs-power"
-        self.assertEqual(sorted(f for f in ours if f.endswith(".html")), [f"{page}.html", f"{page}_sv.html"])
-        self.assertEqual(sorted(f for f in ours if f.startswith("assets/")),
-                         ["assets/lab-ppir-common.js", "assets/lab-ppir-government.js", "assets/lab-ppir-mandate.js", "assets/lab-ppir.css"])
+        want = {f"laboratory/{ppir.SLUG}{s}{lang}.html" for _k, s, _x in ppir.PAGES for lang in ("", "_sv")}
+        self.assertEqual({f for f in ours if f.endswith(".html")}, want)
+        self.assertEqual({f for f in ours if f.startswith("assets/")}, {f"assets/{a}" for a in ppir.ASSET_FILES})
         self.assertIn("assets/lab-power-index.js", files)
+        self.assertIn("assets/lab-conflict-feedback.js", files)
+        page = f"laboratory/{ppir.SLUG}-mandate-vs-power"
         sv = (TMP / "prod-approved" / f"{page}_sv.html").read_text(encoding="utf-8")
-        self.assertNotIn(f"{ppir.SLUG}_sv.html", sv, "no link to the preview-only overview")
-        self.assertNotIn("power-index_sv.html", sv, "no link to a tool that is not published")
+        self.assertIn(f"{ppir.SLUG}_sv.html", sv, "the overview is published and linked")
         self.assertIn('id="government"', sv)
-        # the status sentence follows the publication axis: no "preview only" text on the public page (FSRI-B42)
-        for name, lang in ((f"{page}_sv.html", "sv"), (f"{page}.html", "en")):
-            html_ = (TMP / "prod-approved" / name).read_text(encoding="utf-8")
-            text = ppir.Hub._visible(html_).lower()
+        for f in want:
+            html_ = (TMP / "prod-approved" / f).read_text(encoding="utf-8")
+            # the stand-alone tools are not published (FSRI-B43 (1)): no link to them
+            self.assertNotIn("power-index_sv.html", html_, f)
+            self.assertNotIn('href="conflict-feedback', html_, f)
+            self.assertNotIn('"../laboratory/conflict-feedback', html_, f)
+            lang = "sv" if f.endswith("_sv.html") else "en"
             t = json.loads((D / f"text/{lang}.json").read_text(encoding="utf-8"))
-            self.assertIn(escape(t["status_detail_approved"], quote=False), html_.replace("&#x27;", "'"))
-            for bad in (("förhandsv", "ägargranskning (endast") if lang == "sv" else ("preview", "owner review (")):
-                self.assertNotIn(bad, text, (name, bad))
+            self.assertIn(escape(t["status_detail_all"], quote=False), html_.replace("&#x27;", "'"), f)
+            text = ppir.Hub._visible(html_).lower()
+            for bad in (("endast förhandsv", "förhandsversion för granskning", "bara i förhandsvisningen", "inte på den publika")
+                        if lang == "sv" else ("preview only", "preview for review", "only in the preview", "not shown on the public")):
+                self.assertNotIn(bad, text, (f, bad))
+        for name in ("recovery", "moving_map", "conflict"):
+            suffix = dict((k, s) for k, s, _x in ppir.PAGES)[name]
+            html_ = (TMP / "prod-approved" / f"laboratory/{ppir.SLUG}{suffix}_sv.html").read_text(encoding="utf-8")
+            self.assertIn("syntetisk", ppir.Hub._visible(html_).lower(), name)
         lab = (TMP / "prod-approved" / "laboratory/index_sv.html").read_text(encoding="utf-8")
-        self.assertIn(f"{page}_sv.html", lab, "the CapacityShift card links to the page")
+        self.assertIn(f"{ppir.SLUG}_sv.html", lab, "the CapacityShift card links to the overview")
+        self.assertNotIn("endast förhandsversion", ppir.Hub._visible(lab))
+
+    def test_production_with_only_the_mandate_approved_says_so(self):
+        files = self._approved_build(TMP / "prod-mandate-only", approved={ppir.PRODUCTION_PAGES["mandate"]})
+        ours = sorted(f for f in files if ppir.SLUG in f and f.endswith(".html"))
+        page = f"laboratory/{ppir.SLUG}-mandate-vs-power"
+        self.assertEqual(ours, [f"{page}.html", f"{page}_sv.html"])
+        sv = (TMP / "prod-mandate-only" / f"{page}_sv.html").read_text(encoding="utf-8")
+        t = json.loads((D / "text/sv.json").read_text(encoding="utf-8"))
+        self.assertIn(escape(t["status_detail_approved"], quote=False), sv)
+        self.assertNotIn(f"{ppir.SLUG}_sv.html", sv, "no link to the unpublished overview")
 
     def test_production_withholds_the_page_when_inputs_changed_or_status_not_raised(self):
         for out, kw in (("prod-changed", {"inputs_hash": "0" * 64}), ("prod-status", {"publication": "OWNER_REVIEW"})):
@@ -716,7 +749,7 @@ class Governance(unittest.TestCase):
         # FSRI-B42 (owner decision 2026-12-10): the publication axis is approved, for the page Mandat och makt only
         self.assertEqual(s["publication"], "APPROVED_FOR_PUBLICATION")
         self.assertEqual([h["approval"]["reference"] for h in self.doc()["history"] if h["axis"] == "publication"], ["FSRI-B42"])
-        self.assertEqual(set(ppir.PRODUCTION_PAGES), {"mandate"})
+        self.assertEqual(set(ppir.PRODUCTION_PAGES), {k for k, _s, _x in ppir.PAGES})  # FSRI-B43
         self.assertEqual(s["evidence"], "NO_VERIFIED_EVIDENCE")
 
     def test_status_negative_transitions(self):

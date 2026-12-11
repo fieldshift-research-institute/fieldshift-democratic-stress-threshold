@@ -8,11 +8,12 @@
  "status_detail": "En gemensam ingång under CapacityShift, inte en egen modul. Publiceringsstatus: ägargranskning (endast förhandsversion). Vetenskaplig nivå: Koncept, som för CapacityShift. Ingen empirisk validering är gjord.",
  "status_label_approved": "Forskning under utveckling",
  "status_detail_approved": "En gemensam ingång under CapacityShift, inte en egen modul. Publiceringsstatus: sidan Mandat och makt är godkänd för publicering (ägarens beslut 2026-12-10). Ingångens övriga sidor är ännu inte publicerade. Vetenskaplig nivå: Koncept, som för CapacityShift. Ingen empirisk validering är gjord.",
+ "status_detail_all": "En gemensam ingång under CapacityShift, inte en egen modul. Publiceringsstatus: ingångens sidor är godkända för publicering (ägarens beslut 2026-12-10 och 2026-12-11). Simulatorerna Demokratisk återhämtning, Konfliktåterkoppling och Moving Map Explorer räknar på syntetiska data och är experimentella. Vetenskaplig nivå: Koncept, som för CapacityShift. Ingen empirisk validering är gjord.",
  "about_heading": "Status och navigering",
  "subnav_label": "Delar av forskningsingången",
  "synthetic_heading": "Syntetisk demonstration.",
  "label": "Syntetisk demonstrationsmodell. Parametrarna är illustrativa och utgör inte empiriska skattningar av verkliga politiska aktörer.",
- "experimental_notice": "Experimentell: simulatorn är en förhandsversion för granskning. Institutet har inte godkänt modellen, och den visas inte på den publika webbplatsen.",
+ "experimental_notice": "Experimentell: simulatorn är en demonstration som räknar på påhittade data. Den publiceras som experimentell (ägarens beslut 2026-12-11), men institutet har ännu inte godkänt modellen som forskningsmodell.",
  "nojs": "Den interaktiva simulatorn kräver JavaScript. Tabellerna på sidan visar samma modell utan det.",
  "na": "ej tillämpligt",
  "tokens": {
@@ -133,7 +134,7 @@
   }
  },
  "card": {
-  "meta": "Fördjupning av CapacityShift · två fallstudier · endast förhandsversion",
+  "meta": "Fördjupning av CapacityShift · två fallstudier",
   "connections": "Förbinder CapacityShift, DemShift och Moving Map. Fallstudier:",
   "validation": "Ingen empirisk validering är gjord. Simulatorerna använder bara syntetiska data.",
   "enter": "Öppna forskningsingången"
@@ -779,7 +780,7 @@
    "Det finns inget sammanfattande demokratibetyg. Ett sådant skulle kräva en teoretisk motivering för hur områdena ska vägas, dokumenterade vikter och en prövning av hur mycket resultatet ändras när vikterna ändras.",
    "Allmänhetens förtroende är bara en uppfattning; det finns ingen lag eller praktik för det. Förtroendet följer praktiken för ansvarsutkrävande. Det valet är gjort för att illustrera, inte ett forskningsresultat.",
    "Start- och målnivåerna är påhittade för demonstrationen.",
-   "Institutet har inte godkänt modellen, och den finns bara i förhandsvisningen."
+   "Institutet har ännu inte godkänt modellen som forskningsmodell. Sidan visas som en experimentell demonstration."
   ],
   "js": {
    "na": "ej tillämpligt",
@@ -1256,7 +1257,7 @@
   "decisions": [
    "Godkänna ingångens forskningsbeskrivning och gränssnittstexter (grind A).",
    "Godkänna, eller inte, modellerna för Democratic Recovery och Moving Map (grind B, FSRI-B39 (2)).",
-   "Besluta om och när något härifrån visas på den publika webbplatsen.",
+   "Godkänna varje ändring av sidorna innan den visas på den publika webbplatsen.",
    "Besluta om permanenta identifierare, till exempel för Israelfallet."
   ],
   "not_now_heading": "Medvetet inte gjort",
@@ -1916,17 +1917,6 @@
     "text": "Beteckningar för institutets beslut. B31 gäller de befintliga verktygen för maktindex och konfliktåterkoppling, och B39 gäller den här forskningsingången.",
     "match": [
      "FSRI-B"
-    ]
-   },
-   {
-    "id": "preview",
-    "exact": false,
-    "term": "Förhandsvisning",
-    "text": "En version av webbplatsen som bara visas för granskning. Den publiceras inte. Den publika webbplatsen byggs separat och innehåller inget av det som finns här.",
-    "match": [
-     "förhandsvisning",
-     "förhandsversion",
-     "förhandsbygg"
     ]
    },
    {
