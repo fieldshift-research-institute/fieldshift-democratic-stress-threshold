@@ -62,10 +62,11 @@ class SeparationExceptions(unittest.TestCase):
         hard, reviewed = self.run_gate(self.ok_ex)
         self.assertEqual((hard, len(reviewed)), ([], 1))
 
-    def test_recorded_merchandise_exception_matches_the_committed_file(self):
-        rec = qg.load_separation_exceptions()["assets/examples/fieldshift-merchandise.html"]
-        data = (ROOT / "assets/examples/fieldshift-merchandise.html").read_bytes().replace(b"\r\n", b"\n")
-        self.assertEqual(hashlib.sha256(data).hexdigest(), rec["sha256"])
+    def test_every_recorded_exception_matches_its_committed_file(self):
+        # The merchandise wording was changed on 2026-12-10, so it needs no exception; any later one must match.
+        for rel, rec in qg.load_separation_exceptions().items():
+            data = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual(hashlib.sha256(data).hexdigest(), rec["sha256"], rel)
 
 
 if __name__ == "__main__":

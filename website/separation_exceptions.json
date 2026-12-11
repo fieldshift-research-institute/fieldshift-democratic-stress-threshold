@@ -1,12 +1,5 @@
 {
  "schema": "fsri-separation-exceptions/1",
  "rule": "A file listed here may contain matches of the separation pattern only if its SHA-256 and match count are exactly as recorded. Any change to the file makes the check fail again. Each exception is a reviewed false positive and stays WARN until the owner confirms it.",
- "files": {
-  "assets/examples/fieldshift-merchandise.html": {
-   "sha256": "f735f864f5dbca39ac1b0187cf59f254726ef1297d640e9b1ec04d8c59775358",
-   "matches": 4,
-   "reason": "The word is part of a garment-design description (a gold trim on a sleeve cuff) in the 2026-10-20 merchandise example, not a reference to the payment provider. Reviewed 2026-12-04 in FSRI-WEB-AUTOMATION-001; owner confirmation pending.",
-   "status": "OWNER_REVIEW"
-  }
- }
+ "files": {}
 }
