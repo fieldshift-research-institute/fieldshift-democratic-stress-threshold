@@ -512,9 +512,15 @@ class FlagsAndProduction(unittest.TestCase):
                 return S(m)
             return m
 
+        ours = set(ppir.PRODUCTION_PAGES.values())
+        chosen = ours if approved is None else set(approved)
+
         def decide(self, entry):
-            if entry["id"] in (approved or set(ppir.PRODUCTION_PAGES.values())):
+            # the PPIR entries follow the simulation only, whatever approvals the registry holds
+            if entry["id"] in chosen:
                 return pol.Decision(entry["id"], True, False, "approved (simulated in the test)", "APPROVED_FOR_PUBLICATION")
+            if entry["id"] in ours:
+                return pol.Decision(entry["id"], False, False, "not approved (simulated in the test)", "OWNER_REVIEW")
             return orig_decide(self, entry)
         ppir._module, Builder.decide = module, decide
         if inputs_hash:
