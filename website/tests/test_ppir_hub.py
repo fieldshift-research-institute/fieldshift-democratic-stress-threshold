@@ -866,23 +866,43 @@ class Unchanged(unittest.TestCase):
         self.assertEqual([p for p in changed(["website/registry", "website/text", "lab/capacityshift-cases/c2026",
                                               "lab/power-index", "lab/conflict-feedback", "website/assets/fsri.css",
                                               "website/assets/lab-power-index.js", "website/assets/lab-conflict-feedback.js"])
-                          if p not in ("website/registry/tools.json", "website/registry/approvals.json")], [])
-        # approvals.json: only owner approvals of the PPIR production pages may be added; nothing else changes
+                          if p not in ("website/registry/tools.json", "website/registry/approvals.json",
+                                       "website/registry/site.json")], [])
+        # The proof-first page permits only the sources declared for that module.
+        site_rel = "website/registry/site.json"
+        if site_rel in changed([site_rel]):
+            from fsri_engine import water_staircase_proof as proof
+            from urllib.parse import urlsplit
+            previous = json.loads(subprocess.check_output(
+                ["git", "-C", str(ROOT), "show", f"origin/main:{site_rel}"], text=True))
+            current = json.loads((ROOT / site_rel).read_text(encoding="utf-8"))
+            sources = json.loads((proof.DIRECTORY / "module.json").read_text(encoding="utf-8"))["sources"]
+            additions = [{"host": urlsplit(s["url"]).hostname, "path_prefix": urlsplit(s["url"]).path}
+                         for s in sources]
+            current["external_allowlist"] = [rule for rule in current["external_allowlist"]
+                                              if rule not in additions]
+            previous["external_allowlist"] = [rule for rule in previous["external_allowlist"]
+                                               if rule not in additions]
+            self.assertEqual(current, previous)
+        # Only owner approvals of the PPIR production pages or the proof-first tool may differ.
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/approvals.json"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0:
-            ours = set(ppir.PRODUCTION_PAGES.values())
+            from fsri_engine import water_staircase_proof as proof
+            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL}
             old = json.loads(r.stdout)["approvals"]
             new = json.loads((ROOT / "website/registry/approvals.json").read_text(encoding="utf-8"))["approvals"]
             self.assertEqual([x for x in new if x["entry_id"] not in ours], [x for x in old if x["entry_id"] not in ours])
             for x in new:
                 if x["entry_id"] in ours:
                     self.assertEqual((x["approved_by"], x["kind"]), ("Thomas Hedlund Leijon", "OWNER_DECISION"))
-        # tools.json: only the entries of the PPIR production pages may differ (owner request 2026-12-10)
+        # tools.json: PPIR production entries and the new proof-first tool may differ.
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/tools.json"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0:
             ours = set(ppir.PRODUCTION_PAGES.values())
+            from fsri_engine import water_staircase_proof as proof
+            ours.add(proof.TOOL)
             old = [e for e in json.loads(r.stdout)["entries"] if e["id"] not in ours]
             new = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))
             self.assertEqual([e for e in new["entries"] if e["id"] not in ours], old)

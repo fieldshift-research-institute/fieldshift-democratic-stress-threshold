@@ -17,6 +17,7 @@ from . import policy as pol
 from . import ppir as ppirmod
 from . import quotes
 from . import registry as regmod
+from . import water_staircase_proof as wsproof
 from .components import (Ctx, empty, wordmark, entry_links, footer, header, kind_badge, link, maturity_badge, page_head,
                          preview_mark, programme_card, project_card, section, simple_card)
 from .sanitize import esc, site_config
@@ -407,6 +408,9 @@ class Builder:
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["kinds"][m["kind"]])}</p>'
                     f'{self.practical_value_card(ctx, m, True)}<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
                     f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p>{tool_html}</article>')
+        if wsproof.TOOL in tools:
+            _tool, proof_decision = tools[wsproof.TOOL]
+            planned.append((read_json(wsproof.DIRECTORY / "module.json")["module_card"], proof_decision))
         cards = [module_card(m, d) for m, d in future] + [planned_card(m, d) for m, d in planned]
         fbody = '<div class="stack">' + "".join(cards) + "</div>" if cards else empty(ctx)
         parts.append(section("future", t["future_heading"], fbody, lead=t["future_lead"]))
@@ -437,6 +441,9 @@ class Builder:
                  f'<p>{esc(t["label_text"])}</p><p class="meta">{esc(t["source"])} · {esc(t["model_version"])} {esc(ref["model_version"])}</p>')
         parts.append(section("about-tool", t["about_heading"], label))
         parts.append(self.practical_value_section(ctx, self.WATER_STAIRCASE_TOOL))
+        proof_tool, _ = self.statement(wsproof.TOOL)
+        if proof_tool:
+            parts.append(f'<p>{link(ctx, proof_tool["url"], ctx.bi(proof_tool["name"]), proof_tool["url_sv"])}</p>')
 
         def slider(sid, text, lo, hi, step, value):
             return (f'<p class="ws-control"><label for="{sid}">{esc(text)}</label> '
@@ -1007,6 +1014,21 @@ class Builder:
             if tid in visible_tools:
                 self.page("data_tools", base, fn)
                 self.emit(f"assets/{asset}", (ASSETS / asset).read_bytes())
+        proof_tool, proof_decision = self.statement(wsproof.TOOL)
+        if proof_tool:
+            if proof_tool.get("page_content_sha256") != wsproof.content_digest():
+                raise BuildBlocked(f"{wsproof.TOOL}: proof-first module inputs do not match the reviewed digest")
+            water_lab_visible = self.WATER_STAIRCASE_TOOL in visible_tools
+            module = read_json(wsproof.DIRECTORY / "module.json")["module_card"]
+
+            def proof_page(ctx):
+                title = ctx.t["pages"]["laboratory"]["pv_heading"]
+                value = section("practical-value", title, self.practical_value(ctx, module, True))
+                return wsproof.render(ctx, proof_decision, water_lab_visible, value)
+
+            self.page("data_tools", wsproof.BASE, proof_page)
+            for name in wsproof.FILES:
+                self.emit(f"{wsproof.BASE}/{name}", (wsproof.DIRECTORY / name).read_bytes())
         if self.ppir:
             self.ppir.build()
         for e, d in self.visible("programmes"):

@@ -1,0 +1,287 @@
+{
+  "title": {
+    "en": "Water Staircase: what does a simplified view preserve?",
+    "sv": "Water Staircase: vad bevarar en förenklad vy?"
+  },
+  "lead": {
+    "en": "Two proof-first tests within Water Staircase show why an observation can miss information and how a short history can preserve the order of collapse and recovery.",
+    "sv": "Två proof-first-prövningar inom Vattenfallstrappan visar varför en förenklad mätning kan tappa information och hur ett kort minne kan bevara ordningen mellan kollaps och återhämtning."
+  },
+  "module_card": {
+    "module_id": "FSRI-LAB-WATER-STAIRCASE-PROOF-FIRST",
+    "name": {
+      "en": "Water Staircase: proof-first method lab",
+      "sv": "Water Staircase: proof-first-metodlabb"
+    },
+    "kind": "research_module",
+    "summary": {
+      "en": "A method module within Water Staircase, with a proof about finite observations and a checked summary for the order of collapse and recovery.",
+      "sv": "En metodmodul inom Water Staircase med ett bevis om ändliga observationer och ett verifierat minne för ordningen mellan kollaps och återhämtning."
+    },
+    "basis": {
+      "en": "FieldShift Water Staircase Formal Framework v0.1, §3.2 and §§4.10, 9. Applied examples are synthetic.",
+      "sv": "FieldShift Water Staircase Formal Framework v0.1, §3.2 samt §§4.10 och 9. Tillämpningsexemplen är syntetiska."
+    },
+    "practical_value": {
+      "en": [
+        "Teachers can compare two histories with the same final phase and opposite answers.",
+        "Researchers can reproduce the proof checks and inspect the assumptions of the phase labels.",
+        "Analysts can see which facts are lost when a history is reduced to its final phase."
+      ],
+      "sv": [
+        "Lärare kan jämföra två historiker med samma slutfas som ger motsatta svar.",
+        "Forskare kan upprepa beviskontrollerna och granska fasetiketternas antaganden.",
+        "Analytiker kan se vilka uppgifter som går förlorade om bara slutfasen sparas."
+      ]
+    },
+    "tools": [
+      "FSRI-TOOL-WATER-STAIRCASE-PROOF-FIRST"
+    ]
+  },
+  "sections": [
+    {
+      "id": "practical-use",
+      "heading": {
+        "en": "A library whose booking system shows green",
+        "sv": "Ett bibliotek vars bokningssystem visar grönt"
+      },
+      "paragraphs": {
+        "en": [
+          "Imagine a library that logs whether its booking system is available. The next morning the dashboard shows green. The staff also need to know whether a recovery has been recorded after the earlier interruption. The green status only shows the current state.",
+          "Two logs can have the same latest status and the same count of each event type, yet give different answers. In one, the interruption came first and the recovery afterwards. In the other, the order was reversed. That is the formal question on this page: what information must a summary preserve to still answer a given question?",
+          "For one tracked interruption, the dashboard can show three states next to the full log: no interruption recorded, interruption with no later recovery recorded, or recovery recorded after interruption. The next shift then knows when to open the full log. Each interruption that must be followed up separately needs its own observation window. Its value for a real service remains to be tested."
+        ],
+        "sv": [
+          "Tänk dig ett bibliotek som loggar om bokningssystemet fungerar. Nästa morgon visar panelen grönt. Personalen behöver också veta om en återhämtning har registrerats efter det tidigare avbrottet. Den gröna markeringen visar bara läget nu.",
+          "Två loggar kan ha samma senaste status och samma antal av varje händelsetyp men ge olika svar. I den ena kom avbrottet först och återhämtningen sedan. I den andra var det tvärtom. Det är den formella frågan på den här sidan: vilken information måste en sammanfattning bevara för att fortfarande kunna besvara en viss fråga?",
+          "För ett avbrott som följs upp separat kan driftpanelen visa tre lägen bredvid den fullständiga loggen: inget avbrott registrerat, avbrott utan senare registrerad återhämtning, eller återhämtning registrerad efter avbrott. Nästa arbetspass vet då när det behöver öppna loggen. När flera avbrott ska följas upp var för sig krävs ett eget observationsfönster för varje ärende. Nyttan för en verklig verksamhet återstår att testa."
+        ]
+      }
+    },
+    {
+      "id": "waterfall",
+      "heading": {
+        "en": "The water staircase and the observer",
+        "sv": "Vattenfallstrappan och observatören"
+      },
+      "paragraphs": {
+        "en": [
+          "Imagine several basins at different levels. The water level stands for accumulated stress relative to capacity. The model describes changes in the system, while FieldShift describes how we observe those changes. An observer can keep the full phase log or compress it to a few values.",
+          "A collapse label in a log says the chosen domain rule was satisfied. That rule must specify the loss of function, its threshold and the required duration. A recovery label follows its own criteria. The examples below take these labels as inputs."
+        ],
+        "sv": [
+          "Tänk dig flera bassänger på olika nivåer. Vattennivån står för samlad belastning i förhållande till kapaciteten. Vattenfallstrappans modell beskriver förändringen i systemet. FieldShift beskriver hur vi observerar den. Vi kan spara hela fasloggen eller sammanfatta den med några få värden.",
+          "En kollapsetikett i loggen betyder att den valda domänregeln har uppfyllts. Regeln måste ange vilken funktion som försämras, vilken gräns som gäller och hur länge underskridandet ska bestå. Återhämtning har egna kriterier. Exemplen nedan tar etiketterna som indata."
+        ]
+      }
+    },
+    {
+      "id": "information",
+      "heading": {
+        "en": "Test 1. Can compression add information?",
+        "sv": "Prövning 1. Kan en sammanfattning tillföra information?"
+      },
+      "paragraphs": {
+        "en": [
+          "Let X be a target, Y the full finite observation and g(Y) a summary computed from Y alone. Mutual information I expresses how much knowing the observation reduces uncertainty about the target on average. For finite alphabets and a fixed joint law, I(X; g(Y)) ≤ I(X; Y). We checked this instance of the data-processing inequality in Lean 4.33.1 with LeanInfoTheory v0.4.0.",
+          "Suppose the full sensor distinguishes low and high water and both occur equally often. For the target “is the water high?”, that sensor gives one bit. A display showing the same label at both levels gives zero bits. A summary can still be faster or cheaper to use. The result concerns information about the stated target in the given observation. Changes in data sources, cost and decision value are separate questions."
+        ],
+        "sv": [
+          "Låt X vara målet vi vill veta något om, Y hela den ändliga observationen och g(Y) en sammanfattning som beräknas enbart från Y. Ömsesidig information I mäter hur mycket observationen i genomsnitt minskar osäkerheten om målet. För ändliga utfallsrum och en given gemensam fördelning gäller I(X; g(Y)) ≤ I(X; Y). Vi kontrollerade detta fall av databearbetningsolikheten i Lean 4.33.1 med LeanInfoTheory v0.4.0.",
+          "Anta att sensorn skiljer lågt vatten från högt vatten och att båda lägena är lika vanliga. För frågan ”är vattnet högt?” ger sensorn en bit. En display som visar samma etikett i båda lägena ger noll bitar. En sammanfattning kan ändå gå snabbare att använda eller vara billigare att lagra. Resultatet gäller information om det angivna målet i den givna observationen. Förändringar i datakällor, kostnad och beslutsnytta är egna frågor."
+        ]
+      }
+    },
+    {
+      "id": "history",
+      "heading": {
+        "en": "Test 2. How much history is enough?",
+        "sv": "Prövning 2. Hur mycket historik behöver sparas?"
+      },
+      "paragraphs": {
+        "en": [
+          "Ask whether a recovery has occurred strictly after a collapse in the recorded window. The two logs below end in the same other phase and have the same counts. Their answers differ.",
+          "A three-state monitor starts at waiting, advances to collapse seen at the first collapse and advances to recovery after collapse at the first later recovery. The third state persists. Lean checked that this summary gives the exact answer for every finite log. Two histories with the same monitor state also give the same answer after any common continuation."
+        ],
+        "sv": [
+          "Fråga om en återhämtning någon gång har inträffat strikt efter en kollaps i det registrerade fönstret. Loggarna nedan slutar i samma övriga fas och innehåller lika många av varje etikett. De ger olika svar.",
+          "Ett minne med tre lägen börjar i väntar, går till kollaps observerad vid första kollapsen och går till återhämtning efter kollaps vid första senare återhämtningen. Det tredje läget består. Lean kontrollerade att minnet ger exakt svar för varje ändlig logg. Två loggar med samma minnesläge ger också samma svar efter varje gemensam fortsättning."
+        ]
+      }
+    },
+    {
+      "id": "physics",
+      "heading": {
+        "en": "Testing against known models in physics",
+        "sv": "Prövning mot kända modeller i fysiken"
+      },
+      "paragraphs": {
+        "en": [
+          "The physics examples are reproducible model calculations in physics_checks.py. They test the language of the Water Staircase against models whose answers are already known. They are not observations.",
+          "A single Lennard–Jones pair has one minimum, at the distance 2^(1/6) σ with energy −ε. The pair has an equilibrium but no phase transition. Collective behaviour only appears in a fluid model.",
+          "The van der Waals fluid has its critical point at reduced temperature, volume and pressure equal to 1. Below the critical temperature two boundaries must be kept apart. The spinodal limit is where a state stops being locally stable: at 0.9 times the critical temperature it lies at the reduced volumes 0.72 and 1.53. Coexistence between liquid and gas is instead set by the Maxwell construction and covers a wider range of volumes. Between the two boundaries lie metastable states. The calculation reports the spinodal limit, not the coexistence curve.",
+          "In a closed two-level model (Landau–Zener), the same control endpoints gave different transition probabilities depending on the sweep rate: about 0.19 per cent for the slow sweep and 67.5 per cent for the fast one. The final setting alone does not predict the outcome. The history matters.",
+          "In the four-dimensional Schwarzschild–AdS model in the canonical ensemble, two black holes with horizon radii L/6 and 2L can have the same temperature but opposite signs of the heat capacity. Temperature alone does not classify stability. The minimum temperature √3/(2πL), at radius L/√3, separates the two branches. It is not the Hawking–Page transition, which lies at the higher temperature 1/(πL) and radius L, where the free energy changes sign. Claims about observed black holes or processes inside the horizon would require separate evidence."
+        ],
+        "sv": [
+          "Fysikexemplen är reproducerbara modellberäkningar i physics_checks.py. De prövar Vattenfallstrappans språk mot modeller vars svar redan är kända. De är inte observationer.",
+          "Ett enskilt Lennard–Jones-par har ett enda minimum, vid avståndet 2^(1/6) σ med energin −ε. Paret har alltså ett jämviktsläge men ingen fasövergång. Det kollektiva beteendet kommer först i en fluidmodell.",
+          "Van der Waals-fluiden har sin kritiska punkt vid reducerad temperatur, volym och tryck lika med 1. Under den kritiska temperaturen skiljer man två gränser åt. Spinodalgränsen är där tillståndet slutar vara lokalt stabilt: vid 0,9 gånger den kritiska temperaturen ligger den vid de reducerade volymerna 0,72 och 1,53. Samexistensen mellan vätska och gas bestäms i stället av Maxwells konstruktion och omfattar ett bredare volymintervall. Mellan de två gränserna finns metastabila tillstånd. Beräkningen redovisar spinodalgränsen, inte samexistenskurvan.",
+          "I en sluten tvånivåmodell (Landau–Zener) gav samma styrändpunkter olika övergångssannolikheter beroende på svephastigheten: ungefär 0,19 procent vid den långsamma och 67,5 procent vid den snabba svepningen. Slutläget räcker alltså inte för att förutsäga utfallet. Historiken spelar roll.",
+          "I den fyrdimensionella Schwarzschild–AdS-modellen i kanonisk ensemble kan två svarta hål med horisontradierna L/6 och 2L ha samma temperatur men motsatta tecken på värmekapaciteten. Temperaturen ensam klassificerar alltså inte stabiliteten. Minimitemperaturen √3/(2πL), vid radien L/√3, skiljer de två grenarna åt. Den är inte samma sak som Hawking–Page-övergången, som ligger vid den högre temperaturen 1/(πL) och radien L, där den fria energin byter tecken. Uppgifter om observerade svarta hål eller förlopp innanför horisonten skulle kräva ett separat underlag."
+        ]
+      }
+    },
+    {
+      "id": "evidence",
+      "heading": {
+        "en": "What has been checked, and what has not",
+        "sv": "Vad som är kontrollerat och vad som inte är det"
+      },
+      "paragraphs": {
+        "sv": [
+          "Fyra slags evidens hålls isär: ett matematiskt bevis, en numerisk modellkontroll, en oberoende granskning av att formaliseringen motsvarar den avsedda frågan och en empirisk validering.",
+          "Resultat 1, ändliga observationer: Lean kontrollerar en instans av en etablerad sats, databearbetningsolikheten, med LeanInfoTheory v0.4.0. Oberoende granskning av formaliseringen och empirisk validering är inte gjorda.",
+          "Resultat 2, ordnad fashistorik: bevisen är kontrollerade i Lean 4.33.1, med varningar behandlade som fel. De använder bara standardaxiomen propext och Quot.sound. Oberoende granskning av att utsagan motsvarar domänfrågan och empirisk validering är inte gjorda.",
+          "Resultat 3, fysik: reproducerbara modellberäkningar som stämmer med de incheckade resultaten. De är inte maskinbevis, och de prövar inga observationer."
+        ],
+        "en": [
+          "Four kinds of evidence are kept apart: a mathematical proof, a numerical model check, an independent review of whether the formalisation matches the intended question, and an empirical validation.",
+          "Result 1, finite observations: Lean checks an instance of an established theorem, the data-processing inequality, with LeanInfoTheory v0.4.0. Independent review of the formalisation and empirical validation have not been done.",
+          "Result 2, ordered phase history: the proofs are checked in Lean 4.33.1, with warnings treated as errors. They use only the standard axioms propext and Quot.sound. Independent review of whether the statement matches the domain question and empirical validation have not been done.",
+          "Result 3, physics: reproducible model calculations that agree with the committed results. They are not machine-checked proofs, and they test no observations."
+        ]
+      }
+    },
+    {
+      "id": "science",
+      "heading": {
+        "en": "What this can contribute to science",
+        "sv": "Vad detta kan bidra med till vetenskapen"
+      },
+      "paragraphs": {
+        "en": [
+          "Early-warning research shows why some systems recover more slowly near a tipping point. The mechanism varies. Changes in a system's parameters, noise and rapid forcing can produce different kinds of transition. Empirical lake studies also show that common indicators can perform poorly. Water Staircase can provide a common, testable structure for comparing candidate mechanisms without assuming a universal threshold.",
+          "Information theory and statistical decision theory already explain why the value of a summary depends on the target and the decision. FieldShift can add a reproducible procedure for asking what must survive compression in a specific phase transition. The result can be proof of preservation, an explicit counterexample or a measured performance loss.",
+          "A strong empirical contribution would be a preregistered comparison of a summary with fixed representations and full logs. Test on independent data, count false alarms and missed events, and measure accuracy and decision time. In democracy research, preventing erosion and averting breakdown after erosion has begun are already separate outcomes. FieldShift would need to show what its measurement protocol adds to such established distinctions."
+        ],
+        "sv": [
+          "Forskning om tidiga varningssignaler visar varför vissa system återhämtar sig långsammare nära en tipppunkt. Mekanismerna varierar. Förändrade jämvikter, brus och snabbt ändrad belastning kan ge olika slags övergångar. Sjöstudier visar också att vanliga indikatorer kan fungera dåligt i verkliga data. Vattenfallstrappan kan ge en gemensam och prövbar struktur för att jämföra mekanismer under domänspecifika villkor.",
+          "Informationsteori och statistisk beslutsteori visar redan att värdet av en sammanfattning beror på vilken fråga eller vilket beslut den ska stödja. FieldShift kan bidra med ett reproducerbart sätt att pröva vad förenklingen måste bevara vid en viss fasövergång. Utfallet kan vara ett matematiskt bevarandebevis, ett uttryckligt motexempel eller en uppmätt försämring.",
+          "Ett starkt empiriskt bidrag vore att förregistrera en jämförelse mellan en förenklad vy, fasta representationer och full historik. Pröva på oberoende data och redovisa träffsäkerhet, falsklarm, missade händelser och tid till beslut. Demokratiforskningen skiljer redan mellan att undvika erosion och att undvika sammanbrott när erosion har börjat. FieldShift behöver visa vad det egna mätprotokollet tillför en sådan etablerad uppdelning."
+        ]
+      }
+    },
+    {
+      "id": "contribution",
+      "heading": {
+        "en": "Research contribution and limits",
+        "sv": "Forskningsbidrag och räckvidd"
+      },
+      "paragraphs": {
+        "en": [
+          "The contribution is a documented application of established information theory and temporal verification to the Water Staircase. The exact preservation result states which question the reduction answers and gives a counterexample for keeping the final phase alone.",
+          "The monitor assumes given phase labels, one label per observation and a fixed observation window with complete, ordered logs. Recovery time, the number of cycles, missing observations, rolling windows, events before the start of the window and whether a particular later interruption has been resolved require additional information. For example, for the log collapse, recovery, collapse the monitor answers yes, although the latest interruption is not resolved. Independent review of whether the statement matches the intended domain question, and empirical validation, are pending.",
+          "Wang and Cousot provide a broader theory for preserving temporal formulae. Their connection here is methodological. Javanmard, Mirrokni and Woodruff illustrate how to state the exact scope of machine checks when a proof is checked in parts."
+        ],
+        "sv": [
+          "Bidraget är en dokumenterad tillämpning av etablerad informationsteori och tidslogik på Vattenfallstrappan. Bevaranderesultatet anger exakt vilken fråga den förenklade historiken kan besvara. Motexemplet visar varför det kan vara otillräckligt att enbart spara sista fasen.",
+          "Minnet förutsätter givna fasetiketter, en etikett per observation och ett fixerat observationsfönster med hela, ordnade loggar. Återhämtningstid, antal cykler, saknade observationer, rullande fönster, händelser före fönstrets början och frågan om ett särskilt senare avbrott är löst kräver ytterligare information. Ett exempel: i loggen kollaps, återhämtning, kollaps svarar minnet ja, fast det senaste avbrottet inte är löst. Oberoende granskning av att utsagan motsvarar den avsedda domänfrågan och empirisk validering återstår.",
+          "Wang och Cousot ger en bredare teori för när tidslogiska utsagor bevaras. Deras koppling hit är metodologisk. Javanmard, Mirrokni och Woodruff visar varför dokumentationen ska ange exakt vilka delar av ett bevis som har maskinkontrollerats."
+        ]
+      }
+    }
+  ],
+  "table": {
+    "heading": {
+      "en": "Two synthetic phase logs",
+      "sv": "Två syntetiska fasloggar"
+    },
+    "columns": {
+      "en": [
+        "Log in time order",
+        "Recovery after collapse?"
+      ],
+      "sv": [
+        "Logg i tidsordning",
+        "Återhämtning efter kollaps?"
+      ]
+    },
+    "rows": {
+      "en": [
+        [
+          "Collapse → Recovery → Other",
+          "Yes"
+        ],
+        [
+          "Recovery → Collapse → Other",
+          "No"
+        ]
+      ],
+      "sv": [
+        [
+          "Kollaps → Återhämtning → Övrig fas",
+          "Ja"
+        ],
+        [
+          "Återhämtning → Kollaps → Övrig fas",
+          "Nej"
+        ]
+      ]
+    }
+  },
+  "sources_heading": {
+    "en": "Sources and reproducibility",
+    "sv": "Källor och reproducerbarhet"
+  },
+  "sources": [
+    {
+      "url": "https://doi.org/10.1351/goldbook.L03617",
+      "label": "IUPAC Gold Book, London forces"
+    },
+    {
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior",
+      "label": "OpenStax Chemistry 2e, §9.6 Non-Ideal Gas Behavior"
+    },
+    {
+      "url": "https://arxiv.org/abs/0911.1917",
+      "label": "Shevchenko, Ashhab & Nori, Landau–Zener–Stückelberg interferometry (Physics Reports, 2010)"
+    },
+    {
+      "url": "https://doi.org/10.1007/BF01208266",
+      "label": "Hawking & Page, Thermodynamics of Black Holes in Anti-de Sitter Space (1983)"
+    },
+    {
+      "url": "https://doi.org/10.1038/nature08227",
+      "label": "Scheffer et al., Early-warning signals for critical transitions (Nature, 2009)"
+    },
+    {
+      "url": "https://doi.org/10.1098/rsta.2011.0306",
+      "label": "Ashwin et al., Tipping points in open systems (Phil. Trans. R. Soc. A, 2012)"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41467-023-43744-8",
+      "label": "O’Brien et al., Early warning signals have limited applicability to empirical lake data (Nature Communications, 2023)"
+    },
+    {
+      "url": "https://doi.org/10.1214/aoms/1177729032",
+      "label": "Blackwell, Equivalent Comparisons of Experiments (Annals of Mathematical Statistics, 1953)"
+    },
+    {
+      "url": "https://doi.org/10.1080/13510347.2021.1891413",
+      "label": "Boese et al., How democracies prevail (Democratization, 2021)"
+    },
+    {
+      "url": "https://serhatemrecoban.github.io/LeanInfoTheory-Blueprint/v0.4.0/",
+      "label": "Coban, LeanInfoTheory v0.4.0 (2026-12-07)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15770v1",
+      "label": "Wang & Cousot, Abstract Interpretation for Linear Temporal Logic Semantics: Syntax-Directed Congruences for Temporal Verification (arXiv v1, 2026-12-09)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.11578v1",
+      "label": "Javanmard, Mirrokni & Woodruff, A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2,9] (arXiv v1, 2026-12-07)"
+    }
+  ]
+}
