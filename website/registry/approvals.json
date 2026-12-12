@@ -607,6 +607,15 @@
   {
    "approved_by": "Thomas Hedlund Leijon",
    "change_category": "F",
+   "content_sha256": "adfd94ee3d55cde67fffa931931ba67a5dc5c669478181a446cc40218682a259",
+   "date": "2026-12-12",
+   "entry_id": "FSRI-TOOL-PPIR-ENTRANCE",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B43"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
    "content_sha256": "8a0d446136cc7158e3ed536f78c76842f8c9823a5a3aedfee2a81e3a275de6a1",
    "date": "2026-12-10",
    "entry_id": "FSRI-TOOL-PPIR-MANDATE",
@@ -630,6 +639,15 @@
    "entry_id": "FSRI-TOOL-PPIR-MANDATE",
    "kind": "OWNER_DECISION",
    "reference": "FSRI-B42"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
+   "content_sha256": "787ad34e2ad44a2bbe83a1f77838b4c8c31acd5980f2f77ab5233a80dbff7b50",
+   "date": "2026-12-12",
+   "entry_id": "FSRI-TOOL-PPIR-MANDATE",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B43"
   },
   {
    "approved_by": "quotes.py verification under owner mandate FSRI-B19",
