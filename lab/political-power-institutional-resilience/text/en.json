@@ -126,6 +126,12 @@
    "lead": "The models here are first versions. This page shows in practice how each one can be improved, how the improvements are tested and how FSRI works to make the pieces fit into a larger map.",
    "description": "Concrete improvements for each model, how they are tested, how the models fit together and how FSRI works on improvements."
   },
+  "agency": {
+   "nav": "Psychological agency",
+   "title": "Psychological Agency & Democratic Early Signals",
+   "lead": "A descriptive sub-study within the entrance: can people's perceived and actual room for action shrink before the change becomes visible in formal institutions and democratic indicators? The page describes the question, the concepts and how the hypotheses could be tested. No data have been collected.",
+   "description": "Research question, working concept, hypotheses with falsification criteria and an ethics and data-protection gate. No data and no simulator."
+  },
   "glossary": {
    "nav": "Glossary",
    "title": "Glossary",
@@ -1265,6 +1271,138 @@
    "No empirical data, no coding of real events and no interviews.",
    "No composite index of democracy, power or MCTG.",
    "No new module, identifier or status taxonomy."
+  ]
+ },
+ "agency": {
+  "practical_value": [
+   "Researchers: a structure that can be preregistered to test whether self-censorship and expected sanctions precede changes visible in institutional indicators, with explicit falsification criteria.",
+   "Researchers and evaluators: a breakdown that keeps legal, practical and perceived possibility apart, so that missing participation is not read as a lack of opportunity when it may reflect a choice.",
+   "The value is presumptive: no data have been collected and no hypothesis has been tested."
+  ],
+  "status_note": "The sub-study is descriptive and has the same status as the entrance: level Concept and no empirical validation. It is not a module of its own and has no identifier, simulator or data of its own.",
+  "not_assessment": "The sub-study is not an assessment of present-day Sweden or of any other country. It describes how a research question could be tested.",
+  "question_heading": "The research question",
+  "question": [
+   "Can people's perceived and actual room for action shrink before the change becomes visible in formal institutions and democratic indicators? The question is whether psychological signals, such as self-censorship and expected sanctions, can be early indicators, and if so under what conditions.",
+   "Research on democratic backsliding describes how it often happens step by step, through measures that can each look lawful (Bermeo 2016). The sub-study asks whether such changes can be seen in people's behaviour before they show in the usual measures."
+  ],
+  "concept_heading": "The working concept ACC",
+  "concept": "Anticipatory Capacity Contraction (ACC) is a preliminary working concept: a person refrains from an action that is in principle available, because of expected sanctions or uncertainty. The concept is not established as a new theory. It must first be tested against existing concepts. If it adds no measurable value, it is absorbed into them instead. This is called an absorption test.",
+  "absorption_heading": "Concepts ACC is tested against",
+  "absorption": [
+   "Chilling effects: state or legal measures that indirectly deter people from exercising their rights (Schauer 1978).",
+   "Preference falsification: people publicly expressing something other than what they actually think (Kuran 1995).",
+   "Spiral of silence: people who perceive their opinion as a minority view become less willing to express it (Noelle-Neumann 1974).",
+   "Political efficacy: the sense of being able to influence political decisions (Campbell, Gurin and Miller 1954).",
+   "Formal–Realized Access Gap: the difference between formal and realized access, an existing construct in CapacityShift."
+  ],
+  "parts_heading": "The breakdown F, R, P, S and B",
+  "parts_lead": "Five quantities are kept apart. They are measured separately and not subtracted from each other, because their scales are not comparable.",
+  "parts_head": [
+   "Code",
+   "Quantity",
+   "What would be recorded"
+  ],
+  "parts_caption": "Five quantities measured separately",
+  "parts": [
+   [
+    "F",
+    "Formal possibility",
+    "The legal status of the action, with source and date."
+   ],
+   [
+    "R",
+    "Realizable possibility",
+    "Documented obstacles, costs and access to protection."
+   ],
+   [
+    "P",
+    "Perceived possibility",
+    "How possible the person judges it to be, for example to express an opinion."
+   ],
+   [
+    "S",
+    "Expected sanction",
+    "The judged probability of a negative consequence, and of what kind."
+   ],
+   [
+    "B",
+    "Behaviour",
+    "The desired action, whether it was carried out or not, and the reason."
+   ]
+  ],
+  "parts_note": "Missing behaviour can mean that the person does not want to act, not that the possibility is missing. Desired action and concrete obstacles are therefore measured separately.",
+  "hyp_heading": "Hypotheses and falsification criteria",
+  "hyp_lead": "The hypotheses are proposals. None of them has been tested.",
+  "hyp_head": [
+   "Hypothesis",
+   "Claim",
+   "Rejected if"
+  ],
+  "hyp_caption": "Five hypotheses and when they are rejected",
+  "hyp": [
+   [
+    "H1",
+    "Increased expected sanctions precede increased self-censorship within the same person.",
+    "a preregistered effect is absent with sufficient precision, after controlling for earlier levels."
+   ],
+   [
+    "H2",
+    "Perceived possibility for action can decrease although formal rights are unchanged.",
+    "the change is fully explained by documented actual obstacles or by measurement error."
+   ],
+   [
+    "H3",
+    "Politically related dream themes add predictive information about later self-reported avoidance, beyond waking risk assessments and general stress.",
+    "there is no improvement in temporally separated test data."
+   ],
+   [
+    "H4",
+    "Improved institutional protection is followed by reduced expected sanctions and increased voluntary participation.",
+    "the association is explained by changed media coverage or by selective attrition."
+   ],
+   [
+    "H5",
+    "Psychological indicators improve forecasts of independently documented institutional changes.",
+    "the baseline model is as good or better outside the training period."
+   ]
+  ],
+  "hyp_note": "That one thing comes before another in time is not in itself evidence of cause and effect.",
+  "alt_heading": "Competing explanations",
+  "alt_lead": "An association between expected sanctions and reduced participation can have other causes. They must be tested before ACC can be said to add anything:",
+  "alt": [
+   "general stress, lack of sleep and trauma",
+   "economic worry",
+   "media exposure and political identification",
+   "earlier anxiety",
+   "changed willingness to report",
+   "shared external shocks"
+  ],
+  "alt_note": "Real threats can also exist without any psychological signals. The effects must therefore be shown to be specific to political content and not merely reflect general negative mood.",
+  "history_heading": "Historical material",
+  "history": "Charlotte Beradt's collection of dreams from 1930s Germany (Das Dritte Reich des Traums, 1966) is qualitative historical material. It is used only to formulate hypotheses and develop instruments, not to validate forecasts. The collection is not a representative sample, and selection, memory, translation and later editing must be examined. Dreams are not predictions and cannot on their own show that a threat exists.",
+  "ethics_heading": "Ethics and data-protection gate",
+  "ethics_lead": "No data are collected before the gate is passed.",
+  "ethics": [
+   "No collection before ethical review and a data protection impact assessment under the GDPR.",
+   "Participation is voluntary. Participants can skip questions and withdraw.",
+   "No individual data are published: no raw dreams, no small identifiable groups and no individual risk scores.",
+   "No automated political profiling and no clinical diagnosis.",
+   "Anything shown publicly will only be aggregated research indicators with uncertainty and alternative explanations. The page never claims that violence can be predicted from dreams."
+  ],
+  "limits_heading": "Limits",
+  "limits": [
+   "The sub-study has no simulator, no data and no charts.",
+   "The concepts are preliminary. The literature below is a starting point, not a completed systematic review."
+  ],
+  "sources_heading": "Literature",
+  "sources": [
+   "Beradt, C. (1966). Das Dritte Reich des Traums.",
+   "Bermeo, N. (2016). On Democratic Backsliding. Journal of Democracy, 27(1), 5–19.",
+   "Campbell, A., Gurin, G. & Miller, W. E. (1954). The Voter Decides. Row, Peterson.",
+   "Kuran, T. (1995). Private Truths, Public Lies: The Social Consequences of Preference Falsification. Harvard University Press.",
+   "Noelle-Neumann, E. (1974). The Spiral of Silence: A Theory of Public Opinion. Journal of Communication, 24(2), 43–51.",
+   "Schauer, F. (1978). Fear, Risk and the First Amendment: Unraveling the “Chilling Effect”. Boston University Law Review, 58, 685–732."
   ]
  },
  "pv_presumptive": "Research entrance under development: the value below is presumptive and depends on research that has not been done yet.",

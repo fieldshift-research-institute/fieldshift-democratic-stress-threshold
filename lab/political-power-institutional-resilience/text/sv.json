@@ -126,6 +126,12 @@
    "lead": "Modellerna här är första versioner. Sidan visar konkret hur var och en kan förbättras, hur förbättringarna prövas och hur FSRI arbetar för att bitarna ska passa ihop i en större karta.",
    "description": "Konkreta förbättringar för varje modell, hur de prövas, hur modellerna hänger ihop och hur FSRI arbetar med förbättringar."
   },
+  "agency": {
+   "nav": "Psykologiskt handlingsutrymme",
+   "title": "Psykologiskt handlingsutrymme och demokratiska tidiga signaler",
+   "lead": "En beskrivande delstudie under ingången: kan människors upplevda och faktiska handlingsutrymme krympa innan förändringen syns i formella institutioner och demokratiska indikatorer? Sidan beskriver frågan, begreppen och hur hypoteserna skulle kunna prövas. Inga data har samlats in.",
+   "description": "Forskningsfråga, arbetsbegrepp, hypoteser med falsifieringskriterier och en etik- och dataskyddsgrind. Inga data och ingen simulator."
+  },
   "glossary": {
    "nav": "Ordlista",
    "title": "Ordlista",
@@ -1265,6 +1271,138 @@
    "Inga empiriska data, ingen kodning av verkliga händelser och inga intervjuer.",
    "Inget sammanvägt index för demokrati, makt eller MCTG.",
    "Ingen ny modul, identifierare eller statustaxonomi."
+  ]
+ },
+ "agency": {
+  "practical_value": [
+   "Forskare: en struktur som kan förregistreras för att pröva om självcensur och förväntad sanktion föregår förändringar som syns i institutionella indikatorer, med uttryckliga falsifieringskriterier.",
+   "Forskare och utvärderare: en uppdelning som håller isär rättslig, praktisk och upplevd möjlighet, så att uteblivet deltagande inte tolkas som brist på möjlighet när det kan bero på att man inte vill.",
+   "Nyttan är presumtiv: inga data har samlats in och ingen hypotes är prövad."
+  ],
+  "status_note": "Delstudien är beskrivande och har samma status som ingången: nivån Koncept och ingen empirisk validering. Den är ingen egen modul och har ingen egen identifierare, ingen simulator och inga data.",
+  "not_assessment": "Delstudien är inte en bedömning av dagens Sverige eller av något annat land. Den beskriver hur en forskningsfråga skulle kunna prövas.",
+  "question_heading": "Forskningsfrågan",
+  "question": [
+   "Kan människors upplevda och faktiska handlingsutrymme krympa innan förändringen blir synlig i formella institutioner och demokratiska indikatorer? Frågan är om psykologiska signaler, som självcensur och förväntad sanktion, kan vara tidiga indikatorer, och i så fall på vilka villkor.",
+   "Forskningen om demokratisk tillbakagång beskriver hur den ofta sker stegvis, genom åtgärder som var för sig kan se lagliga ut (Bermeo 2016). Delstudien frågar om sådana förändringar kan märkas i människors beteende innan de syns i de vanliga måtten."
+  ],
+  "concept_heading": "Arbetsbegreppet ACC",
+  "concept": "Anticipatorisk kapacitetsinskränkning (Anticipatory Capacity Contraction, ACC) är ett preliminärt arbetsbegrepp: en person avstår från en handling som i princip är tillgänglig, på grund av förväntade sanktioner eller osäkerhet. Begreppet etableras inte som en ny teori. Det ska först prövas mot befintliga begrepp. Ger det inte något mätbart mervärde ska det tas upp i dem i stället. Det kallas absorptionsprövning.",
+  "absorption_heading": "Begrepp som ACC prövas mot",
+  "absorption": [
+   "Nedkylningseffekter (chilling effects): att statliga eller rättsliga åtgärder indirekt avskräcker människor från att utöva sina rättigheter (Schauer 1978).",
+   "Preferensförfalskning (preference falsification): att människor offentligt uttrycker något annat än vad de egentligen tycker (Kuran 1995).",
+   "Tystnadsspiralen (spiral of silence): att den som uppfattar sin åsikt som en minoritetsåsikt blir mindre benägen att uttrycka den (Noelle-Neumann 1974).",
+   "Politisk efficacy: upplevelsen av att kunna påverka politiska beslut (Campbell, Gurin och Miller 1954).",
+   "Formal–Realized Access Gap: skillnaden mellan formell och realiserad tillgång, en befintlig konstruktion i CapacityShift."
+  ],
+  "parts_heading": "Uppdelningen F, R, P, S och B",
+  "parts_lead": "Fem storheter hålls isär. De mäts var för sig och räknas inte av mot varandra, eftersom skalorna inte är jämförbara.",
+  "parts_head": [
+   "Kod",
+   "Storhet",
+   "Vad som skulle registreras"
+  ],
+  "parts_caption": "Fem storheter som mäts var för sig",
+  "parts": [
+   [
+    "F",
+    "Formell möjlighet",
+    "Handlingens rättsliga status, med källa och datum."
+   ],
+   [
+    "R",
+    "Realiserbar möjlighet",
+    "Dokumenterade hinder, kostnader och tillgång till skydd."
+   ],
+   [
+    "P",
+    "Upplevd möjlighet",
+    "Hur möjligt personen bedömer att det är, till exempel att uttrycka en åsikt."
+   ],
+   [
+    "S",
+    "Förväntad sanktion",
+    "Bedömd sannolikhet för en negativ följd, och vilken sorts följd."
+   ],
+   [
+    "B",
+    "Beteende",
+    "Önskad handling, om den utfördes eller inte, och skälet."
+   ]
+  ],
+  "parts_note": "Uteblivet beteende kan bero på att personen inte vill, inte på att möjligheten saknas. Därför mäts önskad handling och konkreta hinder var för sig.",
+  "hyp_heading": "Hypoteser och falsifieringskriterier",
+  "hyp_lead": "Hypoteserna är förslag. Ingen av dem är prövad.",
+  "hyp_head": [
+   "Hypotes",
+   "Påstående",
+   "Förkastas om"
+  ],
+  "hyp_caption": "Fem hypoteser och när de förkastas",
+  "hyp": [
+   [
+    "H1",
+    "Ökad förväntad sanktion föregår ökad självcensur hos samma person.",
+    "en förregistrerad effekt saknas med tillräcklig precision, efter kontroll för tidigare nivåer."
+   ],
+   [
+    "H2",
+    "Upplevd handlingsmöjlighet kan minska trots oförändrade formella rättigheter.",
+    "förändringen helt förklaras av dokumenterade faktiska hinder eller av mätfel."
+   ],
+   [
+    "H3",
+    "Politiskt relaterade drömteman tillför prognosinformation om senare självrapporterat undvikande, utöver vakna riskbedömningar och allmän stress.",
+    "ingen förbättring finns i tidsmässigt separerade testdata."
+   ],
+   [
+    "H4",
+    "Förbättrat institutionellt skydd följs av minskad förväntad sanktion och ökat frivilligt deltagande.",
+    "sambandet förklaras av förändrad mediebevakning eller av selektivt bortfall."
+   ],
+   [
+    "H5",
+    "Psykologiska indikatorer förbättrar prognoser av oberoende dokumenterade institutionella förändringar.",
+    "baslinjemodellen är lika bra eller bättre utanför träningsperioden."
+   ]
+  ],
+  "hyp_note": "Att något kommer före något annat i tid är inte i sig ett belägg för orsak och verkan.",
+  "alt_heading": "Konkurrerande förklaringar",
+  "alt_lead": "Ett samband mellan förväntad sanktion och minskat deltagande kan ha andra orsaker. De måste prövas innan ACC kan sägas tillföra något:",
+  "alt": [
+   "allmän stress, sömnbrist och trauma",
+   "ekonomisk oro",
+   "medieexponering och politisk identifikation",
+   "tidigare ångest",
+   "ändrad benägenhet att rapportera",
+   "gemensamma yttre chocker"
+  ],
+  "alt_note": "Verkliga hot kan också finnas utan att några psykologiska signaler syns. Effekterna måste därför visas vara specifika för politiskt innehåll och inte bara spegla allmän negativ sinnesstämning.",
+  "history_heading": "Historiskt material",
+  "history": "Charlotte Beradts samling av drömmar från 1930-talets Tyskland (Das Dritte Reich des Traums, 1966) är ett kvalitativt historiskt material. Den används bara för att formulera hypoteser och utveckla instrument, inte för att validera prognoser. Samlingen är inte ett representativt urval, och urval, minne, översättning och efterhandsredigering måste granskas. Drömmar är inte förutsägelser och kan inte ensamma visa att ett hot finns.",
+  "ethics_heading": "Etik- och dataskyddsgrind",
+  "ethics_lead": "Inga data samlas in innan grinden är passerad.",
+  "ethics": [
+   "Ingen insamling före etikprövning och en konsekvensbedömning enligt dataskyddsförordningen (GDPR).",
+   "Deltagandet är frivilligt. Den som deltar kan hoppa över frågor och avbryta.",
+   "Inga individdata publiceras: inga råa drömmar, inga små identifierbara grupper och inga individuella riskpoäng.",
+   "Ingen automatisk politisk profilering och ingen klinisk diagnostik.",
+   "Om något visas publikt blir det bara sammanvägda forskningsindikatorer med osäkerhet och alternativa förklaringar. Sidan påstår aldrig att våld kan förutsägas från drömmar."
+  ],
+  "limits_heading": "Avgränsningar",
+  "limits": [
+   "Delstudien har ingen simulator, inga data och inga diagram.",
+   "Begreppen är preliminära. Litteraturen nedan är en startpunkt, inte en genomförd systematisk översikt."
+  ],
+  "sources_heading": "Litteratur",
+  "sources": [
+   "Beradt, C. (1966). Das Dritte Reich des Traums.",
+   "Bermeo, N. (2016). On Democratic Backsliding. Journal of Democracy, 27(1), 5–19.",
+   "Campbell, A., Gurin, G. & Miller, W. E. (1954). The Voter Decides. Row, Peterson.",
+   "Kuran, T. (1995). Private Truths, Public Lies: The Social Consequences of Preference Falsification. Harvard University Press.",
+   "Noelle-Neumann, E. (1974). The Spiral of Silence: A Theory of Public Opinion. Journal of Communication, 24(2), 43–51.",
+   "Schauer, F. (1978). Fear, Risk and the First Amendment: Unraveling the “Chilling Effect”. Boston University Law Review, 58, 685–732."
   ]
  },
  "pv_presumptive": "Forskningsingång under utveckling: nyttan nedan är presumtiv och beror på forskning som ännu inte är gjord.",
