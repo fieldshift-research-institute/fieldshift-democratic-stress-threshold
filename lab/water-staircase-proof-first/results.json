@@ -1,0 +1,58 @@
+{
+  "lennard_jones": {
+    "r_min_over_sigma": "2**(1/6)",
+    "U_min_over_epsilon": -1
+  },
+  "van_der_waals_fluid": {
+    "critical_reduced_T_V_P": [
+      1,
+      1,
+      1
+    ],
+    "reduced_T": 0.9,
+    "spinodal_reduced_volumes": [
+      0.7185971889532534,
+      1.528504964267178
+    ]
+  },
+  "landau_zener": [
+    {
+      "sweep_rate": 0.25,
+      "excited_at_detuning_14": 0.001862030720505748,
+      "excited_at_detuning_28": 0.001867499215798498,
+      "landau_zener_infinite_sweep": 0.0018674427317079893,
+      "finite_window_error": 5.6484090508795645e-08
+    },
+    {
+      "sweep_rate": 1.0,
+      "excited_at_detuning_14": 0.20779209444136257,
+      "excited_at_detuning_28": 0.2078445060869927,
+      "landau_zener_infinite_sweep": 0.20787957635076193,
+      "finite_window_error": 3.507026376922684e-05
+    },
+    {
+      "sweep_rate": 4.0,
+      "excited_at_detuning_14": 0.6757206642615617,
+      "excited_at_detuning_28": 0.6750642336451312,
+      "landau_zener_infinite_sweep": 0.6752319066557773,
+      "finite_window_error": 0.00016767301064601892
+    }
+  ],
+  "schwarzschild_ads": {
+    "T_min_times_L": "sqrt(3)/(2*pi)",
+    "T_HP_times_L": "1/pi",
+    "same_T_times_L": "13/(8*pi)",
+    "r_plus_over_L": [
+      "1/6",
+      "2"
+    ],
+    "heat_capacity_signs": [
+      "negative",
+      "positive"
+    ],
+    "G_times_F_over_L": [
+      "35/864",
+      "-3/2"
+    ]
+  }
+}
