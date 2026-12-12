@@ -20,7 +20,8 @@ class WaterStaircaseProofFirstTest(unittest.TestCase):
             self.assertIn("Återhämtning efter kollaps?", builder.files[f"{proof.BASE}_sv.html"].decode())
             self.assertIn("Recovery after collapse?", builder.files[f"{proof.BASE}.html"].decode())
             for index in ("laboratory/index.html", "laboratory/index_sv.html"):
-                self.assertIn('id="fsri-lab-water-staircase-proof-first"', builder.files[index].decode())
+                self.assertIn(f'id="{proof.ANCHOR}"', builder.files[index].decode())
+                self.assertNotIn("fsri-lab-water-staircase-proof-first", builder.files[index].decode())
             for name in proof.FILES:
                 self.assertEqual(builder.files[f"{proof.BASE}/{name}"], (proof.DIRECTORY / name).read_bytes())
 

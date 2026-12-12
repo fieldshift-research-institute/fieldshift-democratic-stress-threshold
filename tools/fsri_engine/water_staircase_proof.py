@@ -6,6 +6,8 @@ from .util import ROOT, read_json, sha256_bytes, sha256_obj
 DIRECTORY = ROOT / "lab" / "water-staircase-proof-first"
 TOOL = "FSRI-TOOL-WATER-STAIRCASE-PROOF-FIRST"
 BASE = "laboratory/water-staircase-proof-first"
+PARENT_MODULE = "FSRI-LAB-WATER-STAIRCASE"  # FSRI-B46: a deepening, not a module of its own
+ANCHOR = "water-staircase-proof-first"
 FILES = ("PhaseHistory.lean", "InformationLoss.lean", "README.md", "physics_checks.py", "results.json")
 
 

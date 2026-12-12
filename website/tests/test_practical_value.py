@@ -91,7 +91,8 @@ class T02_Pages(unittest.TestCase):
             raw = (SITE / name).read_text(encoding="utf-8")
             text = page(name)
             cards = gate.LAB_CARD.findall(raw)
-            self.assertEqual(len(cards), len(lab_modules()), name)
+            # FSRI-B46: the proof-first card is nested inside the Water Staircase card, not a module card of its own
+            self.assertEqual(len(cards), len(lab_modules()) - 1, name)
             for c in cards:
                 self.assertRegex(c, gate.CARD_HEAD, name)
                 self.assertIn(f"<h4>{HEADING[lang]}</h4>", html.unescape(c))

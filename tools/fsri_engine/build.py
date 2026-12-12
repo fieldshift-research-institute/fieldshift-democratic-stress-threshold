@@ -376,6 +376,18 @@ class Builder:
             p = self.reg.get(pid)
             return ctx.bi(p["name"]) if p and self.decide(p).publish else pid
 
+        def proof_card():
+            if wsproof.TOOL not in tools:
+                return ""
+            te, pd = tools[wsproof.TOOL]
+            pm = read_json(wsproof.DIRECTORY / "module.json")["module_card"]
+            cls = "card is-preview" if pd.preview_only else "card"
+            return (f'<div class="{cls}" id="{wsproof.ANCHOR}"><h4>{esc(ctx.bi(pm["name"]))}{preview_mark(ctx, pd)}</h4>'
+                    f'{self.practical_value_card(ctx, pm, True)}<p>{esc(ctx.bi(pm["summary"]))}</p>'
+                    f'<p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(pm["basis"]))}</p>'
+                    f'<p class="meta">{esc(t["tools"])}</p><ul class="stack"><li>'
+                    f'{link(ctx, te["url"], ctx.bi(te["name"]), te.get("url_sv"))}</li></ul></div>')
+
         def module_card(m, d):
             rows = "".join(
                 f'<tr><th scope="row">{esc(project_name(p["project"]))}</th>'
@@ -395,6 +407,8 @@ class Builder:
             hub = self.ppir.card(ctx) if (self.ppir and m["module_id"] == ppirmod.PARENT_MODULE) else ""
             # FSRI-B45: the preview-only ICD deepening sits inside the same card, after the PPIR entrance
             hub += self.icd.card(ctx) if (self.icd and m["module_id"] == icdmod.PARENT_MODULE) else ""
+            # FSRI-B46: the proof-first method lab is a deepening inside the Water Staircase card, without a module ID
+            hub += proof_card() if m["module_id"] == wsproof.PARENT_MODULE else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["technical"])}: {esc(t["grades"][m["technical_grade"]])}</p>'
                     f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}{hub}</article>')
@@ -412,9 +426,6 @@ class Builder:
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["kinds"][m["kind"]])}</p>'
                     f'{self.practical_value_card(ctx, m, True)}<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
                     f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p>{tool_html}</article>')
-        if wsproof.TOOL in tools:
-            _tool, proof_decision = tools[wsproof.TOOL]
-            planned.append((read_json(wsproof.DIRECTORY / "module.json")["module_card"], proof_decision))
         cards = [module_card(m, d) for m, d in future] + [planned_card(m, d) for m, d in planned]
         fbody = '<div class="stack">' + "".join(cards) + "</div>" if cards else empty(ctx)
         parts.append(section("future", t["future_heading"], fbody, lead=t["future_lead"]))
