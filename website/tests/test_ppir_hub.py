@@ -596,6 +596,31 @@ class FlagsAndProduction(unittest.TestCase):
         self.assertFalse((out / "assets/lab-ppir-recovery.js").exists())
 
 
+class Agency(unittest.TestCase):
+    """FSRI-B44: the ACC sub-study is descriptive only, with the ethics gate and the explicit non-assessment."""
+
+    def test_descriptive_without_data_simulator_or_charts(self):
+        self.assertIn(("agency", "-psychological-agency", False), ppir.PAGES)
+        self.assertNotIn("agency", ppir.PAGE_SCRIPTS)
+        for lang in ("sv", "en"):
+            t = json.loads((D / f"text/{lang}.json").read_text(encoding="utf-8"))
+            html = read(f"laboratory/{ppir.SLUG}-psychological-agency{'_sv' if lang == 'sv' else ''}.html")
+            self.assertNotIn("<svg", html)
+            self.assertNotIn("<canvas", html)
+            self.assertNotIn("<script", html.split("</main>")[0].split("<main", 1)[1])
+            text = ppir.Hub._visible(html)
+            self.assertIn(t["agency"]["not_assessment"], text)
+            for x in t["agency"]["ethics"]:
+                self.assertIn(x, text)
+            self.assertEqual([r[0] for r in t["agency"]["hyp"]], ["H1", "H2", "H3", "H4", "H5"])
+            self.assertEqual([r[0] for r in t["agency"]["parts"]], ["F", "R", "P", "S", "B"])
+            head = (t["pages"]["agency"]["title"] + " " + t["pages"]["agency"]["lead"]).lower()
+            for word in ("nazi", "dröm", "dream", "aftonbladet", "upcoming"):
+                self.assertNotIn(word, head, (lang, word))
+            for word in ("Aftonbladet", "UPCOMING_RESEARCH", "BrainShift", "Kommande forskning"):
+                self.assertNotIn(word, text, (lang, word))
+
+
 class Pages(unittest.TestCase):
     def test_all_pages_exist_in_both_languages(self):
         for p in PAGES:
@@ -610,7 +635,9 @@ class Pages(unittest.TestCase):
                 self.assertEqual(ids[:2], ["about-module", "practical-value"], p + lang)
                 t = json.loads((D / f"text/{lang[1:] or 'en'}.json").read_text(encoding="utf-8"))
                 sec = html.split('id="practical-value"', 1)[1].split("</section>", 1)[0]
-                for point in t["practical_value"] + [t["pv_presumptive"]]:
+                # the ACC sub-study states its own value (FSRI-B44); every other page the entrance's
+                own = t["agency"]["practical_value"] if p.endswith("-psychological-agency") else t["practical_value"]
+                for point in own + [t["pv_presumptive"]]:
                     self.assertIn(escape(point, quote=True), sec, p + lang)
                 self.assertEqual(html.count("<h1"), 1)
                 self.assertNotIn("style=", html)

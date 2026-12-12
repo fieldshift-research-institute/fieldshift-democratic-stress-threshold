@@ -41,7 +41,8 @@ PAGES = (("overview", "", False), ("mandate", "-mandate-vs-power", True), ("reco
          ("conflict", "-conflict-feedback", True), ("moving_map", "-moving-map-explorer", True),
          ("contribution", "-contribution-and-next-steps", False), ("development", "-model-development", False),
          ("evidence", "-evidence-validation", False), ("methodology", "-research-methodology", False),
-         ("roadmap", "-research-roadmap", False), ("glossary", "-glossary", False))
+         ("roadmap", "-research-roadmap", False), ("agency", "-psychological-agency", False),
+         ("glossary", "-glossary", False))
 # Pages that may reach a production build, each bound to its registry tool entry: Mandat och makt (FSRI-B42) and,
 # under one entry, every other page of the entrance (FSRI-B43).
 ENTRANCE_TOOL = "FSRI-TOOL-PPIR-ENTRANCE"
@@ -252,11 +253,13 @@ class Hub:
             parts.append(f'<p class="ppir-notice">{esc(t["experimental_notice"])}</p>')
         return "".join(parts)
 
-    def practical_value(self, ctx):
+    def practical_value(self, ctx, key=None):
+        """Presumptive practical value, second on every page (FSRI-B35). A page may state its own list."""
         lab_t = ctx.t["pages"]["laboratory"]
         t = self.T(ctx)
+        own = t.get(key, {}).get("practical_value") if isinstance(t.get(key), dict) else None
         return section("practical-value", lab_t["pv_heading"],
-                       f'<p class="meta">{esc(t["pv_presumptive"])}</p>{_ul(t["practical_value"])}'
+                       f'<p class="meta">{esc(t["pv_presumptive"])}</p>{_ul(own or t["practical_value"])}'
                        f'<p class="meta">{esc(lab_t["pv_motto"])}</p>')
 
     def frame(self, ctx, key, body_sections, first_extra=""):
@@ -273,7 +276,7 @@ class Hub:
         parts = [page_head(ctx, p["title"], p["lead"], crumbs),
                  f'<link rel="stylesheet" href="{esc(ctx.root)}assets/lab-ppir.css">',
                  section("about-module", t["about_heading"], first),
-                 self.practical_value(ctx)]
+                 self.practical_value(ctx, key)]
         guide = t.get(key, {}).get("guide") if isinstance(t.get(key), dict) else None
         if key in PAGE_SCRIPTS and guide:
             steps = "".join(f"<li>{esc(x)}</li>" for x in guide["steps"])
@@ -886,6 +889,30 @@ class Hub:
         ]
         return self.frame(ctx, "roadmap", body)
 
+    def agency(self, ctx):
+        """Descriptive sub-study (owner decision FSRI-B44): question, working concept, hypotheses and the ethics gate.
+        No simulator, no data and no charts; not a module, an identifier or a status of its own (FSRI-B31, FSRI-B32)."""
+        t = self.T(ctx)
+        a = t["agency"]
+        notes = (f'<p class="ppir-notice">{esc(a["status_note"])}</p>'
+                 f'<p class="ppir-notice"><strong>{esc(a["not_assessment"])}</strong></p>')
+        body = [
+            section("question", a["question_heading"], notes + "".join(f"<p>{esc(x)}</p>" for x in a["question"])),
+            section("concept", a["concept_heading"], f'<p>{esc(a["concept"])}</p><h3>{esc(a["absorption_heading"])}</h3>'
+                    + _ul(a["absorption"])),
+            section("breakdown", a["parts_heading"], _table(a["parts_head"], a["parts"], caption=a["parts_caption"])
+                    + f'<p class="meta">{esc(a["parts_note"])}</p>', lead=a["parts_lead"]),
+            section("hypotheses", a["hyp_heading"], _table(a["hyp_head"], a["hyp"], caption=a["hyp_caption"])
+                    + f'<p class="meta">{esc(a["hyp_note"])}</p>', lead=a["hyp_lead"]),
+            section("alternatives", a["alt_heading"], f'<p>{esc(a["alt_lead"])}</p>' + _ul(a["alt"])
+                    + f'<p>{esc(a["alt_note"])}</p>'),
+            section("history", a["history_heading"], f'<p>{esc(a["history"])}</p>'),
+            section("ethics", a["ethics_heading"], _ul(a["ethics"]), lead=a["ethics_lead"]),
+            section("limits", a["limits_heading"], _ul([a["not_assessment"]] + a["limits"])),
+            section("literature", a["sources_heading"], _ul(a["sources"])),
+        ]
+        return self.frame(ctx, "agency", body)
+
     # ---------- lab card (inside the CapacityShift card) ----------
     def card(self, ctx):
         if not self.pages:
@@ -910,7 +937,7 @@ class Hub:
         fns = {"overview": self.overview, "mandate": self.mandate, "recovery": self.recovery, "conflict": self.conflict,
                "moving_map": self.moving_map, "contribution": self.contribution, "development": self.development,
                "glossary": self.glossary, "evidence": self.evidence, "methodology": self.methodology,
-               "roadmap": self.roadmap}
+               "roadmap": self.roadmap, "agency": self.agency}
         if not self.pages:
             return []
         for key, suffix, _sim in self.pages:
