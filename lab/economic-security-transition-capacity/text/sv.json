@@ -1,0 +1,333 @@
+{
+ "schema": "fsri-icd-text/1",
+ "lang": "sv",
+ "module_name": "Ekonomisk trygghet och omställningskapacitet",
+ "ingress": "Hur hänger arbetslöshetsförsäkringens utformning ihop med människors realiserbara möjligheter att gå vidare till hållbart arbete? Fördjupningen skiljer det ekonomiska incitamentet att agera från den realiserbara förmågan att agera. Den använder 2025 års reform av den svenska arbetslöshetsförsäkringen som fallstudie och prövar om ett eget begrepp alls behövs.",
+ "status_label": "Förhandsversion för ägarens granskning",
+ "status_detail": "Fördjupningen visas bara i förhandsbygget. Den har inget FSRI-ID och annonseras inte som kommande forskning. Alla modeller är syntetiska och inget här är en skattning för Sverige eller för någon person.",
+ "about_heading": "Om fördjupningen",
+ "subnav_label": "Sidor i Ekonomisk trygghet och omställningskapacitet",
+ "synthetic_heading": "Syntetisk demonstrationsmodell.",
+ "label": "Parametrarna är illustrativa och inte empiriska skattningar för någon person, grupp eller något land.",
+ "not_calculator": "Detta är inte en ersättningskalkylator. Bara a-kassan kan besluta om ersättning. Modellen förenklar reglerna och antar en nettoandel i stället för att räkna ut skatt.",
+ "nojs": "Den interaktiva delen kräver JavaScript. Tabellerna på sidan visar modellens referensvärden utan det.",
+ "na": "–",
+ "never": "inte inom tidshorisonten",
+ "pv_presumptive": "Förmodat värde: det har inte prövats med användare.",
+ "practical_value": [
+  "Visar reformens regler (dagar, nivåer, nedtrappning, tak) som versionerade data med källa för varje parameter, skilda från varje bedömning av effekter.",
+  "Skiljer på två saker som ofta blandas ihop: det ekonomiska incitamentet att agera och den realiserbara förmågan att agera.",
+  "Visar med syntetiska data vilka jämförelser som kan och inte kan skilja en reformeffekt från selektion, konjunktur eller undanträngning.",
+  "Ger en testpanel som vem som helst kan köra i webbläsaren för att kontrollera modellernas matematik och falsifieringstester."
+ ],
+ "controls": {"reset": "Återställ", "export_json": "Exportera JSON", "export_csv": "Exportera CSV",
+  "export_note": "Exporterna innehåller bara syntetiska värden, med modellversion, regeluppsättning och dess källor. Inget skickas någonstans; filen skapas i din webbläsare."},
+ "status": {
+  "caption": "Status på fyra separata axlar",
+  "axis": "Axel", "value": "Nuvarande läge",
+  "axes": {"software": "Programvara", "scientific": "Vetenskaplig nivå", "evidence": "Evidens", "publication": "Publicering"},
+  "values": {"EXPERIMENTAL": "Experimentell", "CONCEPT": "Koncept", "SYNTHETIC_ONLY": "Endast syntetiska data; reglerna kontrollerade mot lagtexten",
+   "OWNER_REVIEW": "Ägarens granskning (endast förhandsversion)"},
+  "note": "Axlarna ändras bara genom ett ägarbeslut (FSRI-B45)."
+ },
+ "card": {
+  "meta": "Fördjupning av CapacityShift · fallstudie: svensk arbetslöshetsförsäkring 2025",
+  "validation": "Endast syntetiska modeller. Ingen empirisk validering är gjord.",
+  "enter": "Öppna fördjupningen"
+ },
+ "pages": {
+  "overview": {"nav": "Översikt", "title": "Ekonomisk trygghet och omställningskapacitet",
+   "lead": "Incitament och förmåga, hållna isär: en forskningsfördjupning under CapacityShift.",
+   "description": "Vad fördjupningen frågar, hur den är byggd och vad den inte påstår."},
+  "case": {"nav": "Fallstudie", "title": "Fallstudie: svensk arbetslöshetsförsäkring från 1 oktober 2025",
+   "lead": "Reglerna som data, de publicerade observationerna med sina begränsningar, och vad de kan och inte kan visa.",
+   "description": "Reformens regler kontrollerade mot lagtexten och ett register över observationer med evidensstatus."},
+  "absorption": {"nav": "Absorptionstest", "title": "Absorptionstest: förklarar ett etablerat begrepp redan detta?",
+   "lead": "Ett nytt begrepp behövs bara om etablerad teori inte kan förklara samma observationer.",
+   "description": "Jämförelse med sökteori, likviditet, knapphet, förmågor och tidigare FSRI-begrepp."},
+  "hypotheses": {"nav": "Hypoteser", "title": "Hypoteser och orsaksstruktur",
+   "lead": "Åtta tvåsidiga hypoteser och de vägar som konkurrerande förklaringar tar.",
+   "description": "H1–H8 med operationalisering och falsifiering, och orsaksdiagrammet."},
+  "policy": {"nav": "Regler och marginaler", "title": "Simulator 1: regler och ekonomiska marginaler",
+   "lead": "Ersättningsdagar, nivå per dag och en buffertbana, från reglerna som data.",
+   "description": "En regelmotor som gör om en regeluppsättning till månadsersättning och marginaler. Inte en ersättningskalkylator."},
+  "transitions": {"nav": "Övergångar", "title": "Simulator 2: övergångar från arbetslöshet",
+   "lead": "Vart människor går från arbetslöshet, och varför att lämna ersättningen inte är detsamma som att få ett jobb.",
+   "description": "En månadsmodell med konkurrerande utflöden till arbete, tillfälligt arbete, utbildning, annat stöd och utträde."},
+  "channels": {"nav": "Incitament och förmåga", "title": "Simulator 3: incitaments- och förmågekanaler",
+   "lead": "En regeländring delad i en incitamentskanal och en förmågekanal, som visas var för sig.",
+   "description": "Två kanaler, sex scenarier, ett känslighetsrutnät och seedad osäkerhet."},
+  "tests": {"nav": "Testpanel", "title": "Testpanel: matematik, falsifiering och parameteråtervinning",
+   "lead": "Varje test körs i din webbläsare och sparar vad det förväntade sig och vad det fick.",
+   "description": "Körbara kontroller av modellerna, tio falsifieringstester och parameteråtervinning."},
+  "methodology": {"nav": "Metod och förregistrering", "title": "Metod, designer och utkast till förregistrering",
+   "lead": "Vad en empirisk studie skulle kräva, och vad som inte görs.",
+   "description": "Estimand, designer, datakrav och förregistreringsutkastets status."}
+ },
+ "overview": {
+  "purpose_heading": "Frågan",
+  "purpose": "En regel kan höja det ekonomiska incitamentet att hitta arbete och samtidigt minska vad en person faktiskt kan göra: resa, ställa om, söka brett eller vänta på ett jobb som passar. Fördjupningen kallar fallet där incitamentet stiger medan förmågan sjunker för incitaments–förmågedivergens. Det är ett arbetsbegrepp: det är preliminärt och slopas om etablerad teori förklarar samma observationer.",
+  "questions_heading": "Frågor",
+  "questions": [
+   "Vilka regler gäller, och hur blir de månadsinkomst och marginaler för olika personer?",
+   "Ändras övergångarna till hållbart arbete, och kan det skiljas från flyttar till annat stöd eller ut från arbetskraften?",
+   "Kan incitamentskanalen och förmågekanalen skiljas åt, och pekar de någon gång åt olika håll?",
+   "Tillför ett eget begrepp något utöver etablerade förklaringar?"
+  ],
+  "parts_heading": "Delar",
+  "simulators_off": "Simulatorerna och testpanelen är avstängda i detta bygge.",
+  "connections_heading": "Plats i FSRI",
+  "connections": [
+   "CapacityShift: fördjupningen använder dess åtskillnad mellan formell och realiserad tillgång och de gemensamma evidensstatusarna.",
+   "Anticipatory Capacity Contraction (FSRI-B44): en delstudie under PPIR-ingången om hur förväntad förlust snävar in handlingsutrymmet. Ett närliggande begrepp som absorptionstestet måste ta hänsyn till.",
+   "Demokratisk kapacitet: om ekonomisk otrygghet påverkar deltagande och förtroende (H5) väntar på ett ägarbeslut om en egen modell."
+  ],
+  "limits_heading": "Vad fördjupningen inte påstår",
+  "limits": [
+   "Den påstår inte att reformen har haft någon effekt, åt något håll.",
+   "Den skattar ingenting för Sverige eller för någon person. Alla beteendeparametrar är syntetiska.",
+   "Den är inte en ersättningskalkylator och ersätter inte a-kassans beslut.",
+   "Den samlar inte in data. Det finns ingen enkät, inget formulär och ingen uppladdning, och bygget stoppas om flaggan för datainsamling slås på."
+  ]
+ },
+ "case": {
+  "rules_heading": "Reglerna som versionerade data",
+  "rules_lead": "Regeluppsättning SE-UI-2025-10, kontrollerad 12 december 2026 mot lagtexten. Simulatorerna läser samma fil.",
+  "rules_cols": ["Parameter", "Värde", "Källa"],
+  "rule_rows": {
+   "period": "Ersättningsperiod efter antal månader",
+   "alt": "Alternativregel (fyra månader i följd)",
+   "income": "Inkomstvillkor",
+   "levels": "Nivå efter medlemskap",
+   "steps": "Nedtrappning",
+   "cap": "Högsta månadsinkomst som räknas",
+   "days_per_month": "Ersättningsdagar per månad (beräkningsenhet)",
+   "floor": "Lägsta belopp"
+  },
+  "values": {
+   "period": "{a} dagar vid 11–12 månader, {b} dagar vid 8–10, {c} dagar vid 4–7",
+   "alt": "{d} dagar",
+   "income": "Minst {t} kr på 12 månader och minst {m} kr under minst {n} månader",
+   "levels": "{x} % (medlem 12 månader), {y} % (medlem 6 månader), {z} % (övriga)",
+   "steps": "−{p} procentenheter efter dag {q}; ytterligare −{r} efter dag {s}",
+   "cap": "{c} kr i månaden",
+   "days_per_month": "{d}",
+   "floor": "Inte funnet i de lästa texterna: saknas, inte noll"
+  },
+  "transition_note": "En ersättningsperiod som började före 1 oktober 2025 fortsätter enligt de tidigare reglerna (övergångsbestämmelser). De tidigare reglerna har inte kontrollerats här, så simulatorerna jämför med en hypotetisk regeluppsättning utan nedtrappning, som överallt är märkt som hypotetisk.",
+  "unverified_heading": "Inte kontrollerat",
+  "observations_heading": "Publicerade observationer och deras evidensstatus",
+  "observations_lead": "Varje påstående är en rad i ett register som bara får läggas till. Ett påstående ändras aldrig; en ny rad anger ny status med källa. PRIMARY_VERIFIED betyder att påståendet stämmer med primärkällan, inte att det visar en reformeffekt.",
+  "obs_cols": ["Påstående", "Evidensstatus", "Källa och begränsningar"],
+  "claim_topics": {
+   "SE-UI-01": "Reglerna gäller från 1 oktober 2025; pågående perioder behåller de tidigare reglerna",
+   "SE-UI-02": "Ersättningsperioder på 300, 200 och 100 dagar, och 66 dagar enligt alternativregeln",
+   "SE-UI-03": "Inkomstvillkor på 120 000 kr på 12 månader och 11 000 kr under minst fyra månader",
+   "SE-UI-04": "Nivån sänks med 10 procentenheter efter 100 dagar och med ytterligare 5 efter 200",
+   "SE-UI-05": "Högsta inkomst som räknas: 34 000 kr i månaden",
+   "SE-UI-06": "Nivåer på 80, 60 eller 50 procent beroende på medlemskap",
+   "SE-UI-07": "Ett lägsta ersättningsbelopp enligt de nya reglerna",
+   "SE-UI-08": "En a-kassa: 40,2 procent (gamla regler) och 39,3 procent (nya regler) hade använt mer än 100 ersättningsdagar efter sju månader",
+   "SE-UI-09": "En facklig a-kassas undersökning: sju av tio arbetslösa medlemmar upplever ekonomin som ett hinder för att söka jobb",
+   "SE-UI-10": "83 procent av yrkesverksamma medlemmar oroar sig för ekonomin om de skulle bli arbetslösa",
+   "SE-UI-11": "En ledare bedömer att reformen har misslyckats"
+  },
+  "claim_notes": {
+   "SE-UI-08": "De två siffrorna kommer från olika definierade grupper: alla beslut enligt de gamla reglerna, men bara beslut med mer än 100 dagar enligt de nya. Måttet är använda dagar, inte arbete. Utgivaren skriver själv att skillnaden kan ha andra orsaker. Ingen orsaksskattning.",
+   "SE-UI-09": "En medlemspanel i ett förbund, 516 arbetslösa svarande av 9 428 intervjuer, maj–juni 2026. Frågeformulering och svarsfrekvens hittades inte. En upplevelse, inte en uppmätt effekt.",
+   "SE-UI-10": "Källan säger åtta av tio medlemmar, inte 83 procent av de yrkesverksamma medlemmarna.",
+   "SE-UI-11": "Åsiktsmaterial: en politisk bedömning, inte belägg för en effekt. Författare och datum inte kontrollerade. Används bara för att formulera hypoteser."
+  },
+  "evidence_values": {"UNKNOWN": "Okänd", "REPORTED": "Rapporterad, inte kontrollerad", "PRIMARY_VERIFIED": "Stämmer med primärkällan",
+   "INDEPENDENTLY_CORROBORATED": "Oberoende bekräftad", "CONTRADICTED": "Motsägs av källan", "DISPUTED": "Omstridd",
+   "NOT_APPLICABLE": "Inte tillämplig"},
+  "history_note": "Tidigare statusar för samma påstående finns kvar i registerfilen.",
+  "reading_heading": "Så ska observationerna läsas",
+  "reading": [
+   "Ingen av observationerna är en skattning av reformens effekt. Två av dem beskriver medlemmar i en a-kassa eller ett förbund.",
+   "Att jämföra dem som fortfarande är arbetslösa efter 100 dagar under olika regler blandar ihop reformen med selektion: de som är kvar skiljer sig från dem som har gått vidare (se övergångssimulatorn).",
+   "En orsaksskattning kräver en design som använder övergångsbestämmelsen, en jämförelsegrupp och en kontroll för konjunkturen (se Metod)."
+  ],
+  "register_meta": "Register: lab/economic-security-transition-capacity/evidence.jsonl · fall {case} (preliminärt) · {n} rader · validerat med CapacityShifts gemensamma registerkod."
+ },
+ "absorption": {
+  "lead": "Tabellen visar för varje etablerat begrepp vad det redan förklarar och vad som måste visas för att ett eget begrepp ska tillföra något. Referenserna anges som författare och år. De är ännu inte kontrollerade mot originalpublikationerna och kontrolleras före en eventuell publicering.",
+  "cols": ["Begrepp", "Förklarar redan", "Vad ICD skulle behöva tillföra", "Test"],
+  "rows": [
+   ["Jobbsökande och matchning (Diamond; Mortensen; Pissarides)", "Lägre ersättning höjer sökansträngningen och sänker reservationslönen; matchningen beror på lediga jobb.", "En effekt på sökkvalitet eller matchning som sökansträngningen inte förklarar.", "Sökintensitet och sökkvalitet mätta var för sig (H3)."],
+   ["Reservationslön", "Lägre ersättning gör att människor tackar ja till lägre bud tidigare.", "Sämre långsiktiga matchningar som inte bara är lägre lön.", "Återkomst och anställningens längd (H8)."],
+   ["Moral hazard och likviditet i arbetslöshetsförsäkringen (Chetty 2008)", "Ersättningen påverkar utflödet både genom en incitamentseffekt och en likviditetseffekt; likviditetseffekten är större för dem utan buffert.", "Troligen lite: detta är det närmaste etablerade begreppet. ICD måste visa något utöver likviditetseffekten, annars absorberas det.", "Test J: vinst utanför urvalet av förmågemått utöver likviditet."],
+   ["Konsumtionsutjämning", "Ersättningen låter hushåll hålla uppe konsumtionen medan de söker.", "Följder för sökandet som går utöver konsumtionen.", "Buffertbana och sökkostnader i simulator 1."],
+   ["Knapphet och kognitiv bandbredd (Mullainathan och Shafir 2013)", "Ekonomisk press kan ta uppmärksamhet och försämra beslut.", "Ett mätbart samband från press till sökkvalitet, skilt från incitamentet.", "Mediatoranalys med stress som mediator, inte kontroll."],
+   ["Förmågeansatsen (Sen; Nussbaum)", "Formell möjlighet och verklig handlingsfrihet skiljer sig åt.", "Ett operationellt, prövbart mått för detta fall.", "Förmågemått validerade före användning (parameteråtervinningen visar kostnaden för mätfel)."],
+   ["Ekonomisk otrygghet", "Upplevd risk för förlust påverkar beteende och välbefinnande.", "Inget nytt begrepp; ett mått som ICD skulle behöva använda.", "—"],
+   ["Politisk självtillit och policyåterkoppling", "Politik formar hur människor ser på staten och sitt eget inflytande.", "Väntar på modellen för demokratisk kapacitet (H5).", "Test I (inte tillämpligt tills dess)."],
+   ["Formal–Realized Access Gap (CapacityShift)", "Gapet mellan formell och realiserad tillgång.", "ICD kan vara ett specialfall: gapet orsakat av ekonomisk press.", "Ägaren avgör: specialfall eller eget begrepp."],
+   ["Anticipatory Capacity Contraction (FSRI-B44)", "Förväntad förlust kan snäva in handlingsutrymmet innan förlusten sker.", "ICD gäller realiserad press efter en regeländring, inte bara förväntan.", "Tidpunkt: före eller efter att ersättningen sänks."]
+  ],
+  "verdict_heading": "Nuvarande bedömning",
+  "verdict": "Inte bedömt. Det närmaste begreppet är likviditetseffekten i arbetslöshetsförsäkringens ekonomi. Om inte förmågemåtten tillför förklaringsvärde utöver likviditet i oberoende data (H6, test J) bör begreppet registreras som ABSORBED."
+ },
+ "hypotheses": {
+  "lead": "Alla hypoteser är tvåsidiga: en effekt åt något håll eller ingen effekt är alla möjliga resultat. De är registrerade med status PROPOSED och design EXPLORATORY.",
+  "cols": ["Hypotes", "Påstående", "Operationalisering", "Status"],
+  "status_values": {"PROPOSED": "Föreslagen", "PREREGISTERED": "Förregistrerad", "SUPPORTED": "Stöds", "NOT_SUPPORTED": "Stöds inte", "ABSORBED": "Absorberad"},
+  "items": {
+   "ICD-H1": ["Reformeffekt", "Arbetslöshetsförsäkringens utformning påverkar sannolikheten att gå vidare till hållbart arbete.", "Arbete som påbörjas inom 180 dagar och varar minst 90 dagar; tvåsidigt."],
+   "ICD-H2": ["Resursbegränsning", "Ekonomisk press kan minska de realiserbara möjligheterna att söka och ta lämpligt arbete, särskilt med små buffertar.", "Samspel med den likvida bufferten mätt före exponeringen."],
+   "ICD-H3": ["Incitaments–förmågedivergens", "Sökintensitet och sökkvalitet kan röra sig åt olika håll efter en ändring av incitamenten.", "Intensitet och kvalitet mätta var för sig; inget index."],
+   "ICD-H4": ["Undanträngning", "Lägre ersättning kan öka flyttar till annat stöd eller ut från arbetskraften utan motsvarande ökning av sysselsättningen.", "Att lämna ersättningen räknas inte som arbete."],
+   "ICD-H5": ["Demokratisk kapacitet", "Ekonomisk otrygghet kan påverka deltagande, självtillit och förtroende, åt något håll.", "Väntar på ett ägarbeslut om modellen för demokratisk kapacitet."],
+   "ICD-H6": ["Inkrementell validitet", "Förmågemått förbättrar prognosen utöver ersättningsnivå, tidigare inkomst, utbildning och efterfrågan.", "Vinst i oberoende testdata, modellerna M0–M4."],
+   "ICD-H7": ["Heterogena effekter", "Effekterna skiljer sig efter buffert, inkomst, utbildning, historik, region, yrke, hushåll och periodens längd.", "Undergrupper bestämda före analysen."],
+   "ICD-H8": ["Anställningens kvalitet", "En snabbare övergång till arbete behöver inte betyda bättre etablering på sikt.", "Återkomst, matchningskvalitet och varaktighet som separata utfall."]
+  },
+  "dag_heading": "Orsaksstruktur",
+  "dag_lead": "Diagrammets vägar som en lista. En pil betyder ”kan påverka”; det är ett antagande som ska prövas, inte ett resultat.",
+  "edges": [
+   "Regeländring → incitament (ersättningsgraden sjunker med tiden)",
+   "Regeländring → förmåga (bufferten tar slut fortare)",
+   "Incitament → sökintensitet → övergång",
+   "Förmåga → sökkvalitet och möjlighet att ställa om eller flytta → övergång",
+   "Konjunktur och lokal efterfrågan → övergång (och, genom uppsägningar, → vilka som blir arbetslösa)",
+   "Vilka som blir arbetslösa (sammansättning) → övergång; den ändras med konjunkturen, inte med reglerna",
+   "Arbetslöshetens längd → vilka som fortfarande är arbetslösa (selektion) → uppmätt utflöde",
+   "Regeländring → annat stöd eller utträde ur arbetskraften (undanträngning), som ser ut som att ”lämna ersättningen”"
+  ],
+  "rivals_heading": "Konkurrerande förklaringar som varje analys måste hantera",
+  "rivals": ["Konjunktur och efterfrågan", "De nyinskrivnas sammansättning", "Andra reformer samtidigt", "Selektion efter dag 100", "Undanträngning till annat stöd", "Mätfel i förmåga"]
+ },
+ "policy": {
+  "practical_value": [
+   "Visar hur en regeluppsättning blir ersättningsdagar, nivå per dag och månadsbelopp, med källan för varje parameter.",
+   "Visar när en buffert skulle ta slut under angivna antaganden som går att ändra, och jämför reglerna med en regeluppsättning utan nedtrappning.",
+   "Gör reglerna prövbara: gränserna vid 4, 8 och 11 månader och vid dag 100 och 200 täcks av testerna."
+  ],
+  "model_heading": "Modell",
+  "model": "Ersättningsdagarna följer av antal månader och inkomstvillkoret; nivån sjunker efter dag 100 och dag 200; månadsunderlaget är en tolftedel av inkomsten, med tak. Nettoersättningen är brutto gånger en antagen nettoandel. Bufferten ändras varje månad med nettoersättning minus utgifter och sökkostnader.",
+  "reference_heading": "Referensexempel",
+  "reference_lead": "Standardexempel, båda regeluppsättningarna: inkomst 360 000 kr på 12 månader, medlem i 12 månader, nettoandel 0,75, utgifter 16 000 kr och sökkostnader 800 kr i månaden, buffert 30 000 kr.",
+  "ref_cols": ["Månad", "Brutto (kontrollerade regler)", "Brutto (utan nedtrappning, hypotetisk)", "Buffert (kontrollerade regler)", "Buffert (utan nedtrappning)"],
+  "ref_summary": "Ersättningsdagar {d}; månadsunderlag {b} kr; bufferten tar slut i månad {m1} med de kontrollerade reglerna och i månad {m2} med den hypotetiska regeluppsättningen.",
+  "js": {
+   "rules": "Regeluppsättning", "rules_verified": "SE-UI-2025-10 (kontrollerad)", "rules_hypothetical": "Utan nedtrappning (hypotetisk)",
+   "months": "Månader som uppfyller villkoret (av 12)", "income": "Inkomst på 12 månader (kr)", "consecutive": "Längsta följd av månader",
+   "membership": "Medlemskap", "member12": "Medlem 12 månader (80 %)", "member6": "Medlem 6 månader (60 %)", "other": "Övriga (50 %)",
+   "net_share": "Nettoandel (antagande)", "expenses": "Utgifter i månaden (kr)", "search": "Sökkostnader i månaden (kr)",
+   "buffer": "Buffert vid start (kr)",
+   "summary": "{days} ersättningsdagar · månadsunderlag {base} kr · bufferten tar slut: {when}",
+   "not_eligible": "Inte berättigad enligt denna regeluppsättning (0 dagar)",
+   "month_word": "månad {m}", "never": "inte inom 24 månader",
+   "chart_title": "Buffert per månad, båda regeluppsättningarna", "chart_desc": "Linjediagram över bufferten i kronor under 24 månader. Heldragen: vald regeluppsättning. Streckad: den andra.",
+   "legend_selected": "Vald regeluppsättning", "legend_other": "Den andra regeluppsättningen",
+   "table_caption": "Månad för månad", "cols": "Månad|Betalda ersättningsdagar|Nivå (%)|Brutto|Netto|Marginal|Buffert",
+   "warn": "Inte en ersättningskalkylator. Skatt, andra inkomster, karensdagar och individuella förhållanden ingår inte."
+  }
+ },
+ "transitions": {
+  "practical_value": [
+   "Visar att färre med ersättning kan betyda fler med annat stöd eller utanför arbetskraften, inte fler i arbete.",
+   "Visar varför utflödet bland dem som fortfarande är arbetslösa sjunker med tiden även när ingens chanser ändras (selektion).",
+   "Skiljer utflöden under första perioden från återkommande arbetslöshet."
+  ],
+  "model_heading": "Modell",
+  "model": "En månatlig Markovmodell. Arbetslösheten delas upp efter längd; varje månad kan en person gå till arbete (E), tillfälligt arbete (T), utbildning (K), annat stöd (A) eller utträde ur arbetskraften (X), med multinomiala logitsannolikheter. Utflödena till E och T beror på en incitamentssignal och en förmågesignal från simulator 1. Man kan återvända från E, T, K och A till arbetslöshet.",
+  "reference_heading": "Referensvärden",
+  "ref_cols": ["Månad", "Arbetslösa", "Arbete (E)", "Tillfälligt (T)", "Utbildning (K)", "Annat stöd (A)", "Utträde (X)"],
+  "ref_caption": "Andelar av en kohort som blir arbetslös i månad 0, kontrollerad regeluppsättning, syntetiska standardparametrar.",
+  "selection_heading": "Selektion: varför utflödet sjunker utan att någon ändras",
+  "selection": "Två lika stora syntetiska grupper har konstanta månatliga utflödessannolikheter på 0,25 och 0,05. Bland dem som fortfarande är arbetslösa sjunker den genomsnittliga sannolikheten från {h0} i månad 0 till {h5} i månad 5, eftersom gruppen med högre sannolikhet går vidare först.",
+  "js": {
+   "rules": "Regeluppsättning", "rules_verified": "SE-UI-2025-10 (kontrollerad)", "rules_hypothetical": "Utan nedtrappning (hypotetisk)",
+   "beta_I": "Vikt för incitamentssignalen (βI)", "beta_C": "Vikt för förmågesignalen (βC)",
+   "buffer": "Buffert vid start (kr)", "alt_shift": "Extra dragning mot annat stöd (logitförskjutning)",
+   "chart_title": "Andelar under 36 månader", "chart_desc": "Linjediagram över andelarna arbetslösa, i arbete (E plus T) och med annat stöd eller utanför arbetskraften (A plus X) under 36 månader.",
+   "legend_U": "Arbetslösa", "legend_W": "I arbete (E + T)", "legend_O": "Annat stöd eller utträde (A + X)",
+   "table_caption": "Andelar vid utvalda månader", "cols": "Månad|Arbetslösa|E|T|K|A|X|Återkommande (kumulativt)",
+   "compare": "I månad 12: arbetslösa {u}, i arbete {w}. Mot den andra regeluppsättningen: arbetslösa {du}, i arbete {dw}.",
+   "mass": "Summa av andelarna: {s} (ska vara 1)"
+  }
+ },
+ "channels": {
+  "practical_value": [
+   "Visar att en total effekt nära noll kan dölja två kanaler som drar åt olika håll.",
+   "Håller isär incitamentskanalen och förmågekanalen i stället för att lägga ihop dem till ett index.",
+   "Visar hur säker uppdelningen är när parametrarna är osäkra."
+  ],
+  "model_heading": "Modell",
+  "model": "Pr(övergång) = Λ(α + βI·I + βC·C + βO·O + βM·M). En regeländring flyttar incitamentet I med ΔI och förmågan C med ΔC. Ändringen i den linjära prediktorn är exakt βI·ΔI + βC·ΔC; på sannolikhetsskalan är de två delarna incitamentskanalen och förmågekanalen till första ordningen, och resten visas separat.",
+  "reference_heading": "Referensexempel",
+  "reference": "Syntetiska standardvärden: βI = βC = 0,8, ΔI = +0,2, ΔC = −0,2. Incitamentskanal {i}, förmågekanal {c}, total ändring {t}. Divergens: incitamentet stiger och förmågan sjunker.",
+  "js": {
+   "preset": "Scenario", "presets": "Standard (motverkande, tar ut varandra)|Bara incitament|Bara förmåga|Ingen effekt|Incitamentet dominerar|Förmågan dominerar",
+   "bI": "βI (vikt för incitament)", "bC": "βC (vikt för förmåga)", "dI": "ΔI (ändring i incitament)", "dC": "ΔC (ändring i förmåga)",
+   "I": "I före", "C": "C före", "alpha": "α (utgångsläge)", "sd": "Osäkerhet i β (sd)",
+   "out_p": "Sannolikhet före {p0}, efter {p1}; total ändring {t}",
+   "out_ch": "Incitamentskanal {i} · förmågekanal {c} · rest {r}",
+   "divergence_yes": "Divergens: incitamentet stiger medan förmågan sjunker.",
+   "divergence_no": "Ingen divergens i detta scenario.",
+   "band": "Seedad osäkerhet (500 dragningar, seed 2026): total ändring 5 % {t5}, median {t50}, 95 % {t95}",
+   "grid_caption": "Total ändring för kombinationer av ΔI (rader) och ΔC (kolumner)",
+   "chart_title": "Två kanaler och totalen", "chart_desc": "Stapeldiagram med tre staplar: incitamentskanal, förmågekanal och total ändring.",
+   "bar_i": "Incitament", "bar_c": "Förmåga", "bar_t": "Totalt"
+  }
+ },
+ "tests": {
+  "practical_value": [
+   "Låter vem som helst kontrollera att modellerna gör det dokumentationen säger, utan att installera något.",
+   "Visar om metoderna kan skilja mekanismerna åt i syntetiska data där sanningen är känd.",
+   "Sparar varje körning med indata, seed, förväntat och faktiskt värde, så att ett resultat kan kontrolleras och upprepas."
+  ],
+  "intro": "Tryck på Kör. Webbläsaren kör testerna ett i taget och fyller i tabellen; inget har en status innan det har körts. Reproduktionstesterna jämför webbläsarens resultat med referenskörningen i Python (reference_results.json) med relativ tolerans 1e-9.",
+  "categories_heading": "Kategorier",
+  "categories": [
+   "Matematik: satserna i modelldokumentationen (nivåer, gränser, tak, giltiga sannolikheter, massbevarande, analytiskt riktmärke, selektion, kanaluppdelning).",
+   "Reproduktion: webbläsaren återskapar referenskörningen i Python, inklusive de syntetiska slumptalen.",
+   "Falsifiering: test A–J. Test I är inte tillämpligt förrän modellen för demokratisk kapacitet finns.",
+   "Parameteråtervinning: fem scenarier med fasta seeds och acceptansgränser satta före körningen."
+  ],
+  "statuses_heading": "Vad statusarna betyder",
+  "statuses": [
+   "PASS: det faktiska värdet ligger inom angiven tolerans eller gräns.",
+   "FAIL: det gör det inte.",
+   "NOT_APPLICABLE: testet kan inte köras ännu, med skäl.",
+   "INFORMATION: rapporteras utan gräns (små urval).",
+   "LIMITATION_SHOWN: testet visar en väntad svaghet (mätfel snedvrider skattningen). Det är inte godkänt.",
+   "ERROR: testet stoppades av ett fel."
+  ],
+  "limits_heading": "Begränsningar",
+  "limits": [
+   "Alla tester använder syntetiska data. Att de går igenom visar att koden och metoderna fungerar där sanningen är känd; det säger inget om verkligheten.",
+   "Test G fick sin gräns justerad efter att ett första resultat setts; det är redovisat i modelldokumentationen."
+  ],
+  "js": {
+   "run": "Kör alla tester", "running": "Kör {i} av {n}: {id}", "done": "Klart: {pass} PASS, {fail} FAIL, {other} övriga, på {ms} ms.",
+   "cols": "Test|Kategori|Förväntat|Faktiskt|Status|Tid (ms)",
+   "export": "Exportera resultat (JSON)", "not_run": "Inte kört ännu.",
+   "cat_math": "Matematik", "cat_repro": "Reproduktion", "cat_fals": "Falsifiering", "cat_recovery": "Parameteråtervinning"
+  }
+ },
+ "methodology": {
+  "estimand_heading": "Estimand",
+  "estimand": "Intention-to-treat-effekten av att omfattas av reglerna från 1 oktober 2025 i stället för de tidigare, på sannolikheten för arbete som påbörjas inom 180 dagar och varar minst 90 dagar, bland nyinskrivna arbetslösa som uppfyller inkomstvillkoret.",
+  "designs_heading": "Designer",
+  "designs": [
+   "Händelsestudie som använder övergångsbestämmelsen: kohorter med första utbetalning före och efter 1 oktober 2025, med en skattare som tål heterogena effekter, och lokal efterfrågan som kovariat.",
+   "Varaktighetsmodell med konkurrerande risker: utflöde till arbete, tillfälligt arbete, utbildning, annat stöd och ut från arbetskraften.",
+   "Regressionsdiskontinuitet kring 1 oktober 2025, bara om ingen sortering kring datumet finns och kovariaterna före reformen är balanserade."
+  ],
+  "not_done_heading": "Görs inte",
+  "not_done": [
+   "Jämförelser av dem som fortfarande är arbetslösa vid dag 100 eller 200 mellan regeluppsättningar: selektion gör dem ogiltiga.",
+   "Att behandla ”lämnat ersättningen” som ”fått ett jobb”.",
+   "Att lägga ihop incitament och förmåga till ett index.",
+   "Att kontrollera för stress: stress är en mediator."
+  ],
+  "prereg_heading": "Förregistrering",
+  "prereg": "Ett utkast till förregistrering (version 0.1.0) finns i förrådet bredvid modellerna. Det är inte registrerat någonstans och har ingen identifierare. Att registrera eller publicera det kräver ett nytt ägarbeslut. Förkunskap redovisas: hypoteserna skrevs efter att de publicerade observationerna lästs.",
+  "data_heading": "Data och etik",
+  "data": "Inga data har begärts. En empirisk studie skulle kräva registerdata med dataägarnas godkännande, etikprövning och en konsekvensbedömning avseende dataskydd. Fördjupningen samlar inte in något: det finns inget formulär, ingen enkät och ingen uppladdning, och bygget stoppas om flaggan för datainsamling slås på.",
+  "reproduce_heading": "Återskapa",
+  "reproduce": "python -I lab/economic-security-transition-capacity/model.py --check återskapar referensresultaten; testpanelen gör detsamma i webbläsaren."
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "fsri-icd-policy/1",
+ "id": "SE-UI-2025-10",
+ "kind": "VERIFIED",
+ "jurisdiction": "SE",
+ "name": {"en": "Sweden, income-based unemployment insurance (Act 2024:506), from 1 October 2025",
+          "sv": "Sverige, inkomstbaserad arbetslöshetsförsäkring (lag 2024:506), från 1 oktober 2025"},
+ "valid_from": "2025-10-01",
+ "valid_to": null,
+ "verified_on": "2026-12-12",
+ "applies_to": {"en": "People whose right to benefit is decided on or after 1 October 2025. A person with an ongoing benefit period from before that date keeps the earlier rules (Ordinance 2024:1350, transitional provision 3).",
+                "sv": "Personer som får beslut om rätt till ersättning från och med 1 oktober 2025. Den som har en pågående ersättningsperiod från före detta datum behåller de tidigare reglerna (förordning 2024:1350, övergångsbestämmelse 3)."},
+ "days_per_month": 22,
+ "reference_period_months": 12,
+ "income_condition": {"total_min_sek": 120000, "monthly_min_sek": 11000, "min_qualifying_months": 4},
+ "period_days": [
+  {"min_months": 11, "days": 300},
+  {"min_months": 8, "days": 200},
+  {"min_months": 4, "days": 100}
+ ],
+ "alternative_rule": {"consecutive_months": 4, "days": 66,
+                      "note": {"en": "Applies when the total income condition is not met but at least four consecutive months reach the monthly minimum. The base for this rule is computed differently in the Act (Chapter 5, section 2); the simulator does not model that detail.",
+                               "sv": "Gäller när det totala inkomstkravet inte är uppfyllt men minst fyra sammanhängande månader når månadsgränsen. Underlaget beräknas på annat sätt enligt lagen (5 kap. 2 §); simulatorn modellerar inte den detaljen."}},
+ "monthly_base_cap_sek": 34000,
+ "monthly_base_floor_sek": null,
+ "levels_pct": {"MEMBER_12": 80, "MEMBER_6": 60, "OTHER": 50},
+ "step_downs": [{"after_days": 100, "minus_pct_points": 10}, {"after_days": 200, "minus_pct_points": 5}],
+ "sources": [
+  {"id": "SFS-2024-506", "title": "Lag (2024:506) om arbetslöshetsförsäkring", "publisher": "Sveriges riksdag (Svensk författningssamling)",
+   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2024506-om-arbetsloshetsforsakring_sfs-2024-506/",
+   "sections": "3 kap. 2, 3, 12 §§; 4 kap. 4, 5, 6 §§; 5 kap. 2, 4, 5, 6, 10 §§", "read_on": "2026-12-12"},
+  {"id": "SFS-2024-1350", "title": "Förordning (2024:1350) om arbetslöshetsförsäkring", "publisher": "Sveriges riksdag (Svensk författningssamling)",
+   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20241350-om-arbetsloshetsforsakring_sfs-2024-1350/",
+   "sections": "3, 4, 7 §§; övergångsbestämmelser 1 och 3", "read_on": "2026-12-12"},
+  {"id": "IAF-2025-05-12", "title": "Nya regler för arbetslöshetsförsäkringen från den 1 oktober", "publisher": "Inspektionen för arbetslöshetsförsäkringen (IAF), 12 maj 2025",
+   "url": "https://minasidor.iaf.se/pressrum/aktuellt-och-pressmeddelanden/nya-regler-for-arbetsloshetsforsakringen-fran-den-1-oktober/",
+   "sections": "press release", "read_on": "2026-12-12"}
+ ],
+ "parameter_sources": {
+  "valid_from": "SFS-2024-1350 transitional provision 1; IAF-2025-05-12",
+  "income_condition.total_min_sek": "SFS-2024-1350 3 §",
+  "income_condition.monthly_min_sek": "SFS-2024-1350 4 §",
+  "income_condition.min_qualifying_months": "SFS-2024-506 3 kap. 2 §",
+  "reference_period_months": "SFS-2024-506 3 kap. 12 §",
+  "period_days": "SFS-2024-506 4 kap. 4 §",
+  "alternative_rule": "SFS-2024-506 3 kap. 3 §, 4 kap. 5 §",
+  "days_per_month": "SFS-2024-506 4 kap. 6 §",
+  "monthly_base_cap_sek": "SFS-2024-1350 7 §",
+  "levels_pct": "SFS-2024-506 5 kap. 4, 5, 6 §§",
+  "step_downs": "SFS-2024-506 5 kap. 10 §"
+ },
+ "unverified": [
+  {"en": "A lowest benefit amount (floor) was not found in the texts read; the simulator applies none.",
+   "sv": "Ett lägsta ersättningsbelopp hittades inte i de texter som lästs; simulatorn tillämpar inget."},
+  {"en": "Later amendments to the amounts (the Act is amended up to SFS 2026:732) were not checked one by one.",
+   "sv": "Senare ändringar av beloppen (lagen är ändrad t.o.m. SFS 2026:732) har inte kontrollerats en och en."},
+  {"en": "The membership conditions for 80 and 60 percent are simplified to three classes; the Act sets further conditions (5 kap. 4, 5 and 8 §§).",
+   "sv": "Medlemsvillkoren för 80 och 60 procent är förenklade till tre klasser; lagen ställer fler villkor (5 kap. 4, 5 och 8 §§)."}
+ ]
+}

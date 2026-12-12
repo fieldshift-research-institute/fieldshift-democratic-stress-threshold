@@ -1,0 +1,19 @@
+{
+ "schema": "fsri-icd-flags/1",
+ "module_key": "lab.economic_security_transition_capacity",
+ "decision": "FSRI-B45",
+ "flags": {
+  "ICD_ENTRANCE_PREVIEW": true,
+  "ICD_SIMULATORS_PREVIEW": true,
+  "ICD_EMPIRICAL_DATA": false,
+  "ICD_DATA_COLLECTION": false
+ },
+ "rules": [
+  "The production build renders nothing from this deepening, whatever these flags say (tools/fsri_engine/icd.py, fail-closed). Publication needs a new owner decision (FSRI-B45 (4)).",
+  "ICD_ENTRANCE_PREVIEW: the entrance pages and the card inside the CapacityShift card, preview build only.",
+  "ICD_SIMULATORS_PREVIEW: the three simulators and the test panel, preview build only; needs ICD_ENTRANCE_PREVIEW.",
+  "ICD_EMPIRICAL_DATA must stay false: no empirical data are used. If it is true the build stops.",
+  "ICD_DATA_COLLECTION must stay false: no survey, form or data collection of any kind. If it is true the build stops.",
+  "A switched-off page is not generated at all, so it cannot be reached by a direct URL."
+ ]
+}

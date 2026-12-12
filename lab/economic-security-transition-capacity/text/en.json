@@ -1,0 +1,333 @@
+{
+ "schema": "fsri-icd-text/1",
+ "lang": "en",
+ "module_name": "Economic Security & Transition Capacity",
+ "ingress": "How does the design of unemployment insurance relate to people's realizable possibilities of moving into sustainable work? The deepening separates the economic incentive to act from the realizable capacity to act. It uses the 2025 reform of Swedish unemployment insurance as a case study, and it tests whether a separate concept is needed at all.",
+ "status_label": "Preview for owner review",
+ "status_detail": "Only the preview build shows this deepening. It has no FSRI identifier and is not announced as coming research. Every model is synthetic and nothing here is an estimate for Sweden or for any person.",
+ "about_heading": "About this deepening",
+ "subnav_label": "Pages of Economic Security & Transition Capacity",
+ "synthetic_heading": "Synthetic demonstration model.",
+ "label": "Parameters are illustrative and are not empirical estimates for any person, group or country.",
+ "not_calculator": "This is not a benefit calculator. Only the unemployment fund can decide on benefit. The model simplifies the rules and assumes a net share instead of calculating tax.",
+ "nojs": "The interactive part needs JavaScript. The tables on this page show the model's reference values without it.",
+ "na": "–",
+ "never": "not within the horizon",
+ "pv_presumptive": "Presumed value: it has not been tested with users.",
+ "practical_value": [
+  "Shows the reform's rules (days, levels, step-downs, cap) as versioned data with a source for every parameter, separate from any assessment of effects.",
+  "Separates two things that are often mixed up: the economic incentive to act and the realizable capacity to act.",
+  "Shows, with synthetic data, which comparisons can and cannot tell a reform effect apart from selection, business cycle or displacement.",
+  "Gives a test panel that anyone can run in the browser to check the models' mathematics and falsification tests."
+ ],
+ "controls": {"reset": "Reset", "export_json": "Export JSON", "export_csv": "Export CSV",
+  "export_note": "Exports contain only synthetic values, with the model version, the rule set and its sources. Nothing is sent anywhere; the file is created in your browser."},
+ "status": {
+  "caption": "Status on four separate axes",
+  "axis": "Axis", "value": "Current state",
+  "axes": {"software": "Software", "scientific": "Scientific level", "evidence": "Evidence", "publication": "Publication"},
+  "values": {"EXPERIMENTAL": "Experimental", "CONCEPT": "Concept", "SYNTHETIC_ONLY": "Synthetic data only; rules verified against the statute",
+   "OWNER_REVIEW": "Owner review (preview only)"},
+  "note": "The axes change only by an owner decision (FSRI-B45)."
+ },
+ "card": {
+  "meta": "Deepening of CapacityShift · case study: Swedish unemployment insurance 2025",
+  "validation": "Synthetic models only. No empirical validation has been done.",
+  "enter": "Open the deepening"
+ },
+ "pages": {
+  "overview": {"nav": "Overview", "title": "Economic Security & Transition Capacity",
+   "lead": "Incentive and capacity, kept apart: a research deepening under CapacityShift.",
+   "description": "What the deepening asks, how it is built and what it does not claim."},
+  "case": {"nav": "Case study", "title": "Case study: Swedish unemployment insurance from 1 October 2025",
+   "lead": "The rules as data, the published observations with their limits, and what they can and cannot show.",
+   "description": "The reform's rules verified against the statute, and a register of observations with evidence status."},
+  "absorption": {"nav": "Absorption test", "title": "Absorption test: does an established concept already explain this?",
+   "lead": "A new concept is only needed if established theory cannot explain the same observations.",
+   "description": "Crosswalk against search theory, liquidity, scarcity, capabilities and earlier FSRI concepts."},
+  "hypotheses": {"nav": "Hypotheses", "title": "Hypotheses and causal structure",
+   "lead": "Eight two-sided hypotheses and the paths that rival explanations take.",
+   "description": "H1 to H8 with operationalisation and falsification, and the causal diagram."},
+  "policy": {"nav": "Rules and margins", "title": "Simulator 1: rules and economic margins",
+   "lead": "Benefit days, level by day and a buffer path, from the rules as data.",
+   "description": "A policy engine that turns a rule set into monthly benefit and margins. Not a benefit calculator."},
+  "transitions": {"nav": "Transitions", "title": "Simulator 2: transitions out of unemployment",
+   "lead": "Where people go from unemployment, and why leaving benefit is not the same as getting a job.",
+   "description": "A monthly model with competing exits to work, temporary work, education, other support and exit."},
+  "channels": {"nav": "Incentive and capacity", "title": "Simulator 3: incentive and capacity channels",
+   "lead": "A policy change split into an incentive channel and a capacity channel, shown separately.",
+   "description": "Two channels, six scenarios, a sensitivity grid and seeded uncertainty."},
+  "tests": {"nav": "Test panel", "title": "Test panel: mathematics, falsification and parameter recovery",
+   "lead": "Every test runs in your browser and records what it expected and what it got.",
+   "description": "Executable checks of the models, ten falsification tests and parameter recovery."},
+  "methodology": {"nav": "Method and preregistration", "title": "Method, designs and preregistration draft",
+   "lead": "What an empirical study would need, and what is not done.",
+   "description": "Estimand, designs, data requirements and the status of the preregistration draft."}
+ },
+ "overview": {
+  "purpose_heading": "The question",
+  "purpose": "A policy can raise the economic incentive to find work and at the same time reduce what a person can actually do: travel, retrain, search widely or wait for a job that fits. The deepening calls the case where the incentive rises while the capacity falls incentive–capacity divergence. This is a working concept: it is preliminary, and it is dropped if established theory explains the same observations.",
+  "questions_heading": "Questions",
+  "questions": [
+   "Which rules apply, and how do they turn into monthly income and margins for different people?",
+   "Do transitions into sustainable work change, and can that be told apart from moves to other support or out of the labour force?",
+   "Can the incentive channel and the capacity channel be separated, and do they ever point in opposite directions?",
+   "Does a separate concept add anything beyond established explanations?"
+  ],
+  "parts_heading": "Parts",
+  "simulators_off": "The simulators and the test panel are switched off in this build.",
+  "connections_heading": "Place in FSRI",
+  "connections": [
+   "CapacityShift: the deepening uses its distinction between formal and realized access, and the shared evidence statuses.",
+   "Anticipatory Capacity Contraction (FSRI-B44): a sub-study under the PPIR entrance on how expected loss narrows agency. It is a related concept that the absorption test must take into account.",
+   "Democratic capacity: whether economic insecurity affects participation and trust (H5) waits for an owner decision on its own model."
+  ],
+  "limits_heading": "What this deepening does not claim",
+  "limits": [
+   "It makes no claim that the reform has had any effect, in any direction.",
+   "It does not estimate anything for Sweden or for any person. All behaviour parameters are synthetic.",
+   "It is not a benefit calculator and does not replace the unemployment fund's decision.",
+   "It collects no data. No survey, form or upload exists, and the build stops if the data-collection flag is turned on."
+  ]
+ },
+ "case": {
+  "rules_heading": "The rules as versioned data",
+  "rules_lead": "Rule set SE-UI-2025-10, verified on 12 December 2026 against the statute text. The simulators read the same file.",
+  "rules_cols": ["Parameter", "Value", "Source"],
+  "rule_rows": {
+   "period": "Benefit period by qualifying months",
+   "alt": "Alternative rule (four consecutive months)",
+   "income": "Income condition",
+   "levels": "Level by membership",
+   "steps": "Step-downs",
+   "cap": "Highest monthly income counted",
+   "days_per_month": "Benefit days per month (calculation unit)",
+   "floor": "Lowest amount"
+  },
+  "values": {
+   "period": "{a} days for 11–12 months, {b} days for 8–10, {c} days for 4–7",
+   "alt": "{d} days",
+   "income": "At least {t} SEK in 12 months and at least {m} SEK in at least {n} months",
+   "levels": "{x} % (member 12 months), {y} % (member 6 months), {z} % (other)",
+   "steps": "−{p} percentage points after day {q}; a further −{r} after day {s}",
+   "cap": "{c} SEK a month",
+   "days_per_month": "{d}",
+   "floor": "Not found in the texts read: missing, not zero"
+  },
+  "transition_note": "A benefit period that started before 1 October 2025 continues under the earlier rules (transitional provisions). The earlier rules themselves have not been verified here, so the simulators compare with a hypothetical rule set without step-downs, which is labelled as hypothetical everywhere.",
+  "unverified_heading": "Not verified",
+  "observations_heading": "Published observations and their evidence status",
+  "observations_lead": "Every claim is a line in an append-only register. A claim is never changed; a new line records a new status with its source. PRIMARY_VERIFIED means the claim matches the primary source. It does not mean the claim shows a reform effect.",
+  "obs_cols": ["Claim", "Evidence status", "Source and limits"],
+  "claim_topics": {
+   "SE-UI-01": "Rules in force from 1 October 2025; ongoing periods keep the earlier rules",
+   "SE-UI-02": "Benefit periods of 300, 200 and 100 days, and 66 days under the alternative rule",
+   "SE-UI-03": "Income condition of 120 000 SEK in 12 months and 11 000 SEK in at least four months",
+   "SE-UI-04": "Level reduced by 10 percentage points after 100 days and by a further 5 after 200",
+   "SE-UI-05": "Highest income counted: 34 000 SEK a month",
+   "SE-UI-06": "Levels of 80, 60 or 50 percent depending on membership",
+   "SE-UI-07": "A lowest benefit amount under the new rules",
+   "SE-UI-08": "An unemployment fund: 40.2 percent (old rules) and 39.3 percent (new rules) had used more than 100 benefit days after seven months",
+   "SE-UI-09": "A union-run fund's survey: seven in ten unemployed members experience finances as an obstacle to job search",
+   "SE-UI-10": "83 percent of working members worry about their finances if they became unemployed",
+   "SE-UI-11": "An editorial judges that the reform has failed"
+  },
+  "claim_notes": {
+   "SE-UI-08": "The two figures come from groups defined differently: every decision under the old rules, but only decisions with more than 100 days under the new rules. The measure is days used, not work. The publisher itself says the difference may have other causes. Not a causal estimate.",
+   "SE-UI-09": "A member panel of one union, 516 unemployed respondents among 9 428 interviews, May–June 2026. Question wording and response rate were not found. A perception, not a measured effect.",
+   "SE-UI-10": "The source says eight in ten members, not 83 percent of working members.",
+   "SE-UI-11": "Opinion material: a political judgement, not evidence of an effect. Author and date not verified. Used only to generate hypotheses."
+  },
+  "evidence_values": {"UNKNOWN": "Unknown", "REPORTED": "Reported, not checked", "PRIMARY_VERIFIED": "Matches the primary source",
+   "INDEPENDENTLY_CORROBORATED": "Independently corroborated", "CONTRADICTED": "Contradicted by the source", "DISPUTED": "Disputed",
+   "NOT_APPLICABLE": "Not applicable"},
+  "history_note": "Earlier statuses of the same claim are kept in the register file.",
+  "reading_heading": "How to read the observations",
+  "reading": [
+   "None of the observations is an estimate of the reform's effect. Two of them describe members of one fund or one union.",
+   "Comparing people still unemployed after 100 days under different rules mixes the reform with selection: those who remain differ from those who left (see the transition simulator).",
+   "A causal estimate needs a design that uses the transitional rule, a comparison group and a check for the business cycle (see Method)."
+  ],
+  "register_meta": "Register: lab/economic-security-transition-capacity/evidence.jsonl · case {case} (provisional) · {n} lines · validated with the shared CapacityShift register code."
+ },
+ "absorption": {
+  "lead": "The table lists, for each established concept, what it already explains and what would have to be shown for a separate concept to add something. The references are given as author and year. They have not yet been checked against the original publications, and they will be before any publication.",
+  "cols": ["Concept", "Already explains", "What ICD would have to add", "Test"],
+  "rows": [
+   ["Job search and matching (Diamond; Mortensen; Pissarides)", "Lower benefit raises search effort and lowers the reservation wage; matching depends on vacancies.", "An effect on search quality or match that search effort cannot explain.", "Search intensity and quality measured separately (H3)."],
+   ["Reservation wage", "Lower benefit makes people accept lower offers sooner.", "Worse long-term matches that are not only lower wages.", "Recurrence and duration of the job (H8)."],
+   ["Moral hazard and liquidity in unemployment insurance (Chetty 2008)", "Benefit affects exits through both an incentive effect and a liquidity effect; the liquidity effect is larger for people without buffers.", "Probably little: this is the closest established concept. ICD must show something beyond the liquidity effect, or be absorbed.", "Test J: out-of-sample gain of capacity measures beyond liquidity."],
+   ["Consumption smoothing", "Benefit lets households keep consumption up while searching.", "Consequences for search that go beyond consumption.", "Buffer path and search costs in Simulator 1."],
+   ["Scarcity and cognitive bandwidth (Mullainathan and Shafir 2013)", "Economic pressure can take up attention and worsen decisions.", "A measurable link from pressure to search quality, separate from the incentive.", "Mediator analysis with stress as a mediator, not a control."],
+   ["Capability approach (Sen; Nussbaum)", "Formal opportunity and real freedom to act differ.", "An operational, testable measure for this case.", "Capacity measures validated before use (parameter recovery shows the cost of measurement error)."],
+   ["Economic insecurity", "Perceived risk of loss affects behaviour and well-being.", "Not a new concept; a measure that ICD would have to use.", "—"],
+   ["Political efficacy and policy feedback", "Policy shapes how people see the state and their own influence.", "Waits for the democratic capacity model (H5).", "Test I (not applicable until then)."],
+   ["Formal–Realized Access Gap (CapacityShift)", "The gap between formal access and realized access.", "ICD may be a special case: the gap caused by economic pressure.", "To be decided by the owner: special case or own concept."],
+   ["Anticipatory Capacity Contraction (FSRI-B44)", "Expected loss can narrow agency before the loss happens.", "ICD concerns realized pressure after a rule change, not only expectation.", "Timing: before or after the benefit is reduced."]
+  ],
+  "verdict_heading": "Current assessment",
+  "verdict": "Not assessed. The closest concept is the liquidity effect in the economics of unemployment insurance. Unless the capacity measures add predictive value beyond liquidity in independent data (H6, test J), the concept should be recorded as ABSORBED."
+ },
+ "hypotheses": {
+  "lead": "All hypotheses are two-sided: an effect in either direction, or no effect, are all possible results. They are recorded with status PROPOSED and design EXPLORATORY in the register.",
+  "cols": ["Hypothesis", "Statement", "Operationalisation", "Status"],
+  "status_values": {"PROPOSED": "Proposed", "PREREGISTERED": "Preregistered", "SUPPORTED": "Supported", "NOT_SUPPORTED": "Not supported", "ABSORBED": "Absorbed"},
+  "items": {
+   "ICD-H1": ["Reform effect", "The design of unemployment insurance affects the probability of moving into sustainable employment.", "Work started within 180 days and lasting at least 90 days; two-sided."],
+   "ICD-H2": ["Resource constraint", "Economic pressure can reduce the realizable possibilities to search for and accept suitable work, especially with small buffers.", "Interaction with the liquid buffer measured before exposure."],
+   "ICD-H3": ["Incentive–capacity divergence", "Search intensity and search quality can move in opposite directions after a change in incentives.", "Intensity and quality measured separately; no index."],
+   "ICD-H4": ["Displacement", "Lower benefit can raise moves to other support or out of the labour force without a matching rise in employment.", "Leaving benefit is not counted as employment."],
+   "ICD-H5": ["Democratic capacity", "Economic insecurity can affect participation, efficacy and trust, in either direction.", "Waits for an owner decision on the democratic capacity model."],
+   "ICD-H6": ["Incremental validity", "Capacity measures improve prediction beyond benefit level, prior income, education and demand.", "Gain in independent test data, models M0 to M4."],
+   "ICD-H7": ["Heterogeneous effects", "Effects differ by buffers, income, education, history, region, occupation, household and spell length.", "Subgroups defined before analysis."],
+   "ICD-H8": ["Employment quality", "A faster move into work need not mean better long-term establishment.", "Recurrence, match quality and duration as separate outcomes."]
+  },
+  "dag_heading": "Causal structure",
+  "dag_lead": "The diagram's paths as a list. An arrow means 'may affect'; it is an assumption to be tested, not a finding.",
+  "edges": [
+   "Rule change → incentive (replacement rate falls with duration)",
+   "Rule change → capacity (buffer runs down faster)",
+   "Incentive → search intensity → transition",
+   "Capacity → search quality and the possibility to retrain or move → transition",
+   "Business cycle and local demand → transition (and, through layoffs, → who becomes unemployed)",
+   "Who becomes unemployed (composition) → transition; this changes with the business cycle, not with the rules",
+   "Duration of unemployment → who is still unemployed (selection) → measured hazard",
+   "Rule change → other support or exit from the labour force (displacement), which looks like 'leaving benefit'"
+  ],
+  "rivals_heading": "Rival explanations every analysis must handle",
+  "rivals": ["Business cycle and demand", "Composition of the newly unemployed", "Other reforms at the same time", "Selection after day 100", "Displacement to other support", "Measurement error in capacity"]
+ },
+ "policy": {
+  "practical_value": [
+   "Shows how a rule set becomes benefit days, a level by day and a monthly amount, with the source of every parameter.",
+   "Shows when a buffer would run out under stated, editable assumptions, and compares the rules with a rule set without step-downs.",
+   "Makes the rules testable: the boundaries at 4, 8 and 11 months and at day 100 and 200 are covered by the tests."
+  ],
+  "model_heading": "Model",
+  "model": "Benefit days follow from qualifying months and the income condition; the level falls after day 100 and day 200; the monthly base is a twelfth of the income, capped. Net benefit is gross times an assumed net share. The buffer changes each month by net benefit minus expenses and search costs.",
+  "reference_heading": "Reference example",
+  "reference_lead": "Default example, both rule sets: income 360 000 SEK in 12 months, member for 12 months, net share 0.75, expenses 16 000 SEK and search costs 800 SEK a month, buffer 30 000 SEK.",
+  "ref_cols": ["Month", "Gross (verified rules)", "Gross (no step-downs, hypothetical)", "Buffer (verified rules)", "Buffer (no step-downs)"],
+  "ref_summary": "Benefit days {d}; monthly base {b} SEK; buffer runs out in month {m1} with the verified rules and in month {m2} with the hypothetical rule set.",
+  "js": {
+   "rules": "Rule set", "rules_verified": "SE-UI-2025-10 (verified)", "rules_hypothetical": "No step-downs (hypothetical)",
+   "months": "Qualifying months (of 12)", "income": "Income in 12 months (SEK)", "consecutive": "Longest run of consecutive months",
+   "membership": "Membership", "member12": "Member 12 months (80 %)", "member6": "Member 6 months (60 %)", "other": "Other (50 %)",
+   "net_share": "Net share (assumption)", "expenses": "Expenses a month (SEK)", "search": "Search costs a month (SEK)",
+   "buffer": "Buffer at start (SEK)",
+   "summary": "{days} benefit days · monthly base {base} SEK · buffer runs out: {when}",
+   "not_eligible": "Not eligible under this rule set (0 days)",
+   "month_word": "month {m}", "never": "not within 24 months",
+   "chart_title": "Buffer by month, both rule sets", "chart_desc": "Line chart of the buffer in SEK over 24 months. Solid: the selected rule set. Dashed: the other rule set.",
+   "legend_selected": "Selected rule set", "legend_other": "Other rule set",
+   "table_caption": "Month by month", "cols": "Month|Benefit days paid|Level (%)|Gross|Net|Margin|Buffer",
+   "warn": "Not a benefit calculator. Tax, other income, waiting days and individual circumstances are left out."
+  }
+ },
+ "transitions": {
+  "practical_value": [
+   "Shows that fewer people on benefit can mean more people on other support or out of the labour force, not more people in work.",
+   "Shows why the exit rate among those still unemployed falls with duration even when no one's chances change (selection).",
+   "Separates first-spell exits from recurrent unemployment."
+  ],
+  "model_heading": "Model",
+  "model": "A monthly Markov model. Unemployment is split by duration; each month a person may move to employment (E), temporary employment (T), education (K), other support (A) or exit from the labour force (X), with multinomial-logit probabilities. Exits to E and T depend on an incentive signal and a capacity signal from Simulator 1. People can return from E, T, K and A to unemployment.",
+  "reference_heading": "Reference values",
+  "ref_cols": ["Month", "Unemployed", "Employed (E)", "Temporary (T)", "Education (K)", "Other support (A)", "Exit (X)"],
+  "ref_caption": "Shares of a cohort that becomes unemployed in month 0, verified rule set, default synthetic parameters.",
+  "selection_heading": "Selection: why the hazard falls without anyone changing",
+  "selection": "Two equally large synthetic groups have constant monthly exit probabilities of 0.25 and 0.05. Among those still unemployed, the average exit probability falls from {h0} in month 0 to {h5} in month 5, because the group with the higher probability leaves first.",
+  "js": {
+   "rules": "Rule set", "rules_verified": "SE-UI-2025-10 (verified)", "rules_hypothetical": "No step-downs (hypothetical)",
+   "beta_I": "Weight of the incentive signal (βI)", "beta_C": "Weight of the capacity signal (βC)",
+   "buffer": "Buffer at start (SEK)", "alt_shift": "Extra pull towards other support (logit shift)",
+   "chart_title": "Shares over 36 months", "chart_desc": "Line chart of the shares unemployed, in employment (E plus T) and on other support or out of the labour force (A plus X) over 36 months.",
+   "legend_U": "Unemployed", "legend_W": "Employed (E + T)", "legend_O": "Other support or exit (A + X)",
+   "table_caption": "Shares at selected months", "cols": "Month|Unemployed|E|T|K|A|X|Recurrent (cumulative)",
+   "compare": "At month 12: unemployed {u}, employed {w}. Against the other rule set: unemployed {du}, employed {dw}.",
+   "mass": "Sum of shares: {s} (must be 1)"
+  }
+ },
+ "channels": {
+  "practical_value": [
+   "Shows that a total effect near zero can hide two channels pulling in opposite directions.",
+   "Keeps the incentive channel and the capacity channel apart instead of adding them into one index.",
+   "Shows how sure the split is when the parameters are uncertain."
+  ],
+  "model_heading": "Model",
+  "model": "Pr(transition) = Λ(α + βI·I + βC·C + βO·O + βM·M). A policy moves incentive I by ΔI and capacity C by ΔC. The change in the linear predictor is βI·ΔI + βC·ΔC exactly; on the probability scale the two parts are the incentive channel and the capacity channel to first order, and the remainder is shown separately.",
+  "reference_heading": "Reference example",
+  "reference": "Default synthetic values: βI = βC = 0.8, ΔI = +0.2, ΔC = −0.2. Incentive channel {i}, capacity channel {c}, total change {t}. Divergence: the incentive rises and the capacity falls.",
+  "js": {
+   "preset": "Scenario", "presets": "Default (opposing, cancelling)|Incentive only|Capacity only|No effect|Incentive dominates|Capacity dominates",
+   "bI": "βI (weight of incentive)", "bC": "βC (weight of capacity)", "dI": "ΔI (change in incentive)", "dC": "ΔC (change in capacity)",
+   "I": "I before", "C": "C before", "alpha": "α (baseline)", "sd": "Uncertainty in β (sd)",
+   "out_p": "Probability before {p0}, after {p1}; total change {t}",
+   "out_ch": "Incentive channel {i} · capacity channel {c} · remainder {r}",
+   "divergence_yes": "Divergence: the incentive rises while the capacity falls.",
+   "divergence_no": "No divergence in this scenario.",
+   "band": "Seeded uncertainty (500 draws, seed 2026): total change 5 % {t5}, median {t50}, 95 % {t95}",
+   "grid_caption": "Total change for combinations of ΔI (rows) and ΔC (columns)",
+   "chart_title": "Two channels and the total", "chart_desc": "Bar chart with three bars: incentive channel, capacity channel and total change.",
+   "bar_i": "Incentive", "bar_c": "Capacity", "bar_t": "Total"
+  }
+ },
+ "tests": {
+  "practical_value": [
+   "Lets anyone check that the models do what the documentation says, without installing anything.",
+   "Shows whether the methods can tell the mechanisms apart in synthetic data where the truth is known.",
+   "Records every run with inputs, seed, expected and actual values, so a result can be checked and repeated."
+  ],
+  "intro": "Press Run. The browser runs the tests one after another and fills in the table; nothing has a status until it has run. The reproduction tests compare the browser's results with the reference run in Python (reference_results.json) at relative tolerance 1e-9.",
+  "categories_heading": "Categories",
+  "categories": [
+   "Mathematics: the propositions in the model documentation (levels, boundaries, cap, valid probabilities, mass conservation, analytic benchmark, selection, channel split).",
+   "Reproduction: the browser reproduces the Python reference run, including the synthetic random numbers.",
+   "Falsification: tests A to J. Test I is not applicable until the democratic capacity model exists.",
+   "Parameter recovery: five scenarios with fixed seeds and acceptance limits set before the run."
+  ],
+  "statuses_heading": "What the statuses mean",
+  "statuses": [
+   "PASS: the actual value is within the stated tolerance or limit.",
+   "FAIL: it is not.",
+   "NOT_APPLICABLE: the test cannot run yet, with the reason.",
+   "INFORMATION: reported without a limit (small samples).",
+   "LIMITATION_SHOWN: the test shows an expected weakness (measurement error biases the estimate). It is not a pass.",
+   "ERROR: the test stopped with an error."
+  ],
+  "limits_heading": "Limits",
+  "limits": [
+   "Every test uses synthetic data. Passing them shows that the code and the methods work where the truth is known; it says nothing about the real world.",
+   "Test G had its threshold adjusted after a first result was seen; this is recorded in the model documentation."
+  ],
+  "js": {
+   "run": "Run all tests", "running": "Running {i} of {n}: {id}", "done": "Done: {pass} PASS, {fail} FAIL, {other} other, in {ms} ms.",
+   "cols": "Test|Category|Expected|Actual|Status|Time (ms)",
+   "export": "Export results (JSON)", "not_run": "Not run yet.",
+   "cat_math": "Mathematics", "cat_repro": "Reproduction", "cat_fals": "Falsification", "cat_recovery": "Parameter recovery"
+  }
+ },
+ "methodology": {
+  "estimand_heading": "Estimand",
+  "estimand": "The intention-to-treat effect of being covered by the rules from 1 October 2025 rather than the earlier rules, on the probability of work started within 180 days that lasts at least 90 days, among newly unemployed people who meet the income condition.",
+  "designs_heading": "Designs",
+  "designs": [
+   "Event study using the transitional rule: cohorts with first payment before and after 1 October 2025, with an estimator robust to heterogeneous effects, and local demand as a covariate.",
+   "Duration model with competing risks: exits to work, temporary work, education, other support and out of the labour force.",
+   "Regression discontinuity around 1 October 2025, only if there is no sorting around the date and pre-reform covariates are balanced."
+  ],
+  "not_done_heading": "Not done",
+  "not_done": [
+   "Comparing people still unemployed at day 100 or 200 across rule sets: selection makes it invalid.",
+   "Treating leaving benefit as getting a job.",
+   "Adding incentive and capacity into one index.",
+   "Controlling for stress: stress is a mediator."
+  ],
+  "prereg_heading": "Preregistration",
+  "prereg": "A preregistration draft (version 0.1.0) is in the repository next to the models. It is not registered anywhere and has no identifier. Registering or publishing it needs a new owner decision. Prior knowledge is disclosed: the hypotheses were written after the published observations had been read.",
+  "data_heading": "Data and ethics",
+  "data": "No data have been requested. An empirical study would need register data with the data owners' approval, an ethics review and a data protection impact assessment. This deepening collects nothing: there is no form, survey or upload, and the build stops if the data-collection flag is turned on.",
+  "reproduce_heading": "Reproduce",
+  "reproduce": "python -I lab/economic-security-transition-capacity/model.py --check reproduces the reference results; the test panel does the same in the browser."
+ }
+}

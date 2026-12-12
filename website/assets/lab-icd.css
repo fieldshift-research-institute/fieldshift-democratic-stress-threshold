@@ -1,0 +1,42 @@
+/* Economic Security & Transition Capacity (FSRI-B45, preview only). A separate stylesheet so that fsri.css and the
+   PPIR stylesheet stay unchanged. Colours come from the theme variables in fsri.css, so light and dark mode need no
+   overrides. Series differ by dash pattern as well as colour. No inline styles (CSP style-src 'self'). */
+.icd-subnav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; padding: 0; margin: 0.75rem 0; }
+.icd-subnav a { display: inline-block; padding: 0.3rem 0.7rem; border: 1px solid var(--rule); border-radius: var(--radius, 4px);
+  text-decoration: none; min-height: 32px; line-height: 1.4; }
+.icd-subnav a[aria-current="page"] { background: var(--navy); color: var(--paper); border-color: var(--navy); font-weight: 600; }
+.icd-subnav a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.icd-notice { border-left: 4px solid var(--terracotta); padding: 0.4rem 0.8rem; margin: 0.6rem 0; }
+.icd-status { margin-bottom: 0.25rem; }
+.icd-card { border-top: 3px solid var(--teal); margin-top: 1rem; }
+.icd-sources { overflow-wrap: anywhere; }
+.icd-tool fieldset { border: 1px solid var(--rule); padding: 0.5rem 0.9rem; margin: 0; }
+.icd-tool legend { font-weight: 600; padding: 0 0.3rem; }
+.icd-tool select, .icd-tool input[type="number"] { font: inherit; max-width: 100%; padding: 0.2rem 0.4rem; color: var(--ink);
+  background: var(--white); border: 1px solid var(--rule); }
+.icd-tool select:focus-visible, .icd-tool input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.icd-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.icd-button { font: inherit; font-weight: 600; padding: 0.4rem 0.9rem; min-height: 40px; border: 2px solid var(--navy);
+  border-radius: 4px; background: var(--navy); color: var(--paper); cursor: pointer; }
+.icd-button.secondary { background: transparent; color: var(--navy); }
+.icd-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.icd-button[disabled] { opacity: 0.6; cursor: progress; }
+.icd-summary { font-weight: 600; }
+.icd-plot { display: block; width: 100%; max-width: 44rem; margin: 0.75rem 0; color: var(--ink); }
+.icd-plot .icd-frame { fill: none; stroke: currentColor; stroke-opacity: 0.25; }
+.icd-plot .icd-zero { stroke: currentColor; stroke-opacity: 0.5; stroke-dasharray: 4 3; }
+.icd-plot .icd-tick { fill: currentColor; font-size: 11px; }
+.icd-plot .icd-s1 { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.icd-plot .icd-s2 { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 7 4; }
+.icd-plot .icd-s3 { fill: none; stroke: var(--terracotta); stroke-width: 2.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+.icd-plot .icd-bar-1 { fill: var(--navy); }
+.icd-plot .icd-bar-2 { fill: var(--terracotta); }
+.icd-plot .icd-bar-3 { fill: var(--gold); }
+.icd-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; padding: 0; margin: 0.25rem 0; }
+.icd-key { display: inline-block; width: 1.8rem; height: 0; vertical-align: middle; margin-right: 0.4rem; border-top: 3px solid var(--navy); }
+.icd-key.k2 { border-top: 3px dashed var(--gold); }
+.icd-key.k3 { border-top: 3px dotted var(--terracotta); }
+.icd-status-PASS { font-weight: 700; color: var(--teal); }
+.icd-status-FAIL, .icd-status-ERROR { font-weight: 700; color: var(--terracotta); }
+.icd-status-LIMITATION_SHOWN, .icd-status-INFORMATION, .icd-status-NOT_APPLICABLE { font-weight: 600; }
+.icd-tests td { vertical-align: top; overflow-wrap: anywhere; }
