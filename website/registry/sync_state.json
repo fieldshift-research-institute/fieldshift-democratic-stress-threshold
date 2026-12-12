@@ -1,7 +1,7 @@
 {
  "fingerprints": {
-  "content": "42c06951d0d5a004b944fdcfffe6f0d84b24f6646d78b05ceaea64cb862e99d3",
-  "governance": "4db3ce0daf6eafee8e4c23076b89436d2369c8431cf9ca33e22d27ea0cb95d14",
+  "content": "65706d7cc0cdf59d9a309bf1102f86562cfb328807016b38b188e5cd21e9a2af",
+  "governance": "b1301b4de31a7871e7d0f31d34a6680f47dd2bc62a7747f5404e9a0491251cba",
   "registry:datasets": "46a2a7905c036c5d220e4b975770d3f3c8db5f5b55c81e5b9a0f8ddbc2fa8a81",
   "registry:datasets#content": "1d69c636abc18173435789d011f8a4ef08acf8e5ee2dc909d97966d2664124da",
   "registry:programmes": "fada611137423abffbd764589ff97edc824afc5c9feb367ecf63ea7340d82eba",
@@ -14,14 +14,14 @@
   "registry:statements#content": "2415f10ba9bc381c41733f6be39da6e1853a283e3c67869e4fb7161b76aa13b9",
   "registry:studies": "94f48ab568bd047d7c636141ed6b024e873f94ab7ffd241d5bf7dc1cd8a7f4fa",
   "registry:studies#content": "97aed5ec10ceaaea5b5bcf0328d2c30e8d23a8864f755fca6dbf403c6ab0afec",
-  "registry:tools": "5c469c985bed610173c7526f3323f313f7a77a8a1ee3a1d319ca0f7a2bd61a63",
-  "registry:tools#content": "a9bb7e9f1d80771e2c3e8ee5eb99fd9d8a3ae33cef1ce710e831f798b67fe95b",
+  "registry:tools": "3cb459b2cd6cc217a3b6ddab6d3deb5bde1f97397ab934c15b54ca965582c048",
+  "registry:tools#content": "af36340bedc5e21781ddabba8ae90079e260fb962aa67d16ff515f1ad0e1c39d",
   "registry:updates": null,
   "registry:updates#content": null,
   "registry:works": "d5fd2731a6f9821ef7e32fa5ca70a38c3e0d079154a9d280bafa522ec8f4ddf0",
   "registry:works#content": "155302b80aef75c1d1e084026ef254c1515db3a9867a952a3e9ae9e4fd7f96b3",
-  "security": "b012a66fe9d3e3336698aea19bc7a3f6672b8e585f3bcabef429aa037d6039f5",
-  "templates": "a3769acbed33c067f795523e8474774932ee0d6ffa88141a9a36321d78d8fec9",
+  "security": "086b69622abaced0e2892db083b942b5278bb1577a045792d5a75b47df7d9e16",
+  "templates": "dc01851b9fbab9b726ae94471ada1e36861b6c40218ae24e4116586f9d752ad6",
   "vsworld": "f910049459ac569c1e71461b416799ec43376fd5",
   "zenodo": "63afbb51cce591a6f1a543bdacef9ed571ce3088ff6b28c73259622b08038b92"
  },
