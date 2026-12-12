@@ -73,10 +73,15 @@ jobs:
             cat flow-approvals.txt
             echo '```'
           } > pr-body.md
-          if [ -z "$(gh pr list --head auto/fsri-flows --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base main --head auto/fsri-flows --title "Automated flows (FSRI-B22): $(date -u +%F)" --body-file pr-body.md
-          else
-            gh pr edit auto/fsri-flows --title "Automated flows (FSRI-B22): $(date -u +%F)" --body-file pr-body.md
+          TITLE="Automated flows (FSRI-B22): $(date -u +%F)"
+          if [ -n "$(gh pr list --head auto/fsri-flows --state open --json number --jq '.[].number')" ]; then
+            gh pr edit auto/fsri-flows --title "$TITLE" --body-file pr-body.md
+          elif ! gh pr create --base main --head auto/fsri-flows --title "$TITLE" --body-file pr-body.md; then
+            # The repository does not let GitHub Actions open pull requests (a deliberate setting that also
+            # keeps Actions from approving them). The change is on auto/fsri-flows; the owner opens the PR.
+            COMPARE="${{ github.server_url }}/${{ github.repository }}/compare/main...auto/fsri-flows?expand=1"
+            echo "::warning title=Pull request not opened::GitHub Actions may not open pull requests here. The change is on auto/fsri-flows; open it with ${COMPARE}"
+            { echo "## Pull request to open by hand"; echo; echo "The change is pushed to \`auto/fsri-flows\`. Open it here: ${COMPARE}"; echo; cat pr-body.md; } >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
