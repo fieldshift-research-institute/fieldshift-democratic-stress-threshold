@@ -41,8 +41,11 @@ def page(name):
 
 
 def lab_modules():
+    from fsri_engine import water_staircase_proof as proof
+
     entry = read_json(REGISTRY / "lab.json")["entries"][0]
-    return [(m, False) for m in entry["modules"]] + [(m, True) for m in entry.get("planned", [])]
+    planned = entry.get("planned", []) + [read_json(proof.DIRECTORY / "module.json")["module_card"]]
+    return [(m, False) for m in entry["modules"]] + [(m, True) for m in planned]
 
 
 def files():

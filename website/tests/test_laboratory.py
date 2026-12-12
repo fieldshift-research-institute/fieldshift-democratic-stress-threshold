@@ -17,9 +17,12 @@ from fsri_engine import registry as regmod  # noqa: E402
 from fsri_engine.build import Builder, build  # noqa: E402
 from fsri_engine.util import REGISTRY, read_json  # noqa: E402
 
+from fsri_engine import water_staircase_proof as proof
+
 LAB = read_json(REGISTRY / "lab.json")
+PROOF_MODULE = read_json(proof.DIRECTORY / "module.json")["module_card"]["module_id"]
 MODULE_IDS = [m["module_id"] for e in LAB["entries"] for m in e["modules"]]
-PLANNED_IDS = [m["module_id"] for e in LAB["entries"] for m in e.get("planned", [])]
+PLANNED_IDS = [m["module_id"] for e in LAB["entries"] for m in e.get("planned", [])] + [PROOF_MODULE]
 TMP = None
 SITE = None
 
@@ -41,9 +44,13 @@ class LaboratoryPage(unittest.TestCase):
             html = (SITE / name).read_text(encoding="utf-8")
             for mid in MODULE_IDS:
                 self.assertIn(f'id="{mid.lower()}"', html, (name, mid))
-            self.assertNotIn("is-preview", html)  # register approved (FSRI-B29)
-            # FSRI-B33: the only preview marks left belong to tool links still in owner review
-            self.assertEqual(html.count('class="preview-mark"'), html.count('</a> <span class="preview-mark"'), name)
+            _, proof_decision = Builder("preview", TMP / "unused").statement(proof.TOOL)
+            preview_card = int(proof_decision.preview_only)
+            css_class = "card is-preview" if preview_card else "card"
+            self.assertEqual(html.count("is-preview"), preview_card)
+            self.assertIn(f'class="{css_class}" id="{PROOF_MODULE.lower()}"', html)
+            self.assertEqual(html.count('class="preview-mark"'),
+                             html.count('</a> <span class="preview-mark"') + preview_card, name)
 
     def test_planned_modules_are_future_modules_without_a_level(self):
         self.assertIn("FSRI-LAB-CAPABILITYGAP", PLANNED_IDS)

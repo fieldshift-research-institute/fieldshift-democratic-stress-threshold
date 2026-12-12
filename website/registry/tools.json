@@ -2,6 +2,24 @@
  "schema": "fsri-registry/tools/1",
  "note": "Research tools and dashboards already published on GitHub Pages. They are copied into the site unchanged; the engine never edits them.",
  "entries": [
+  {
+   "id": "FSRI-TOOL-WATER-STAIRCASE-PROOF-FIRST",
+   "type": "tool",
+   "order": 102,
+   "project": "FSRI-PRJ-WATER-STAIRCASE",
+   "url": "laboratory/water-staircase-proof-first.html",
+   "url_sv": "laboratory/water-staircase-proof-first_sv.html",
+   "name": {
+    "en": "Water Staircase: proof-first method lab",
+    "sv": "Water Staircase: proof-first-metodlabb"
+   },
+   "verbatim": [],
+   "source_refs": [],
+   "page_content_sha256": "4569e4b65798bc2988ea4c2d83f3d60ec80b250bbfb2c70d55d77b8c24c57309",
+   "publication_status": "OWNER_REVIEW",
+   "change_category": "D",
+   "last_verified": "2026-12-11"
+  },
   {"id": "FSRI-TOOL-DASHBOARD", "type": "tool", "order": 10, "project": "FSRI-PRJ-DEMSHIFT", "url": "dashboard.html", "url_sv": "dashboard_sv.html",
    "name": {"en": "FieldShift Early Warning System", "sv": "FieldShift system för tidig varning"}, "verbatim": ["name.en", "name.sv"],
    "source_refs": ["repo-dashboard", "repo-dashboard-sv"], "publication_status": "PUBLISHED", "change_category": "A", "last_verified": "2026-12-04",
