@@ -22,7 +22,7 @@ from fsri_engine import water_staircase_proof as proof
 LAB = read_json(REGISTRY / "lab.json")
 PROOF_MODULE = read_json(proof.DIRECTORY / "module.json")["module_card"]["module_id"]
 MODULE_IDS = [m["module_id"] for e in LAB["entries"] for m in e["modules"]]
-PLANNED_IDS = [m["module_id"] for e in LAB["entries"] for m in e.get("planned", [])] + [PROOF_MODULE]
+PLANNED_IDS = [m["module_id"] for e in LAB["entries"] for m in e.get("planned", [])]
 TMP = None
 SITE = None
 
@@ -48,7 +48,11 @@ class LaboratoryPage(unittest.TestCase):
             preview_card = int(proof_decision.preview_only)
             css_class = "card is-preview" if preview_card else "card"
             self.assertEqual(html.count("is-preview"), preview_card)
-            self.assertIn(f'class="{css_class}" id="{PROOF_MODULE.lower()}"', html)
+            # FSRI-B46: the proof-first card sits inside the Water Staircase card and shows no module ID of its own
+            parent = html[html.index(f'id="{proof.PARENT_MODULE.lower()}"'):]
+            self.assertIn(f'class="{css_class}" id="{proof.ANCHOR}"', parent[:parent.index("</article>")])
+            self.assertNotIn(PROOF_MODULE, html)
+            self.assertNotIn(PROOF_MODULE.lower(), html)
             self.assertEqual(html.count('class="preview-mark"'),
                              html.count('</a> <span class="preview-mark"') + preview_card, name)
 
