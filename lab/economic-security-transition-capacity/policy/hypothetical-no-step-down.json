@@ -1,0 +1,31 @@
+{
+ "schema": "fsri-icd-policy/1",
+ "id": "HYPOTHETICAL-NO-STEP-DOWN",
+ "kind": "HYPOTHETICAL",
+ "jurisdiction": "SE",
+ "name": {"en": "Hypothetical comparison: the same rules without step-downs",
+          "sv": "Hypotetisk jämförelse: samma regler utan nedtrappning"},
+ "valid_from": null,
+ "valid_to": null,
+ "verified_on": null,
+ "applies_to": {"en": "Nobody. A constructed comparison for the model only. It is not the earlier Swedish law, which this module has not verified.",
+                "sv": "Ingen. En konstruerad jämförelse enbart för modellen. Den är inte den tidigare svenska lagen, som modulen inte har verifierat."},
+ "days_per_month": 22,
+ "reference_period_months": 12,
+ "income_condition": {"total_min_sek": 120000, "monthly_min_sek": 11000, "min_qualifying_months": 4},
+ "period_days": [
+  {"min_months": 11, "days": 300},
+  {"min_months": 8, "days": 200},
+  {"min_months": 4, "days": 100}
+ ],
+ "alternative_rule": {"consecutive_months": 4, "days": 66, "note": {"en": "As in SE-UI-2025-10.", "sv": "Som i SE-UI-2025-10."}},
+ "monthly_base_cap_sek": 34000,
+ "monthly_base_floor_sek": null,
+ "levels_pct": {"MEMBER_12": 80, "MEMBER_6": 60, "OTHER": 50},
+ "step_downs": [],
+ "sources": [],
+ "parameter_sources": {"step_downs": "HYPOTHETICAL: removed on purpose; every other value copied from SE-UI-2025-10"},
+ "unverified": [
+  {"en": "Hypothetical rule set. It describes no law in force.", "sv": "Hypotetiskt regelverk. Det beskriver ingen gällande lag."}
+ ]
+}

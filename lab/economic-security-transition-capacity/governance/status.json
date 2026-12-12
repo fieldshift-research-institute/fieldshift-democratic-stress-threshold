@@ -1,0 +1,21 @@
+{
+ "schema": "fsri-icd-status/1",
+ "module_key": "lab.economic_security_transition_capacity",
+ "parent_module": "FSRI-LAB-CAPACITYSHIFT",
+ "decision": "FSRI-B45",
+ "fsri_id": null,
+ "software": "EXPERIMENTAL",
+ "scientific": "CONCEPT",
+ "evidence": "SYNTHETIC_ONLY",
+ "publication": "OWNER_REVIEW",
+ "upcoming_research": false,
+ "case_id": "PROVISIONAL-SE-UI-2025",
+ "history": [
+  {"date": "2026-12-12", "decision": "FSRI-B45", "change": "Created as a preview-only deepening under CapacityShift (path A+). No FSRI identifier, not UPCOMING_RESEARCH."}
+ ],
+ "rules": [
+  "Every change of these values is an owner decision recorded in BESLUTSLOGG_FSRI.md.",
+  "fsri_id stays null until the owner assigns a permanent identifier.",
+  "upcoming_research stays false; the deepening is not announced as coming research."
+ ]
+}

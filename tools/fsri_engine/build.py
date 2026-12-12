@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import ENGINE_VERSION
 from . import policy as pol
+from . import icd as icdmod
 from . import ppir as ppirmod
 from . import quotes
 from . import registry as regmod
@@ -77,6 +78,7 @@ class Builder:
         self.files = {}
         self.blocked = []
         self.ppir = None  # set in build() for preview builds only (FSRI-B39)
+        self.icd = None  # set in build(); renders nothing in production (FSRI-B45)
         self.registry_digest = self._registry_digest()
 
     # ---------- policy ----------
@@ -391,6 +393,8 @@ class Builder:
             cls = "card is-preview" if d.preview_only else "card"
             # FSRI-B39: the preview-only PPIR entrance sits inside the CapacityShift card (no module of its own)
             hub = self.ppir.card(ctx) if (self.ppir and m["module_id"] == ppirmod.PARENT_MODULE) else ""
+            # FSRI-B45: the preview-only ICD deepening sits inside the same card, after the PPIR entrance
+            hub += self.icd.card(ctx) if (self.icd and m["module_id"] == icdmod.PARENT_MODULE) else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["technical"])}: {esc(t["grades"][m["technical_grade"]])}</p>'
                     f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}{hub}</article>')
@@ -989,6 +993,7 @@ class Builder:
         # FSRI-B39: preview only, except the pages in ppir.PRODUCTION_PAGES that pass the owner's approval, the
         # page-content hash and the module's publication status (owner request 2026-12-10). The hub decides.
         self.ppir = ppirmod.Hub(self)
+        self.icd = icdmod.Entrance(self)  # FSRI-B45: preview only, fail-closed in production
         # FSRI-B20: the start pages are kept byte for byte from the repository when the allowlist says so,
         # and the engine then generates no start page of its own.
         kept = set(self.allow.get("kept_start_pages", {}).get("files", []))
@@ -1031,6 +1036,7 @@ class Builder:
                 self.emit(f"{wsproof.BASE}/{name}", (wsproof.DIRECTORY / name).read_bytes())
         if self.ppir:
             self.ppir.build()
+        self.icd.build()
         for e, d in self.visible("programmes"):
             self.page("research", f"programmes/{e['slug']}", self.programme_page(e, d))
         for e, d in self.visible("studies"):
@@ -1048,6 +1054,9 @@ class Builder:
             stray = [p for p in self.files if (ppirmod.SLUG in p or p.startswith("assets/lab-ppir")) and p not in allowed]
             if stray:
                 raise BuildBlocked(f"FSRI-B39: PPIR files without an owner approval in a production build: {sorted(stray)[:3]}")
+            icd_stray = sorted(p for p in self.files if icdmod.is_icd_file(p))
+            if icd_stray:
+                raise BuildBlocked(f"FSRI-B45: preview-only ICD files in a production build: {icd_stray[:3]}")
         self.legacy()
         if self.mode == "production":
             self.check_ppir_links()
