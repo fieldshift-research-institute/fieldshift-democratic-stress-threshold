@@ -69,7 +69,15 @@ class MonitorTests(unittest.TestCase):
             self.assertTrue(all(c["status"] == "FAIL" for c in m.pages_checks(CFG)))
 
     def test_exit_code_only_on_fail(self):
-        self.assertEqual(m.main(["--offline"]), 0)
+        # the VS-WORLD lock alarm depends on today's date, so it is fixed here; lock_alarms has its own tests
+        real = m.vsworld_lock_checks
+        try:
+            m.vsworld_lock_checks = lambda cfg: [m.check("voteshift.lock_due", "PASS", "fixed for the test")]
+            self.assertEqual(m.main(["--offline"]), 0)
+            m.vsworld_lock_checks = lambda cfg: [m.check("voteshift.lock_due", "FAIL", "fixed for the test")]
+            self.assertEqual(m.main(["--offline"]), 1)
+        finally:
+            m.vsworld_lock_checks = real
 
 
 if __name__ == "__main__":
