@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-16_DMA_legislative",
+ "country": "Dominica",
+ "iso3": "DMA",
+ "office": "legislative",
+ "date": "2026-12-16",
+ "threshold": null,
+ "competitive": true,
+ "competitive_note": "The main opposition UWP contests 16 of 21 seats (UPP 2 seats in coordination with UWP; independents; DLP alone contests all 21; Cottage returned DLP unopposed on 30 Nov). Unlike 2022 there is no opposition boycott. No statement of non-competitiveness found in the election article.",
+ "parties": [
+  {"id": "DLP", "name": "Dominica Labour Party (Roosevelt Skerrit), incumbent"},
+  {"id": "UWP", "name": "United Workers' Party (Thomson Fontaine)"},
+  {"id": "OTH", "name": "Others: United Progressive Party, Team Unity Dominica, independents"}
+ ],
+ "parties_rule": "Protocol Q1: parties with at least 2 % in the previous comparable election or in polls, plus 'others'.",
+ "previous": {
+  "date": "2019-12-06",
+  "source": "Electoral Office of Dominica (electoraloffice.gov.dm/election2019), via the results table in https://en.wikipedia.org/wiki/2019_Dominican_general_election",
+  "comparability_note": "The 2022 election (DLP 82.38, Team Unity 0.83, independents 16.80) was boycotted by UWP and the Dominica Freedom Party and is not comparable; 2019 is the last contested national election. The 2019 Wikipedia infobox gives slightly different figures (DLP 58.95, UWP 41.05); the results table is used.",
+  "shares": {"DLP": 59.01, "UWP": 40.99, "OTH": 0.0}
+ },
+ "polls": [],
+ "polls_note": "CADRES (released 2026-12-07) published only a swing of about +6 % to DLP from 2019 and a leader preference; no vote shares, sample size or fieldwork dates. It is therefore not an eligible poll and is not used. No other 2026 poll found.",
+ "markets": [
+  {"source": "Polymarket", "url": "https://polymarket.com/event/dominica-general-election-winner",
+   "captured_utc": "2026-12-13",
+   "capture_note": "Mid prices read 2026-12-13 via public API: DLP bid 0.981/ask 0.989, UWP bid 0.01/ask 0.023, Dominica Freedom Party 0.0005 (fields no candidates; put in OTH). Total volume about USD 13,625. Kalshi market KXDOMINICAPARLI-26DEC16 not used: too thin (about 390 contracts).",
+   "winner_probs": {"DLP": 0.985, "UWP": 0.0165, "OTH": 0.0005}}
+ ],
+ "forecasters": [],
+ "forecasters_note": "No published forecasts by established modellers found.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026_Dominican_general_election",
+  "https://en.wikipedia.org/wiki/2019_Dominican_general_election",
+  "https://en.wikipedia.org/wiki/2022_Dominican_general_election",
+  "https://jamaica-gleaner.com/article/world-news/20261118/pm-names-december-16-date-general-election-dominica",
+  "https://www.caribbeannationalweekly.com/posts/cadres-projects-victory-for-ruling-dominica-labour-party-in-december-16-election",
+  "https://www.riotimesonline.com/dominica-election-poll-cadres-wickham-skerrit-2026",
+  "https://polymarket.com/event/dominica-general-election-winner"
+ ],
+ "lock_note": "Prepared after the nominal lock day (2026-12-09); autolock may still lock it up to 2026-12-15 (protocol lock.late). Only information up to the lock day is used for polls (none eligible).",
+ "prepared_utc": "2026-12-13"
+}

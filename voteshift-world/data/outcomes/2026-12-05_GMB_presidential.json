@@ -1,0 +1,8 @@
+{
+ "id": "2026-12-05_GMB_presidential",
+ "shares": {"BARROW": 39.25, "DARBOE": 34.50, "BENSOUDA": 13.24, "OTH": 13.00},
+ "threshold": null,
+ "source": "https://iec.gm/download/the-gambia-presidential-election-results-2026/",
+ "source_note": "IEC:s förklaring av resultatet från alla 53 valkretsar (2026-12-06, filen publicerad 2026-12-08); siffrorna enligt Wikipedia (https://en.wikipedia.org/wiki/2026_Gambian_presidential_election), som citerar arkivkopian https://web.archive.org/web/20261209011057/https://iec.gm/download/the-gambia-presidential-election-results-2026/?wpdmdl=22214&refresh=6b1894e43228f1796773092 . Giltiga röster 789 134. OTH = Gibba 11,35 + Darbo 1,05 + Manneh 0,40 + Touray 0,20. Sanneh och Sima drog sig ur före valet. Ingen valöverklagan hittad; Darboe och Bensouda erkände förlusten 2026-12-06.",
+ "retrieved_utc": "2026-12-13"
+}

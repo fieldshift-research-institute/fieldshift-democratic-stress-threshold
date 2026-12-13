@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-05_GMB_presidential",
+ "group": "b",
+ "winner": "BARROW",
+ "source": "https://iec.gm/download/the-gambia-presidential-election-results-2026/",
+ "scored_utc": "2026-12-13T21:37:14Z",
+ "models": {
+  "M0_previous": {
+   "mae": 10.012,
+   "brier": 0.0,
+   "log": 0.0025
+  },
+  "M2_markets:Polymarket": {
+   "brier": 0.0091,
+   "log": 0.0726
+  },
+  "VoteShift": {
+   "mae": 10.012,
+   "brier": 0.0,
+   "log": 0.0029
+  }
+ }
+}
