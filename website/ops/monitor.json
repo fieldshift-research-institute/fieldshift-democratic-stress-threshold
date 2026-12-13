@@ -29,6 +29,7 @@
  },
  "voteshift": {
   "path": "voteshift-world",
-  "warn_after_days": 21
+  "warn_after_days": 21,
+  "population_from": "2026-12-08"
  }
 }

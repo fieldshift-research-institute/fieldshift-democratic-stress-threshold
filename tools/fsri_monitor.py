@@ -7,7 +7,11 @@ Checks public endpoints and the repository itself against website/ops/monitor.js
   legacy      the K-4 redirect pages on the old addresses point to the same path at the organisation
   doi         each DOI resolves (doi.org redirects to Zenodo)
   links       no tracked HTML file links to a forbidden host (K-1)
-  voteshift   age of the last commit under voteshift-world/ (warning only; scientific runs are not judged here)
+  voteshift   age of the last commit under voteshift-world/ (warning only; scientific runs are not judged here),
+              and the VS-WORLD lock alarm: an election in the protocol population whose lock window is open, and
+              whose weekly run (Monday) has come, must have a locked forecast or a not_locked record. Otherwise
+              the run fails and GitHub notifies the owner, who starts the weekly task by hand. Lock files must
+              still match their SHA-256.
 
 It never writes to the network, never deploys, never changes DNS and never retries in a loop: each request
 is made once with a timeout. Statuses: PASS, WARN, FAIL, BLOCKED. Exit code 1 only on FAIL.
@@ -16,6 +20,7 @@ Usage: python -I tools/fsri_monitor.py [--out report.json] [--summary summary.md
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import socket
 import ssl
@@ -155,6 +160,56 @@ def voteshift_checks(cfg):
                   f"last commit under {v['path']}/ is {age} days old", {"date": when.isoformat(), "days": age})]
 
 
+def _lock_ok(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    h = data.pop("sha256", None)
+    return h == hashlib.sha256(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def lock_alarms(elections, locked, not_locked, today, population_from):
+    """Elections that should have been locked by now. A lock is due from the first Monday (the weekly run)
+    on or after the lock day (election day minus 7) until the day before the election."""
+    due = []
+    for e in elections:
+        rounds = [(e.get("date"), e.get("office"))]
+        if e.get("runoff_date") and e.get("runoff_needed") is True:  # a planned runoff date alone is not a runoff
+            rounds.append((e["runoff_date"], f"{e.get('office')}-r2"))
+        for day, office in rounds:
+            if not day or e.get("date_status", "scheduled") != "scheduled":
+                continue
+            election = dt.date.fromisoformat(day[:10])
+            if election < population_from:
+                continue
+            eid = f"{election.isoformat()}_{e.get('iso3')}_{office}"
+            lock_day = election - dt.timedelta(days=7)
+            monday = lock_day + dt.timedelta(days=(7 - lock_day.weekday()) % 7)
+            if today >= monday and eid not in locked and eid not in not_locked:
+                due.append({"id": eid, "election": election.isoformat(), "late": today >= election})
+    return due
+
+
+def vsworld_lock_checks(cfg):
+    v = cfg["voteshift"]
+    base = ROOT / v["path"]
+    elections = []
+    for p in sorted((base / "data").glob("calendar_*.json")):
+        elections += json.loads(p.read_text(encoding="utf-8")).get("elections", [])
+    lock_files = sorted((base / "locks").glob("*.json"))
+    bad = [p.name for p in lock_files if not _lock_ok(p)]
+    out = [check("voteshift.lock_hashes", "FAIL" if bad else "PASS",
+                 f"{len(lock_files) - len(bad)} of {len(lock_files)} lock files match their SHA-256", {"bad": bad})]
+    nl_path = base / "results" / "not_locked.json"
+    nl = json.loads(nl_path.read_text(encoding="utf-8")) if nl_path.exists() else []
+    not_locked = set(nl) if isinstance(nl, dict) else {x["id"] if isinstance(x, dict) else x for x in nl}
+    today = dt.datetime.now(dt.timezone.utc).date()
+    due = lock_alarms(elections, {p.stem for p in lock_files}, not_locked, today,
+                      dt.date.fromisoformat(v["population_from"]))
+    out.append(check("voteshift.lock_due", "FAIL" if due else "PASS",
+                     (f"{len(due)} election(s) not locked: start the weekly VS-WORLD task now: "
+                      + ", ".join(d["id"] for d in due)) if due else "every due election is locked", {"due": due}))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
@@ -162,7 +217,7 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true", help="only the repository checks")
     a = ap.parse_args(argv)
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
-    checks = link_checks(cfg) + voteshift_checks(cfg)
+    checks = link_checks(cfg) + voteshift_checks(cfg) + vsworld_lock_checks(cfg)
     if not a.offline:
         checks = domain_checks(cfg) + pages_checks(cfg) + legacy_checks(cfg) + doi_checks(cfg) + checks
     order = ["PASS", "WARN", "BLOCKED", "FAIL"]
