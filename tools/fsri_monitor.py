@@ -8,10 +8,10 @@ Checks public endpoints and the repository itself against website/ops/monitor.js
   doi         each DOI resolves (doi.org redirects to Zenodo)
   links       no tracked HTML file links to a forbidden host (K-1)
   voteshift   age of the last commit under voteshift-world/ (warning only; scientific runs are not judged here),
-              and the VS-WORLD lock alarm: an election in the protocol population whose lock window is open, and
-              whose weekly run (Monday) has come, must have a locked forecast or a not_locked record. Otherwise
-              the run fails and GitHub notifies the owner, who starts the weekly task by hand. Lock files must
-              still match their SHA-256.
+              and the VS-WORLD lock alarm (deviations.md D3): an election in the protocol population needs a
+              prepared input two days before its lock day and a lock from the day after it (the autolock job
+              locks it each morning). Otherwise the run fails and GitHub notifies the owner, who starts the
+              weekly task by hand. Lock files must still match their SHA-256.
 
 It never writes to the network, never deploys, never changes DNS and never retries in a loop: each request
 is made once with a timeout. Statuses: PASS, WARN, FAIL, BLOCKED. Exit code 1 only on FAIL.
@@ -166,9 +166,15 @@ def _lock_ok(path):
     return h == hashlib.sha256(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8")).hexdigest()
 
 
-def lock_alarms(elections, locked, not_locked, today, population_from):
-    """Elections that should have been locked by now. A lock is due from the first Monday (the weekly run)
-    on or after the lock day (election day minus 7) until the day before the election."""
+def lock_alarms(elections, locked, not_locked, today, population_from, inputs=None):
+    """Elections in the protocol population that need the owner (deviations.md D3).
+
+    Locks are made by the autolock job each morning from prepared inputs (data/polls/<id>.json), after the
+    protocol's lock time (election day minus 7, 23:59 UTC). The alarm fails
+      - "no_input" from two days before the lock day, while no input is prepared and nothing is locked;
+      - "not_locked" from the day after the lock day, while nothing is locked.
+    Elections recorded in results/not_locked.json are left alone. With inputs=None only "not_locked" is checked.
+    """
     due = []
     for e in elections:
         rounds = [(e.get("date"), e.get("office"))]
@@ -181,10 +187,13 @@ def lock_alarms(elections, locked, not_locked, today, population_from):
             if election < population_from:
                 continue
             eid = f"{election.isoformat()}_{e.get('iso3')}_{office}"
+            if eid in locked or eid in not_locked:
+                continue
             lock_day = election - dt.timedelta(days=7)
-            monday = lock_day + dt.timedelta(days=(7 - lock_day.weekday()) % 7)
-            if today >= monday and eid not in locked and eid not in not_locked:
-                due.append({"id": eid, "election": election.isoformat(), "late": today >= election})
+            if today > lock_day:
+                due.append({"id": eid, "election": election.isoformat(), "kind": "not_locked", "late": today >= election})
+            elif inputs is not None and eid not in inputs and today >= lock_day - dt.timedelta(days=2):
+                due.append({"id": eid, "election": election.isoformat(), "kind": "no_input", "late": False})
     return due
 
 
@@ -202,11 +211,13 @@ def vsworld_lock_checks(cfg):
     nl = json.loads(nl_path.read_text(encoding="utf-8")) if nl_path.exists() else []
     not_locked = set(nl) if isinstance(nl, dict) else {x["id"] if isinstance(x, dict) else x for x in nl}
     today = dt.datetime.now(dt.timezone.utc).date()
+    inputs = {p.stem for p in (base / "data" / "polls").glob("*.json")}
     due = lock_alarms(elections, {p.stem for p in lock_files}, not_locked, today,
-                      dt.date.fromisoformat(v["population_from"]))
+                      dt.date.fromisoformat(v["population_from"]), inputs)
     out.append(check("voteshift.lock_due", "FAIL" if due else "PASS",
-                     (f"{len(due)} election(s) not locked: start the weekly VS-WORLD task now: "
-                      + ", ".join(d["id"] for d in due)) if due else "every due election is locked", {"due": due}))
+                     (f"{len(due)} election(s) need the weekly VS-WORLD task (start it now): "
+                      + ", ".join(f"{d['id']} ({d['kind']})" for d in due)) if due
+                     else "every due election is locked or has its input prepared", {"due": due}))
     return out
 
 

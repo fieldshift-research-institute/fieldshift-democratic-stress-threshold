@@ -18,6 +18,10 @@ import fsri_monitor as mon  # noqa: E402
 _spec = importlib.util.spec_from_file_location("vsworld_under_test", ROOT / "voteshift-world" / "vsworld.py")
 vs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(vs)
+sys.modules.setdefault("vsworld", vs)
+_spec2 = importlib.util.spec_from_file_location("vsworld_autolock_under_test", ROOT / "voteshift-world" / "autolock.py")
+al = importlib.util.module_from_spec(_spec2)
+_spec2.loader.exec_module(al)
 
 UTC = dt.timezone.utc
 POP = dt.date(2026, 12, 8)
@@ -69,23 +73,20 @@ class LockRules(unittest.TestCase):
 
 
 class LockAlarm(unittest.TestCase):
-    def alarms(self, elections, today, locked=(), not_locked=()):
-        return [d["id"] for d in mon.lock_alarms(elections, set(locked), set(not_locked), today, POP)]
+    def alarms(self, elections, today, locked=(), not_locked=(), inputs=()):
+        return [(d["id"], d["kind"]) for d in
+                mon.lock_alarms(elections, set(locked), set(not_locked), today, POP, set(inputs))]
 
-    def test_dominica_alarm_from_the_monday_of_its_window(self):
-        dma = [election("2026-12-16")]
+    def test_dominica_input_and_lock_deadlines(self):
+        dma = [election("2026-12-16")]  # lock day 2026-12-09
         eid = "2026-12-16_DMA_legislative"
-        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 13)), [])
-        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 14)), [eid])
-        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 14), locked=[eid]), [])
-        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 20)), [eid])
+        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 6)), [])
+        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 7)), [(eid, "no_input")])
+        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 7), inputs=[eid]), [])
+        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 9), inputs=[eid]), [])
+        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 10), inputs=[eid]), [(eid, "not_locked")])
+        self.assertEqual(self.alarms(dma, dt.date(2026, 12, 10), locked=[eid]), [])
         self.assertEqual(self.alarms(dma, dt.date(2026, 12, 20), not_locked=[eid]), [])
-
-    def test_monday_lock_day_and_tuesday_election(self):
-        # lock day is a Monday: due that Monday; election on a Tuesday: lock day Tuesday, due the next Monday (E-1)
-        self.assertEqual(self.alarms([election("2027-01-18", "AAA")], dt.date(2027, 1, 11)), ["2027-01-18_AAA_legislative"])
-        self.assertEqual(self.alarms([election("2027-01-19", "BBB")], dt.date(2027, 1, 17)), [])
-        self.assertEqual(self.alarms([election("2027-01-19", "BBB")], dt.date(2027, 1, 18)), ["2027-01-19_BBB_legislative"])
 
     def test_outside_population_unscheduled_and_unconfirmed_runoff_are_ignored(self):
         today = dt.date(2027, 3, 1)
@@ -96,12 +97,47 @@ class LockAlarm(unittest.TestCase):
         self.assertEqual(self.alarms(elections, today, locked=["2027-01-27_KGZ_presidential"]), [])
         confirmed = [election("2027-01-27", "KGZ", "presidential", runoff_date="2027-02-10", runoff_needed=True)]
         self.assertEqual(self.alarms(confirmed, today, locked=["2027-01-27_KGZ_presidential"]),
-                         ["2027-02-10_KGZ_presidential-r2"])
+                         [("2027-02-10_KGZ_presidential-r2", "not_locked")])
 
     def test_monitor_checks_pass_on_the_repository(self):
         cfg = json.loads(mon.CONFIG.read_text(encoding="utf-8"))
         statuses = {c["check"]: c["status"] for c in mon.vsworld_lock_checks(cfg)}
         self.assertEqual(statuses["voteshift.lock_hashes"], "PASS")
+
+
+class Autolock(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        (self.base / "data" / "polls").mkdir(parents=True)
+        (self.base / "locks").mkdir()
+        cal = {"elections": [election("2026-12-16"), election("2026-12-27", "SRB", "presidential"),
+                             election("2026-12-05", "GMB", "presidential")]}
+        (self.base / "data" / "calendar_test.json").write_text(json.dumps(cal), encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def put(self, eid, day):
+        (self.base / "data" / "polls" / f"{eid}.json").write_text(json.dumps({"id": eid, "date": day}), encoding="utf-8")
+
+    def due(self, today):
+        return [p.stem for p in al.due(self.base, today)]
+
+    def test_locks_after_the_lock_time_until_the_day_before(self):
+        self.put("2026-12-16_DMA_legislative", "2026-12-16")
+        self.assertEqual(self.due(dt.date(2026, 12, 9)), [])           # lock day: 23:59 UTC not yet passed
+        self.assertEqual(self.due(dt.date(2026, 12, 10)), ["2026-12-16_DMA_legislative"])
+        self.assertEqual(self.due(dt.date(2026, 12, 15)), ["2026-12-16_DMA_legislative"])
+        self.assertEqual(self.due(dt.date(2026, 12, 16)), [])           # election day: too late
+        (self.base / "locks" / "2026-12-16_DMA_legislative.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(self.due(dt.date(2026, 12, 12)), [])           # never twice
+
+    def test_inputs_not_in_the_calendar_or_outside_the_population_are_skipped(self):
+        self.put("2026-12-20_DMA_legislative", "2026-12-20")          # moved date: not in the calendar
+        self.put("2026-12-05_GMB_presidential", "2026-12-05")
+        self.assertEqual(self.due(dt.date(2026, 12, 14)), [])
+        self.assertEqual(self.due(dt.date(2026, 12, 1)), [])
 
 
 class TimestampRequest(unittest.TestCase):
