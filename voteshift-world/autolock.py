@@ -1,6 +1,7 @@
 """VS-WORLD automatisk låsning (deviations.md D3). Bara standardbiblioteket.
 
-Körs varje morgon i GitHub Actions, som ett jobb i FSRI-monitorns dagliga körning, före monitorn.
+Körs varje dag i GitHub Actions, som ett jobb i FSRI-monitorns dagliga körning, före monitorn. Körningen är schemalagd
+till 05:43 UTC men startas ofta flera timmar senare av GitHub; låsningen sker vid första körningen efter låstiden.
 Låser varje underlag data/polls/<id>.json som
   - hör till ett val i kalendern med fastställt datum (id = <datum>_<ISO3>_<office>), inom protokollets urval,
   - saknar låsning, och
