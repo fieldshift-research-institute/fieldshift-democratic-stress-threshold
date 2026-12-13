@@ -25,6 +25,12 @@ def main(push):
     locks = sorted((HERE / "locks").glob("*.json")) if (HERE / "locks").exists() else []
     bad = [p.name for p in locks if not vs.verify(p)]
     if bad: raise SystemExit(f"låsfiler stämmer inte med sina hashar: {bad}")
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    for p in locks:  # extern tidsstämpel för låsningar vars val ännu inte har hållits
+        tsr = p.with_suffix(".tsr")
+        if not tsr.exists() and vs.d(json.loads(p.read_text(encoding="utf-8"))["date"]) > today:
+            got = vs.stamp(p)
+            print(f"tidsstämpel {p.name}: {got.name if got else 'SAKNAS (publiceras ändå; committiden finns kvar)'}")
     vs.site(HERE / "site_data.js")
     run([sys.executable, "build_voteshift.py"], APP)
     run([sys.executable, "build_fixes.py"], APP)
@@ -35,7 +41,7 @@ def main(push):
         if target.exists() and target.read_bytes() != p.read_bytes():
             raise SystemExit(f"låsfilen {p.name} finns redan i arkivet med annat innehåll; inget publiceras")
     DEST.mkdir(exist_ok=True)
-    for name in ("vsworld.py", "publish.py", "README.md"):
+    for name in ("vsworld.py", "publish.py", "README.md", "deviations.md"):
         if (HERE / name).exists(): shutil.copy2(HERE / name, DEST / name)
     for sub in ("config", "data", "locks", "scores", "results"):
         if (HERE / sub).exists(): shutil.copytree(HERE / sub, DEST / sub, dirs_exist_ok=True)

@@ -6,6 +6,7 @@ Kommandon:
   python vsworld.py score locks/<id>.json data/outcomes/<id>.json   poängsätt mot officiellt utfall -> scores/<id>.json
   python vsworld.py board                                jämförelsetabell + regeln för 'bäst' -> results/board.json
   python vsworld.py site <out.js>                        bygg data till webbsidan
+  python vsworld.py stamp locks/<id>.json                hämta en RFC 3161-tidsstämpel -> locks/<id>.tsr
 
 Indatafil för ett val (data/polls/<id>.json):
   {"id":"2027-04-11_FRA_presidential","country":"France","iso3":"FRA","office":"presidential","date":"2027-04-11",
@@ -29,6 +30,9 @@ def d(s): return datetime.date.fromisoformat(s[:10])
 
 def sigma_hist(p):  # p i procent
     return min(4.0, max(0.8, 2.5 * math.sqrt(max(p, 0.0) / 25.0)))
+
+# protokollets population.include: val med valdag från och med 2026-12-08
+POPULATION_FROM = datetime.date(2026, 12, 8)
 
 def lock_date(e):  # valdag minus 7 dagar
     return d(e["date"]) - datetime.timedelta(days=7)
@@ -125,13 +129,14 @@ def forecast(e, seed_index=0):
     res["notes"] = sorted(notes)
     return res
 
-def lock(path, now=None):
+def lock(path, now=None, locks_dir=None):
     e = json.loads(Path(path).read_text(encoding="utf-8"))
     now = now or datetime.datetime.now(datetime.timezone.utc)
+    if d(e["date"]) < POPULATION_FROM: raise SystemExit(f"utanför protokollets urval: valdag före {POPULATION_FROM}")
     if now.date() >= d(e["date"]): raise SystemExit("för sent: valdagen har passerat")
     if (d(e["date"]) - now.date()).days < 1: raise SystemExit("för sent: mindre än 1 dag kvar (protokollet: ej låst i tid)")
     if now.date() < lock_date(e): raise SystemExit(f"för tidigt: låsning tidigast {lock_date(e)}")
-    out = HERE / "locks" / f"{e['id']}.json"
+    out = Path(locks_dir or HERE / "locks") / f"{e['id']}.json"
     if out.exists(): raise SystemExit(f"redan låst: {out.name} (låsta prognoser ändras aldrig)")
     idx = int(hashlib.sha256(e["id"].encode()).hexdigest(), 16) % 100000
     f = forecast(e, idx); f["locked_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -140,6 +145,57 @@ def lock(path, now=None):
     f2 = json.loads(body); f2["sha256"] = hashlib.sha256(body.encode("utf-8")).hexdigest()
     out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(f2, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     return out
+
+# Extern tidsstämpel (RFC 3161). Bara låsfilens SHA-256 skickas till tidsstämpeltjänsten, aldrig innehållet.
+TSA_URLS = ("http://timestamp.digicert.com", "http://timestamp.sectigo.com", "https://freetsa.org/tsr")
+
+def _der(tag, body):
+    n = len(body)
+    if n < 128: return bytes([tag, n]) + body
+    ln = n.to_bytes((n.bit_length() + 7) // 8, "big")
+    return bytes([tag, 0x80 | len(ln)]) + ln + body
+
+def stamp_request(data, nonce=None):
+    """DER-kodad TimeStampReq för SHA-256 av data, med certifikat i svaret."""
+    nonce = nonce if nonce is not None else int.from_bytes(os.urandom(8), "big")
+    nb = nonce.to_bytes(max(1, (nonce.bit_length() + 8) // 8), "big")
+    alg = _der(0x30, bytes.fromhex("0609608648016503040201") + b"\x05\x00")
+    imprint = _der(0x30, alg + _der(0x04, hashlib.sha256(data).digest()))
+    return _der(0x30, b"\x02\x01\x01" + imprint + _der(0x02, nb) + b"\x01\x01\xff")
+
+def stamp_status(resp):
+    """PKIStatus i ett TimeStampResp (0 = beviljad, 1 = beviljad med ändringar)."""
+    def head(b, i):
+        n = b[i + 1]; i += 2
+        if n & 0x80:
+            k = n & 0x7F; n = int.from_bytes(b[i:i + k], "big"); i += k
+        return i, n
+    if not resp or resp[0] != 0x30: return None
+    i, _ = head(resp, 0)
+    if resp[i] != 0x30: return None
+    i, _ = head(resp, i)
+    if resp[i] != 0x02: return None
+    j, n = head(resp, i)
+    return int.from_bytes(resp[j:j + n], "big")
+
+def stamp(lock_path, urls=TSA_URLS, timeout=30):
+    """Hämtar en RFC 3161-tidsstämpel för låsfilen och sparar den som <id>.tsr. Returnerar sökvägen eller None."""
+    import urllib.request
+    lock_path = Path(lock_path); data = lock_path.read_bytes()
+    for url in urls:
+        req = urllib.request.Request(url, data=stamp_request(data), method="POST",
+                                     headers={"Content-Type": "application/timestamp-query", "User-Agent": "vsworld/1"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                resp = r.read()
+        except Exception as exc:  # nätverksfel: försök nästa tjänst
+            print(f"tidsstämpel: {url} svarade inte ({type(exc).__name__})")
+            continue
+        if stamp_status(resp) in (0, 1):
+            out = lock_path.with_suffix(".tsr"); out.write_bytes(resp)
+            return out
+        print(f"tidsstämpel: {url} beviljade inte begäran")
+    return None
 
 def verify(lock_path):
     f = json.loads(Path(lock_path).read_text(encoding="utf-8")); h = f.pop("sha256")
@@ -230,5 +286,6 @@ if __name__ == "__main__":
     elif cmd == "score": print(score(sys.argv[2], sys.argv[3]))
     elif cmd == "board": print(json.dumps(board(), ensure_ascii=False, indent=1))
     elif cmd == "site": print(site(sys.argv[2]))
+    elif cmd == "stamp": print(stamp(sys.argv[2]))
     elif cmd == "verify": print(all(verify(p) for p in (HERE / "locks").glob("*.json")))
     else: print(__doc__)
