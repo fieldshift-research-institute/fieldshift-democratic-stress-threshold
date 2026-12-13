@@ -1,8 +1,12 @@
 # FSRI external monitor (FSRI-INFRA-001, phase J / section 34).
 # Daily read-only check of public endpoints: HTTPS and certificate of fieldshift.org, DNS drift against the
 # expected phase, the organisation's Pages site, the K-4 redirects, DOI resolution, forbidden links (K-1) and
-# the age of the last VS-WORLD commit. It has no secrets, cannot write to the repository, never deploys and
+# the age of the last VS-WORLD commit. The monitor job has no secrets, cannot write to the repository, never deploys and
 # never changes DNS. A FAIL makes the run fail, and GitHub notifies the owner. One request per check, no retries.
+#
+# VS-WORLD autolock (deviations.md D3): before the monitor, a separate job in the same run locks every prepared
+# VS-WORLD input whose protocol lock time has passed, time-stamps it (RFC 3161) and pushes the lock files to main.
+# It is the only job here that can write, and it writes only voteshift-world/locks/. No extra workflow run.
 name: FSRI Monitor
 
 on:
@@ -18,12 +22,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  vsworld-autolock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Lock due VS-WORLD forecasts
+        run: |
+          python -I voteshift-world/autolock.py --lock | tee locked.txt
+          if [ -n "$(git status --porcelain -- voteshift-world/locks)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add voteshift-world/locks
+            git commit -q -m "VS-WORLD autolock $(date -u +%Y-%m-%d): $(grep -c '\.json$' locked.txt) locked forecast(s)" \
+              -m "Automatic lock after the protocol lock time (deviations.md D3). Lock files are hash-checked."
+            git push -q origin HEAD:main
+          fi
+
   monitor:
+    needs: vsworld-autolock
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: main
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7

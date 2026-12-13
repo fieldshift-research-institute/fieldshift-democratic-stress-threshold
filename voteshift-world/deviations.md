@@ -16,3 +16,18 @@ Detta är ingen ändring av protokollet. Ändringarna gör att protokollet följ
 - **Urvalet:** `vsworld.py lock` vägrar låsa val med valdag före 2026-12-08.
 - **Larm:** den dagliga FSRI-monitorn larmar om ett val i urvalet inte är låst när veckokörningen borde ha gjort det. Det gäller från första måndagen på eller efter låsdagen. Monitorn kör redan varje dag, så ingen ny körning tillkommer.
 - **Tidsstämpel:** `publish.py` hämtar en RFC 3161-tidsstämpel (`locks/<id>.tsr`) för varje låsning vars val ännu inte har hållits. Bara filens SHA-256 skickas till tidsstämpeltjänsten. Stämpeln kompletterar committiden som bevis på att prognosen fanns före valet. Om ingen tjänst svarar publiceras låsningen ändå.
+
+## D3 (registrerad 2026-12-13): låsningen sker automatiskt i GitHub Actions
+
+Thomas beslut 2026-12-13: "Alla låsningar måste ske automatiskt enligt plan".
+
+- **Vem låser:** låsningen görs inte längre av veckouppgiften i Claude-appen. Den görs av jobbet `vsworld-autolock` i FSRI-monitorns dagliga körning (cirka 05:43 UTC) med `autolock.py`. Ingen ny körning tillkommer.
+- **När:** jobbet låser varje förberett underlag `data/polls/<id>.json` vars val står i kalendern, när protokollets låstid har passerat (valdagen minus 7 dagar, kl. 23:59 UTC). I praktiken sker låsningen morgonen därpå, och senast dagen före valet. Låsningen får en RFC 3161-tidsstämpel och committas till main.
+- **Veckouppgiftens roll:** den förbereder och uppdaterar underlagen i förväg, för val vars låsdag infaller inom de närmaste 21 dagarna. Den poängsätter också och publicerar. Före publiceringen hämtar den hem de låsningar som jobbet har gjort.
+- **Följd för underlaget:** mätningar som publiceras mellan veckouppgiftens senaste uppdatering och låstiden kommer inte med. Det kan bara missgynna VoteShift, som enligt protokollet får använda mätningar fram till låstiden.
+- **Avvikelse för M2 och M3:** marknadspriser och prognosmakarnas siffror hämtas när underlaget förbereds, inte exakt vid låsningen. Hämtningstiden står i `captured_utc`.
+- **Larm:** monitorn misslyckas och GitHub meddelar Thomas i två fall:
+  - ett val saknar underlag två dagar före låsdagen;
+  - ett val saknar låsning dagen efter låsdagen.
+
+  Thomas startar då veckouppgiften för hand.
