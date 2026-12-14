@@ -21,8 +21,8 @@ Detta är ingen ändring av protokollet. Ändringarna gör att protokollet följ
 
 Thomas beslut 2026-12-13: "Alla låsningar måste ske automatiskt enligt plan".
 
-- **Vem låser:** låsningen görs inte längre av veckouppgiften i Claude-appen. Den görs av jobbet `vsworld-autolock` i FSRI-monitorns dagliga körning (cirka 05:43 UTC) med `autolock.py`. Ingen ny körning tillkommer.
-- **När:** jobbet låser varje förberett underlag `data/polls/<id>.json` vars val står i kalendern, när protokollets låstid har passerat (valdagen minus 7 dagar, kl. 23:59 UTC). I praktiken sker låsningen morgonen därpå, och senast dagen före valet. Låsningen får en RFC 3161-tidsstämpel och committas till main.
+- **Vem låser:** låsningen görs inte längre av veckouppgiften i Claude-appen. Den görs av jobbet `vsworld-autolock` i FSRI-monitorns dagliga körning, med `autolock.py`. Ingen ny körning tillkommer. Körningen är schemalagd till 05:43 UTC, men GitHub startar schemalagda körningar med fördröjning: i december 2026 mellan cirka 14 och 22 UTC (rättat 2026-12-13).
+- **När:** jobbet låser varje förberett underlag `data/polls/<id>.json` vars val står i kalendern, när protokollets låstid har passerat (valdagen minus 7 dagar, kl. 23:59 UTC). I praktiken sker låsningen vid den första dagliga körningen efter låstiden, normalt dagen efter låsdagen, och senast dagen före valet. Låsningen får en RFC 3161-tidsstämpel och committas till main.
 - **Veckouppgiftens roll:** den förbereder och uppdaterar underlagen i förväg, för val vars låsdag infaller inom de närmaste 21 dagarna. Den poängsätter också och publicerar. Före publiceringen hämtar den hem de låsningar som jobbet har gjort.
 - **Följd för underlaget:** mätningar som publiceras mellan veckouppgiftens senaste uppdatering och låstiden kommer inte med. Det kan bara missgynna VoteShift, som enligt protokollet får använda mätningar fram till låstiden.
 - **Avvikelse för M2 och M3:** marknadspriser och prognosmakarnas siffror hämtas när underlaget förbereds, inte exakt vid låsningen. Hämtningstiden står i `captured_utc`.

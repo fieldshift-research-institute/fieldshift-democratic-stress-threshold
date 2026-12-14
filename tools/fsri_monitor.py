@@ -10,7 +10,7 @@ Checks public endpoints and the repository itself against website/ops/monitor.js
   voteshift   age of the last commit under voteshift-world/ (warning only; scientific runs are not judged here),
               and the VS-WORLD lock alarm (deviations.md D3): an election in the protocol population needs a
               prepared input two days before its lock day and a lock from the day after it (the autolock job
-              locks it each morning). Otherwise the run fails and GitHub notifies the owner, who starts the
+              locks it in each daily run). Otherwise the run fails and GitHub notifies the owner, who starts the
               weekly task by hand. Lock files must still match their SHA-256.
 
 It never writes to the network, never deploys, never changes DNS and never retries in a loop: each request
@@ -169,7 +169,7 @@ def _lock_ok(path):
 def lock_alarms(elections, locked, not_locked, today, population_from, inputs=None):
     """Elections in the protocol population that need the owner (deviations.md D3).
 
-    Locks are made by the autolock job each morning from prepared inputs (data/polls/<id>.json), after the
+    Locks are made by the autolock job in each daily run from prepared inputs (data/polls/<id>.json), after the
     protocol's lock time (election day minus 7, 23:59 UTC). The alarm fails
       - "no_input" from two days before the lock day, while no input is prepared and nothing is locked;
       - "not_locked" from the day after the lock day, while nothing is locked.
