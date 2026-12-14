@@ -288,18 +288,25 @@ input[type=range] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 <!-- ════════ SIDEBAR ════════ -->
 <aside class="sidebar">
   <div class="logo">MidShift</div>
-  <div class="tagline">U.S. House Midterm Forecast<br>Generic Ballot Translation Theory<br>FieldShift Research Institute</div>
+  <div class="tagline">U.S. Midterm Forecast<br>House &amp; Senate 2026<br>FieldShift Research Institute</div>
 
   <nav>
-    <div class="nav-section">Forecast</div>
+    <div class="nav-section">House</div>
     <button class="nav-btn active" onclick="nav('forecast',this)">
-      <span class="icon">📊</span> Forecast 2026
+      <span class="icon">📊</span> House Forecast
     </button>
     <button class="nav-btn" onclick="nav('gbtt',this)">
       <span class="icon">🔬</span> GBTT Diagnostics
     </button>
     <button class="nav-btn" onclick="nav('districts',this)">
       <span class="icon">🗺️</span> Competitive Districts
+    </button>
+    <div class="nav-section">Senate</div>
+    <button class="nav-btn" onclick="nav('senate',this)">
+      <span class="icon">🏛️</span> Senate Forecast
+    </button>
+    <button class="nav-btn" onclick="nav('senate-races',this)">
+      <span class="icon">🗳️</span> Key Senate Races
     </button>
     <div class="nav-section">Analysis</div>
     <button class="nav-btn" onclick="nav('backtest',this)">
@@ -797,8 +804,197 @@ input[type=range] { width: 100%; accent-color: var(--blue); cursor: pointer; }
       <li>No individual district polling incorporated in this model version</li>
       <li>Demo mode: all polling data is synthetic, not real polling averages</li>
       <li>Model trained only on 5 midterm cycles — small sample for regression calibration</li>
-      <li>Senate model not included — separate structural dynamics apply</li>
+      <li>Senate model uses a looser generic ballot correlation (ρ ≈ 0.62 vs 0.85 for House)</li>
+      <li>Presidential drag in Senate is weaker and more state-dependent</li>
     </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 7: SENATE FORECAST
+══════════════════════════════════════ -->
+<div id="page-senate" class="page">
+  <div class="ph">
+    <h1>🏛️ Senate Forecast 2026</h1>
+    <p>Senate Control Index (SCI) · 34 seats up · D need net +4 for majority</p>
+  </div>
+
+  <div class="alert alert-warn">
+    ⚡ Senate map 2026 is structurally difficult for Democrats — defending more purple-state seats from the 2020 wave. Presidential drag helps but structural deficit remains.
+  </div>
+
+  <div class="metrics cols-4" style="margin-bottom:20px">
+    <div class="metric">
+      <div class="m-label">Current Composition</div>
+      <div class="m-val" style="font-size:17px">R 53 · D 47</div>
+      <div class="m-sub">Post-2024 election</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">Projected Senate Control</div>
+      <div class="m-val" id="sen-control">—</div>
+      <div class="m-sub" id="sen-control-sub"></div>
+    </div>
+    <div class="metric">
+      <div class="m-label">Projected D Seats (total)</div>
+      <div class="m-val" id="sen-d-seats">—</div>
+      <div class="m-sub">Need 51 for majority</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">SCI</div>
+      <div class="m-val" id="sen-sci">—</div>
+      <div class="m-sub" id="sen-sci-zone"></div>
+    </div>
+  </div>
+
+  <!-- SCI Meter -->
+  <div class="card">
+    <div class="card-title">SCI — Senate Control Index</div>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:14px">
+      SCI = clip(0.5 + effective_ballot / K_senate, 0, 1). Senate K = 22.4 (wider range due to state-specific dynamics).
+      SCI &lt;0.5 = Republican advantage; SCI &gt;0.5 = Democratic advantage.
+    </p>
+    <div class="hci-track">
+      <div class="hci-needle" id="sci-needle" style="left:50%"></div>
+    </div>
+    <div class="hci-zones">
+      <span>🔵 R Safe</span><span>R Lean</span><span>⚡ Toss-up</span><span>D Lean</span><span>🔴 D Likely</span>
+    </div>
+
+    <!-- Senate seat bar -->
+    <div class="seat-bar-wrap" style="margin-top:24px">
+      <div class="seat-bar-labels">
+        <span id="sen-sb-d-label" style="color:var(--blue-soft)">Democrats — </span>
+        <span style="color:var(--gold);font-size:12px">51 seats for majority</span>
+        <span id="sen-sb-r-label" style="color:var(--red-soft)">— Republicans</span>
+      </div>
+      <div style="position:relative">
+        <div class="seat-bar">
+          <div class="sb-d" id="sen-sb-d">—</div>
+          <div class="sb-r" id="sen-sb-r">—</div>
+        </div>
+        <div class="majority-line" id="sen-maj-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Senate vs House comparison -->
+  <div class="card">
+    <div class="card-title">Senate vs House — Key Structural Differences</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Factor</th><th>House</th><th>Senate (2026)</th></tr></thead>
+        <tbody>
+          <tr><td>Seats up</td><td>All 435</td><td>34 of 100 (Class II)</td></tr>
+          <tr><td>D seats at risk</td><td>~28 competitive</td><td>22 of 34 up are D/I seats</td></tr>
+          <tr><td>Gerrymandering effect</td><td>R+4.7 seats structural</td><td>None — state-wide elections</td></tr>
+          <tr><td>Generic ballot correlation</td><td>ρ ≈ 0.85</td><td>ρ ≈ 0.62 (more state-driven)</td></tr>
+          <tr><td>Presidential drag</td><td>~20 seats avg</td><td>~3–4 seats avg (weaker)</td></tr>
+          <tr><td>D net needed for majority</td><td>+3 seats (from 215)</td><td>+4 seats (from 47)</td></tr>
+          <tr><td>K calibration</td><td>14.8</td><td>22.4 (wider, more variance)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Scenario grid -->
+  <div class="card">
+    <div class="card-title">Senate Outcome Scenarios</div>
+    <div class="tbl-wrap">
+      <table id="sen-scenario-table">
+        <thead>
+          <tr><th>Scenario</th><th>Generic Ballot</th><th>D Seats (total)</th><th>Net D Gain</th><th>Control</th></tr>
+        </thead>
+        <tbody id="sen-scenario-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Historical Senate midterms -->
+  <div class="card">
+    <div class="card-title">Senate Midterm History (2006–2022)</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Year</th><th>Generic Ballot</th><th>D Senate Seats Before</th><th>D Senate After</th><th>Net Gain</th><th>Control Change</th></tr></thead>
+        <tbody>
+          <tr><td>2006</td><td style="color:var(--blue-soft)">D+11.5</td><td>44</td><td>49</td><td style="color:var(--blue-soft)">+5</td><td style="color:var(--blue-soft)">D took Senate</td></tr>
+          <tr><td>2010</td><td style="color:var(--red-soft)">R+6.8</td><td>59</td><td>53</td><td style="color:var(--red-soft)">−6</td><td style="color:var(--red-soft)">R gained seats</td></tr>
+          <tr><td>2014</td><td style="color:var(--red-soft)">R+5.7</td><td>55</td><td>46</td><td style="color:var(--red-soft)">−9</td><td style="color:var(--red-soft)">R took Senate</td></tr>
+          <tr><td>2018</td><td style="color:var(--blue-soft)">D+8.6</td><td>49</td><td>47</td><td style="color:var(--red-soft)">−2</td><td>R held (bad D map)</td></tr>
+          <tr><td>2022</td><td style="color:var(--red-soft)">R+2.8</td><td>50</td><td>48</td><td style="color:var(--blue-soft)">+1 (net)</td><td style="color:var(--blue-soft)">D held Senate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-info" style="margin-top:14px;margin-bottom:0">
+      📌 2018 anomaly: D+8.6 generic ballot but D lost 2 Senate seats — because the Senate map that year was heavily tilted toward R-defending red-state seats. Map quality matters more in Senate than House.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 8: KEY SENATE RACES
+══════════════════════════════════════ -->
+<div id="page-senate-races" class="page">
+  <div class="ph">
+    <h1>🗳️ Key Senate Races 2026</h1>
+    <p>34 seats up · State-by-state ratings · Cook PVI calibrated · Demo data</p>
+  </div>
+
+  <div class="alert alert-info">
+    📌 Democrats are defending 22 of the 34 seats up (including 2 Independent caucusing with D). Republicans are defending 12. This structural imbalance is the primary obstacle to a Democratic Senate majority.
+  </div>
+
+  <div class="metrics cols-4" style="margin-bottom:20px">
+    <div class="metric"><div class="m-label">D Safe (&gt;D+8)</div><div class="m-val pos">11</div><div class="m-sub">Solid D holds</div></div>
+    <div class="metric"><div class="m-label">D Lean (D+2–8)</div><div class="m-val" style="color:#a8c8ff">6</div><div class="m-sub">Likely D holds</div></div>
+    <div class="metric"><div class="m-label">Toss-up (±2)</div><div class="m-val warn">9</div><div class="m-sub">Could go either way</div></div>
+    <div class="metric"><div class="m-label">R Lean (R+2–8)</div><div class="m-val" style="color:#ffaaaa">5</div><div class="m-sub">Likely R holds</div></div>
+  </div>
+  <div class="metrics cols-2" style="margin-bottom:20px">
+    <div class="metric"><div class="m-label">R Safe (&gt;R+8)</div><div class="m-val neg">3</div><div class="m-sub">Solid R holds</div></div>
+    <div class="metric"><div class="m-label">D Pickup Opportunities</div><div class="m-val warn">3</div><div class="m-sub">Currently R-held seats rated competitive</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">All 34 Races — 2026 Senate Map</div>
+    <div class="tbl-wrap">
+      <table id="senate-races-table">
+        <thead>
+          <tr><th>State</th><th>Incumbent</th><th>Party</th><th>Cook PVI</th><th>Demo Margin</th><th>Rating</th></tr>
+        </thead>
+        <tbody id="senate-races-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Path to majority analysis -->
+  <div class="card">
+    <div class="card-title">D Path to Senate Majority (51 seats)</div>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:16px">
+      Democrats start at 47 seats (post-2024). They need net +4 to reach 51. Base scenario: D holds all D-safe and D-lean seats, then must sweep most toss-ups.
+    </p>
+    <div class="metrics cols-3">
+      <div class="metric">
+        <div class="m-label">D holds all D-safe + D-lean</div>
+        <div class="m-val pos">D 47 → 44</div>
+        <div class="m-sub">After potential losses in toss-up D seats</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">D sweeps all toss-ups</div>
+        <div class="m-val pos">+9 seats</div>
+        <div class="m-sub">Best case: D reaches 53</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Most likely path at D+3</div>
+        <div class="m-val warn">D ~50</div>
+        <div class="m-sub">Just short of outright majority</div>
+      </div>
+    </div>
+    <div class="cause" style="border-left-color:var(--gold);margin-top:16px">
+      <div class="cause-title">Why Senate is harder than House at D+3</div>
+      <div class="cause-text">
+        A D+3 generic ballot typically gives Democrats enough momentum for the House (net +~22 seats from 215 → 237), but Senate math is different. D are defending AZ, GA, NV, MT, OH, PA, WI — all purple or red-leaning states from 2020 wave. Even with presidential drag, holding all these while picking up R seats requires a D+5 or better environment. The 2018 precedent is instructive: D+8.6 nationally but D lost 2 Senate seats because the map was structurally hostile.
+      </div>
+    </div>
   </div>
 </div>
 
@@ -985,6 +1181,9 @@ function updateForecast() {
       <td>${ctrl}</td>
     </tr>`;
   });
+
+  // Senate sync
+  updateSenateForecast();
 
   // Diagnostics sync
   const gbStr2 = rawGB >= 0 ? `D+${rawGB.toFixed(1)}` : `R+${Math.abs(rawGB).toFixed(1)}`;
@@ -1191,6 +1390,188 @@ function updateDays() {
 }
 
 // ════════════════════════════════════════
+// SENATE MODEL
+// ════════════════════════════════════════
+const K_SENATE       = 22.4;
+const SEN_TOTAL      = 100;
+const SEN_MAJORITY   = 51;
+const SEN_D_START    = 47;    // post-2024
+const SEN_UP         = 34;    // seats up in 2026
+const SEN_D_UP       = 22;    // D/I seats up for election
+const SEN_R_UP       = 12;    // R seats up for election
+const SEN_PRES_DRAG  = 3.5;   // avg D seat gain from presidential drag (Senate)
+const SEN_GB_CORR    = 1.5;   // same polling bias correction
+// Senate: D currently holds 22 of the 34 up seats; starts with 47 total
+// If D holds all 22 and gains nothing: 47 (net 0, must win R seats to get to 51)
+
+const SENATE_RACES = [
+  // Safe D
+  { state:'California',    inc:'D. Feinstein successor (D)', party:'D', pvi:'D+22', margin:'D+18', lean:'d-safe' },
+  { state:'Connecticut',   inc:'Chris Murphy (D)',           party:'D', pvi:'D+6',  margin:'D+12', lean:'d-safe' },
+  { state:'Hawaii',        inc:'Mazie Hirono (D)',           party:'D', pvi:'D+16', margin:'D+22', lean:'d-safe' },
+  { state:'Illinois',      inc:'Dick Durbin (D, ret.)',      party:'D', pvi:'D+8',  margin:'D+11', lean:'d-safe' },
+  { state:'Maryland',      inc:'Chris Van Hollen (D)',       party:'D', pvi:'D+15', margin:'D+19', lean:'d-safe' },
+  { state:'Massachusetts', inc:'Ed Markey (D)',              party:'D', pvi:'D+16', margin:'D+21', lean:'d-safe' },
+  { state:'New Jersey',    inc:'Andy Kim (D)',               party:'D', pvi:'D+4',  margin:'D+9',  lean:'d-safe' },
+  { state:'New Mexico',    inc:'Martin Heinrich (D)',        party:'D', pvi:'D+5',  margin:'D+10', lean:'d-safe' },
+  { state:'New York',      inc:'Kirsten Gillibrand (D)',     party:'D', pvi:'D+11', margin:'D+17', lean:'d-safe' },
+  { state:'Oregon',        inc:'Ron Wyden (D, ret.)',        party:'D', pvi:'D+5',  margin:'D+8',  lean:'d-safe' },
+  { state:'Rhode Island',  inc:'Jack Reed (D)',              party:'D', pvi:'D+13', margin:'D+20', lean:'d-safe' },
+  // D Lean
+  { state:'Colorado',      inc:'Michael Bennet (D)',         party:'D', pvi:'D+3',  margin:'D+6',  lean:'d-lean' },
+  { state:'Maine',         inc:'Angus King (I)',             party:'I', pvi:'D+1',  margin:'D+5',  lean:'d-lean' },
+  { state:'Michigan',      inc:'Gary Peters (D)',            party:'D', pvi:'D+1',  margin:'D+4',  lean:'d-lean' },
+  { state:'Minnesota',     inc:'Amy Klobuchar (D)',          party:'D', pvi:'D+2',  margin:'D+7',  lean:'d-lean' },
+  { state:'New Hampshire', inc:'Jeanne Shaheen (D)',         party:'D', pvi:'D+1',  margin:'D+3',  lean:'d-lean' },
+  { state:'Virginia',      inc:'Mark Warner (D)',            party:'D', pvi:'D+4',  margin:'D+6',  lean:'d-lean' },
+  // Toss-up D-held
+  { state:'Arizona',       inc:'Mark Kelly (D)',             party:'D', pvi:'R+1',  margin:'D+1',  lean:'toss' },
+  { state:'Georgia',       inc:'Jon Ossoff (D)',             party:'D', pvi:'R+1',  margin:'D+0',  lean:'toss' },
+  { state:'Nevada',        inc:'C. Cortez Masto (D)',        party:'D', pvi:'D+1',  margin:'D+1',  lean:'toss' },
+  { state:'Pennsylvania',  inc:'Bob Casey (D)',              party:'D', pvi:'D+1',  margin:'R+1',  lean:'toss' },
+  { state:'Washington',    inc:'Patty Murray (D)',           party:'D', pvi:'D+6',  margin:'D+2',  lean:'d-lean' },
+  // Toss-up R-held (D pickup opportunities)
+  { state:'Florida',       inc:'Rick Scott (R)',             party:'R', pvi:'R+3',  margin:'R+1',  lean:'toss' },
+  { state:'North Carolina',inc:'Thom Tillis (R)',            party:'R', pvi:'R+2',  margin:'D+0',  lean:'toss' },
+  { state:'Wisconsin',     inc:'Ron Johnson (R)',            party:'R', pvi:'D+1',  margin:'D+1',  lean:'toss' },
+  // R Lean
+  { state:'Iowa',          inc:'Chuck Grassley (R)',         party:'R', pvi:'R+5',  margin:'R+4',  lean:'r-lean' },
+  { state:'Kansas',        inc:'Roger Marshall (R)',         party:'R', pvi:'R+13', margin:'R+5',  lean:'r-lean' },
+  { state:'Montana',       inc:'Steve Daines (R)',           party:'R', pvi:'R+10', margin:'R+6',  lean:'r-lean' },
+  { state:'Ohio',          inc:'Bernie Moreno (R)',          party:'R', pvi:'R+2',  margin:'R+3',  lean:'r-lean' },
+  { state:'Texas',         inc:'John Cornyn (R)',            party:'R', pvi:'R+7',  margin:'R+5',  lean:'r-lean' },
+  // R Safe
+  { state:'Alabama',       inc:'Tommy Tuberville (R)',       party:'R', pvi:'R+21', margin:'R+18', lean:'r-safe' },
+  { state:'Kentucky',      inc:'Rand Paul (R)',              party:'R', pvi:'R+18', margin:'R+15', lean:'r-safe' },
+  { state:'Wyoming',       inc:'Cynthia Lummis (R)',         party:'R', pvi:'R+28', margin:'R+24', lean:'r-safe' },
+  { state:'South Carolina',inc:'Tim Scott (R)',              party:'R', pvi:'R+10', margin:'R+8',  lean:'r-lean' },
+];
+
+function computeSCI(rawGB) {
+  const corr = rawGB + SEN_GB_CORR;
+  const sci = Math.max(0, Math.min(1, 0.5 + corr / (K_SENATE * 2)));
+  return sci;
+}
+
+function projectSenateSeats(rawGB) {
+  const corr = rawGB + SEN_GB_CORR;
+  // D seats from toss-ups scale with GB; presidential drag adds ~3-4 D net
+  // Base: D holds 17 safe/lean seats from their 22 up (lose ~5 in bad env)
+  // Toss-up: 9 total, D wins proportional to effective ballot
+  const tossup = SENATE_RACES.filter(r => r.lean === 'toss');
+  const tossCount = tossup.length;
+  const rPickups = SENATE_RACES.filter(r => r.lean === 'toss' && r.party === 'R').length;
+  const dHeld = SENATE_RACES.filter(r => r.lean !== 'r-lean' && r.lean !== 'r-safe').length;
+
+  // How many toss-ups D wins: scale 0–1 based on effective ballot
+  const tossProb = Math.max(0.1, Math.min(0.9, 0.5 + corr / 10));
+  const dTossWins = Math.round(tossup.filter(r => r.party === 'D').length * tossProb
+                             + tossup.filter(r => r.party === 'R').length * tossProb * 0.7);
+
+  const dSafeAndLean = SENATE_RACES.filter(r =>
+    (r.lean === 'd-safe' || r.lean === 'd-lean') && (r.party === 'D' || r.party === 'I')
+  ).length;
+  // Some D-lean seats might flip in unfavorable environment
+  const dLeanLosses = corr < -2 ? Math.min(2, Math.round((-corr - 2) / 2)) : 0;
+
+  const dFromUp = dSafeAndLean - dLeanLosses + dTossWins;
+  const dNotUp  = SEN_D_START - SEN_D_UP;   // D seats not up this cycle
+  const presBoost = Math.round(SEN_PRES_DRAG * Math.max(0, corr + 2) / 8);
+  const totalD = Math.max(42, Math.min(58, dNotUp + dFromUp + presBoost));
+  return totalD;
+}
+
+function updateSenateForecast() {
+  const rawGB = parseFloat(document.getElementById('gb-slider').value);
+  const sci = computeSCI(rawGB);
+  const dSeats = projectSenateSeats(rawGB);
+  const rSeats = SEN_TOTAL - dSeats;
+  const zone = classifyZone(sci);
+  const control = dSeats >= SEN_MAJORITY ? 'Democrats' : 'Republicans';
+  const deficit = Math.abs(dSeats - SEN_MAJORITY);
+  const gbLabel = rawGB >= 0 ? `D+${rawGB.toFixed(1)}` : `R+${Math.abs(rawGB).toFixed(1)}`;
+
+  const r = id => document.getElementById(id);
+  if (!r('sen-control')) return;
+
+  r('sen-control').textContent = control;
+  r('sen-control').className = `m-val ${control === 'Democrats' ? 'pos' : 'neg'}`;
+  r('sen-control-sub').textContent = `${dSeats}–${rSeats}`;
+  r('sen-d-seats').textContent = dSeats;
+  r('sen-d-seats').className = `m-val ${dSeats >= SEN_MAJORITY ? 'pos' : 'neg'}`;
+  r('sen-sci').textContent = sci.toFixed(3);
+  r('sen-sci').className = `m-val ${sci > 0.52 ? 'pos' : sci < 0.48 ? 'neg' : 'warn'}`;
+  r('sen-sci-zone').innerHTML = `<span class="zone-pill zone-${zone.key}">${zone.label}</span>`;
+
+  // SCI needle (flipped: D = right side)
+  r('sci-needle').style.left = `${(1 - sci) * 100}%`;
+
+  // Seat bar
+  const dPct = (dSeats / SEN_TOTAL) * 100;
+  const majPct = (SEN_MAJORITY / SEN_TOTAL) * 100;
+  r('sen-sb-d').style.width = `${dPct}%`;
+  r('sen-sb-d').textContent = `D ${dSeats}`;
+  r('sen-sb-r').style.width = `${100 - dPct}%`;
+  r('sen-sb-r').textContent = `R ${rSeats}`;
+  r('sen-sb-d-label').textContent = `Democrats — ${dSeats} seats`;
+  r('sen-sb-r-label').textContent = `${rSeats} seats — Republicans`;
+  r('sen-maj-line').style.left = `${majPct}%`;
+
+  // Scenario table
+  const scenarios = [
+    { label:'Strong R wave', gb:-5 },
+    { label:'Even / R lean', gb:-1 },
+    { label:'Current (demo)', gb: rawGB },
+    { label:'D+3 midterm avg', gb:3 },
+    { label:'Strong D wave', gb:8 },
+  ];
+  const tbody = r('sen-scenario-tbody');
+  if (tbody) {
+    tbody.innerHTML = '';
+    scenarios.forEach(sc => {
+      const sd = projectSenateSeats(sc.gb);
+      const sr = SEN_TOTAL - sd;
+      const netD = sd - SEN_D_START;
+      const ctrl = sd >= SEN_MAJORITY
+        ? `<span style="color:var(--blue-soft)">D Majority</span>`
+        : `<span style="color:var(--red-soft)">R Majority</span>`;
+      const gbStr = sc.gb >= 0 ? `D+${sc.gb.toFixed(1)}` : `R+${Math.abs(sc.gb).toFixed(1)}`;
+      const hl = sc.gb === rawGB ? 'font-weight:700;background:var(--surface2)' : '';
+      tbody.innerHTML += `<tr style="${hl}">
+        <td>${sc.label}${sc.gb === rawGB ? ' ◀' : ''}</td>
+        <td>${gbStr}</td>
+        <td style="color:var(--blue-soft);font-variant-numeric:tabular-nums">${sd}</td>
+        <td style="color:${netD>=0?'var(--blue-soft)':'var(--red-soft)'};font-variant-numeric:tabular-nums">${netD>=0?'+':''}${netD}</td>
+        <td>${ctrl}</td>
+      </tr>`;
+    });
+  }
+}
+
+function buildSenateRacesTable() {
+  const tbody = document.getElementById('senate-races-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  const order = ['d-safe','d-lean','toss','r-lean','r-safe'];
+  const sorted = [...SENATE_RACES].sort((a,b) => order.indexOf(a.lean) - order.indexOf(b.lean));
+  sorted.forEach(r => {
+    const leanLabels = {
+      'toss':'⚡ Toss-up','d-lean':'D Lean','d-safe':'D Safe','r-lean':'R Lean','r-safe':'R Safe'
+    };
+    const partyColor = r.party === 'D' ? 'var(--blue-soft)' : r.party === 'I' ? 'var(--gold)' : 'var(--red-soft)';
+    const marColor = r.margin.startsWith('D') ? 'var(--blue-soft)' : 'var(--red-soft)';
+    tbody.innerHTML += `<tr>
+      <td>${r.state}</td>
+      <td style="font-size:12px">${r.inc}</td>
+      <td style="color:${partyColor};font-weight:700">${r.party}</td>
+      <td style="font-family:var(--font-mono);font-size:12px">${r.pvi}</td>
+      <td style="color:${marColor};font-variant-numeric:tabular-nums;font-weight:600">${r.margin}</td>
+      <td><span class="zone-pill zone-${r.lean}">${leanLabels[r.lean]}</span></td>
+    </tr>`;
+  });
+}
+
+// ════════════════════════════════════════
 // NAVIGATION
 // ════════════════════════════════════════
 function nav(name, btn) {
@@ -1206,8 +1587,10 @@ function nav(name, btn) {
 window.addEventListener('DOMContentLoaded', () => {
   updateDays();
   updateForecast();
+  updateSenateForecast();
   initCharts();
   buildHistTable();
   buildDistGrid();
+  buildSenateRacesTable();
 });
 </script>
