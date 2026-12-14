@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "sources": [
   "https://en.wikipedia.org/wiki/2026_national_electoral_calendar",
   "https://en.wikipedia.org/wiki/2027_national_electoral_calendar",
@@ -60,7 +60,9 @@
   "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Estonian_parliamentary_election",
   "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Greek_parliamentary_election",
   "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Italian_general_election",
-  "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Polish_parliamentary_election"
+  "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Polish_parliamentary_election",
+  "https://www.aljazeera.com/news/2026/11/10/cameroon-sets-date-for-twice-delayed-legislative-and-local-elections",
+  "https://www.cameroon-tribune.cm/articles/12171/fr/details_2"
  ],
  "elections": [
   {
@@ -835,9 +837,9 @@
    "country": "Cameroon",
    "iso3": "CMR",
    "office": "legislative",
-   "date": null,
-   "date_note": "national calendar (checked 2026-12-13) lists 7 Feb 2027 citing allAfrica 'Cameroon Sets Date for Parliamentary, Local Polls' (12 Nov 2026); election article still gives 'by 20 December 2026'; kept as expected until a second source confirms (lock day would be 2027-01-31)",
-   "date_status": "expected",
+   "date": "2027-02-07",
+   "date_note": "Decree 2026/345 of 9 Nov 2026 convenes the electorate for 7 Feb 2027 (legislative and municipal); confirmed 2026-12-14 by Al Jazeera (10 Nov 2026) and Cameroon Tribune in addition to the national calendar. Lock day 2027-01-31.",
+   "date_status": "scheduled",
    "system": "mixed: FPTP in single-member seats; majority-bonus list PR in multi-member constituencies (5% threshold)",
    "seats": 180,
    "runoff_date": null,

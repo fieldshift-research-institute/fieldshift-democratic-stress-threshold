@@ -8,28 +8,53 @@
  "competitive": true,
  "competitive_note": "Three candidates proclaimed by RIK, including the opposition/student-backed Saičić and the SPS leader Dačić. SNS decided on 3 Dec 2026 not to take part (boycott); SRS also calls for a boycott. The election article does not describe the election as lacking genuine opposition; OSCE/ODIHR observes. Marked competitive.",
  "parties": [
-  {"id": "SAICIC", "name": "Radomir Saičić (independent, citizens' group 'Studenti ponovo pobeđuju', backed by opposition parties)"},
-  {"id": "DACIC", "name": "Ivica Dačić (SPS-led coalition 'Ivica Dačić – No Surrender, Long Live Serbia')"},
-  {"id": "KARIC", "name": "Bogoljub Karić (Strength of Serbia Movement, PSS)"},
-  {"id": "OTH", "name": "Others (no other candidate on the ballot; in the previous result: all 2022 candidates, none of whom stands in 2026)"}
+  {
+   "id": "SAICIC",
+   "name": "Radomir Saičić (independent, citizens' group 'Studenti ponovo pobeđuju', backed by opposition parties)"
+  },
+  {
+   "id": "DACIC",
+   "name": "Ivica Dačić (SPS-led coalition 'Ivica Dačić – No Surrender, Long Live Serbia')"
+  },
+  {
+   "id": "KARIC",
+   "name": "Bogoljub Karić (Strength of Serbia Movement, PSS)"
+  },
+  {
+   "id": "OTH",
+   "name": "Others (no other candidate on the ballot; in the previous result: all 2022 candidates, none of whom stands in 2026)"
+  }
  ],
  "parties_rule": "Protocol Q1: candidates with at least 2 % in the previous election or in the poll average, plus 'others'. None of the 2026 candidates stood in 2022. As in the Gambia input (2026-12-05), candidates from the previous election who do not stand are counted in OTH for the previous result, and new candidates get 0 (model_fallback.estimate). This makes the fallback and M0 put the whole previous vote on OTH; this is a known limitation of the locked protocol and is recorded, not corrected.",
  "previous": {
   "date": "2022-04-03",
   "source": "Official first-round result (Republic Bureau of Statistics / RIK), % of valid votes, via https://en.wikipedia.org/wiki/2022_Serbian_presidential_election",
-  "shares": {"SAICIC": 0.0, "DACIC": 0.0, "KARIC": 0.0, "OTH": 100.0},
+  "shares": {
+   "SAICIC": 0.0,
+   "DACIC": 0.0,
+   "KARIC": 0.0,
+   "OTH": 100.0
+  },
   "detail": "Vučić 60.01, Ponoš 18.84, Jovanović 6.10, Obradović 4.46, Đurđević Stamenkovski 4.33, Stojković 3.30, Stamenković 2.08, Vacić 0.89; valid votes 3,707,679."
  },
  "polls": [],
- "polls_note": "Only one presidential poll found: NSPM (Vukadinović), data through 2026-11-30, published 2026-12-01 on X, Saičić about 65 % in a hypothetical field with an SNS candidate; no shares for the other candidates, no n. Not an eligible poll for the actual three-candidate field and not used. Sources: https://www.kurir.rs/vesti/politika/10178189/novo-istrazivanja-radomir-saicic-uziva-podrsku-65-biraca . No polls from Faktor plus, Ipsos, CRTA or Demostat found.",
+ "polls_note": "Only one presidential poll found: NSPM (Vukadinović), data through 2026-11-30, published 2026-12-01 on X, Saičić about 65 % in a hypothetical field with an SNS candidate; no shares for the other candidates, no n. Not an eligible poll for the actual three-candidate field and not used. Sources: https://www.kurir.rs/vesti/politika/10178189/novo-istrazivanja-radomir-saicic-uziva-podrsku-65-biraca . No polls from Faktor plus, Ipsos, CRTA or Demostat found. Re-checked 2026-12-14: still no representative poll of the three-candidate field; a KTV call-in vote (Saičić 54, Karić 46) and a Naš portal reader vote are self-selected and not used (https://borba.me/tri-sata-na-ktv-u-bogoljub-karic-46-saicic-54-u-anketi-tokom-emisije/).",
  "markets": [
-  {"source": "Polymarket", "url": "https://polymarket.com/event/next-serbia-presidential-election-winner-20260629192336823",
-   "captured_utc": "2026-12-13T21:38Z",
-   "capture_note": "Mid prices via the public Polymarket API, event volume about USD 925k: Saičić 0.9755 (bid 0.973/ask 0.978), Dačić 0.0055; Karić not listed (0). Non-candidates Đokić 0.0145, Brnabić 0.0035, Macut 0.0025 summed into OTH (others ≤ 0.0015 each omitted). Market resolves on the overall winner, not the first round; the thinner 'First Round: 1st Place' market (USD 41k) had Saičić 0.9725. Kalshi KXSERBIAPRES is a bloc market (student-backed vs SNS-backed) and is not used.",
-   "winner_probs": {"SAICIC": 0.9755, "DACIC": 0.0055, "KARIC": 0.0, "OTH": 0.0205}}
+  {
+   "source": "Polymarket",
+   "url": "https://polymarket.com/event/next-serbia-presidential-election-winner-20260629192336823",
+   "captured_utc": "2026-12-14T05:13Z",
+   "capture_note": "Mid prices via the public Polymarket API (gamma-api), event volume about USD 926k: Saičić 0.9755 (bid 0.973/ask 0.978), Dačić 0.0055 (bid 0.001/ask 0.010); Karić not listed (0). Non-candidates Đokić 0.013, Brnabić 0.0035, Macut 0.0025 summed into OTH (others ≤ 0.0015 each omitted). Market resolves on the overall winner, not the first round. Kalshi KXSERBIAPRES is a bloc market (student-backed vs SNS-backed) and is not used. Previous capture 2026-12-13T21:38Z had OTH 0.0205.",
+   "winner_probs": {
+    "SAICIC": 0.9755,
+    "DACIC": 0.0055,
+    "KARIC": 0.0,
+    "OTH": 0.019
+   }
+  }
  ],
  "forecasters": [],
- "forecasters_note": "No published forecasts by established modellers found (Europe Elects, PolitPro, Election Maps searched).",
+ "forecasters_note": "No published forecasts by established modellers found (Europe Elects, PolitPro, Election Maps searched; re-checked 2026-12-14).",
  "sources": [
   "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
   "https://en.wikipedia.org/wiki/2022_Serbian_presidential_election",
@@ -39,6 +64,6 @@
   "https://www.kurir.rs/vesti/politika/10178189/novo-istrazivanja-radomir-saicic-uziva-podrsku-65-biraca",
   "https://polymarket.com/event/next-serbia-presidential-election-winner-20260629192336823"
  ],
- "lock_note": "Lock day 2026-12-20 (23:59 UTC); autolock locks on the morning of 2026-12-21. Prepared 2026-12-13; polls published after that are not included (README, 'Rättvisa').",
- "prepared_utc": "2026-12-13T21:45Z"
+ "lock_note": "Lock day 2026-12-20 (23:59 UTC); autolock locks at the first daily run after that, normally 2026-12-21. Refreshed 2026-12-14; polls published after that are not included (README, 'Rättvisa').",
+ "prepared_utc": "2026-12-14T05:15Z"
 }
