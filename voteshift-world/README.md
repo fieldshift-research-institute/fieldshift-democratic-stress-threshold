@@ -33,7 +33,8 @@ Innan dess visar sidan "för tidigt att avgöra".
 Två delar samverkar (D3 i `deviations.md`):
 
 - **Låsning, varje dag i GitHub Actions:** jobbet `vsworld-autolock` i FSRI-monitorns dagliga körning låser alla förberedda underlag vars låstid har passerat. Det sker utan att någon dator behöver vara igång, och ingen ny körning tillkommer.
-  - Körningen är schemalagd till 05:43 UTC, men GitHub startar schemalagda körningar med fördröjning. I december 2026 startade den mellan cirka 14 och 22 UTC.
+  - Körningen är schemalagd till 05:43 UTC, men GitHub startar schemalagda körningar med flera timmars fördröjning, i praktiken samma dag. I december 2026 startade den mellan cirka 14 och 22 UTC.
+  - Körningen kan också startas för hand (`workflow_dispatch`, "Run workflow" för FSRI Monitor i GitHub Actions). Den låser då direkt allt som är förfallet.
   - Låsningen sker alltså vid den första dagliga körningen efter låstiden, normalt dagen efter låsdagen, och senast dagen före valet.
 - **Underlag och poäng, varje måndag i Claude-appen:** den schemalagda uppgiften `fieldshift-voteshift-world-weekly`
   - hämtar först hem jobbets låsningar (`python publish.py --sync`);
