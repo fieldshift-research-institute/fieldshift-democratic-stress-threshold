@@ -162,7 +162,7 @@ class Metadata(unittest.TestCase):
 
 
 class Workflow(unittest.TestCase):
-    """The flows workflow proposes changes; it must never merge, deploy or run without the owner's switch."""
+    """The flows workflow commits only the registry, only after the gate, never deploys and needs the owner's switch."""
 
     def setUp(self):
         self.text = (ROOT / ".github" / "workflows" / "fsri-website-flows.yml").read_text(encoding="utf-8")
@@ -173,15 +173,41 @@ class Workflow(unittest.TestCase):
 
     def test_never_merges_or_deploys(self):
         for forbidden in ("gh pr merge", "deploy-pages", "upload-pages-artifact", "pages: write",
-                          "git push origin main", "--admin", "auto-merge"):
+                          "--admin", "auto-merge", "pull-requests: write", "--force origin HEAD:main",
+                          "--force origin main"):
             self.assertNotIn(forbidden, self.text, forbidden)
 
-    def test_gate_runs_before_the_proposal(self):
-        self.assertLess(self.text.index("gate_website.py --build production"), self.text.index("gh pr create"))
+    def test_gate_runs_before_the_commit(self):
+        self.assertLess(self.text.index("gate_website.py --build production"), self.text.index("git commit"))
 
-    def test_pushes_only_its_own_branch(self):
-        self.assertIn("git push --force origin auto/fsri-flows", self.text)
-        self.assertEqual(self.text.count("git push"), 1)
+    def test_commits_only_the_registry(self):
+        import re
+        self.assertEqual(re.findall(r"git add \S+", self.text), ["git add website/registry"])
+
+    def test_pushes_main_without_force_and_falls_back_to_its_branch(self):
+        self.assertIn("git push -q origin HEAD:main", self.text)
+        self.assertIn("git push --force origin HEAD:auto/fsri-flows", self.text)
+
+
+class MonitorAutolock(unittest.TestCase):
+    """The autolock job adds the registry entry in the same push, but a registry failure never stops the lock."""
+
+    def setUp(self):
+        text = (ROOT / ".github" / "workflows" / "fsri-monitor.yml").read_text(encoding="utf-8")
+        self.job = text[text.index("  vsworld-autolock:"):text.index("  monitor:")]
+
+    def test_registry_step_is_gated_and_cannot_block_the_lock(self):
+        step = self.job[self.job.index("Register the locked forecasts"):self.job.index("Push the lock")]
+        self.assertIn("vars.FSRI_AUTOMATION_ENABLED == 'true'", step)
+        self.assertIn("continue-on-error: true", step)
+        self.assertLess(step.index("gate_website.py --build production"), step.index("git commit"))
+
+    def test_writes_only_locks_and_registry_and_never_deploys(self):
+        import re
+        self.assertEqual(sorted(set(re.findall(r"git add \S+", self.job))),
+                         ["git add voteshift-world/locks", "git add website/registry"])
+        for forbidden in ("deploy-pages", "pages: write", "--force", "gh pr"):
+            self.assertNotIn(forbidden, self.job, forbidden)
 
 
 if __name__ == "__main__":

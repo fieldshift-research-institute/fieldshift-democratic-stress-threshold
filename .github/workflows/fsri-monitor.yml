@@ -6,7 +6,10 @@
 #
 # VS-WORLD autolock (deviations.md D3): before the monitor, a separate job in the same run locks every prepared
 # VS-WORLD input whose protocol lock time has passed, time-stamps it (RFC 3161) and pushes the lock files to main.
-# It is the only job here that can write, and it writes only voteshift-world/locks/. No extra workflow run.
+# In the same push it adds the registry entry for the new lock, as the owner-mandated flow vsworld-locked-forecasts
+# does (FSRI-B22), but only if the production gate passes; otherwise the lock is pushed alone and the flows workflow
+# catches up. It is the only job here that can write, and it writes only voteshift-world/locks/ and website/registry/.
+# It never deploys. No extra workflow run.
 name: FSRI Monitor
 
 on:
@@ -27,14 +30,18 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+    env:
+      SOURCE_DATE_EPOCH: "1764806400"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Lock due VS-WORLD forecasts
+        id: lock
         run: |
           python -I voteshift-world/autolock.py --lock | tee locked.txt
           if [ -n "$(git status --porcelain -- voteshift-world/locks)" ]; then
@@ -43,8 +50,28 @@ jobs:
             git add voteshift-world/locks
             git commit -q -m "VS-WORLD autolock $(date -u +%Y-%m-%d): $(grep -c '\.json$' locked.txt) locked forecast(s)" \
               -m "Automatic lock after the protocol lock time (deviations.md D3). Lock files are hash-checked."
-            git push -q origin HEAD:main
+            echo "locked=true" >> "$GITHUB_OUTPUT"
           fi
+      # A failure here never stops the lock: the lock is pushed alone and the flows workflow adds the entry later.
+      - name: Register the locked forecasts (FSRI-B22, only if the production gate passes)
+        if: steps.lock.outputs.locked == 'true' && vars.FSRI_AUTOMATION_ENABLED == 'true'
+        continue-on-error: true
+        env:
+          FSRI_SEPARATION_PATTERN: ${{ secrets.FSRI_SEPARATION_PATTERN }}
+        run: |
+          python -I tools/sync_research_registry.py --report sync-report.json
+          python -I tools/record_flow_approvals.py --base HEAD | tee flow-approvals.txt
+          python -I tools/gate_website.py --build production --site _site --out website-gate-report.json
+          git add website/registry
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Automated flows (FSRI-B22): registry entry for the VS-WORLD autolock $(date -u +%F)" \
+              -m "Generated from the verified lock files by run ${{ github.run_id }}. The production gate passed. Nothing is deployed."
+          fi
+      - name: Push the lock (and the registry entry, if any) to main
+        if: steps.lock.outputs.locked == 'true'
+        run: |
+          git reset -q --hard HEAD
+          git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }
 
   monitor:
     needs: vsworld-autolock
