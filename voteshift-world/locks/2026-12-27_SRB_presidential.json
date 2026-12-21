@@ -1,0 +1,97 @@
+{
+ "competitive": true,
+ "country": "Serbia",
+ "date": "2026-12-27",
+ "group": "b",
+ "id": "2026-12-27_SRB_presidential",
+ "input_sha256": "e7a3a491813b041cf1ab70b69eb8fe0d4b0216a6aa542cacc6f6d2e585aae928",
+ "iso3": "SRB",
+ "lock_date": "2026-12-20",
+ "locked_utc": "2026-12-21T13:34:14Z",
+ "models": {
+  "M0_previous": {
+   "interval80": {
+    "DACIC": [
+     0.0,
+     2.02
+    ],
+    "KARIC": [
+     0.0,
+     1.98
+    ],
+    "OTH": [
+     95.93,
+     100.0
+    ],
+    "SAICIC": [
+     0.0,
+     2.02
+    ]
+   },
+   "shares": {
+    "DACIC": 0.0,
+    "KARIC": 0.0,
+    "OTH": 100.0,
+    "SAICIC": 0.0
+   },
+   "winner_probs": {
+    "DACIC": 0.0,
+    "KARIC": 0.0,
+    "OTH": 1.0,
+    "SAICIC": 0.0
+   }
+  },
+  "M2_markets": [
+   {
+    "capture_note": "Mid prices via the public Polymarket API (gamma-api), event volume about USD 926k: Saičić 0.9755 (bid 0.973/ask 0.978), Dačić 0.0055 (bid 0.001/ask 0.010); Karić not listed (0). Non-candidates Đokić 0.013, Brnabić 0.0035, Macut 0.0025 summed into OTH (others ≤ 0.0015 each omitted). Market resolves on the overall winner, not the first round. Kalshi KXSERBIAPRES is a bloc market (student-backed vs SNS-backed) and is not used. Previous capture 2026-12-13T21:38Z had OTH 0.0205.",
+    "captured_utc": "2026-12-14T05:13Z",
+    "source": "Polymarket",
+    "url": "https://polymarket.com/event/next-serbia-presidential-election-winner-20260629192336823",
+    "winner_probs": {
+     "DACIC": 0.0055,
+     "KARIC": 0.0,
+     "OTH": 0.019,
+     "SAICIC": 0.9755
+    }
+   }
+  ],
+  "VoteShift": {
+   "interval80": {
+    "DACIC": [
+     0.0,
+     2.0
+    ],
+    "KARIC": [
+     0.0,
+     1.96
+    ],
+    "OTH": [
+     96.0,
+     100.0
+    ],
+    "SAICIC": [
+     0.0,
+     2.01
+    ]
+   },
+   "kind": "fallback",
+   "label": "reservmodell – inga mätningar",
+   "shares": {
+    "DACIC": 0.0,
+    "KARIC": 0.0,
+    "OTH": 100.0,
+    "SAICIC": 0.0
+   },
+   "winner_probs": {
+    "DACIC": 0.0,
+    "KARIC": 0.0,
+    "OTH": 1.0,
+    "SAICIC": 0.0
+   }
+  }
+ },
+ "notes": [],
+ "office": "presidential",
+ "protocol_sha256": "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4",
+ "sha256": "84fd180cb151d7ac8fbd543b1fd4d2dc7f241b4bd2732acb6b9e5a7b2e157289"
+}
