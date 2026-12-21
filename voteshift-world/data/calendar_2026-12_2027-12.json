@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-21",
  "sources": [
   "https://en.wikipedia.org/wiki/2026_national_electoral_calendar",
   "https://en.wikipedia.org/wiki/2027_national_electoral_calendar",
@@ -62,7 +62,12 @@
   "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Italian_general_election",
   "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Polish_parliamentary_election",
   "https://www.aljazeera.com/news/2026/11/10/cameroon-sets-date-for-twice-delayed-legislative-and-local-elections",
-  "https://www.cameroon-tribune.cm/articles/12171/fr/details_2"
+  "https://www.cameroon-tribune.cm/articles/12171/fr/details_2",
+  "https://en.wikipedia.org/wiki/2027_Cameroonian_parliamentary_election",
+  "https://en.wikipedia.org/wiki/Next_Greek_legislative_election",
+  "https://en.wikipedia.org/wiki/Next_Malaysian_general_election",
+  "https://greekreporter.com/2026/12/15/greece-elections-spring-mitsotakis/",
+  "https://www.freemalaysiatoday.com/category/nation/2026/12/21/pn-calls-for-dissolution-of-parliament-after-bn-withdraws-from-govt"
  ],
  "elections": [
   {
@@ -102,7 +107,7 @@
    "iso3": "SRB",
    "office": "presidential",
    "date": "2026-12-27",
-   "date_note": "Called 26 Nov 2026 by the Speaker of the National Assembly (article checked 2026-12-07); date reconfirmed 2026-12-13",
+   "date_note": "Called 26 Nov 2026 by the Speaker of the National Assembly (article checked 2026-12-07); date reconfirmed 2026-12-13; reconfirmed 2026-12-21",
    "date_status": "scheduled",
    "system": "two-round majority",
    "seats": null,
@@ -118,7 +123,7 @@
    "iso3": "NGA",
    "office": "legislative",
    "date": "2027-01-16",
-   "date_note": null,
+   "date_note": "16 Jan 2027 per revised INEC timetable (Electoral Act 2026); reconfirmed 2026-12-21. Lock day 2027-01-09.",
    "date_status": "scheduled",
    "system": "FPTP, single-member constituencies",
    "seats": 360,
@@ -134,7 +139,7 @@
    "iso3": "NGA",
    "office": "presidential",
    "date": "2027-01-16",
-   "date_note": null,
+   "date_note": "16 Jan 2027 per revised INEC timetable (Electoral Act 2026); reconfirmed 2026-12-21. Lock day 2027-01-09.",
    "date_status": "scheduled",
    "system": "plurality + 25% in 2/3 of states; runoff if not met",
    "seats": null,
@@ -150,7 +155,7 @@
    "iso3": "KGZ",
    "office": "presidential",
    "date": "2027-01-27",
-   "date_note": null,
+   "date_note": "Fourth Wednesday of January (moved from Oct 2026); reconfirmed 2026-12-21",
    "date_status": "scheduled",
    "system": "two-round majority",
    "seats": null,
@@ -431,7 +436,7 @@
    "polls_page": "https://en.wikipedia.org/wiki/2027_Palestinian_legislative_election#Opinion_polling",
    "polls_count_estimate": 3,
    "election_article": "https://en.wikipedia.org/wiki/2027_Palestinian_legislative_election",
-   "notes": "Article gives 200 seats (PLC had 132 in 2006). Partial recognition; high postponement risk."
+   "notes": "Article gives 200 seats (PLC had 132 in 2006). Partial recognition; high postponement risk. 2026-12-21: 2027 calendar footnote cites a Times of Israel headline saying the legislative vote was \"scrapped\"; the article (edited 2026-11-22) still lists 2027-09-11. Date uncertain."
   },
   {
    "country": "Palestine",
@@ -614,7 +619,7 @@
    "iso3": "GRC",
    "office": "legislative",
    "date": null,
-   "date_note": "by 2027-07-25; PM indicated spring 2027",
+   "date_note": "by 2027-07-25; Mitsotakis confirmed spring 2027 and rejected an early vote (Greek Reporter 2026-12-15)",
    "date_status": "deadline",
    "system": "reinforced PR with sliding majority bonus (up to 50 seats), 3% threshold",
    "seats": 300,
@@ -622,7 +627,7 @@
    "previous": "2023-06-25",
    "polls_page": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Greek_parliamentary_election",
    "polls_count_estimate": 340,
-   "election_article": "https://en.wikipedia.org/wiki/Next_Greek_parliamentary_election",
+   "election_article": "https://en.wikipedia.org/wiki/Next_Greek_legislative_election",
    "notes": null
   },
   {
@@ -838,7 +843,7 @@
    "iso3": "CMR",
    "office": "legislative",
    "date": "2027-02-07",
-   "date_note": "Decree 2026/345 of 9 Nov 2026 convenes the electorate for 7 Feb 2027 (legislative and municipal); confirmed 2026-12-14 by Al Jazeera (10 Nov 2026) and Cameroon Tribune in addition to the national calendar. Lock day 2027-01-31.",
+   "date_note": "Decree 2026/345 of 9 Nov 2026 convenes the electorate for 7 Feb 2027 (legislative and municipal); confirmed 2026-12-14 by Al Jazeera (10 Nov 2026) and Cameroon Tribune in addition to the national calendar. Lock day 2027-01-31. Date still 7 Feb 2027 per 2027 calendar (checked 2026-12-21); article renamed to 2027_Cameroonian_parliamentary_election; calendar citations mention possible further delay.",
    "date_status": "scheduled",
    "system": "mixed: FPTP in single-member seats; majority-bonus list PR in multi-member constituencies (5% threshold)",
    "seats": 180,
@@ -846,7 +851,7 @@
    "previous": "2020-02-09",
    "polls_page": null,
    "polls_count_estimate": 0,
-   "election_article": "https://en.wikipedia.org/wiki/2026_Cameroonian_parliamentary_election",
+   "election_article": "https://en.wikipedia.org/wiki/2027_Cameroonian_parliamentary_election",
    "notes": "Repeatedly postponed (from 2025). Dominant-party system (RDPC holds 149/180). Date ambiguous between sources."
   },
   {
@@ -928,6 +933,22 @@
    "polls_count_estimate": 0,
    "election_article": "https://en.wikipedia.org/wiki/Next_Bahraini_general_election",
    "notes": "Monarchy; appointed upper house can block legislation; main opposition societies dissolved (2016-17)."
+  },
+  {
+   "country": "Malaysia",
+   "iso3": "MYS",
+   "office": "legislative",
+   "date": null,
+   "date_note": "Dewan Rakyat dissolves automatically 2027-12-19; election due by 2028-02-17. Snap risk: BN left the unity government 2026-12-21 and PN demanded dissolution; no dissolution reported (checked 2026-12-21).",
+   "date_status": "deadline",
+   "system": "FPTP, single-member constituencies",
+   "seats": 222,
+   "runoff_date": null,
+   "previous": "2022-11-19",
+   "polls_page": "https://en.wikipedia.org/wiki/Next_Malaysian_general_election#Opinion_polls",
+   "polls_count_estimate": null,
+   "election_article": "https://en.wikipedia.org/wiki/Next_Malaysian_general_election",
+   "notes": "Not on the 2027 Wikipedia calendar (deadline falls in 2028); added because of snap-election risk. Move to calendar_2028.json if no election is called in 2027."
   }
  ]
 }

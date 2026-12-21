@@ -1,0 +1,8 @@
+{
+ "id": "2026-12-16_DMA_legislative",
+ "shares": {"DLP": 58.18, "UWP": 32.29, "OTH": 9.53},
+ "threshold": null,
+ "source": "https://results2026.electoraloffice.gov.dm/",
+ "source_note": "Valmyndighetens (Electoral Office) resultatsystem, data via https://results2026.electoraloffice.gov.dm/api/public/results läst 2026-12-21: alla 21 valkretsar räknade och förklarade (Declared), 193 vallokaler. Röster: DLP 17 931, UWP 9 951, OTH 2 938 (oberoende 1 887, UPP 1 040, TUD 11); summa 30 820 (inga ogiltiga röster redovisas). Mandat: DLP 16 (varav Cottage utan motkandidat, inga röster), UWP 4, oberoende 1. Wikipedia (https://en.wikipedia.org/wiki/2026_Dominican_general_election) citerar valmyndigheten och har samma siffror. Valmyndigheten märker inte siffrorna 'final/certified'; inga omräkningar eller valöverklaganden hittade. Dominica Freedom Party ställde inte upp.",
+ "retrieved_utc": "2026-12-21"
+}

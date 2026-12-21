@@ -1,0 +1,74 @@
+{
+ "id": "2027-01-16_NGA_presidential",
+ "country": "Nigeria",
+ "iso3": "NGA",
+ "office": "presidential",
+ "date": "2027-01-16",
+ "threshold": null,
+ "competitive": true,
+ "competitive_note": "The election article calls the race highly competitive; genuine multi-party opposition (ADC, NDC, PDP, LP and others). No observer statement found that describes a lack of genuine opposition. Marked competitive.",
+ "parties": [
+  {
+   "id": "TINUBU",
+   "name": "Bola Tinubu (APC)"
+  },
+  {
+   "id": "ATIKU",
+   "name": "Atiku Abubakar (ADC; ballot status disputed in court, see notes)"
+  },
+  {
+   "id": "OBI",
+   "name": "Peter Obi (NDC, Nigerian Democratic Congress)"
+  },
+  {
+   "id": "OTH",
+   "name": "Others (15 further candidates on INEC's final list of 18, incl. Onor PDP, Okereke LP, Adebayo SDP, Sowore AAC, Duke PRP)"
+  }
+ ],
+ "parties_rule": "Protocol Q1: candidates with at least 2 % in the previous election or in recent polls, plus 'others'. Kwankwaso (NNPP, 6.23 % in 2023) is not a presidential candidate in 2027 (NNPP has no candidate on INEC's final list); as in the Gambia and Serbia inputs, his 2023 share is counted in OTH for the previous result.",
+ "previous": {
+  "date": "2023-02-25",
+  "source": "Official INEC result, % of valid votes (24,025,940 valid), via https://en.wikipedia.org/wiki/2023_Nigerian_presidential_election",
+  "shares": {
+   "TINUBU": 36.61,
+   "ATIKU": 29.07,
+   "OBI": 25.4,
+   "OTH": 8.92
+  },
+  "detail": "Tinubu (APC) 8,794,726 = 36.61; Atiku (PDP) 6,984,520 = 29.07; Obi (LP) 6,101,533 = 25.40; Kwankwaso (NNPP) 1,496,687 = 6.23 (computed from the valid-vote total; the infobox's 6.40 does not match it); others 2.69. OTH = 100 - 91.08. In 2023 Atiku stood for PDP and Obi for LP; the ids follow the candidates."
+ },
+ "polls": [],
+ "polls_note": "No Wikipedia polling page; the election article lists no polls. Found but not used: (1) 774 Elections, telephone, n about 13,000, fieldwork 'November 2026' with no exact dates stated, published 2026-12-18; raw shares of all respondents Tinubu 30.8, Obi 20.7, Atiku 16.2 (undecided/declined 30.9, others not reported); modelled after allocation Tinubu 40.3, Obi 32.6, Atiku 23.2 (https://nairametrics.com/2026/12/18/tinubu-leads-with-40-3-vote-intention-as-atiku-obi-trail-in-election-survey/). Left out because the fieldwork end date is not stated and the shares for other candidates are not published; reconsider at the next refresh if the report gives dates. (2) SBM Intelligence Voter Sentiment Tracker wave 3, 21-30 Nov 2026, published 2026-12-09, n=1,135, unweighted face-to-face convenience sample in 14 states, SBM says it is not a national projection: Obi 49.1, Atiku 21.8, Tinubu 17.3 (https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/). Not national, not used. (3) Oxford-Metro Analytics online self-selected poll: excluded. Even with (1) and (2) there would be fewer than 3 polls, so the fallback model applies either way.",
+ "markets": [
+  {
+   "source": "Polymarket",
+   "url": "https://polymarket.com/event/nigerian-presidential-election-winner-20260602162945585",
+   "captured_utc": "2026-12-21",
+   "capture_note": "Mid prices via the public Polymarket API (gamma-api), event volume about USD 313k, liquidity about USD 192k: Tinubu bid 0.83/ask 0.84, Obi 0.14/0.16, Atiku 0.015/0.029; Amaechi, Kwankwaso, Sowore 0.001/0.002 each, Makinde and Onor ask 0.002 with no bid (counted 0.001 each) summed into OTH. The market resolves on the overall winner including any runoff, not the first-round plurality. Kalshi: no Nigeria event found.",
+   "winner_probs": {
+    "TINUBU": 0.835,
+    "OBI": 0.15,
+    "ATIKU": 0.022,
+    "OTH": 0.0065
+   }
+  }
+ ],
+ "forecasters": [],
+ "forecasters_note": "No explicit probability or vote-share forecast by an established modeller found. Bloomberg Economics (2026-12-17) gives three scenarios without probabilities; The Economist gives no number; nothing from EIU, Fitch/BMI, Stears or Eurasia Group. Strata-AF and Earth Elects projections (seen only second-hand via legit.ng; Earth Elects based on a self-selected online poll) and an individual data scientist's figures are not established modellers and are not used.",
+ "notes": "Date 16 Jan 2027 per the revised INEC timetable under the Electoral Act 2026; INEC denied postponement claims in Dec 2026. Over 60 pre-election court cases pending; a Federal High Court ruling (Youth Party suit) voided parts of the timetable but not the election date. Atiku's candidacy is disputed (a court reportedly nullified the Mark-led ADC NWC and his candidacy on 2026-11-05; the APC said on 2026-12-21 that INEC still recognises him; the appeal is pending). Kept as a candidate; if he is off the ballot his votes count 0 and the score stands. A runoff is required if no candidate gets a plurality plus 25 % in two-thirds of the states and FCT; a runoff would be locked separately (presidential-r2).",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2027_Nigerian_general_election",
+  "https://en.wikipedia.org/wiki/2023_Nigerian_presidential_election",
+  "https://www.thisdaylive.com/2026/02/26/breaking-inec-fixes-january-16-for-presidential-nassembly-elections/",
+  "https://lxp.tv/inec-breaks-silence-over-alleged-plot-to-postpone-2027-election/",
+  "https://thisnigeria.com/court-voids-inec-timetable-for-conduct-of-2027-polls/",
+  "https://allafrica.com/stories/202612210179.html",
+  "https://blueprint.ng/2027-election-inec-releases-final-list-of-18-presidential-candidates-for-full-list/",
+  "https://nairametrics.com/2026/12/18/tinubu-leads-with-40-3-vote-intention-as-atiku-obi-trail-in-election-survey/",
+  "https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/",
+  "https://polymarket.com/event/nigerian-presidential-election-winner-20260602162945585",
+  "https://www.legit.ng/politics/1747712-bloomberg-projects-3-outcomes-nigerias-2027-presidential-election/"
+ ],
+ "lock_note": "Lock day 2027-01-09 (23:59 UTC); autolock locks at the first daily run after that, normally 2027-01-10. Prepared 2026-12-21; to be refreshed by the runs on 2026-12-28 and 2027-01-04.",
+ "prepared_utc": "2026-12-21T13:10Z"
+}

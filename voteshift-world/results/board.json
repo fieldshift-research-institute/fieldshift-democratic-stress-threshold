@@ -1,31 +1,31 @@
 {
  "protocol_sha256": "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4",
- "scored_elections": 1,
+ "scored_elections": 2,
  "group_a": 0,
  "table": [
   {
    "group": "b",
    "model": "M0_previous",
-   "elections": 1,
-   "brier": 0.0,
-   "mae": 10.012,
-   "log": 0.0025
+   "elections": 2,
+   "brier": 0.0013,
+   "mae": 8.1825,
+   "log": 0.0193
   },
   {
    "group": "b",
    "model": "M2_markets:Polymarket",
-   "elections": 1,
-   "brier": 0.0091,
+   "elections": 2,
+   "brier": 0.0048,
    "mae": null,
-   "log": 0.0726
+   "log": 0.0439
   },
   {
    "group": "b",
    "model": "VoteShift",
-   "elections": 1,
-   "brier": 0.0,
-   "mae": 10.012,
-   "log": 0.0029
+   "elections": 2,
+   "brier": 0.0014,
+   "mae": 8.1825,
+   "log": 0.0203
   }
  ],
  "vs_others": {}
