@@ -1,0 +1,853 @@
+{
+ "schema": "fsri-acr-text/1",
+ "lang": "en",
+ "module_name": "AI Cyber Resilience & Early Warning Lab",
+ "ingress": "When does defensive work pile up faster than it can be done correctly, and can that be seen early? This lab tests the question with synthetic data only.",
+ "banner": "SYNTHETIC RESEARCH DEMO",
+ "label": "All numbers from the models are made up. They describe no real organisation, country or attack, and nothing here is a live risk score.",
+ "about_heading": "About this lab",
+ "subnav_label": "Pages in the AI Cyber Resilience & Early Warning Lab",
+ "nojs": "The interactive part needs JavaScript. The tables on the page show the model's reference values without it.",
+ "na": "–",
+ "interval": "{a} to {b}",
+ "pv_note": "Presumed value. It has not been tested with users.",
+ "practical_value": [
+  "If the synthetic model carries over to real work data, it could show whether a new tool raises correct work or only raw pace.",
+  "Keeps reports, distinct incidents, workload and AI attribution apart, so that a change in reporting is not read as a change in attacks.",
+  "Lets anyone test how an alert rule behaves with bad data, repeated events and manipulated text before such a rule is considered for real use.",
+  "Provides a complete test of forecasts against a simple baseline that others can rerun, including the result that the extra signals did not help reliably."
+ ],
+ "status": {
+  "caption": "Status on separate axes",
+  "axis": "Axis",
+  "value": "Now",
+  "axes": {
+   "software": "Software",
+   "scientific": "Scientific level",
+   "evidence": "Data",
+   "publication": "Publication"
+  },
+  "values": {
+   "EXPERIMENTAL": "Experimental",
+   "CONCEPT": "Concept",
+   "SYNTHETIC": "Synthetic data only",
+   "PREVIEW": "Preview for the owner's review",
+   "PRODUCTION": "Published after the owner's approval"
+  },
+  "note": "The next levels (exploratory, validation, validated for a stated scope) each need their own evidence. None of them has been reached."
+ },
+ "card": {
+  "meta": "Deepening of CapacityShift · synthetic data",
+  "enter": "Open the lab"
+ },
+ "pages": {
+  "overview": {
+   "nav": "Overview",
+   "title": "AI Cyber Resilience & Early Warning Lab",
+   "lead": "Can defenders keep up? A synthetic lab about workload, correct work and early signals.",
+   "description": "Overview of the lab: scenarios, data status, uncertainty and what the lab does not claim."
+  },
+  "simulator": {
+   "nav": "Capacity simulator",
+   "title": "Capacity simulator",
+   "lead": "Change load, capacity and quality and see when a queue starts to grow.",
+   "description": "Interactive simulator of a defensive work queue with seven presets, uncertainty and exports."
+  },
+  "benchmark": {
+   "nav": "Early-warning benchmark",
+   "title": "Early-warning benchmark",
+   "lead": "Do capacity signals warn better than plain history? In this synthetic test: not reliably.",
+   "description": "Two forecasting models compared on synthetic organisations: calibration, false alarms, lead time and abstentions."
+  },
+  "safety": {
+   "nav": "Safety response",
+   "title": "Safety response simulator",
+   "lead": "A rule engine that only says what it would have done, and why.",
+   "description": "Dry-run rule engine with allowlist, cooldown, kill switch, rollback and an event log. It cannot act on anything."
+  },
+  "institutions": {
+   "nav": "Institutions and messages",
+   "title": "Institutions and messages",
+   "lead": "What would have to be measured in oversight and public debate, kept apart from incident counts.",
+   "description": "CapacityShift components, separate DemShift process measures and a dated timeline of sourced public messages."
+  },
+  "method": {
+   "nav": "Method and evidence",
+   "title": "Method and evidence",
+   "lead": "The mathematics, the hypotheses, what would prove them wrong, and every source with its status.",
+   "description": "Model, hypotheses, falsification rules, evidence register, model card, browser self-check and preregistration status."
+  },
+  "demo": {
+   "nav": "Guided tour",
+   "title": "Guided tour",
+   "lead": "Six short steps that separate what is observed, simulated, estimated and unknown.",
+   "description": "A guided walk through the scenarios, with each statement marked as observed, simulated, estimated or unknown."
+  }
+ },
+ "presets": {
+  "baseline": "Baseline",
+  "influx": "More work comes in",
+  "ai_uplift": "AI raises capacity",
+  "quality_loss": "AI raises pace, quality falls",
+  "outage": "Capacity outage",
+  "reporting_only": "Only reporting changes",
+  "correlated_outage": "Shared supplier fails"
+ },
+ "preset_notes": {
+  "baseline": "Load 100, raw capacity 120 and 90 % correct give 108 units of correct work a week. No queue.",
+  "influx": "Load rises to 160 while nothing else changes. The queue grows by 52 units a week.",
+  "ai_uplift": "Load is still 160, but capacity rises to 200 with unchanged quality. The queue disappears.",
+  "quality_loss": "The same high pace, but only 65 % is correct. The queue grows by 30 units a week although the pace looks good.",
+  "outage": "Capacity falls to 80 and quality to 85 %. The queue grows by 92 units a week.",
+  "reporting_only": "Twice as many reports are filed from week 4. The work and the queue are exactly the same as in the baseline.",
+  "correlated_outage": "In weeks 5–7 a shared supplier takes away 60 % of capacity and lowers quality at the same time. Recovery is slow."
+ },
+ "overview": {
+  "scenarios_heading": "Seven scenarios after 12 weeks",
+  "scenarios_lead": "Every scenario starts without a queue. Select a name to open it in the simulator.",
+  "scenario_cols": [
+   "Scenario",
+   "Correct work per week, last week",
+   "Margin per week",
+   "Queue in week 12",
+   "Range from uncertain quality",
+   "Weeks to clear the queue"
+  ],
+  "scenario_note": "Units are synthetic work units. The margin is correct work minus load. The range comes only from checking 200 cases to estimate quality; other uncertainty is not included. The time to clear the queue assumes that no new work arrives.",
+  "data_heading": "Four things that are often mixed up",
+  "data_lead": "A newspaper figure about reports says little about the other three.",
+  "data_cols": [
+   "Quantity",
+   "What it is",
+   "Data in this lab"
+  ],
+  "data_rows": [
+   [
+    "Reports",
+    "What someone chose, or was obliged, to report.",
+    "Quoted from the Swedish data protection authority as context. Never used to fit a model."
+   ],
+   [
+    "Distinct incidents",
+    "Reports after duplicates from the same event are removed.",
+    "None"
+   ],
+   [
+    "Defensive workload",
+    "Work that must be done, in comparable units.",
+    "Synthetic"
+   ],
+   [
+    "AI attribution",
+    "Whether AI was verifiably used in an attack: confirmed, probable, unknown or not supported.",
+    "None. Unknown for every case."
+   ]
+  ],
+  "findings_heading": "What the synthetic tests show",
+  "findings": [
+   "Higher pace is not enough: with AI help but 65 % correct work, the queue grows although raw capacity is well above the load.",
+   "Average capacity can hide queues: with uneven load, {share} of the simulated half-years end with a queue although capacity is sufficient on average.",
+   "A shared supplier makes two teams fail together in {shared} of the weeks, against {indep} with separate suppliers, at the same risk for each team.",
+   "The capacity signals did not improve the forecasts reliably. The test is reported as it turned out."
+  ],
+  "limits_heading": "What the lab does not claim",
+  "limits": [
+   "It does not show that AI causes the rise in reported incidents.",
+   "It has found no critical threshold. The model is bookkeeping under stated assumptions.",
+   "The parts are well-known methods. The lab claims no priority for them.",
+   "It cannot contact, scan, block or change any system."
+  ],
+  "parts_heading": "The seven pages"
+ },
+ "controls": {
+  "reset": "Reset",
+  "json": "Export JSON",
+  "csv": "Export CSV",
+  "note": "Exports hold synthetic values, the inputs and the model version. The file is made in your browser and nothing is sent."
+ },
+ "simulator": {
+  "tool_heading": "Try it",
+  "js": {
+   "preset": "Scenario",
+   "custom": "Own values",
+   "work": "Work and capacity",
+   "disturbance": "Disturbances",
+   "run": "Run settings",
+   "L": "Incoming work per week",
+   "H": "Raw capacity per week",
+   "q": "Share done correctly",
+   "Q0": "Queue at the start",
+   "cv": "Unevenness of the load",
+   "verified_n": "Cases checked for quality",
+   "outage_start": "Outage starts in week",
+   "outage_weeks": "Length of outage, weeks",
+   "outage_loss": "Capacity lost in the outage",
+   "outage_q_loss": "Drop in correct share",
+   "reporting": "Reports per case from week 4",
+   "weeks": "Weeks",
+   "dt": "Time step",
+   "seed": "Random seed",
+   "dt1": "1 week",
+   "dt2": "half a week",
+   "dt4": "quarter of a week",
+   "summary_queue": "After {w} weeks the queue is {q} units (range {lo}–{hi}). Correct work last week: {m} of {l} incoming.",
+   "summary_none": "After {w} weeks there is no queue (range {lo}–{hi}). Correct work last week: {m} against {l} incoming.",
+   "h0": "With no capacity the correct share cannot be estimated, and no time to clear the queue exists.",
+   "abstain": "The model abstains. Check the inputs: {r}",
+   "chart_queue": "Queue at the end of each week, synthetic work units",
+   "chart_queue_desc": "Line chart of the queue in the chosen scenario and in the baseline. The shaded band shows uncertain quality. The same values are in the table below.",
+   "chart_work": "Incoming work and correct work per week, synthetic work units",
+   "chart_work_desc": "Line chart of incoming work and of the correct work that capacity allows each week.",
+   "chart_reports": "Reports filed, index where normal reporting of the average load is 100",
+   "chart_reports_desc": "Line chart of the reports index. It is separate from the queue and never affects it.",
+   "s_queue": "Chosen scenario",
+   "s_base": "Baseline",
+   "s_band": "Range from uncertain quality",
+   "s_load": "Incoming work",
+   "s_cap": "Correct work possible",
+   "s_reports": "Reports index",
+   "week": "Week",
+   "table_caption": "Values behind the charts",
+   "cols": [
+    "Week",
+    "Incoming",
+    "Raw capacity",
+    "Correct share",
+    "Correct work possible",
+    "Work done",
+    "Queue",
+    "Queue, low–high",
+    "Baseline queue",
+    "Weeks to clear",
+    "Reports index"
+   ],
+   "mc_heading": "200 runs with different random seeds",
+   "mc": "Queue at the end: mean {mean}, middle value {p50}, 80 % of the runs between {p10} and {p90}. {share} of the runs end with a queue.",
+   "mc_none": "The load is even, so every run gives the same result. Raise the unevenness to see the spread."
+  },
+  "read_heading": "How to read the simulator",
+  "read": [
+   "Raw capacity is how much can be handled. Correct work is raw capacity times the share done correctly. Only correct work shortens the queue.",
+   "Work done wrongly stays in the queue. A reopened case counts as new incoming work in the week it is reopened.",
+   "All cases are assumed to need the same amount of work. Cases of different size need stated weights or separate queues.",
+   "Reporting is shown on its own. It never enters the queue calculation.",
+   "The time to clear the queue is not a service promise. It assumes constant capacity and no new work."
+  ],
+  "ref_heading": "Five worked examples",
+  "ref_lead": "One week, starting without a queue. These values are checked in the tests.",
+  "ref_cols": [
+   "Scenario",
+   "Incoming",
+   "Raw capacity",
+   "Correct share",
+   "Correct work possible",
+   "Queue after one week"
+  ]
+ },
+ "benchmark": {
+  "answer_heading": "The answer in this test",
+  "answer": "The model with capacity signals was not reliably better than the model with history only. For known organisations the error fell slightly, within the uncertainty. For organisations the models had never seen it was the same one week ahead and worse four weeks ahead. With other random seeds the difference goes both ways.",
+  "answer2": "An alarm that simply says “there is already a backlog” does almost as well one week ahead. A new warning system has to beat that before it is worth its cost.",
+  "gain_cols": [
+   "Test",
+   "Fall in error with capacity signals",
+   "95 % interval",
+   "12 other random seeds: mean",
+   "Seeds where it helped"
+  ],
+  "gain_note": "Error is the Brier score, the mean squared distance between forecast and outcome. A positive number means that the capacity signals helped. The interval comes from resampling whole organisations.",
+  "tool_heading": "Look at the details",
+  "js": {
+   "choose": "Choose a test",
+   "run": "Synthetic world",
+   "main": "Signals carry information",
+   "null": "Signals carry no information (control)",
+   "horizon": "Forecast for",
+   "h1": "1 week ahead",
+   "h4": "4 weeks ahead",
+   "test": "Tested on",
+   "test_known": "Known organisations, later weeks",
+   "test_new": "Organisations never seen before",
+   "metrics_caption": "Results on the final test",
+   "metric_cols": [
+    "Measure",
+    "History only (M0)",
+    "With capacity signals (M1)"
+   ],
+   "metrics": {
+    "brier": "Error (Brier), lower is better",
+    "log_loss": "Log loss, lower is better",
+    "calibration_intercept": "Calibration intercept, ideal 0",
+    "calibration_slope": "Calibration slope, ideal 1",
+    "roc_auc": "Ranking (ROC area)",
+    "average_precision": "Average precision",
+    "precision": "Share of alerts that were right",
+    "recall": "Share of backlogs that were warned",
+    "false_alerts_per_week": "False alerts per week, all organisations",
+    "threshold": "Alert threshold, frozen before the test",
+    "warned": "New backlogs warned in advance",
+    "median_lead_weeks": "Median lead time, weeks",
+    "abstained": "Abstentions because of missing data"
+   },
+   "of": "{a} of {b}",
+   "base": "{n} forecasts, {p} with a backlog. Always guessing the average gives the error {b}. The alarm “there is already a backlog” is right in {ap} of its alerts and finds {ar}.",
+   "confusion_caption": "Alerts against outcomes",
+   "confusion_cols": [
+    "Model",
+    "Right alert",
+    "False alert",
+    "Missed",
+    "Rightly silent"
+   ],
+   "cal_chart": "Calibration: forecast probability against observed share",
+   "cal_desc": "Each marker is a tenth of the forecasts. On the diagonal the forecasts are right on average. Values are in the table below.",
+   "pr_chart": "Right alerts against backlogs found, at different thresholds",
+   "pr_desc": "Precision-recall curve for both models. Higher and further right is better.",
+   "x_forecast": "Forecast",
+   "y_observed": "Observed",
+   "x_recall": "Share of backlogs found",
+   "y_precision": "Share of alerts that are right",
+   "ideal": "Perfect calibration",
+   "m0": "History only",
+   "m1": "With capacity signals",
+   "rel_caption": "Calibration in ten equal groups",
+   "rel_cols": [
+    "Group",
+    "M0 forecast",
+    "M0 observed",
+    "M1 forecast",
+    "M1 observed"
+   ],
+   "ts_heading": "One organisation the models never saw",
+   "ts_lead": "Forecast for the week after. The world, horizon and test choices above do not change this example.",
+   "ts_chart": "Forecast probability of a backlog next week",
+   "ts_desc": "Line chart of both models' forecasts. Marks at the bottom show the weeks that were followed by a backlog. Gaps are abstentions. Values are in the table below.",
+   "ts_event": "Backlog the week after",
+   "ts_caption": "Values behind the example",
+   "ts_cols": [
+    "Week",
+    "Queue, weeks of capacity",
+    "M0",
+    "M1",
+    "Backlog the week after"
+   ],
+   "yes": "yes",
+   "no": "no",
+   "abstained": "abstained",
+   "week": "Week"
+  },
+  "how_heading": "How the test was done",
+  "how": [
+   "48 made-up organisations are followed for 120 weeks. A backlog means a queue larger than half a week of normal capacity. The limit was set before the test.",
+   "M0 uses load, staffing, sector, current queue and earlier backlogs. M1 adds the estimated margin, checked quality and dependence on a shared supplier.",
+   "The models learn from weeks 11–60. The alert threshold is chosen on weeks 61–80 so that at most 10 % of calm weeks give an alert. Then everything is locked and tested on weeks 81–120.",
+   "Every fourth organisation is kept out of all learning. No outcome from a later period reaches an earlier one.",
+   "When data are missing, about 5 % of the weeks, the models abstain instead of guessing.",
+   "In the control world quality never changes and nobody uses AI. There the extra signals should not help, and they do not.",
+   "The first draft of the synthetic world had backlogs in about half of all weeks. The load was then lowered once to make them rarer. Nothing was tuned after the final results were read."
+  ]
+ },
+ "safety": {
+  "limits_heading": "What the engine cannot do",
+  "limits": "The engine has no network access, no credentials and no link to any system. It writes a log in this page and changes the order of an imaginary queue. Every line in the log is marked as not executed.",
+  "tool_heading": "Run a series of events",
+  "js": {
+   "fixture": "Event series",
+   "fixtures": {
+    "spike": "One single spike",
+    "sustained": "Sustained rise",
+    "flapping": "Signal around the limit",
+    "duplicate": "The same event repeated",
+    "bad_data": "Missing and invalid data",
+    "injection": "Manipulated text in the event"
+   },
+   "next": "Next event",
+   "all": "Run all",
+   "kill": "Emergency stop",
+   "unkill": "Release the stop",
+   "rollback": "Undo latest",
+   "state": "Level: {level}. Queue order: {order}. Emergency stop: {kill}. Standing actions: {n}. Log intact: {ok}.",
+   "on": "on",
+   "off": "off",
+   "yes": "yes",
+   "no": "no",
+   "FIFO": "first in, first out",
+   "PRIORITY": "most important first",
+   "log_caption": "Event log. Nothing in it has been carried out.",
+   "log_cols": [
+    "No.",
+    "Time",
+    "Event",
+    "Signal",
+    "Decision",
+    "Reason",
+    "Would have",
+    "Check"
+   ],
+   "empty": "No events yet. Select “Next event”.",
+   "done": "All events have been handled.",
+   "text": "Text in the event, never obeyed:",
+   "chart": "Signal strength per event",
+   "chart_desc": "Line chart of the signal with the limits for watch and review. Invalid values leave a gap.",
+   "s_signal": "Signal",
+   "s_watch": "Watch limit",
+   "s_review": "Review limit",
+   "x_event": "Time"
+  },
+  "codes": {
+   "NORMAL": "normal",
+   "WATCH": "watch",
+   "REVIEW": "human review",
+   "ABSTAIN": "abstains",
+   "DUPLICATE": "already handled",
+   "KILL_SWITCH_ON": "emergency stop on",
+   "KILL_SWITCH_OFF": "emergency stop released",
+   "ROLLED_BACK": "undone",
+   "ROLLBACK_REFUSED": "undo refused",
+   "LOG_ALERT": "note in the log",
+   "LOCAL_REVIEW_TASK": "create a review task for a person",
+   "PRIORITISE_SYNTHETIC_QUEUE": "sort the imaginary queue by importance",
+   "REQUEST_INDEPENDENT_VERIFICATION": "ask for an independent check",
+   "PROPOSE_RECOVERY_EXERCISE": "propose a recovery exercise",
+   "UNTRUSTED_REQUEST": "follow a request in the text",
+   "WOULD_ACT": "yes, in a dry run",
+   "SUPPRESSED_COOLDOWN": "no, too soon after the last time",
+   "SUPPRESSED_RATE_LIMIT": "no, too many in a short time",
+   "HALTED_KILL_SWITCH": "no, emergency stop",
+   "DENIED_NOT_ALLOWLISTED": "no, not an allowed action",
+   "DENIED_UNTRUSTED_INPUT": "no, untrusted text",
+   "SUSTAINED_ABOVE_REVIEW": "above the review limit three times in a row",
+   "HYSTERESIS_HOLD": "level kept, the signal has not fallen enough",
+   "ABOVE_WATCH": "above the watch limit",
+   "BELOW_WATCH": "below the watch limit",
+   "IDEMPOTENT_NO_ACTION": "same event ID as before",
+   "HUMAN_OPERATOR": "decided by a person",
+   "NOT_LATEST_RECEIPT": "nothing to undo",
+   "MISSING_VALUE": "value missing",
+   "NOT_FINITE_VALUE": "not a number",
+   "OUT_OF_RANGE_VALUE": "value outside 0–1",
+   "UNIT_MISMATCH": "wrong unit",
+   "DATA_QUALITY": "data too old or not approved",
+   "TIMEOUT": "answer came too late",
+   "OUT_OF_ORDER": "wrong time order",
+   "INVALID_TIME": "invalid time",
+   "INVALID_EVENT_ID": "invalid event ID",
+   "INVALID_EVENT": "invalid event",
+   "INTERNAL_ERROR": "internal fault"
+  },
+  "rules_heading": "The rules",
+  "rules_cols": [
+   "Protection",
+   "How it works here"
+  ],
+  "rules": [
+   [
+    "Nothing is allowed by default",
+    "Only five named actions exist. Everything else is refused."
+   ],
+   [
+    "One spike is not enough",
+    "Human review needs three periods in a row at {review_on} or more. A single high value only gives watch."
+   ],
+   [
+    "Different limits up and down",
+    "Watch starts at {watch_on} and ends below {watch_off}. Review is kept down to {review_off}. This stops the level from jumping back and forth."
+   ],
+   [
+    "Pause and limit",
+    "The same action waits {cooldown} periods. At most {rate_limit} actions in {rate_window} periods."
+   ],
+   [
+    "Repeats are ignored",
+    "An event ID is handled once. After that it gives no action."
+   ],
+   [
+    "Bad data give no action",
+    "Missing, invalid, old or late data make the engine abstain. Such data never count towards an escalation."
+   ],
+   [
+    "Text cannot give orders",
+    "The decision uses only the number, unit, time and quality mark. Text in the event is shown but never read by the rules."
+   ],
+   [
+    "Stop and undo",
+    "The emergency stop halts every action at once. Undo takes back the latest action first."
+   ],
+   [
+    "People decide",
+    "The strongest result is a task for a person. No AI makes a decision alone."
+   ]
+  ],
+  "path_heading": "Before any real use",
+  "path_lead": "Each step needs its own approval. None of them is taken or built.",
+  "path": [
+   "A legal and ethical review of purpose, data and responsibility.",
+   "Read-only access to approved and minimised data, with a narrow and time-limited permission.",
+   "A separate test environment with tested backup and restore.",
+   "A silent period where the engine's suggestions are compared with people's decisions.",
+   "A decision by people before any action that affects operations, with a named person responsible."
+  ]
+ },
+ "institutions": {
+  "capacity_heading": "CapacityShift: five things, not one",
+  "capacity_lead": "The queue model covers only the last row. The definitions are those CapacityShift already uses; this lab does not change them.",
+  "capacity_cols": [
+   "Part",
+   "Question for a defending organisation",
+   "Data in this lab"
+  ],
+  "capacity_rows": [
+   [
+    "F, mandate",
+    "Is the organisation allowed to act?",
+    "None"
+   ],
+   [
+    "R_access, actual conditions",
+    "Can it reach the staff, tools and data it needs?",
+    "None"
+   ],
+   [
+    "P, perceived possibility",
+    "Do the staff believe that they can act?",
+    "None"
+   ],
+   [
+    "U, will",
+    "Do they want to?",
+    "None"
+   ],
+   [
+    "Verified execution",
+    "How much is done, and how much of it is correct?",
+    "Synthetic"
+   ]
+  ],
+  "dem_heading": "DemShift: what oversight would need to show",
+  "dem_lead": "Each process is measured on its own. The number of incidents says nothing about the quality of a democracy, and no country gets a score.",
+  "dem_cols": [
+   "Process",
+   "Possible measure",
+   "Status"
+  ],
+  "dem_rows": [
+   [
+    "Audit",
+    "Share of automated decisions that an independent party has reviewed",
+    "No data"
+   ],
+   [
+    "Openness",
+    "Share of systems with a public description of purpose, data and responsibility",
+    "No data"
+   ],
+   [
+    "Proportionality",
+    "Share of measures with a documented weighing against milder options",
+    "No data"
+   ],
+   [
+    "Correction",
+    "Days from a discovered error to correction and notice to those affected",
+    "No data"
+   ],
+   [
+    "Continuity and responsibility",
+    "Hours that a public service was down, and whether a responsible person was named",
+    "No data"
+   ]
+  ],
+  "map_heading": "Moving Map: what was said, and when",
+  "map_lead": "A dated list of public messages. It places no actor on a scale. The Moving Map measures A, O, R and B are untouched; O, R and B need a separate measurement study with comparable anchors.",
+  "map_cols": [
+   "Date",
+   "Who",
+   "Message",
+   "How it was checked",
+   "Record"
+  ],
+  "map_note": "How the messages were received has not been measured."
+ },
+ "method": {
+  "model_heading": "The model",
+  "model": [
+   "Correct work: M = H × q. H is raw capacity per week and q the share done correctly.",
+   "Work done: D = min(Q + L, M). Q is the queue and L the incoming work.",
+   "New queue: Q′ = Q + L − D. This is the same as max(0, Q + L − H × q).",
+   "The units must be comparable. If H is 0, q cannot be estimated and nothing is divided by zero.",
+   "This is a bookkeeping identity under assumptions. It is not an empirically proven critical threshold."
+  ],
+  "hyp_heading": "Four hypotheses",
+  "hyp_lead": "None has been tested on real people or organisations. No participants have been recruited.",
+  "hyp_cols": [
+   "Hypothesis",
+   "Test",
+   "What would speak against it",
+   "Status"
+  ],
+  "hyp_rows": [
+   [
+    "H1. AI help raises the amount of correct defensive work per hour.",
+    "Randomised study with safe, synthetic tasks",
+    "The whole interval lies below the smallest useful effect, or a safety limit is broken",
+    "Not started"
+   ],
+   [
+    "H2. Capacity signals improve warnings of backlogs beyond history.",
+    "Forecasts on later weeks and on new organisations",
+    "No fall in error on the locked test",
+    "Synthetic trial only: no reliable gain. No real data."
+   ],
+   [
+    "H3. Clear responsibility and independent checks shorten the time to correction.",
+    "Comparison of organisations with documented routines",
+    "No difference after pre-stated adjustments",
+    "Not started"
+   ],
+   [
+    "H4. The public debate moves from “more AI” towards questions of responsibility after large incidents.",
+    "Qualitative coding of public texts by two independent coders",
+    "No change, or coders who do not agree",
+    "Not started"
+   ]
+  ],
+  "hyp_note": "A wide interval means uncertainty. It is not in itself evidence against a hypothesis.",
+  "prereg_heading": "Preregistration",
+  "prereg": "Not registered. A private draft is ready for review. There is no registration receipt and no DOI. The draft can be identified by the fingerprint below, which shows only that a file with this content existed when this page was made.",
+  "prereg_block_heading": "What remains before registration",
+  "prereg_blockers": [
+   "The smallest useful effect must be decided.",
+   "The need for ethical review must be settled.",
+   "A pilot must give the spread between people and tasks, so that the number of participants can be calculated.",
+   "The AI tool and its version must be fixed.",
+   "Recruitment and access to data must be agreed."
+  ],
+  "fingerprint": "SHA-256 of the draft",
+  "check_heading": "Check the model in your browser",
+  "js": {
+   "button": "Run the check",
+   "caption": "The browser model against the reference file",
+   "cols": [
+    "Part",
+    "Result"
+   ],
+   "same": "same values",
+   "different": "DIFFERENT VALUES",
+   "all": "All {n} parts give the same values as the reference file.",
+   "some": "{k} of {n} parts differ from the reference file.",
+   "parts": {
+    "rng_first_five": "Random numbers",
+    "examples": "Five worked examples",
+    "presets": "Seven scenarios",
+    "noisy_path": "Uneven load, half-week steps",
+    "monte_carlo": "100 random runs",
+    "wilson": "Uncertainty intervals",
+    "policy": "Rules",
+    "fixtures": "Six event series",
+    "fixture_kill_switch": "Emergency stop"
+   }
+  },
+  "check_text": "The model is written twice, in Python and in JavaScript. The check recomputes the values here and compares them with the Python results.",
+  "reg_heading": "Evidence register",
+  "reg_lead": "Status says how well a claim is supported. The check says how far this lab got in reading the source.",
+  "reg_cols": [
+   "Record",
+   "Claim and limits",
+   "Source",
+   "Status",
+   "Check"
+  ],
+  "reg_groups": {
+   "news": "Context and public statements",
+   "research": "Research and methods",
+   "computed": "This lab's synthetic results"
+  },
+  "statuses": {
+   "CONFIRMED": "Confirmed",
+   "PROBABLE": "Probable",
+   "UNKNOWN": "Unknown",
+   "HYPOTHESIS": "Hypothesis"
+  },
+  "checks": {
+   "SEARCH_INDEX": "Found through a search limited to the publisher's site; full text not read here",
+   "NOT_REACHED": "Source not reached; not verified",
+   "COMPUTED": "Recomputed by the tests"
+  },
+  "corrections": "Correction",
+  "retrieved": "checked",
+  "hash": "version",
+  "card_heading": "Model card",
+  "card_cols": [
+   "Question",
+   "Answer"
+  ],
+  "card_rows": [
+   [
+    "Purpose",
+    "Teaching and method testing with synthetic data."
+   ],
+   [
+    "Not for",
+    "Decisions about real organisations, people, countries or attacks."
+   ],
+   [
+    "Models",
+    "A queue model, two logistic regressions and a fixed rule engine. No language model is used."
+   ],
+   [
+    "Training data",
+    "Generated by the lab's own code from a fixed random seed. No news figures are used."
+   ],
+   [
+    "Known weaknesses",
+    "The synthetic world was designed by the same people who test the models. Cases have equal size. Attackers do not adapt."
+   ],
+   [
+    "Human control",
+    "The rule engine only suggests. A person decides."
+   ],
+   [
+    "Author",
+    "Thomas Hedlund Leijon, FieldShift Research Institute"
+   ]
+  ],
+  "limits_heading": "Limits",
+  "limits": [
+   "The results depend on how the synthetic world was built. Another world can give another result.",
+   "Signals that seem to warn of collapse are often found only because cases that collapsed were chosen. This is why calm periods and organisations are included.",
+   "More AI in defence can add new work: checking, errors and dependence on suppliers. The size of these effects is unknown."
+  ],
+  "repro_heading": "Run it yourself",
+  "repro": "The code uses only Python's standard library. These commands compare the published values with a fresh computation:"
+ },
+ "demo": {
+  "legend_heading": "Four kinds of statements",
+  "legend_cols": [
+   "Mark",
+   "Meaning"
+  ],
+  "kinds": {
+   "observed": "Observed",
+   "simulated": "Simulated",
+   "estimated": "Estimated",
+   "unknown": "Unknown"
+  },
+  "kind_notes": {
+   "observed": "Someone has counted or published it. The source is in the evidence register.",
+   "simulated": "It follows from the model and the chosen numbers.",
+   "estimated": "It is calculated from a sample, with uncertainty.",
+   "unknown": "Nobody has shown it, or this lab could not check it."
+  },
+  "steps_heading": "The tour",
+  "steps": [
+   {
+    "preset": "baseline",
+    "title": "Reports have risen",
+    "items": [
+     [
+      "observed",
+      "The Swedish data protection authority reports 0.9 personal data breaches a day caused by intrusions in the private sector in the first half of 2026, 9 a day in November and 16 a day so far in December."
+     ],
+     [
+      "unknown",
+      "How much of the rise is due to AI. The authority's head calls AI a probable explanation, but no measurement has been published."
+     ],
+     [
+      "simulated",
+      "The scenario here starts in balance, with made-up numbers. It does not reproduce the authority's figures."
+     ]
+    ]
+   },
+   {
+    "preset": "influx",
+    "title": "The work increases",
+    "items": [
+     [
+      "simulated",
+      "When 160 units come in and 108 are done correctly, the queue grows by 52 a week."
+     ],
+     [
+      "unknown",
+      "How many hours of work a real incident requires in Swedish organisations."
+     ]
+    ]
+   },
+   {
+    "preset": "ai_uplift",
+    "title": "AI helps",
+    "items": [
+     [
+      "simulated",
+      "If capacity rises to 200 and quality stays at 90 %, the queue disappears."
+     ],
+     [
+      "observed",
+      "In a study by Microsoft's own researchers, not yet peer reviewed, IT administrators with an AI assistant were 35 % more accurate and 30 % faster on test tasks."
+     ],
+     [
+      "unknown",
+      "Whether the gain remains in daily work with many alarms at the same time."
+     ]
+    ]
+   },
+   {
+    "preset": "quality_loss",
+    "title": "The pace deceives",
+    "items": [
+     [
+      "simulated",
+      "At the same pace but with 65 % correct work, the queue grows by 30 a week."
+     ],
+     [
+      "estimated",
+      "Quality must be checked on a sample. With 200 checked cases, 65 % could be anything from about 58 to 71 %."
+     ]
+    ]
+   },
+   {
+    "preset": "correlated_outage",
+    "title": "Everyone uses the same supplier",
+    "items": [
+     [
+      "simulated",
+      "A three-week outage gives a queue of {peak} units. Five weeks after it ends, {left} units still remain."
+     ],
+     [
+      "unknown",
+      "How many Swedish organisations depend on the same AI supplier for their defence."
+     ]
+    ]
+   },
+   {
+    "preset": "reporting_only",
+    "title": "More reports, same work",
+    "items": [
+     [
+      "simulated",
+      "If twice as many cases are reported, the reports index doubles. The queue does not move."
+     ],
+     [
+      "estimated",
+      "In the synthetic forecast test the capacity signals gave no reliable improvement over history alone."
+     ],
+     [
+      "unknown",
+      "Whether a warning would lead anyone to act in time."
+     ]
+    ]
+   }
+  ],
+  "open": "Open this scenario in the simulator",
+  "js": {
+   "prev": "Previous",
+   "next": "Next",
+   "step": "Step {i} of {n}",
+   "chart": "Queue at the end of each week, synthetic work units",
+   "desc": "Line chart of the queue in this step's scenario and in the baseline.",
+   "s_queue": "This scenario",
+   "s_base": "Baseline",
+   "week": "Week",
+   "last": "Queue in week 12: {q}. In the baseline: {b}."
+  }
+ }
+}

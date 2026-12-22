@@ -1,0 +1,1039 @@
+{
+ "schema": "fsri-acr-evidence/1",
+ "note": "Edit a record, add a correction, then run register.py --seal.",
+ "records": [
+  {
+   "id": "ACR-N01",
+   "group": "news",
+   "date": "2026-12-15",
+   "claim": {
+    "en": "The Swedish data protection authority (IMY) reports 0.9 personal data breaches a day caused by intrusions in the private sector in the first half of 2026, 9 a day in November and 16 a day so far in December.",
+    "sv": "Integritetsskyddsmyndigheten (IMY) redovisar 0,9 personuppgiftsincidenter om dagen på grund av dataintrång i privat sektor första halvåret 2026, 9 om dagen i november och 16 om dagen hittills i december."
+   },
+   "source": "Integritetsskyddsmyndigheten (IMY), 2026-12-15",
+   "url": "https://www.imy.se/nyheter/kraftig-okning-av-personuppgiftsincidenter-som-beror-pa-dataintrang/",
+   "definition": {
+    "en": "Reports filed under the GDPR, not distinct incidents",
+    "sv": "Anmälningar enligt dataskyddsförordningen, inte enskilda incidenter"
+   },
+   "method": {
+    "en": "Official publication",
+    "sv": "Officiell publikation"
+   },
+   "strength": {
+    "en": "Strong for the number of reports",
+    "sv": "Stark för antalet anmälningar"
+   },
+   "limits": {
+    "en": "December is a partial month. Reporting habits can change. The figures say nothing about the cause.",
+    "sv": "December är en ofullständig månad. Anmälningsvanor kan ändras. Siffrorna säger inget om orsaken."
+   },
+   "scope": {
+    "en": "Private sector, Sweden",
+    "sv": "Privat sektor, Sverige"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": {
+    "who": "IMY",
+    "en": "Reports of intrusions rise sharply.",
+    "sv": "Anmälningarna om dataintrång ökar kraftigt."
+   },
+   "version_hash": "9a213abfa8597044b4592eb587c811ca3ee160fa2b9039dfab219b74a1c5ff78"
+  },
+  {
+   "id": "ACR-N02",
+   "group": "news",
+   "date": "2026-12-15",
+   "claim": {
+    "en": "AI has caused the rise in reported intrusions.",
+    "sv": "AI har orsakat ökningen av anmälda dataintrång."
+   },
+   "source": "IMY 2026-12-15",
+   "url": "https://www.imy.se/nyheter/kraftig-okning-av-personuppgiftsincidenter-som-beror-pa-dataintrang/",
+   "definition": {
+    "en": "Verified use of AI in each incident",
+    "sv": "Verifierad användning av AI i varje incident"
+   },
+   "method": {
+    "en": "Public statement",
+    "sv": "Offentligt uttalande"
+   },
+   "strength": {
+    "en": "Weak: a judgement, not a measurement",
+    "sv": "Svag: en bedömning, inte en mätning"
+   },
+   "limits": {
+    "en": "Press reports say that the authority's head calls AI the probable explanation. No attribution data were found.",
+    "sv": "Enligt medier kallar myndighetens chef AI den troliga förklaringen. Inga attributionsdata hittades."
+   },
+   "scope": {
+    "en": "Sweden",
+    "sv": "Sverige"
+   },
+   "status": "UNKNOWN",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "dcc90f9e910b83fb4a35d0b3e553605abba52629c45f15c42a55ad5de806139f"
+  },
+  {
+   "id": "ACR-N03",
+   "group": "news",
+   "date": "2026-07-09",
+   "claim": {
+    "en": "The Swedish government assigned the National Defence Radio Establishment (FRA) to coordinate society's work on cyber security related to AI, ref. Fö2026/01143. An oral report was due on 13 November 2026.",
+    "sv": "Regeringen gav Försvarets radioanstalt (FRA) i uppdrag att samordna samhällets arbete med cybersäkerhet kopplat till AI, Fö2026/01143. En muntlig redovisning skulle lämnas den 13 november 2026."
+   },
+   "source": "Regeringen, Fö2026/01143",
+   "url": "https://www.regeringen.se/regeringsuppdrag/2026/07/uppdrag-till-forsvarets-radioanstalt-att-samordna-och-starka-samhallets-arbete-med-cybersakerhet-kopplat-till-artificiell-intelligens/",
+   "definition": {
+    "en": "Government assignment",
+    "sv": "Regeringsuppdrag"
+   },
+   "method": {
+    "en": "Official publication",
+    "sv": "Officiell publikation"
+   },
+   "strength": {
+    "en": "Strong for the assignment",
+    "sv": "Stark för uppdraget"
+   },
+   "limits": {
+    "en": "No published result of the oral report was found.",
+    "sv": "Inget publicerat resultat av den muntliga redovisningen hittades."
+   },
+   "scope": {
+    "en": "Sweden",
+    "sv": "Sverige"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [
+    {
+     "date": "2026-12-22",
+     "en": "The lab's working material gave the date 20 July. The government's page states 9 July.",
+     "sv": "Labbets arbetsmaterial angav den 20 juli. Regeringens sida anger den 9 juli."
+    }
+   ],
+   "timeline": {
+    "who": "Regeringen",
+    "en": "Coordination of cyber security related to AI becomes an assignment.",
+    "sv": "Samordning av cybersäkerhet kopplad till AI blir ett uppdrag."
+   },
+   "version_hash": "847e70d5abaa132c5258dc35e3eefdb74fbd45b5dca761d608d15167acb5bd34"
+  },
+  {
+   "id": "ACR-N04",
+   "group": "news",
+   "date": "2026-09",
+   "claim": {
+    "en": "A follow-up assignment, ref. Fö2026/01313, requires a partial report on 30 October 2026 and a final report on 29 January 2027.",
+    "sv": "Ett uppföljande uppdrag, Fö2026/01313, kräver delredovisning den 30 oktober 2026 och slutredovisning den 29 januari 2027."
+   },
+   "source": "Regeringen, Fö2026/01313",
+   "url": "",
+   "definition": {
+    "en": "Government assignment",
+    "sv": "Regeringsuppdrag"
+   },
+   "method": {
+    "en": "Official publication",
+    "sv": "Officiell publikation"
+   },
+   "strength": {
+    "en": "Medium: only the summary was seen",
+    "sv": "Medel: bara sammanfattningen är läst"
+   },
+   "limits": {
+    "en": "The exact decision day was not confirmed. No published report was found.",
+    "sv": "Exakt beslutsdag är inte bekräftad. Ingen publicerad redovisning hittades."
+   },
+   "scope": {
+    "en": "Sweden",
+    "sv": "Sverige"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": {
+    "who": "Regeringen",
+    "en": "A follow-up assignment with fixed reporting dates.",
+    "sv": "Ett uppföljande uppdrag med fasta redovisningsdatum."
+   },
+   "version_hash": "42177f39683a192fc97ca4e9984257738b8e93f6b065518d6d35efc53350b8a4"
+  },
+  {
+   "id": "ACR-N05",
+   "group": "news",
+   "date": "2026-12-21",
+   "claim": {
+    "en": "802 reports of intrusions were filed in one month.",
+    "sv": "802 anmälningar om dataintrång gjordes på en månad."
+   },
+   "source": "Aftonbladet, 2026-12-21",
+   "url": "https://www.aftonbladet.se/nyheter/a/g30Bm0/802-anmalningar-om-hackerattacker-pa-en-manad-kraftig-okning",
+   "definition": {
+    "en": "Reports filed under the GDPR, not distinct incidents",
+    "sv": "Anmälningar enligt dataskyddsförordningen, inte enskilda incidenter"
+   },
+   "method": {
+    "en": "News report",
+    "sv": "Nyhetsartikel"
+   },
+   "strength": {
+    "en": "Not assessed",
+    "sv": "Inte bedömd"
+   },
+   "limits": {
+    "en": "The article could not be opened here. The figure must not be compared with IMY's daily rates.",
+    "sv": "Artikeln gick inte att öppna här. Siffran ska inte jämföras med IMY:s dagstal."
+   },
+   "scope": {
+    "en": "Sweden",
+    "sv": "Sverige"
+   },
+   "status": "UNKNOWN",
+   "check": "NOT_REACHED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": {
+    "who": "Aftonbladet",
+    "en": "Reports in one month are presented as a sharp rise.",
+    "sv": "Anmälningar under en månad presenteras som en kraftig ökning."
+   },
+   "version_hash": "c7cca2e0f80b3b59140f6c65015e04ee4f98ee1988185a4cd2fff8812db554f8"
+  },
+  {
+   "id": "ACR-N06",
+   "group": "news",
+   "date": "2026-12-22",
+   "claim": {
+    "en": "A Swedish minister answers the AI threat with more AI.",
+    "sv": "En svensk minister besvarar AI-hotet med mer AI."
+   },
+   "source": "Aftonbladet, Albin Almqvist, 2026-12-22",
+   "url": "https://www.aftonbladet.se/nyheter/a/M51WdR/ai-hotet-ska-motas-med-mer-ai",
+   "definition": {
+    "en": "Public statement",
+    "sv": "Offentligt uttalande"
+   },
+   "method": {
+    "en": "News report",
+    "sv": "Nyhetsartikel"
+   },
+   "strength": {
+    "en": "Not assessed",
+    "sv": "Inte bedömd"
+   },
+   "limits": {
+    "en": "The article could not be opened here. The wording follows the headline as given to the lab.",
+    "sv": "Artikeln gick inte att öppna här. Formuleringen följer rubriken som labbet fick den."
+   },
+   "scope": {
+    "en": "Sweden",
+    "sv": "Sverige"
+   },
+   "status": "UNKNOWN",
+   "check": "NOT_REACHED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": {
+    "who": "Aftonbladet",
+    "en": "More AI is presented as the answer.",
+    "sv": "Mer AI lyfts fram som svaret."
+   },
+   "version_hash": "979282e54372dfcc8f388460f720f28bd452fa6b08946bb3272fc11caa2c49b7"
+  },
+  {
+   "id": "ACR-N07",
+   "group": "news",
+   "date": "2026-12-14",
+   "claim": {
+    "en": "Finland's president warns of AI-driven cyber threats with a time frame of about six months.",
+    "sv": "Finlands president varnar för AI-drivna cyberhot med en tidsram på omkring sex månader."
+   },
+   "source": "Associated Press, 2026-12-14",
+   "url": "https://apnews.com/article/16f0bec01ed72b81d1e79657cd195fb4",
+   "definition": {
+    "en": "Public statement",
+    "sv": "Offentligt uttalande"
+   },
+   "method": {
+    "en": "News report",
+    "sv": "Nyhetsartikel"
+   },
+   "strength": {
+    "en": "Weak: no basis for the time frame was found",
+    "sv": "Svag: inget underlag för tidsramen hittades"
+   },
+   "limits": {
+    "en": "The original could not be opened. The content is known only through other outlets.",
+    "sv": "Originalet gick inte att öppna. Innehållet är bara känt genom andra medier."
+   },
+   "scope": {
+    "en": "Finland and Europe",
+    "sv": "Finland och Europa"
+   },
+   "status": "UNKNOWN",
+   "check": "NOT_REACHED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": {
+    "who": "Alexander Stubb",
+    "en": "A warning with a time frame of about six months.",
+    "sv": "En varning med en tidsram på omkring sex månader."
+   },
+   "version_hash": "872c7f6eeeedc3e9552342ac300fde0a541b98cbe8f0eec1dff1d7c6e3434d05"
+  },
+  {
+   "id": "ACR-N08",
+   "group": "news",
+   "date": "2025-05",
+   "claim": {
+    "en": "The UK National Cyber Security Centre judges that AI will almost certainly make parts of cyber intrusion more effective and efficient up to 2027.",
+    "sv": "Storbritanniens nationella cybersäkerhetscentrum bedömer att AI nästan säkert gör delar av dataintrång mer verkningsfulla och effektiva fram till 2027."
+   },
+   "source": "UK NCSC, Impact of AI on cyber threat from now to 2027",
+   "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+   "definition": {
+    "en": "Intelligence assessment",
+    "sv": "Underrättelsebedömning"
+   },
+   "method": {
+    "en": "Official publication",
+    "sv": "Officiell publikation"
+   },
+   "strength": {
+    "en": "Medium: expert judgement without public data",
+    "sv": "Medel: expertbedömning utan öppna data"
+   },
+   "limits": {
+    "en": "The exact day of publication was not confirmed.",
+    "sv": "Exakt publiceringsdag är inte bekräftad."
+   },
+   "scope": {
+    "en": "United Kingdom",
+    "sv": "Storbritannien"
+   },
+   "status": "PROBABLE",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": {
+    "who": "UK NCSC",
+    "en": "AI is expected to strengthen attackers up to 2027.",
+    "sv": "AI väntas stärka angripare fram till 2027."
+   },
+   "version_hash": "405ab5751d4a70b57e4319dbf838ea14b57ae952be92a7390c85df37c68f9c01"
+  },
+  {
+   "id": "ACR-R01",
+   "group": "research",
+   "date": "1961",
+   "claim": {
+    "en": "In a steady state, the average number of cases in a queue equals the arrival rate times the average time in the system.",
+    "sv": "I jämvikt är det genomsnittliga antalet ärenden i en kö lika med ankomsttakten gånger den genomsnittliga tiden i systemet."
+   },
+   "source": "Little (1961), Operations Research 9(3), 383–387",
+   "url": "https://doi.org/10.1287/opre.9.3.383",
+   "definition": {
+    "en": "Mathematical theorem",
+    "sv": "Matematisk sats"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Needs long-run averages. A growing queue has none, so the lab does not use it to state waiting times.",
+    "sv": "Kräver långsiktiga medelvärden. En växande kö har inga, så labbet använder den inte för att ange väntetider."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "e5293d820904785f133a550a9b7210e17c494c6118fa5a8220cb80e6f67b219e"
+  },
+  {
+   "id": "ACR-R02",
+   "group": "research",
+   "date": "2006",
+   "claim": {
+    "en": "Weak information security often comes from bad incentives as much as from bad technology.",
+    "sv": "Svag informationssäkerhet beror ofta lika mycket på dåliga drivkrafter som på dålig teknik."
+   },
+   "source": "Anderson & Moore (2006), Science 314, 610–613",
+   "url": "https://doi.org/10.1126/science.1130992",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Overview article, written before today's AI.",
+    "sv": "Översiktsartikel, skriven före dagens AI."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "301a9f248be0454742b084d497b2a777864b9b0bd6ddbf1dbc39c965b46ce568"
+  },
+  {
+   "id": "ACR-R03",
+   "group": "research",
+   "date": "2010",
+   "claim": {
+    "en": "People tend to trust automated aids too much, and both beginners and experts are affected.",
+    "sv": "Människor tenderar att lita för mycket på automatiska hjälpmedel, och både nybörjare och experter påverkas."
+   },
+   "source": "Parasuraman & Manzey (2010), Human Factors 52(3), 381–410",
+   "url": "https://doi.org/10.1177/0018720810376055",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Mostly from aviation and control rooms.",
+    "sv": "Främst från flyg och kontrollrum."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "f0468d309f886a74e36003a1e51d9dc880b2740ef8998ea5b36661d5b504c1c5"
+  },
+  {
+   "id": "ACR-R04",
+   "group": "research",
+   "date": "2016",
+   "claim": {
+    "en": "Scheduling of security analysts against alerts has already been studied with queue and learning models.",
+    "sv": "Schemaläggning av säkerhetsanalytiker mot larm har redan studerats med kö- och inlärningsmodeller."
+   },
+   "source": "Ganesan, Jajodia, Shah & Cam (2016), ACM TIST 8(1), 4",
+   "url": "https://doi.org/10.1145/2882969",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Shows that the lab's queue idea is not new.",
+    "sv": "Visar att labbets kötanke inte är ny."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "8f5c9d882eac8e82d8b3b574da678e21a4188804e02b9a055bbb8370822183e7"
+  },
+  {
+   "id": "ACR-R05",
+   "group": "research",
+   "date": "2017",
+   "claim": {
+    "en": "Optimal scheduling of analysts can lower the risk from alerts that are not handled.",
+    "sv": "Optimal schemaläggning av analytiker kan sänka risken från larm som inte hanteras."
+   },
+   "source": "Ganesan, Jajodia & Cam (2017), ACM TIST 8(4)",
+   "url": "https://doi.org/10.1145/2914795",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Simulated operations centre.",
+    "sv": "Simulerad driftcentral."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "3bd1ebe62f27b66a3150c29d82d7d8e8faa55bd2bc0950374087599f109fd2ad"
+  },
+  {
+   "id": "ACR-R06",
+   "group": "research",
+   "date": "2019",
+   "claim": {
+    "en": "Alert analysis has trade-offs between throughput, quality and cost.",
+    "sv": "Larmanalys har avvägningar mellan genomströmning, kvalitet och kostnad."
+   },
+   "source": "Shah et al. (2019), IEEE Transactions on Information Forensics and Security",
+   "url": "",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "The identifier was not confirmed and is left out.",
+    "sv": "Identifieraren är inte bekräftad och utelämnas."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "a4e081dcd0975ee8481bd059cbb16e7b6006b48de1fb499b45967732aadfabec"
+  },
+  {
+   "id": "ACR-R07",
+   "group": "research",
+   "date": "2024",
+   "claim": {
+    "en": "IT administrators with an AI assistant were 34.53 % more accurate and 29.79 % faster on test tasks.",
+    "sv": "IT-administratörer med en AI-assistent var 34,53 % mer träffsäkra och 29,79 % snabbare på testuppgifter."
+   },
+   "source": "Bono & Xu (2024), arXiv:2411.01067v2",
+   "url": "https://arxiv.org/abs/2411.01067",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Not peer reviewed. The authors work for the company that sells the tool. Test tasks, not daily operations.",
+    "sv": "Inte sakkunniggranskad. Författarna arbetar på företaget som säljer verktyget. Testuppgifter, inte daglig drift."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "PROBABLE",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "6f4b85bd17f19a60b67b606a76747a61f289b7f59f05043ce68fa22859329651"
+  },
+  {
+   "id": "ACR-R08",
+   "group": "research",
+   "date": "2016",
+   "claim": {
+    "en": "The size and frequency of data breaches in the studied American data had not increased over a decade. The sizes have heavy tails.",
+    "sv": "Dataintrångens storlek och frekvens hade inte ökat under ett decennium i det studerade amerikanska materialet. Storlekarna har tunga svansar."
+   },
+   "source": "Edwards, Hofmeyr & Forrest (2016), Journal of Cybersecurity 2(1), 3–14",
+   "url": "https://doi.org/10.1093/cybsec/tyw003",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Older data from one country. A reminder that headlines can precede evidence.",
+    "sv": "Äldre data från ett land. En påminnelse om att rubriker kan komma före evidens."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "1e642ee93c39b15ff9999f4dcdc74d18c029dc7117661e8a8f14d961ac1bc0ae"
+  },
+  {
+   "id": "ACR-R09",
+   "group": "research",
+   "date": "2009",
+   "claim": {
+    "en": "Some systems show statistical early-warning signals before a sudden change.",
+    "sv": "Vissa system visar statistiska varningssignaler före en plötslig förändring."
+   },
+   "source": "Scheffer et al. (2009), Nature 461, 53–59",
+   "url": "https://doi.org/10.1038/nature08227",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Needs certain dynamics. The queue model does not have them, so the lab claims no such signal.",
+    "sv": "Kräver en viss dynamik. Kömodellen saknar den, så labbet påstår ingen sådan signal."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "3b088cc885cf90def016c4fb6fcb7ed76e2ba0b269af54fcbe5127324bee92ba"
+  },
+  {
+   "id": "ACR-R10",
+   "group": "research",
+   "date": "2012",
+   "claim": {
+    "en": "Warning signals tested only on systems that collapsed give too many false alarms elsewhere.",
+    "sv": "Varningssignaler som bara prövas på system som kollapsat ger för många falsklarm i andra."
+   },
+   "source": "Boettiger & Hastings (2012), J. R. Soc. Interface 9, 2527–2539",
+   "url": "https://doi.org/10.1098/rsif.2012.0125",
+   "definition": {
+    "en": "Research finding",
+    "sv": "Forskningsresultat"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "The reason that the benchmark includes calm periods.",
+    "sv": "Skälet till att prognosbänken har med lugna perioder."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "8d4b29a10373a7aa331f06b7537298cc7c8c653c8e3678d478972347d5f6449c"
+  },
+  {
+   "id": "ACR-R11",
+   "group": "research",
+   "date": "2019",
+   "claim": {
+    "en": "A forecast can rank cases well and still give misleading probabilities, so calibration must be reported.",
+    "sv": "En prognos kan rangordna väl och ändå ge missvisande sannolikheter, så kalibreringen måste redovisas."
+   },
+   "source": "Van Calster et al. (2019), BMC Medicine 17, 230",
+   "url": "https://doi.org/10.1186/s12916-019-1466-7",
+   "definition": {
+    "en": "Method",
+    "sv": "Metod"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Written for medicine; the principle is general.",
+    "sv": "Skriven för medicin; principen är allmän."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "e3f0dad02695280a02352b3773e75eb9d1e07d9cd0128069cb6f656607f895f5"
+  },
+  {
+   "id": "ACR-R12",
+   "group": "research",
+   "date": "2007",
+   "claim": {
+    "en": "Proper scoring rules such as the Brier score reward honest probabilities.",
+    "sv": "Korrekta poängregler som Brier-värdet belönar ärliga sannolikheter."
+   },
+   "source": "Gneiting & Raftery (2007), JASA 102, 359–378",
+   "url": "",
+   "definition": {
+    "en": "Method",
+    "sv": "Metod"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "The identifier was not confirmed and is left out.",
+    "sv": "Identifieraren är inte bekräftad och utelämnas."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "66076b1f590c74eca78fb1a1279781b97cc1738daae4949148a576deaccec3c2"
+  },
+  {
+   "id": "ACR-R13",
+   "group": "research",
+   "date": "2020",
+   "claim": {
+    "en": "AI systems need an internal audit through the whole development process.",
+    "sv": "AI-system behöver intern granskning genom hela utvecklingen."
+   },
+   "source": "Raji et al. (2020), FAT* '20, 33–44",
+   "url": "https://doi.org/10.1145/3351095.3372873",
+   "definition": {
+    "en": "Method",
+    "sv": "Metod"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "A proposal, not a measured effect.",
+    "sv": "Ett förslag, inte en uppmätt effekt."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "3df07d01438f1f2bf12fe39ef58ce622edf8eef8735b713f11ee548889bd6297"
+  },
+  {
+   "id": "ACR-R14",
+   "group": "research",
+   "date": "2024-07-26",
+   "claim": {
+    "en": "The American standards institute lists risks with generative AI, including security, and measures to manage them.",
+    "sv": "Det amerikanska standardinstitutet listar risker med generativ AI, bland annat för säkerhet, och åtgärder för att hantera dem."
+   },
+   "source": "NIST AI 600-1 (2024)",
+   "url": "https://doi.org/10.6028/NIST.AI.600-1",
+   "definition": {
+    "en": "Guidance",
+    "sv": "Vägledning"
+   },
+   "method": {
+    "en": "Published research",
+    "sv": "Publicerad forskning"
+   },
+   "strength": {
+    "en": "Medium: abstract and metadata only",
+    "sv": "Medel: bara sammanfattning och metadata"
+   },
+   "limits": {
+    "en": "Voluntary guidance.",
+    "sv": "Frivillig vägledning."
+   },
+   "scope": {
+    "en": "General",
+    "sv": "Allmänt"
+   },
+   "status": "CONFIRMED",
+   "check": "SEARCH_INDEX",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "ebcbdaa74044680bfceeb7a270d7a904aa0f9ff1f9c750c2e28c2fe19b42f882"
+  },
+  {
+   "id": "ACR-C01",
+   "group": "computed",
+   "date": "2026-12-22",
+   "claim": {
+    "en": "The five worked examples give correct work of 108, 108, 180, 130 and 68 units and queues of 0, 52, 0, 30 and 92.",
+    "sv": "De fem genomräknade exemplen ger 108, 108, 180, 130 och 68 enheter korrekt arbete och köer på 0, 52, 0, 30 och 92."
+   },
+   "source": "model.py, reference_results.json: examples",
+   "url": "",
+   "definition": {
+    "en": "Synthetic work units",
+    "sv": "Syntetiska arbetsenheter"
+   },
+   "method": {
+    "en": "Own computation, open code",
+    "sv": "Egen beräkning, öppen kod"
+   },
+   "strength": {
+    "en": "Exact within the model",
+    "sv": "Exakt inom modellen"
+   },
+   "limits": {
+    "en": "Follows from the identity. Says nothing about real organisations.",
+    "sv": "Följer av identiteten. Säger inget om verkliga organisationer."
+   },
+   "scope": {
+    "en": "Synthetic only",
+    "sv": "Endast syntetiskt"
+   },
+   "status": "CONFIRMED",
+   "check": "COMPUTED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "0bd8edf785a0d47c1605427178f2ff695ce8065983abcffb18b5b1a71854a6ac"
+  },
+  {
+   "id": "ACR-C02",
+   "group": "computed",
+   "date": "2026-12-22",
+   "claim": {
+    "en": "With uneven load, 66.5 % of the simulated half-years end with a queue although average capacity exceeds average load.",
+    "sv": "Med ojämn belastning slutar 66,5 % av de simulerade halvåren med en kö trots att medelkapaciteten överstiger medelbelastningen."
+   },
+   "source": "model.py, reference_results.json: checks",
+   "url": "",
+   "definition": {
+    "en": "Synthetic work units",
+    "sv": "Syntetiska arbetsenheter"
+   },
+   "method": {
+    "en": "Own computation, open code",
+    "sv": "Egen beräkning, öppen kod"
+   },
+   "strength": {
+    "en": "Strong within the model, 200 runs",
+    "sv": "Stark inom modellen, 200 körningar"
+   },
+   "limits": {
+    "en": "The unevenness, 30 %, is an assumption.",
+    "sv": "Ojämnheten, 30 %, är ett antagande."
+   },
+   "scope": {
+    "en": "Synthetic only",
+    "sv": "Endast syntetiskt"
+   },
+   "status": "CONFIRMED",
+   "check": "COMPUTED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "c74170976453ccc4ea8d5c87d282e95ddbb2d938769897a536f94688164a8fc5"
+  },
+  {
+   "id": "ACR-C03",
+   "group": "computed",
+   "date": "2026-12-22",
+   "claim": {
+    "en": "With a shared supplier two teams fail together about ten times as often as with separate suppliers, at the same risk for each team.",
+    "sv": "Med en gemensam leverantör fallerar två grupper samtidigt ungefär tio gånger så ofta som med skilda leverantörer, vid samma risk för var grupp."
+   },
+   "source": "model.py, reference_results.json: checks",
+   "url": "",
+   "definition": {
+    "en": "Synthetic work units",
+    "sv": "Syntetiska arbetsenheter"
+   },
+   "method": {
+    "en": "Own computation, open code",
+    "sv": "Egen beräkning, öppen kod"
+   },
+   "strength": {
+    "en": "Strong within the model, 4,000 draws",
+    "sv": "Stark inom modellen, 4 000 dragningar"
+   },
+   "limits": {
+    "en": "The outage risk, 10 %, is an assumption.",
+    "sv": "Risken för bortfall, 10 %, är ett antagande."
+   },
+   "scope": {
+    "en": "Synthetic only",
+    "sv": "Endast syntetiskt"
+   },
+   "status": "CONFIRMED",
+   "check": "COMPUTED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "f2267fd533e4c58145145f471ea5a515ea0611dd27867c861f80203d114610f2"
+  },
+  {
+   "id": "ACR-C04",
+   "group": "computed",
+   "date": "2026-12-22",
+   "claim": {
+    "en": "Doubled reporting doubles the reports index and leaves the queue unchanged.",
+    "sv": "Fördubblad rapportering fördubblar anmälningsindex och lämnar kön oförändrad."
+   },
+   "source": "model.py, reference_results.json: checks",
+   "url": "",
+   "definition": {
+    "en": "Synthetic work units",
+    "sv": "Syntetiska arbetsenheter"
+   },
+   "method": {
+    "en": "Own computation, open code",
+    "sv": "Egen beräkning, öppen kod"
+   },
+   "strength": {
+    "en": "Exact within the model",
+    "sv": "Exakt inom modellen"
+   },
+   "limits": {
+    "en": "True because reporting is kept outside the queue by design.",
+    "sv": "Sant därför att rapporteringen hålls utanför kön i modellen."
+   },
+   "scope": {
+    "en": "Synthetic only",
+    "sv": "Endast syntetiskt"
+   },
+   "status": "CONFIRMED",
+   "check": "COMPUTED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "3dfba2cf7456f62e2b3643a9f825ba6352ea8113b320c0f6b0517cd56f97948a"
+  },
+  {
+   "id": "ACR-C05",
+   "group": "computed",
+   "date": "2026-12-22",
+   "claim": {
+    "en": "Capacity signals did not reliably improve warnings beyond history in the synthetic benchmark.",
+    "sv": "Kapacitetssignaler förbättrade inte varningarna på ett tillförlitligt sätt utöver historik i den syntetiska prognosbänken."
+   },
+   "source": "benchmark.py, benchmark_results.json",
+   "url": "",
+   "definition": {
+    "en": "Brier score, held-out weeks and organisations",
+    "sv": "Brier-värde, undanhållna veckor och organisationer"
+   },
+   "method": {
+    "en": "Own computation, open code",
+    "sv": "Egen beräkning, öppen kod"
+   },
+   "strength": {
+    "en": "Medium: one designed world, 13 random seeds",
+    "sv": "Medel: en konstruerad värld, 13 slumpfrön"
+   },
+   "limits": {
+    "en": "Another synthetic world, or real data, can give another answer.",
+    "sv": "En annan syntetisk värld, eller verkliga data, kan ge ett annat svar."
+   },
+   "scope": {
+    "en": "Synthetic only",
+    "sv": "Endast syntetiskt"
+   },
+   "status": "CONFIRMED",
+   "check": "COMPUTED",
+   "retrieved": "2026-12-22",
+   "corrections": [],
+   "timeline": null,
+   "version_hash": "4b70da594edf8336f6e4fdf068dd8406e08481546887ed38d477a20aa5c5ce20"
+  }
+ ]
+}

@@ -943,6 +943,8 @@ class Unchanged(unittest.TestCase):
             ours = set(ppir.PRODUCTION_PAGES.values())
             from fsri_engine import water_staircase_proof as proof
             ours.add(proof.TOOL)
+            from fsri_engine import acr  # FS-ACR-01: one added entry, checked in test_acr.py
+            ours.add(acr.TOOL)
             old = [e for e in json.loads(r.stdout)["entries"] if e["id"] not in ours]
             new = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))
             self.assertEqual([e for e in new["entries"] if e["id"] not in ours], old)
