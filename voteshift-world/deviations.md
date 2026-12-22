@@ -21,7 +21,7 @@ Detta är ingen ändring av protokollet. Ändringarna gör att protokollet följ
 
 Thomas beslut 2026-12-13: "Alla låsningar måste ske automatiskt enligt plan".
 
-- **Vem låser:** låsningen görs inte längre av veckouppgiften i Claude-appen. Den görs av jobbet `vsworld-autolock` i FSRI-monitorns dagliga körning, med `autolock.py`. Ingen ny körning tillkommer. Körningen är schemalagd till 05:43 UTC, men GitHub startar schemalagda körningar med fördröjning: i december 2026 mellan cirka 14 och 22 UTC (rättat 2026-12-13).
+- **Vem låser:** låsningen görs inte längre av veckouppgiften i Claude-appen. Den görs av jobbet `vsworld-autolock` i FSRI-monitorns dagliga körning, med `autolock.py`. Ingen ny körning tillkommer. Körningen är schemalagd till 05:43 UTC, men GitHub startar schemalagda körningar med flera timmars fördröjning, i praktiken samma dag: i december 2026 mellan cirka 14 och 22 UTC (rättat 2026-12-13). Körningen kan också startas för hand med `workflow_dispatch`.
 - **När:** jobbet låser varje förberett underlag `data/polls/<id>.json` vars val står i kalendern, när protokollets låstid har passerat (valdagen minus 7 dagar, kl. 23:59 UTC). I praktiken sker låsningen vid den första dagliga körningen efter låstiden, normalt dagen efter låsdagen, och senast dagen före valet. Låsningen får en RFC 3161-tidsstämpel och committas till main.
 - **Veckouppgiftens roll:** den förbereder och uppdaterar underlagen i förväg, för val vars låsdag infaller inom de närmaste 21 dagarna. Den poängsätter också och publicerar. Före publiceringen hämtar den hem de låsningar som jobbet har gjort.
 - **Följd för underlaget:** mätningar som publiceras mellan veckouppgiftens senaste uppdatering och låstiden kommer inte med. Det kan bara missgynna VoteShift, som enligt protokollet får använda mätningar fram till låstiden.
@@ -30,4 +30,11 @@ Thomas beslut 2026-12-13: "Alla låsningar måste ske automatiskt enligt plan".
   - ett val saknar underlag två dagar före låsdagen;
   - ett val saknar låsning dagen efter låsdagen.
 
-  Thomas startar då veckouppgiften för hand.
+  Thomas startar då veckouppgiften för hand. Ett underlag som redan finns låses direkt om monitorkörningen startas för hand.
+
+## D4 (registrerad 2026-12-20): Dominica låstes fem dagar efter låsdagen
+
+- **Vad hände:** parlamentsvalet i Dominica hölls 2026-12-16, så låsdagen var 2026-12-09. Underlaget `data/polls/2026-12-16_DMA_legislative.json` publicerades av veckouppgiften 2026-12-13 (commit 06bcb15). Prognosen låstes 2026-12-14T00:42:16Z (`locks/2026-12-16_DMA_legislative.json`, commit 57f078d), med RFC 3161-tidsstämpel från DigiCert 2026-12-14 00:42:17 UTC (`locks/2026-12-16_DMA_legislative.tsr`).
+- **Hur:** låsningen gjordes av jobbet `vsworld-autolock` (D3) i en monitorkörning som startades för hand (`workflow_dispatch`) på Thomas uppdrag. Den automatiska låsningen fanns inte före 2026-12-13.
+- **Låsningens tidpunkt:** låsningen gjordes fem dagar efter låsdagen och två dagar före valet. Det är tillåtet enligt protokollets regel `lock.late`, eftersom den gjordes mer än en dag före valet.
+- **Hantering:** som för Gambia (D1) står låsningen kvar orörd och poängsätts, i enlighet med regeln `claim_rule.no_cherry_picking`. Prognosen hör till grupp b. Om valet ska redovisas särskilt avgör Thomas.
