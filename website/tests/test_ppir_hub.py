@@ -882,6 +882,16 @@ class Register(unittest.TestCase):
             R.validate(recs)
 
 
+# Registry files the owner-mandated automated flows (FSRI-B22) and the VS-WORLD lock chain may change on any
+# branch. Their own guards are record_flow_approvals.py, test_flow_approvals.py and the production gate.
+FLOW_REGISTRY_FILES = ("website/registry/forecasts.json", "website/registry/sync_state.json")
+FLOW_APPROVAL_FLOWS = ("vsworld-locked-forecasts", "metadata-reconciliation")
+
+
+def _flow_record(x):
+    return x.get("kind") == "AUTOMATED_FLOW" and x.get("flow") in FLOW_APPROVAL_FLOWS
+
+
 class Unchanged(unittest.TestCase):
     def test_registries_and_frozen_sample_untouched(self):
         def changed(paths):
@@ -894,7 +904,7 @@ class Unchanged(unittest.TestCase):
                                               "lab/power-index", "lab/conflict-feedback", "website/assets/fsri.css",
                                               "website/assets/lab-power-index.js", "website/assets/lab-conflict-feedback.js"])
                           if p not in ("website/registry/tools.json", "website/registry/approvals.json",
-                                       "website/registry/site.json")], [])
+                                       "website/registry/site.json") + FLOW_REGISTRY_FILES], [])
         # The proof-first page permits only the sources declared for that module.
         site_rel = "website/registry/site.json"
         if site_rel in changed([site_rel]):
@@ -919,7 +929,10 @@ class Unchanged(unittest.TestCase):
             ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL}
             old = json.loads(r.stdout)["approvals"]
             new = json.loads((ROOT / "website/registry/approvals.json").read_text(encoding="utf-8"))["approvals"]
-            self.assertEqual([x for x in new if x["entry_id"] not in ours], [x for x in old if x["entry_id"] not in ours])
+            # Automated flow records (FSRI-B22) may be added, never removed or changed.
+            self.assertEqual([x for x in old if _flow_record(x) and x not in new], [])
+            self.assertEqual([x for x in new if x["entry_id"] not in ours and not _flow_record(x)],
+                             [x for x in old if x["entry_id"] not in ours and not _flow_record(x)])
             for x in new:
                 if x["entry_id"] in ours:
                     self.assertEqual((x["approved_by"], x["kind"]), ("Thomas Hedlund Leijon", "OWNER_DECISION"))
