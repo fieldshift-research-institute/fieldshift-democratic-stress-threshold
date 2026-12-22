@@ -921,12 +921,12 @@ class Unchanged(unittest.TestCase):
             previous["external_allowlist"] = [rule for rule in previous["external_allowlist"]
                                                if rule not in additions]
             self.assertEqual(current, previous)
-        # Only owner approvals of the PPIR production pages or the proof-first tool may differ.
+        # Only owner approvals of the PPIR production pages, the proof-first tool or the AI cyber resilience lab may differ.
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/approvals.json"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0:
-            from fsri_engine import water_staircase_proof as proof
-            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL}
+            from fsri_engine import acr, water_staircase_proof as proof
+            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL, acr.TOOL}
             old = json.loads(r.stdout)["approvals"]
             new = json.loads((ROOT / "website/registry/approvals.json").read_text(encoding="utf-8"))["approvals"]
             # Automated flow records (FSRI-B22) may be added, never removed or changed.
