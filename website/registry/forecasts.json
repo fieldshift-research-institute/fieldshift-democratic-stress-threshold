@@ -2,8 +2,33 @@
  "board": {
   "group_a": 0,
   "protocol_sha256": "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4",
-  "scored_elections": 0,
-  "table": [],
+  "scored_elections": 2,
+  "table": [
+   {
+    "brier": 0.0013,
+    "elections": 2,
+    "group": "b",
+    "log": 0.0193,
+    "mae": 8.1825,
+    "model": "M0_previous"
+   },
+   {
+    "brier": 0.0048,
+    "elections": 2,
+    "group": "b",
+    "log": 0.0439,
+    "mae": null,
+    "model": "M2_markets:Polymarket"
+   },
+   {
+    "brier": 0.0014,
+    "elections": 2,
+    "group": "b",
+    "log": 0.0203,
+    "mae": 8.1825,
+    "model": "VoteShift"
+   }
+  ],
   "vs_others": {}
  },
  "entries": [
@@ -75,7 +100,29 @@
    "project": "FSRI-PRJ-VSWORLD",
    "protocol_sha256": "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4",
    "publication_status": "PUBLISHED",
-   "score": null,
+   "score": {
+    "group": "b",
+    "id": "2026-12-05_GMB_presidential",
+    "models": {
+     "M0_previous": {
+      "brier": 0.0,
+      "log": 0.0025,
+      "mae": 10.012
+     },
+     "M2_markets:Polymarket": {
+      "brier": 0.0091,
+      "log": 0.0726
+     },
+     "VoteShift": {
+      "brier": 0.0,
+      "log": 0.0029,
+      "mae": 10.012
+     }
+    },
+    "scored_utc": "2026-12-13T21:37:14Z",
+    "source": "https://iec.gm/download/the-gambia-presidential-election-results-2026/",
+    "winner": "BARROW"
+   },
    "source_refs": [],
    "type": "forecast",
    "url": "voteshift-world/locks/2026-12-05_GMB_presidential.json",
@@ -113,10 +160,233 @@
      "OTH": 0.0001
     }
    }
+  },
+  {
+   "baselines": {
+    "M0_previous": {
+     "interval80": {
+      "DLP": [
+       52.25,
+       65.04
+      ],
+      "OTH": [
+       0.0,
+       2.05
+      ],
+      "UWP": [
+       34.33,
+       47.1
+      ]
+     },
+     "shares": {
+      "DLP": 59.01,
+      "OTH": 0.0,
+      "UWP": 40.99
+     },
+     "winner_probs": {
+      "DLP": 0.9645,
+      "OTH": 0.0,
+      "UWP": 0.0355
+     }
+    },
+    "M2_markets": [
+     {
+      "capture_note": "Mid prices read 2026-12-13 via public API: DLP bid 0.981/ask 0.989, UWP bid 0.01/ask 0.023, Dominica Freedom Party 0.0005 (fields no candidates; put in OTH). Total volume about USD 13,625. Kalshi market KXDOMINICAPARLI-26DEC16 not used: too thin (about 390 contracts).",
+      "captured_utc": "2026-12-13",
+      "source": "Polymarket",
+      "url": "https://polymarket.com/event/dominica-general-election-winner",
+      "winner_probs": {
+       "DLP": 0.985,
+       "OTH": 0.0005,
+       "UWP": 0.0165
+      }
+     }
+    ]
+   },
+   "change_category": "B",
+   "commit": "57f078dd3eceba84a749ae5d485cf1b3cf08bb67",
+   "country": "Dominica",
+   "election_date": "2026-12-16",
+   "election_id": "2026-12-16_DMA_legislative",
+   "forecast_class": "FORECAST",
+   "id": "FSRI-FC-2026-12-16-DMA-LEGISLATIVE",
+   "last_verified": "2026-12-14",
+   "lock_date": "2026-12-09",
+   "lock_sha256": "6b8179bfd4467d5d2998d06dd0112106536764946df003a67fc1887dd2c7514a",
+   "locked_utc": "2026-12-14T00:42:16Z",
+   "name": {
+    "en": "Dominica 2026-12-16",
+    "sv": "Dominica 2026-12-16"
+   },
+   "office": "legislative",
+   "project": "FSRI-PRJ-VSWORLD",
+   "protocol_sha256": "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4",
+   "publication_status": "PUBLISHED",
+   "score": {
+    "group": "b",
+    "id": "2026-12-16_DMA_legislative",
+    "models": {
+     "M0_previous": {
+      "brier": 0.0025,
+      "log": 0.0361,
+      "mae": 6.353
+     },
+     "M2_markets:Polymarket": {
+      "brier": 0.0005,
+      "log": 0.0151
+     },
+     "VoteShift": {
+      "brier": 0.0027,
+      "log": 0.0376,
+      "mae": 6.353
+     }
+    },
+    "scored_utc": "2026-12-21T12:45:30Z",
+    "source": "https://results2026.electoraloffice.gov.dm/",
+    "winner": "DLP"
+   },
+   "source_refs": [],
+   "type": "forecast",
+   "url": "voteshift-world/locks/2026-12-16_DMA_legislative.json",
+   "voteshift": {
+    "interval80": {
+     "DLP": [
+      52.29,
+      64.86
+     ],
+     "OTH": [
+      0.0,
+      2.05
+     ],
+     "UWP": [
+      34.51,
+      47.03
+     ]
+    },
+    "kind": "fallback",
+    "label": "reservmodell – inga mätningar",
+    "shares": {
+     "DLP": 59.01,
+     "OTH": 0.0,
+     "UWP": 40.99
+    },
+    "winner_probs": {
+     "DLP": 0.9631,
+     "OTH": 0.0,
+     "UWP": 0.0369
+    }
+   }
+  },
+  {
+   "baselines": {
+    "M0_previous": {
+     "interval80": {
+      "DACIC": [
+       0.0,
+       2.02
+      ],
+      "KARIC": [
+       0.0,
+       1.98
+      ],
+      "OTH": [
+       95.93,
+       100.0
+      ],
+      "SAICIC": [
+       0.0,
+       2.02
+      ]
+     },
+     "shares": {
+      "DACIC": 0.0,
+      "KARIC": 0.0,
+      "OTH": 100.0,
+      "SAICIC": 0.0
+     },
+     "winner_probs": {
+      "DACIC": 0.0,
+      "KARIC": 0.0,
+      "OTH": 1.0,
+      "SAICIC": 0.0
+     }
+    },
+    "M2_markets": [
+     {
+      "capture_note": "Mid prices via the public Polymarket API (gamma-api), event volume about USD 926k: Saičić 0.9755 (bid 0.973/ask 0.978), Dačić 0.0055 (bid 0.001/ask 0.010); Karić not listed (0). Non-candidates Đokić 0.013, Brnabić 0.0035, Macut 0.0025 summed into OTH (others ≤ 0.0015 each omitted). Market resolves on the overall winner, not the first round. Kalshi KXSERBIAPRES is a bloc market (student-backed vs SNS-backed) and is not used. Previous capture 2026-12-13T21:38Z had OTH 0.0205.",
+      "captured_utc": "2026-12-14T05:13Z",
+      "source": "Polymarket",
+      "url": "https://polymarket.com/event/next-serbia-presidential-election-winner-20260629192336823",
+      "winner_probs": {
+       "DACIC": 0.0055,
+       "KARIC": 0.0,
+       "OTH": 0.019,
+       "SAICIC": 0.9755
+      }
+     }
+    ]
+   },
+   "change_category": "B",
+   "commit": "e333d85b54df978c9e0161575a7fd0b09c390768",
+   "country": "Serbia",
+   "election_date": "2026-12-27",
+   "election_id": "2026-12-27_SRB_presidential",
+   "forecast_class": "FORECAST",
+   "id": "FSRI-FC-2026-12-27-SRB-PRESIDENTIAL",
+   "last_verified": "2026-12-21",
+   "lock_date": "2026-12-20",
+   "lock_sha256": "84fd180cb151d7ac8fbd543b1fd4d2dc7f241b4bd2732acb6b9e5a7b2e157289",
+   "locked_utc": "2026-12-21T13:34:14Z",
+   "name": {
+    "en": "Serbia 2026-12-27",
+    "sv": "Serbia 2026-12-27"
+   },
+   "office": "presidential",
+   "project": "FSRI-PRJ-VSWORLD",
+   "protocol_sha256": "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4",
+   "publication_status": "PUBLISHED",
+   "score": null,
+   "source_refs": [],
+   "type": "forecast",
+   "url": "voteshift-world/locks/2026-12-27_SRB_presidential.json",
+   "voteshift": {
+    "interval80": {
+     "DACIC": [
+      0.0,
+      2.0
+     ],
+     "KARIC": [
+      0.0,
+      1.96
+     ],
+     "OTH": [
+      96.0,
+      100.0
+     ],
+     "SAICIC": [
+      0.0,
+      2.01
+     ]
+    },
+    "kind": "fallback",
+    "label": "reservmodell – inga mätningar",
+    "shares": {
+     "DACIC": 0.0,
+     "KARIC": 0.0,
+     "OTH": 100.0,
+     "SAICIC": 0.0
+    },
+    "winner_probs": {
+     "DACIC": 0.0,
+     "KARIC": 0.0,
+     "OTH": 1.0,
+     "SAICIC": 0.0
+    }
+   }
   }
  ],
  "generated_by": "tools/sync_research_registry.py",
  "note": "Generated from committed, hash-verified VS-WORLD lock files. Do not edit by hand.",
  "schema": "fsri-registry/forecasts/1",
- "source_tree": "f910049459ac569c1e71461b416799ec43376fd5"
+ "source_tree": "0229786f80e6f6dcdfeb775f1378d9e4fdc36d8d"
 }

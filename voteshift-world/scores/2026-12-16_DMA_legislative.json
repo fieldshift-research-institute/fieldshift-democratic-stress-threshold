@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-16_DMA_legislative",
+ "group": "b",
+ "winner": "DLP",
+ "source": "https://results2026.electoraloffice.gov.dm/",
+ "scored_utc": "2026-12-21T12:45:30Z",
+ "models": {
+  "M0_previous": {
+   "mae": 6.353,
+   "brier": 0.0025,
+   "log": 0.0361
+  },
+  "M2_markets:Polymarket": {
+   "brier": 0.0005,
+   "log": 0.0151
+  },
+  "VoteShift": {
+   "mae": 6.353,
+   "brier": 0.0027,
+   "log": 0.0376
+  }
+ }
+}
