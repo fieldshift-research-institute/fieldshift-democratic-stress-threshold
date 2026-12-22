@@ -1,0 +1,18 @@
+{
+ "schema": "fsri-acr-status/1",
+ "working_id": "FS-ACR-01",
+ "fsri_id": null,
+ "parent_module": "FSRI-LAB-CAPACITYSHIFT",
+ "software": "EXPERIMENTAL",
+ "scientific": "CONCEPT",
+ "evidence": "SYNTHETIC",
+ "preregistration": {"state": "DRAFT_READY_FOR_REVIEW", "registered": false, "receipt": null, "doi": null, "draft_sha256": "2643e0e6af917d7c86c0780888bbfb458b1241cadbe56915b79be051d82bb0c8"},
+ "history": [
+  {"date": "2026-12-22", "change": "Created as a synthetic deepening under CapacityShift on the owner's order FS-ACR-01."}
+ ],
+ "rules": [
+  "EXPLORATORY, VALIDATION and VALIDATED_FOR_SCOPE each need their own evidence and an owner decision.",
+  "fsri_id stays null until the owner assigns a permanent identifier.",
+  "Publication status is not stored here: the pages derive it from the registry entry and its approval."
+ ]
+}

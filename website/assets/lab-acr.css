@@ -1,0 +1,66 @@
+/* AI Cyber Resilience & Early Warning Lab. A separate stylesheet: fsri.css and other labs stay unchanged.
+   Series colours are checked for colour-vision deficiency in light and dark; series also differ by dash pattern, and every
+   chart has a table. No inline styles (CSP style-src 'self'). */
+:root { --acr-1: #2b63b5; --acr-2: #a04a38; --acr-3: #c98a12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --acr-1: #6a9ae8; --acr-2: #c9573a; --acr-3: #c0951f; } }
+:root[data-theme="dark"] { --acr-1: #6a9ae8; --acr-2: #c9573a; --acr-3: #c0951f; }
+.acr-banner { border-left: 4px solid var(--terracotta); padding: 0.5rem 0.9rem; margin: 0.6rem 0; background: var(--paper-2); }
+.acr-subnav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; padding: 0; margin: 0.9rem 0; }
+.acr-subnav a { display: inline-block; padding: 0.4rem 0.75rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; line-height: 1.5; }
+.acr-subnav a[aria-current="page"] { background: var(--navy); color: var(--paper); border-color: var(--navy); font-weight: 600; }
+.acr-list > li + li { margin-top: 0.5rem; }
+.acr-list li { max-width: 46rem; }
+.acr-url { overflow-wrap: anywhere; font-size: 0.85em; }
+.acr-tool fieldset { border: 1px solid var(--rule); padding: 0.6rem 0.9rem; margin: 0; min-width: 0; }
+.acr-tool legend { font-weight: 600; padding: 0 0.3rem; }
+.acr-panels { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.acr-control { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.75rem; margin: 0 0 0.7rem; }
+.acr-control label { font-weight: 600; }
+.acr-control input, .acr-control select { grid-column: 1 / -1; width: 100%; font: inherit; min-height: 32px; }
+.acr-control select, .acr-control input[type="number"] { padding: 0.25rem 0.4rem; color: var(--ink); background: var(--white); border: 1px solid var(--rule); }
+.acr-control input[type="range"] { accent-color: var(--acr-1); }
+.acr-control output { font-variant-numeric: tabular-nums; }
+.acr-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0; }
+.acr-button { font: inherit; font-weight: 600; padding: 0.4rem 0.9rem; min-height: 40px; border: 2px solid var(--navy); border-radius: 4px;
+  background: var(--navy); color: var(--paper); cursor: pointer; }
+.acr-button.secondary { background: transparent; color: var(--navy); }
+.acr-button[disabled] { opacity: 0.55; cursor: default; }
+.acr-tool :focus-visible, .acr-subnav a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.acr-summary { font-weight: 600; max-width: 46rem; }
+.acr-tool td, .acr-tool tbody th { font-variant-numeric: tabular-nums; }
+.acr-tool .acr-numbers td, .acr-tool .acr-numbers thead th:not(:first-child) { text-align: right; }
+.acr-note { font-size: 0.9em; color: var(--ink-2); max-width: 46rem; }
+span.acr-note { font-weight: 400; }
+.table-wrap + .acr-note { margin-top: 0.75rem; }
+.acr-chart { margin-inline: 0; max-width: 46rem; }
+.acr-chart figcaption { font-weight: 600; margin-bottom: 0.25rem; }
+.acr-plot { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.acr-plot .grid { stroke: var(--rule); stroke-width: 1; }
+.acr-plot .axis { stroke: var(--ink-3); stroke-width: 1; }
+.acr-plot text { fill: var(--ink-2); font-size: 12px; }
+.acr-plot path { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.acr-plot .s1 { stroke: var(--acr-1); }
+.acr-plot .s2 { stroke: var(--acr-2); stroke-dasharray: 7 4; }
+.acr-plot .s3 { stroke: var(--acr-3); stroke-dasharray: 2 5; stroke-linecap: round; }
+.acr-plot .ref { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 4 3; }
+.acr-plot .band { fill: var(--acr-1); fill-opacity: 0.16; stroke: none; }
+.acr-plot .d1 { fill: var(--acr-1); stroke: var(--paper); stroke-width: 2; }
+.acr-plot .d2 { fill: var(--paper); stroke: var(--acr-2); stroke-width: 2; }
+.acr-plot .event { fill: var(--ink-2); }
+.acr-plot .cursor { stroke: var(--ink-3); stroke-width: 1; visibility: hidden; }
+.acr-plot .cursor.on { visibility: visible; }
+.acr-readout { min-height: 1.6em; margin: 0; font-size: 0.9em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.acr-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; padding: 0; margin: 0.25rem 0; font-size: 0.92em; }
+.acr-legend svg.acr-plot { display: inline-block; width: 30px; height: 12px; margin-right: 0.4rem; vertical-align: middle; }
+.acr-kind { display: inline-block; font-weight: 600; font-size: 0.85em; padding: 0.05rem 0.5rem; margin-right: 0.35rem; border: 2px solid var(--ink-3); border-radius: 3px; }
+.acr-kind-observed { border-color: var(--teal); }
+.acr-kind-simulated { border-color: var(--acr-1); border-style: dashed; }
+.acr-kind-estimated { border-color: var(--gold); border-style: dotted; }
+.acr-kind-unknown { border-color: var(--terracotta); border-style: double; }
+.acr-steps { list-style: none; padding: 0; margin: 1rem 0 0; }
+.acr-step { border-top: 1px solid var(--rule); padding: 0.75rem 0; }
+.acr-step[hidden] { display: none; }
+.acr-event-text { overflow-wrap: anywhere; border-left: 3px solid var(--rule); padding-left: 0.7rem; margin: 0; max-width: 46rem; }
+.acr-register th[scope="row"] { min-width: 6.5rem; }
+.acr-register td:nth-child(2) { min-width: 17rem; }
+.acr-register td:nth-child(3), .acr-register td:nth-child(5) { min-width: 11rem; }

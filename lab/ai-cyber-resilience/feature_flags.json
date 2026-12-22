@@ -1,0 +1,10 @@
+{
+ "schema": "fsri-acr-flags/1",
+ "flags": {
+  "ACR_PREVIEW": true,
+  "ACR_EMPIRICAL_DATA": false,
+  "ACR_LIVE_ACTIONS": false,
+  "ACR_DATA_COLLECTION": false
+ },
+ "note": "Only ACR_PREVIEW may be true. The generator stops the build if any of the other three is switched on."
+}

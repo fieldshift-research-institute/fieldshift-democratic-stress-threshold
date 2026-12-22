@@ -1,0 +1,853 @@
+{
+ "schema": "fsri-acr-text/1",
+ "lang": "sv",
+ "module_name": "AI, cybermotståndskraft och tidig varning",
+ "ingress": "När växer det defensiva arbetet snabbare än det hinns med på ett korrekt sätt, och går det att se i tid? Labbet prövar frågan enbart med syntetiska data.",
+ "banner": "EXPERIMENTELL FORSKNING MED SYNTETISKA DATA",
+ "label": "Alla siffror från modellerna är påhittade. De beskriver ingen verklig organisation, inget land och inget angrepp, och inget här är ett riskvärde i realtid.",
+ "about_heading": "Om labbet",
+ "subnav_label": "Sidor i labbet AI, cybermotståndskraft och tidig varning",
+ "nojs": "Den interaktiva delen kräver JavaScript. Tabellerna på sidan visar modellens referensvärden utan det.",
+ "na": "–",
+ "interval": "{a} till {b}",
+ "pv_note": "Förmodad nytta. Den har inte prövats med användare.",
+ "practical_value": [
+  "Om den syntetiska modellen håller för verkliga arbetsdata kan den visa om ett nytt verktyg ökar mängden korrekt arbete eller bara takten.",
+  "Håller isär anmälningar, enskilda incidenter, arbetsbelastning och AI-attribution, så att ändrad rapportering inte läses som fler angrepp.",
+  "Låter vem som helst pröva hur en larmregel beter sig vid dåliga data, upprepade händelser och manipulerad text innan en sådan regel övervägs på riktigt.",
+  "Ger en komplett prövning av prognoser mot en enkel jämförelse som andra kan köra om, även resultatet att de extra signalerna inte hjälpte på ett tillförlitligt sätt."
+ ],
+ "status": {
+  "caption": "Status på skilda axlar",
+  "axis": "Axel",
+  "value": "Nuläge",
+  "axes": {
+   "software": "Programvara",
+   "scientific": "Vetenskaplig nivå",
+   "evidence": "Data",
+   "publication": "Publicering"
+  },
+  "values": {
+   "EXPERIMENTAL": "Experimentell",
+   "CONCEPT": "Koncept",
+   "SYNTHETIC": "Endast syntetiska data",
+   "PREVIEW": "Förhandsversion för ägarens granskning",
+   "PRODUCTION": "Publicerad efter ägarens godkännande"
+  },
+  "note": "Nästa nivåer (utforskande, validering, validerad för ett angivet område) kräver var för sig egen evidens. Ingen av dem är nådd."
+ },
+ "card": {
+  "meta": "Fördjupning av CapacityShift · syntetiska data",
+  "enter": "Öppna labbet"
+ },
+ "pages": {
+  "overview": {
+   "nav": "Översikt",
+   "title": "AI, cybermotståndskraft och tidig varning",
+   "lead": "Hinner försvararna med? Ett syntetiskt labb om arbetsbelastning, korrekt arbete och tidiga signaler.",
+   "description": "Översikt över labbet: scenarier, datastatus, osäkerhet och vad labbet inte påstår."
+  },
+  "simulator": {
+   "nav": "Kapacitetssimulator",
+   "title": "Kapacitetssimulator",
+   "lead": "Ändra belastning, kapacitet och kvalitet och se när en kö börjar växa.",
+   "description": "Interaktiv simulator av en kö med defensivt arbete, med sju förval, osäkerhet och export."
+  },
+  "benchmark": {
+   "nav": "Prognosbänk",
+   "title": "Prognosbänk för tidig varning",
+   "lead": "Varnar kapacitetssignaler bättre än enkel historik? I det här syntetiska testet: inte på ett tillförlitligt sätt.",
+   "description": "Två prognosmodeller jämförda på syntetiska organisationer: kalibrering, falsklarm, förvarning och avståenden."
+  },
+  "safety": {
+   "nav": "Säkerhetsrespons",
+   "title": "Simulator för säkerhetsrespons",
+   "lead": "En regelmotor som bara säger vad den skulle ha gjort, och varför.",
+   "description": "Regelmotor i torrkörning med tillåtelselista, vilotid, nödstopp, återställning och händelselogg. Den kan inte påverka något."
+  },
+  "institutions": {
+   "nav": "Institutioner och budskap",
+   "title": "Institutioner och budskap",
+   "lead": "Vad som skulle behöva mätas i tillsyn och offentlig debatt, skilt från antalet incidenter.",
+   "description": "CapacityShifts delar, separata processmått för DemShift och en daterad tidslinje över källbelagda offentliga budskap."
+  },
+  "method": {
+   "nav": "Metod och evidens",
+   "title": "Metod och evidens",
+   "lead": "Matematiken, hypoteserna, vad som skulle motbevisa dem och varje källa med sin status.",
+   "description": "Modell, hypoteser, regler för motbevis, evidensregister, modellkort, självtest i webbläsaren och status för förregistrering."
+  },
+  "demo": {
+   "nav": "Guidad visning",
+   "title": "Guidad visning",
+   "lead": "Sex korta steg som skiljer på det observerade, det simulerade, det skattade och det okända.",
+   "description": "En guidad genomgång av scenarierna där varje påstående märks som observerat, simulerat, skattat eller okänt."
+  }
+ },
+ "presets": {
+  "baseline": "Utgångsläge",
+  "influx": "Mer arbete kommer in",
+  "ai_uplift": "AI höjer kapaciteten",
+  "quality_loss": "AI höjer takten, kvaliteten faller",
+  "outage": "Kapacitetsbortfall",
+  "reporting_only": "Bara rapporteringen ändras",
+  "correlated_outage": "Gemensam leverantör faller bort"
+ },
+ "preset_notes": {
+  "baseline": "Belastning 100, rå kapacitet 120 och 90 % korrekt ger 108 enheter korrekt arbete i veckan. Ingen kö.",
+  "influx": "Belastningen stiger till 160 och inget annat ändras. Kön växer med 52 enheter i veckan.",
+  "ai_uplift": "Belastningen är fortfarande 160, men kapaciteten stiger till 200 med oförändrad kvalitet. Kön försvinner.",
+  "quality_loss": "Samma höga takt, men bara 65 % är korrekt. Kön växer med 30 enheter i veckan trots att takten ser bra ut.",
+  "outage": "Kapaciteten faller till 80 och kvaliteten till 85 %. Kön växer med 92 enheter i veckan.",
+  "reporting_only": "Dubbelt så många anmälningar görs från vecka 4. Arbetet och kön är exakt som i utgångsläget.",
+  "correlated_outage": "Vecka 5–7 tar en gemensam leverantör bort 60 % av kapaciteten och sänker kvaliteten samtidigt. Återhämtningen går långsamt."
+ },
+ "overview": {
+  "scenarios_heading": "Sju scenarier efter 12 veckor",
+  "scenarios_lead": "Varje scenario börjar utan kö. Välj ett namn för att öppna det i simulatorn.",
+  "scenario_cols": [
+   "Scenario",
+   "Korrekt arbete per vecka, sista veckan",
+   "Marginal per vecka",
+   "Kö vecka 12",
+   "Spann från osäker kvalitet",
+   "Veckor att arbeta bort kön"
+  ],
+  "scenario_note": "Enheten är syntetiska arbetsenheter. Marginalen är korrekt arbete minus belastning. Spannet kommer bara av att kvaliteten skattas på 200 kontrollerade fall; annan osäkerhet ingår inte. Tiden att arbeta bort kön förutsätter att inget nytt arbete kommer in.",
+  "data_heading": "Fyra saker som ofta blandas ihop",
+  "data_lead": "En tidningssiffra om anmälningar säger lite om de andra tre.",
+  "data_cols": [
+   "Storhet",
+   "Vad det är",
+   "Data i labbet"
+  ],
+  "data_rows": [
+   [
+    "Anmälningar",
+    "Det någon valde eller var skyldig att anmäla.",
+    "Citeras från Integritetsskyddsmyndigheten som bakgrund. Används aldrig för att anpassa en modell."
+   ],
+   [
+    "Enskilda incidenter",
+    "Anmälningar efter att dubbletter från samma händelse tagits bort.",
+    "Inga"
+   ],
+   [
+    "Defensiv arbetsbelastning",
+    "Arbete som måste göras, i jämförbara enheter.",
+    "Syntetiska"
+   ],
+   [
+    "AI-attribution",
+    "Om AI bevisligen användes i ett angrepp: bekräftat, troligt, okänt eller utan stöd.",
+    "Inga. Okänt i samtliga fall."
+   ]
+  ],
+  "findings_heading": "Vad de syntetiska testerna visar",
+  "findings": [
+   "Högre takt räcker inte: med AI-hjälp men 65 % korrekt arbete växer kön trots att den råa kapaciteten ligger klart över belastningen.",
+   "Genomsnittlig kapacitet kan dölja köer: med ojämn belastning slutar {share} av de simulerade halvåren med en kö trots att kapaciteten räcker i genomsnitt.",
+   "En gemensam leverantör får två grupper att fallera samtidigt i {shared} av veckorna, mot {indep} med skilda leverantörer, vid samma risk för var grupp.",
+   "Kapacitetssignalerna förbättrade inte prognoserna på ett tillförlitligt sätt. Testet redovisas som det blev."
+  ],
+  "limits_heading": "Vad labbet inte påstår",
+  "limits": [
+   "Det visar inte att AI orsakar ökningen av anmälda incidenter.",
+   "Det har inte hittat någon kritisk tröskel. Modellen är bokföring under angivna antaganden.",
+   "Delarna är välkända metoder. Labbet gör inget anspråk på att vara först med dem.",
+   "Det kan inte kontakta, söka av, blockera eller ändra något system."
+  ],
+  "parts_heading": "De sju sidorna"
+ },
+ "controls": {
+  "reset": "Återställ",
+  "json": "Exportera JSON",
+  "csv": "Exportera CSV",
+  "note": "Exporten innehåller syntetiska värden, indata och modellversion. Filen skapas i din webbläsare och inget skickas."
+ },
+ "simulator": {
+  "tool_heading": "Prova",
+  "js": {
+   "preset": "Scenario",
+   "custom": "Egna värden",
+   "work": "Arbete och kapacitet",
+   "disturbance": "Störningar",
+   "run": "Körning",
+   "L": "Inkommande arbete per vecka",
+   "H": "Rå kapacitet per vecka",
+   "q": "Andel korrekt utfört",
+   "Q0": "Kö vid start",
+   "cv": "Ojämnhet i belastningen",
+   "verified_n": "Kontrollerade fall",
+   "outage_start": "Bortfallet börjar vecka",
+   "outage_weeks": "Bortfallets längd, veckor",
+   "outage_loss": "Förlorad kapacitet vid bortfallet",
+   "outage_q_loss": "Sänkt andel korrekt",
+   "reporting": "Anmälningar per fall från vecka 4",
+   "weeks": "Veckor",
+   "dt": "Tidssteg",
+   "seed": "Slumpfrö",
+   "dt1": "1 vecka",
+   "dt2": "en halv vecka",
+   "dt4": "en kvarts vecka",
+   "summary_queue": "Efter {w} veckor är kön {q} enheter (spann {lo}–{hi}). Korrekt arbete sista veckan: {m} mot {l} inkommande.",
+   "summary_none": "Efter {w} veckor finns ingen kö (spann {lo}–{hi}). Korrekt arbete sista veckan: {m} mot {l} inkommande.",
+   "h0": "Utan kapacitet går andelen korrekt inte att skatta, och det finns ingen tid att arbeta bort kön på.",
+   "abstain": "Modellen avstår. Kontrollera indata: {r}",
+   "chart_queue": "Kö i slutet av varje vecka, syntetiska arbetsenheter",
+   "chart_queue_desc": "Linjediagram över kön i valt scenario och i utgångsläget. Det skuggade bandet visar osäker kvalitet. Samma värden finns i tabellen nedanför.",
+   "chart_work": "Inkommande arbete och korrekt arbete per vecka, syntetiska arbetsenheter",
+   "chart_work_desc": "Linjediagram över inkommande arbete och det korrekta arbete som kapaciteten räcker till varje vecka.",
+   "chart_reports": "Gjorda anmälningar, index där normal rapportering av medelbelastningen är 100",
+   "chart_reports_desc": "Linjediagram över anmälningsindex. Det är skilt från kön och påverkar den aldrig.",
+   "s_queue": "Valt scenario",
+   "s_base": "Utgångsläge",
+   "s_band": "Spann från osäker kvalitet",
+   "s_load": "Inkommande arbete",
+   "s_cap": "Möjligt korrekt arbete",
+   "s_reports": "Anmälningsindex",
+   "week": "Vecka",
+   "table_caption": "Värdena bakom diagrammen",
+   "cols": [
+    "Vecka",
+    "Inkommande",
+    "Rå kapacitet",
+    "Andel korrekt",
+    "Möjligt korrekt arbete",
+    "Utfört",
+    "Kö",
+    "Kö, låg–hög",
+    "Kö i utgångsläget",
+    "Veckor att arbeta bort",
+    "Anmälningsindex"
+   ],
+   "mc_heading": "200 körningar med olika slumpfrön",
+   "mc": "Kö i slutet: medelvärde {mean}, mittvärde {p50}, 80 % av körningarna mellan {p10} och {p90}. {share} av körningarna slutar med en kö.",
+   "mc_none": "Belastningen är jämn, så alla körningar ger samma resultat. Höj ojämnheten för att se spridningen."
+  },
+  "read_heading": "Så läser du simulatorn",
+  "read": [
+   "Rå kapacitet är hur mycket som hinns med. Korrekt arbete är rå kapacitet gånger andelen korrekt utfört. Bara korrekt arbete kortar kön.",
+   "Felaktigt utfört arbete ligger kvar i kön. Ett återöppnat ärende räknas som nytt inkommande arbete den vecka det öppnas igen.",
+   "Alla ärenden antas kräva lika mycket arbete. Ärenden av olika storlek kräver angivna vikter eller egna köer.",
+   "Rapporteringen visas för sig. Den ingår aldrig i beräkningen av kön.",
+   "Tiden att arbeta bort kön är inget löfte om service. Den förutsätter jämn kapacitet och inget nytt arbete."
+  ],
+  "ref_heading": "Fem genomräknade exempel",
+  "ref_lead": "En vecka, med start utan kö. Värdena kontrolleras i testerna.",
+  "ref_cols": [
+   "Scenario",
+   "Inkommande",
+   "Rå kapacitet",
+   "Andel korrekt",
+   "Möjligt korrekt arbete",
+   "Kö efter en vecka"
+  ]
+ },
+ "benchmark": {
+  "answer_heading": "Svaret i det här testet",
+  "answer": "Modellen med kapacitetssignaler var inte tillförlitligt bättre än modellen med enbart historik. För kända organisationer sjönk felet något, inom osäkerheten. För organisationer som modellerna aldrig sett var det lika på en veckas sikt och sämre på fyra veckors sikt. Med andra slumpfrön pekar skillnaden åt båda håll.",
+  "answer2": "Ett larm som bara säger ”det finns redan en eftersläpning” klarar sig nästan lika bra på en veckas sikt. Ett nytt varningssystem måste slå det för att vara värt sin kostnad.",
+  "gain_cols": [
+   "Test",
+   "Minskat fel med kapacitetssignaler",
+   "95 % intervall",
+   "12 andra slumpfrön: medelvärde",
+   "Slumpfrön där det hjälpte"
+  ],
+  "gain_note": "Felet är Brier-värdet, medelvärdet av det kvadrerade avståndet mellan prognos och utfall. Ett positivt tal betyder att kapacitetssignalerna hjälpte. Intervallet kommer av att hela organisationer dras om.",
+  "tool_heading": "Se detaljerna",
+  "js": {
+   "choose": "Välj test",
+   "run": "Syntetisk värld",
+   "main": "Signalerna bär information",
+   "null": "Signalerna saknar information (kontroll)",
+   "horizon": "Prognos för",
+   "h1": "1 vecka framåt",
+   "h4": "4 veckor framåt",
+   "test": "Testas på",
+   "test_known": "Kända organisationer, senare veckor",
+   "test_new": "Organisationer som aldrig setts",
+   "metrics_caption": "Resultat på sluttestet",
+   "metric_cols": [
+    "Mått",
+    "Enbart historik (M0)",
+    "Med kapacitetssignaler (M1)"
+   ],
+   "metrics": {
+    "brier": "Fel (Brier), lägre är bättre",
+    "log_loss": "Logaritmisk förlust, lägre är bättre",
+    "calibration_intercept": "Kalibrering, intercept, helst 0",
+    "calibration_slope": "Kalibrering, lutning, helst 1",
+    "roc_auc": "Rangordning (ROC-yta)",
+    "average_precision": "Medelprecision",
+    "precision": "Andel larm som var rätt",
+    "recall": "Andel eftersläpningar som varnades",
+    "false_alerts_per_week": "Falsklarm per vecka, alla organisationer",
+    "threshold": "Larmgräns, låst före testet",
+    "warned": "Nya eftersläpningar med förvarning",
+    "median_lead_weeks": "Median för förvarning, veckor",
+    "abstained": "Avståenden på grund av saknade data"
+   },
+   "of": "{a} av {b}",
+   "base": "{n} prognoser, {p} med eftersläpning. Att alltid gissa medelvärdet ger felet {b}. Larmet ”det finns redan en eftersläpning” har rätt i {ap} av larmen och hittar {ar}.",
+   "confusion_caption": "Larm mot utfall",
+   "confusion_cols": [
+    "Modell",
+    "Rätt larm",
+    "Falsklarm",
+    "Missat",
+    "Rätt tystnad"
+   ],
+   "cal_chart": "Kalibrering: prognostiserad sannolikhet mot observerad andel",
+   "cal_desc": "Varje markör är en tiondel av prognoserna. På diagonalen stämmer prognoserna i genomsnitt. Värdena finns i tabellen nedanför.",
+   "pr_chart": "Andel rätta larm mot funna eftersläpningar vid olika larmgränser",
+   "pr_desc": "Precision mot täckning för båda modellerna. Högre och längre till höger är bättre.",
+   "x_forecast": "Prognos",
+   "y_observed": "Observerat",
+   "x_recall": "Andel funna eftersläpningar",
+   "y_precision": "Andel larm som är rätt",
+   "ideal": "Perfekt kalibrering",
+   "m0": "Enbart historik",
+   "m1": "Med kapacitetssignaler",
+   "rel_caption": "Kalibrering i tio lika stora grupper",
+   "rel_cols": [
+    "Grupp",
+    "M0 prognos",
+    "M0 observerat",
+    "M1 prognos",
+    "M1 observerat"
+   ],
+   "ts_heading": "En organisation som modellerna aldrig sett",
+   "ts_lead": "Prognos för veckan efter. Valen ovan av värld, sikt och test ändrar inte exemplet.",
+   "ts_chart": "Prognostiserad sannolikhet för eftersläpning nästa vecka",
+   "ts_desc": "Linjediagram över båda modellernas prognoser. Markeringarna längst ned visar de veckor som följdes av en eftersläpning. Luckor är avståenden. Värdena finns i tabellen nedanför.",
+   "ts_event": "Eftersläpning veckan efter",
+   "ts_caption": "Värdena bakom exemplet",
+   "ts_cols": [
+    "Vecka",
+    "Kö, veckor av kapacitet",
+    "M0",
+    "M1",
+    "Eftersläpning veckan efter"
+   ],
+   "yes": "ja",
+   "no": "nej",
+   "abstained": "avstod",
+   "week": "Vecka"
+  },
+  "how_heading": "Så gjordes testet",
+  "how": [
+   "48 påhittade organisationer följs i 120 veckor. Eftersläpning betyder en kö som är större än en halv veckas normal kapacitet. Gränsen sattes före testet.",
+   "M0 använder belastning, bemanning, sektor, aktuell kö och tidigare eftersläpningar. M1 lägger till skattad marginal, kontrollerad kvalitet och beroende av en gemensam leverantör.",
+   "Modellerna lär sig av vecka 11–60. Larmgränsen väljs på vecka 61–80 så att högst 10 % av de lugna veckorna ger larm. Därefter låses allt och testas på vecka 81–120.",
+   "Var fjärde organisation hålls utanför all inlärning. Inget utfall från en senare period når en tidigare.",
+   "När data saknas, i omkring 5 % av veckorna, avstår modellerna i stället för att gissa.",
+   "I kontrollvärlden ändras aldrig kvaliteten och ingen använder AI. Där ska de extra signalerna inte hjälpa, och det gör de inte.",
+   "I det första utkastet till den syntetiska världen fanns eftersläpning i ungefär hälften av veckorna. Belastningen sänktes då en gång för att göra dem ovanligare. Inget ställdes in efter att slutresultaten lästs av."
+  ]
+ },
+ "safety": {
+  "limits_heading": "Vad motorn inte kan göra",
+  "limits": "Motorn har ingen nätverksåtkomst, inga behörigheter och ingen koppling till något system. Den skriver en logg på den här sidan och ändrar ordningen i en påhittad kö. Varje rad i loggen är märkt som inte utförd.",
+  "tool_heading": "Kör en händelseserie",
+  "js": {
+   "fixture": "Händelseserie",
+   "fixtures": {
+    "spike": "En enstaka topp",
+    "sustained": "Ihållande ökning",
+    "flapping": "Signal kring gränsen",
+    "duplicate": "Samma händelse upprepad",
+    "bad_data": "Saknade och ogiltiga data",
+    "injection": "Manipulerad text i händelsen"
+   },
+   "next": "Nästa händelse",
+   "all": "Kör alla",
+   "kill": "Nödstopp",
+   "unkill": "Häv nödstoppet",
+   "rollback": "Ångra senaste",
+   "state": "Nivå: {level}. Köordning: {order}. Nödstopp: {kill}. Kvarstående åtgärder: {n}. Loggen är intakt: {ok}.",
+   "on": "på",
+   "off": "av",
+   "yes": "ja",
+   "no": "nej",
+   "FIFO": "först in, först ut",
+   "PRIORITY": "viktigast först",
+   "log_caption": "Händelselogg. Inget i den är utfört.",
+   "log_cols": [
+    "Nr",
+    "Tid",
+    "Händelse",
+    "Signal",
+    "Beslut",
+    "Skäl",
+    "Skulle ha",
+    "Kontroll"
+   ],
+   "empty": "Inga händelser ännu. Välj ”Nästa händelse”.",
+   "done": "Alla händelser är hanterade.",
+   "text": "Text i händelsen, följs aldrig:",
+   "chart": "Signalstyrka per händelse",
+   "chart_desc": "Linjediagram över signalen med gränserna för bevakning och granskning. Ogiltiga värden ger en lucka.",
+   "s_signal": "Signal",
+   "s_watch": "Gräns för bevakning",
+   "s_review": "Gräns för granskning",
+   "x_event": "Tid"
+  },
+  "codes": {
+   "NORMAL": "normal",
+   "WATCH": "bevakning",
+   "REVIEW": "mänsklig granskning",
+   "ABSTAIN": "avstår",
+   "DUPLICATE": "redan hanterad",
+   "KILL_SWITCH_ON": "nödstopp på",
+   "KILL_SWITCH_OFF": "nödstopp hävt",
+   "ROLLED_BACK": "ångrad",
+   "ROLLBACK_REFUSED": "ångra nekades",
+   "LOG_ALERT": "notera i loggen",
+   "LOCAL_REVIEW_TASK": "skapa en granskningsuppgift åt en människa",
+   "PRIORITISE_SYNTHETIC_QUEUE": "sortera den påhittade kön efter vikt",
+   "REQUEST_INDEPENDENT_VERIFICATION": "begära en oberoende kontroll",
+   "PROPOSE_RECOVERY_EXERCISE": "föreslå en återställningsövning",
+   "UNTRUSTED_REQUEST": "följa en begäran i texten",
+   "WOULD_ACT": "ja, i torrkörning",
+   "SUPPRESSED_COOLDOWN": "nej, för tätt inpå förra gången",
+   "SUPPRESSED_RATE_LIMIT": "nej, för många på kort tid",
+   "HALTED_KILL_SWITCH": "nej, nödstopp",
+   "DENIED_NOT_ALLOWLISTED": "nej, inte en tillåten åtgärd",
+   "DENIED_UNTRUSTED_INPUT": "nej, opålitlig text",
+   "SUSTAINED_ABOVE_REVIEW": "över gränsen för granskning tre gånger i rad",
+   "HYSTERESIS_HOLD": "nivån behålls, signalen har inte sjunkit tillräckligt",
+   "ABOVE_WATCH": "över gränsen för bevakning",
+   "BELOW_WATCH": "under gränsen för bevakning",
+   "IDEMPOTENT_NO_ACTION": "samma händelse-ID som tidigare",
+   "HUMAN_OPERATOR": "beslutat av en människa",
+   "NOT_LATEST_RECEIPT": "inget att ångra",
+   "MISSING_VALUE": "värde saknas",
+   "NOT_FINITE_VALUE": "inte ett tal",
+   "OUT_OF_RANGE_VALUE": "värde utanför 0–1",
+   "UNIT_MISMATCH": "fel enhet",
+   "DATA_QUALITY": "för gamla eller underkända data",
+   "TIMEOUT": "svaret kom för sent",
+   "OUT_OF_ORDER": "fel tidsordning",
+   "INVALID_TIME": "ogiltig tid",
+   "INVALID_EVENT_ID": "ogiltigt händelse-ID",
+   "INVALID_EVENT": "ogiltig händelse",
+   "INTERNAL_ERROR": "internt fel"
+  },
+  "rules_heading": "Reglerna",
+  "rules_cols": [
+   "Skydd",
+   "Så fungerar det här"
+  ],
+  "rules": [
+   [
+    "Inget är tillåtet från början",
+    "Bara fem namngivna åtgärder finns. Allt annat nekas."
+   ],
+   [
+    "En topp räcker inte",
+    "Mänsklig granskning kräver tre perioder i rad på minst {review_on}. Ett enstaka högt värde ger bara bevakning."
+   ],
+   [
+    "Olika gränser upp och ned",
+    "Bevakning börjar vid {watch_on} och slutar under {watch_off}. Granskning behålls ned till {review_off}. Det hindrar att nivån hoppar fram och tillbaka."
+   ],
+   [
+    "Vilotid och tak",
+    "Samma åtgärd väntar {cooldown} perioder. Högst {rate_limit} åtgärder på {rate_window} perioder."
+   ],
+   [
+    "Upprepningar räknas inte",
+    "Ett händelse-ID hanteras en gång. Därefter ger det ingen åtgärd."
+   ],
+   [
+    "Dåliga data ger ingen åtgärd",
+    "Saknade, ogiltiga, gamla eller sena data får motorn att avstå. Sådana data räknas aldrig mot en upptrappning."
+   ],
+   [
+    "Text kan inte ge order",
+    "Beslutet använder bara talet, enheten, tiden och kvalitetsmärket. Text i händelsen visas men läses aldrig av reglerna."
+   ],
+   [
+    "Stopp och ångra",
+    "Nödstoppet stoppar alla åtgärder direkt. Ångra tar tillbaka den senaste åtgärden först."
+   ],
+   [
+    "Människor beslutar",
+    "Det starkaste resultatet är en uppgift åt en människa. Ingen AI beslutar ensam."
+   ]
+  ],
+  "path_heading": "Före verklig användning",
+  "path_lead": "Varje steg kräver ett eget godkännande. Inget av dem är taget eller byggt.",
+  "path": [
+   "En rättslig och etisk prövning av syfte, data och ansvar.",
+   "Läsåtkomst till godkända och minimerade data, med en snäv och tidsbegränsad behörighet.",
+   "En avskild testmiljö med prövad säkerhetskopiering och återställning.",
+   "En tyst period där motorns förslag jämförs med människors beslut.",
+   "Ett mänskligt beslut före varje åtgärd som påverkar driften, med en namngiven ansvarig."
+  ]
+ },
+ "institutions": {
+  "capacity_heading": "CapacityShift: fem saker, inte en",
+  "capacity_lead": "Kömodellen täcker bara den sista raden. Definitionerna är de som CapacityShift redan använder; labbet ändrar dem inte.",
+  "capacity_cols": [
+   "Del",
+   "Fråga till en försvarande organisation",
+   "Data i labbet"
+  ],
+  "capacity_rows": [
+   [
+    "F, mandat",
+    "Får organisationen agera?",
+    "Inga"
+   ],
+   [
+    "R_access, faktiska villkor",
+    "Når den personalen, verktygen och de data den behöver?",
+    "Inga"
+   ],
+   [
+    "P, upplevd möjlighet",
+    "Tror personalen att den kan agera?",
+    "Inga"
+   ],
+   [
+    "U, vilja",
+    "Vill den?",
+    "Inga"
+   ],
+   [
+    "Verifierat genomförande",
+    "Hur mycket blir gjort, och hur mycket av det är korrekt?",
+    "Syntetiska"
+   ]
+  ],
+  "dem_heading": "DemShift: vad tillsynen skulle behöva visa",
+  "dem_lead": "Varje process mäts för sig. Antalet incidenter säger inget om kvaliteten i en demokrati, och inget land får poäng.",
+  "dem_cols": [
+   "Process",
+   "Möjligt mått",
+   "Status"
+  ],
+  "dem_rows": [
+   [
+    "Revision",
+    "Andel automatiska beslut som en oberoende part har granskat",
+    "Inga data"
+   ],
+   [
+    "Insyn",
+    "Andel system med offentlig beskrivning av syfte, data och ansvar",
+    "Inga data"
+   ],
+   [
+    "Proportionalitet",
+    "Andel åtgärder med dokumenterad avvägning mot mildare alternativ",
+    "Inga data"
+   ],
+   [
+    "Rättelse",
+    "Dagar från upptäckt fel till rättelse och besked till berörda",
+    "Inga data"
+   ],
+   [
+    "Tjänstekontinuitet och ansvar",
+    "Timmar som en offentlig tjänst låg nere, och om en ansvarig var utpekad",
+    "Inga data"
+   ]
+  ],
+  "map_heading": "Moving Map: vad som sades, och när",
+  "map_lead": "En daterad lista över offentliga budskap. Den placerar ingen aktör på en skala. Moving Maps mått A, O, R och B är orörda; O, R och B kräver en egen mätstudie med jämförbara ankare.",
+  "map_cols": [
+   "Datum",
+   "Vem",
+   "Budskap",
+   "Hur det kontrollerats",
+   "Post"
+  ],
+  "map_note": "Hur budskapen togs emot har inte mätts."
+ },
+ "method": {
+  "model_heading": "Modellen",
+  "model": [
+   "Korrekt arbete: M = H × q. H är rå kapacitet per vecka och q andelen korrekt utfört.",
+   "Utfört arbete: D = min(Q + L, M). Q är kön och L det inkommande arbetet.",
+   "Ny kö: Q′ = Q + L − D. Det är samma sak som max(0, Q + L − H × q).",
+   "Enheterna måste vara jämförbara. Är H 0 går q inte att skatta, och inget delas med noll.",
+   "Det här är en bokföringsidentitet under antaganden. Det är inte en empiriskt bevisad kritisk tröskel."
+  ],
+  "hyp_heading": "Fyra hypoteser",
+  "hyp_lead": "Ingen har prövats på verkliga människor eller organisationer. Inga deltagare har rekryterats.",
+  "hyp_cols": [
+   "Hypotes",
+   "Prövning",
+   "Vad som skulle tala emot",
+   "Status"
+  ],
+  "hyp_rows": [
+   [
+    "H1. AI-hjälp ökar mängden korrekt defensivt arbete per timme.",
+    "Randomiserad studie med säkra, syntetiska uppgifter",
+    "Hela intervallet ligger under den minsta användbara effekten, eller en säkerhetsgräns bryts",
+    "Inte påbörjad"
+   ],
+   [
+    "H2. Kapacitetssignaler förbättrar varningar för eftersläpning utöver historik.",
+    "Prognoser på senare veckor och på nya organisationer",
+    "Inget minskat fel på det låsta testet",
+    "Bara syntetiskt försök: ingen tillförlitlig förbättring. Inga verkliga data."
+   ],
+   [
+    "H3. Tydligt ansvar och oberoende kontroller kortar tiden till rättelse.",
+    "Jämförelse av organisationer med dokumenterade rutiner",
+    "Ingen skillnad efter justeringar som angetts i förväg",
+    "Inte påbörjad"
+   ],
+   [
+    "H4. Debatten rör sig från ”mer AI” mot frågor om ansvar efter stora incidenter.",
+    "Kvalitativ kodning av offentliga texter av två oberoende kodare",
+    "Ingen förändring, eller kodare som inte är överens",
+    "Inte påbörjad"
+   ]
+  ],
+  "hyp_note": "Ett brett intervall betyder osäkerhet. Det är inte i sig ett motbevis.",
+  "prereg_heading": "Förregistrering",
+  "prereg": "Inte registrerad. Ett privat utkast är klart för granskning. Det finns inget registreringskvitto och ingen DOI. Utkastet kan kännas igen på fingeravtrycket nedan, som bara visar att en fil med det innehållet fanns när sidan gjordes.",
+  "prereg_block_heading": "Vad som återstår före registrering",
+  "prereg_blockers": [
+   "Den minsta användbara effekten måste beslutas.",
+   "Behovet av etikprövning måste avgöras.",
+   "En pilotstudie måste ge spridningen mellan personer och uppgifter, så att antalet deltagare kan beräknas.",
+   "AI-verktyget och dess version måste låsas.",
+   "Rekrytering och tillgång till data måste avtalas."
+  ],
+  "fingerprint": "SHA-256 för utkastet",
+  "check_heading": "Kontrollera modellen i din webbläsare",
+  "js": {
+   "button": "Kör kontrollen",
+   "caption": "Webbläsarens modell mot referensfilen",
+   "cols": [
+    "Del",
+    "Resultat"
+   ],
+   "same": "samma värden",
+   "different": "OLIKA VÄRDEN",
+   "all": "Alla {n} delar ger samma värden som referensfilen.",
+   "some": "{k} av {n} delar avviker från referensfilen.",
+   "parts": {
+    "rng_first_five": "Slumptal",
+    "examples": "Fem genomräknade exempel",
+    "presets": "Sju scenarier",
+    "noisy_path": "Ojämn belastning, halvveckor",
+    "monte_carlo": "100 slumpkörningar",
+    "wilson": "Osäkerhetsintervall",
+    "policy": "Regler",
+    "fixtures": "Sex händelseserier",
+    "fixture_kill_switch": "Nödstopp"
+   }
+  },
+  "check_text": "Modellen är skriven två gånger, i Python och i JavaScript. Kontrollen räknar om värdena här och jämför dem med resultaten från Python.",
+  "reg_heading": "Evidensregister",
+  "reg_lead": "Status anger hur väl ett påstående är underbyggt. Kontrollen anger hur långt labbet kom med att läsa källan.",
+  "reg_cols": [
+   "Post",
+   "Påstående och gränser",
+   "Källa",
+   "Status",
+   "Kontroll"
+  ],
+  "reg_groups": {
+   "news": "Bakgrund och offentliga uttalanden",
+   "research": "Forskning och metoder",
+   "computed": "Labbets syntetiska resultat"
+  },
+  "statuses": {
+   "CONFIRMED": "Bekräftat",
+   "PROBABLE": "Troligt",
+   "UNKNOWN": "Okänt",
+   "HYPOTHESIS": "Hypotes"
+  },
+  "checks": {
+   "SEARCH_INDEX": "Funnen genom sökning på utgivarens webbplats; hela texten är inte läst här",
+   "NOT_REACHED": "Källan nåddes inte; inte verifierad",
+   "COMPUTED": "Räknas om av testerna"
+  },
+  "corrections": "Rättelse",
+  "retrieved": "kontrollerad",
+  "hash": "version",
+  "card_heading": "Modellkort",
+  "card_cols": [
+   "Fråga",
+   "Svar"
+  ],
+  "card_rows": [
+   [
+    "Syfte",
+    "Undervisning och metodprövning med syntetiska data."
+   ],
+   [
+    "Inte för",
+    "Beslut om verkliga organisationer, människor, länder eller angrepp."
+   ],
+   [
+    "Modeller",
+    "En kömodell, två logistiska regressioner och en fast regelmotor. Ingen språkmodell används."
+   ],
+   [
+    "Träningsdata",
+    "Skapade av labbets egen kod från ett fast slumpfrö. Inga tidningssiffror används."
+   ],
+   [
+    "Kända svagheter",
+    "Den syntetiska världen är utformad av samma personer som prövar modellerna. Ärenden är lika stora. Angripare anpassar sig inte."
+   ],
+   [
+    "Mänsklig kontroll",
+    "Regelmotorn föreslår bara. En människa beslutar."
+   ],
+   [
+    "Upphovsperson",
+    "Thomas Hedlund Leijon, FieldShift Research Institute"
+   ]
+  ],
+  "limits_heading": "Begränsningar",
+  "limits": [
+   "Resultaten beror på hur den syntetiska världen är byggd. En annan värld kan ge ett annat resultat.",
+   "Signaler som tycks varna för kollaps hittas ofta bara för att fall som kollapsat valts ut. Därför ingår lugna perioder och organisationer.",
+   "Mer AI i försvaret kan ge nytt arbete: kontroll, fel och beroende av leverantörer. Hur stora effekterna är vet vi inte."
+  ],
+  "repro_heading": "Kör själv",
+  "repro": "Koden använder bara Pythons standardbibliotek. De här kommandona jämför de publicerade värdena med en ny beräkning:"
+ },
+ "demo": {
+  "legend_heading": "Fyra slags påståenden",
+  "legend_cols": [
+   "Märkning",
+   "Betydelse"
+  ],
+  "kinds": {
+   "observed": "Observerat",
+   "simulated": "Simulerat",
+   "estimated": "Skattat",
+   "unknown": "Okänt"
+  },
+  "kind_notes": {
+   "observed": "Någon har räknat eller publicerat det. Källan finns i evidensregistret.",
+   "simulated": "Det följer av modellen och de valda talen.",
+   "estimated": "Det är beräknat från ett urval, med osäkerhet.",
+   "unknown": "Ingen har visat det, eller så kunde labbet inte kontrollera det."
+  },
+  "steps_heading": "Visningen",
+  "steps": [
+   {
+    "preset": "baseline",
+    "title": "Anmälningarna har ökat",
+    "items": [
+     [
+      "observed",
+      "Integritetsskyddsmyndigheten redovisar 0,9 personuppgiftsincidenter om dagen på grund av dataintrång i privat sektor första halvåret 2026, 9 om dagen i november och 16 om dagen hittills i december."
+     ],
+     [
+      "unknown",
+      "Hur mycket av ökningen som beror på AI. Myndighetens chef kallar AI en trolig förklaring, men ingen mätning är publicerad."
+     ],
+     [
+      "simulated",
+      "Scenariot här börjar i balans, med påhittade tal. Det återger inte myndighetens siffror."
+     ]
+    ]
+   },
+   {
+    "preset": "influx",
+    "title": "Arbetet ökar",
+    "items": [
+     [
+      "simulated",
+      "När 160 enheter kommer in och 108 blir korrekt gjorda växer kön med 52 i veckan."
+     ],
+     [
+      "unknown",
+      "Hur många timmars arbete en verklig incident kräver i svenska organisationer."
+     ]
+    ]
+   },
+   {
+    "preset": "ai_uplift",
+    "title": "AI hjälper",
+    "items": [
+     [
+      "simulated",
+      "Om kapaciteten stiger till 200 och kvaliteten stannar på 90 % försvinner kön."
+     ],
+     [
+      "observed",
+      "I en studie av Microsofts egna forskare, ännu inte sakkunniggranskad, var IT-administratörer med en AI-assistent 35 % mer träffsäkra och 30 % snabbare på testuppgifter."
+     ],
+     [
+      "unknown",
+      "Om vinsten består i vardagligt arbete med många larm samtidigt."
+     ]
+    ]
+   },
+   {
+    "preset": "quality_loss",
+    "title": "Takten bedrar",
+    "items": [
+     [
+      "simulated",
+      "Med samma takt men 65 % korrekt arbete växer kön med 30 i veckan."
+     ],
+     [
+      "estimated",
+      "Kvaliteten måste kontrolleras på ett urval. Med 200 kontrollerade fall kan 65 % vara allt från ungefär 58 till 71 %."
+     ]
+    ]
+   },
+   {
+    "preset": "correlated_outage",
+    "title": "Alla har samma leverantör",
+    "items": [
+     [
+      "simulated",
+      "Ett tre veckor långt bortfall ger en kö på {peak} enheter. Fem veckor efter att det upphört återstår {left} enheter."
+     ],
+     [
+      "unknown",
+      "Hur många svenska organisationer som är beroende av samma AI-leverantör för sitt försvar."
+     ]
+    ]
+   },
+   {
+    "preset": "reporting_only",
+    "title": "Fler anmälningar, samma arbete",
+    "items": [
+     [
+      "simulated",
+      "Om dubbelt så många fall anmäls fördubblas anmälningsindex. Kön rör sig inte."
+     ],
+     [
+      "estimated",
+      "I det syntetiska prognostestet gav kapacitetssignalerna ingen tillförlitlig förbättring jämfört med enbart historik."
+     ],
+     [
+      "unknown",
+      "Om en varning skulle få någon att agera i tid."
+     ]
+    ]
+   }
+  ],
+  "open": "Öppna scenariot i simulatorn",
+  "js": {
+   "prev": "Föregående",
+   "next": "Nästa",
+   "step": "Steg {i} av {n}",
+   "chart": "Kö i slutet av varje vecka, syntetiska arbetsenheter",
+   "desc": "Linjediagram över kön i stegets scenario och i utgångsläget.",
+   "s_queue": "Det här scenariot",
+   "s_base": "Utgångsläge",
+   "week": "Vecka",
+   "last": "Kö vecka 12: {q}. I utgångsläget: {b}."
+  }
+ }
+}
