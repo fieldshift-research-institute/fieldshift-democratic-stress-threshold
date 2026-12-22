@@ -1,0 +1,24 @@
+[Unit]
+Description=Slow FSRI reproducibility checks
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=fsri-heavy
+Environment=HOME=/var/lib/fsri-heavy
+ExecStart=/usr/bin/python3 -I /opt/fsri/heavy_checks.py --work /var/lib/fsri-heavy
+TimeoutStartSec=5h
+Nice=15
+MemoryMax=4G
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=

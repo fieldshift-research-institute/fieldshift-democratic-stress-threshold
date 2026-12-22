@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekly slow FSRI checks, Sundays 01:20 UTC
+
+[Timer]
+OnCalendar=Sun *-*-* 01:20:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
