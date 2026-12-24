@@ -61,11 +61,11 @@ var TW={
   lead:"VoteShift gör en prognos för varje nationellt parlaments- och presidentval i världen. Prognosen låses sju dagar före valdagen, får en SHA-256-hash och publiceras på GitHub innan någon vet utfallet. Efter valet poängsätts den mot det officiella resultatet och jämförs med andra modeller på samma val.",
   how:"Så avgörs om VoteShift är bäst",
   rule:"VoteShift får kallas bättre än en annan modell först när minst 30 val med mätningar har poängsatts, VoteShift har både lägre Brier (vinnare) och lägre medelfel (röstandelar), och skillnaden håller i ett 95 %-intervall. Mot prediktionsmarknader och prognosmakare jämförs bara val där båda finns, minst 15. Alla låsta prognoser räknas, även missarna.",
-  prot:"Protokoll VS-WORLD v1 låst",board:"Poängtabell",model:"Modell",n:"Val",brier:"Brier (lägre bättre)",mae:"Medelfel, p.e.",logs:"Log score",
+  prot:"Protokoll VS-WORLD v{v} låst",board:"Poängtabell",model:"Modell",n:"Val",brier:"Brier (lägre bättre)",mae:"Medelfel, p.e.",logs:"Log score",
   verdict:"Bättre än VoteShift?",vsvs:"VoteShift mot",early:"för tidigt att avgöra",better:"VoteShift bättre",notshown:"inte visat",of:"av",
   none:"Inga val är poängsatta ännu. De första prognoserna låses i december 2026.",
   cal:"Kommande val",date:"Valdag",country:"Land",office:"Val",system:"Valsystem",status:"Status",leg:"parlament",pres:"president",
-  locks:"låses",locked:"låst",scored:"poängsatt",nodate:"datum ej fastställt",reserve:"reservmodell – inga mätningar",nc:"icke-konkurrensutsatt",
+  locks:"låses",locked:"låst",scored:"poängsatt",nodate:"datum ej fastställt",reserve:"reservmodell – inga mätningar",reserveNew:"reservmodell – nya kandidater, ingen information om styrkeförhållandet",nc:"icke-konkurrensutsatt",
   fc:"Låsta prognoser",share:"Röstandel",int80:"80 %-intervall",win:"P(flest röster)",thr:"P(över spärren)",polls:"mätningar",
   m:{VoteShift:"VoteShift",M0_previous:"M0: föregående val",M1_poll_average:"M1: enkelt mätningssnitt",M2:"Marknad",M3:"Prognosmakare"},
   newcand:"Varför 100 % på OTH? OTH betyder övriga. Det finns inga användbara mätningar inför valet, så reservmodellen utgår från förra valets resultat. Ingen av kandidaterna i tabellen ställde upp då, och därför hamnar alla röster på övriga. Siffrorna säger alltså ingenting om kandidaternas verkliga stöd. Det är en känd begränsning i det låsta protokollet. Prognosen ändras inte i efterhand och räknas i poängtabellen som alla andra.",
@@ -74,11 +74,11 @@ var TW={
   lead:"VoteShift makes a forecast for every national parliamentary and presidential election in the world. Each forecast is locked seven days before election day, given a SHA-256 hash and published on GitHub before anyone knows the result. After the election it is scored against the official result and compared with other models on the same election.",
   how:"How we decide whether VoteShift is the best",
   rule:"VoteShift may be called better than another model only when at least 30 elections with polls have been scored, VoteShift has both a lower Brier score (winner) and a lower mean error (vote shares), and the difference holds in a 95% interval. Against prediction markets and forecasters, only elections where both exist are compared, at least 15. Every locked forecast counts, including the misses.",
-  prot:"Protocol VS-WORLD v1 locked",board:"Scoreboard",model:"Model",n:"Elections",brier:"Brier (lower is better)",mae:"Mean error, pp",logs:"Log score",
+  prot:"Protocol VS-WORLD v{v} locked",board:"Scoreboard",model:"Model",n:"Elections",brier:"Brier (lower is better)",mae:"Mean error, pp",logs:"Log score",
   verdict:"Better than VoteShift?",vsvs:"VoteShift vs",early:"too early to tell",better:"VoteShift better",notshown:"not shown",of:"of",
   none:"No elections have been scored yet. The first forecasts lock in December 2026.",
   cal:"Upcoming elections",date:"Election day",country:"Country",office:"Election",system:"Electoral system",status:"Status",leg:"parliament",pres:"president",
-  locks:"locks",locked:"locked",scored:"scored",nodate:"date not set",reserve:"fallback model – no polls",nc:"non-competitive",
+  locks:"locks",locked:"locked",scored:"scored",nodate:"date not set",reserve:"fallback model – no polls",reserveNew:"fallback model – new candidates, no information on relative strength",nc:"non-competitive",
   fc:"Locked forecasts",share:"Vote share",int80:"80% interval",win:"P(most votes)",thr:"P(above threshold)",polls:"polls",
   m:{VoteShift:"VoteShift",M0_previous:"M0: previous election",M1_poll_average:"M1: simple poll average",M2:"Market",M3:"Forecaster"},
   newcand:"Why 100% for OTH? OTH means others. There are no usable polls for this election, so the fallback model starts from the previous result. None of the candidates in the table stood then, so the whole vote falls to others. The figures therefore say nothing about the candidates' actual support. This is a known limitation of the locked protocol. The forecast is not changed afterwards and counts in the scoreboard like every other forecast.",
@@ -183,7 +183,7 @@ function usa(){
 function world(){
  var h='<h2>'+tw('h')+'</h2><p>'+tw('lead')+'</p>';
  h+='<div class="banner"><b>'+tw('how')+'.</b> '+tw('rule')+'</div>';
- h+='<p class="note">'+tw('prot')+': <code>'+esc(W.protocol_sha256.slice(0,16))+'…</code> · <a href="https://github.com/ThomasHedlundLeijon/fieldshift-democratic-stress-threshold/tree/main/voteshift-world" target="_blank" rel="noopener">GitHub ↗</a></p>';
+ h+='<p class="note">'+tw('prot').replace('{v}',esc(W.protocol_version||'1'))+': <code>'+esc(W.protocol_sha256.slice(0,16))+'…</code> · <a href="https://github.com/ThomasHedlundLeijon/fieldshift-democratic-stress-threshold/tree/main/voteshift-world" target="_blank" rel="noopener">GitHub ↗</a></p>';
  var B=W.board||{};
  h+='<h3>'+tw('board')+'</h3>';
  if(!B.scored_elections){h+='<p>'+tw('none')+'</p>';}
@@ -202,7 +202,7 @@ function world(){
  if(L.length){h+='<h3>'+tw('fc')+'</h3>';
   L.forEach(function(f){var vs=f.models.VoteShift, sc=(W.scores||{})[f.id];
    var ids=Object.keys(vs.shares).sort(function(a,b){return vs.shares[b]-vs.shares[a];});
-   h+='<div class="card" style="margin:10px 0"><div class="k">'+esc(f.date)+' · '+esc(f.country)+' · '+(f.office==='presidential'?tw('pres'):tw('leg'))+(vs.kind==='fallback'?' · <span class="tag miss">'+tw('reserve')+'</span>':'')+(f.competitive===false?' · <span class="tag">'+tw('nc')+'</span>':'')+'</div>';
+   h+='<div class="card" style="margin:10px 0"><div class="k">'+esc(f.date)+' · '+esc(f.country)+' · '+(f.office==='presidential'?tw('pres'):tw('leg'))+(vs.kind==='fallback'?' · <span class="tag miss">'+tw(/nya kandidater/.test(vs.label||'')?'reserveNew':'reserve')+'</span>':'')+(f.competitive===false?' · <span class="tag">'+tw('nc')+'</span>':'')+'</div>';
    h+='<div class="scroll"><table class="tbl"><thead><tr><th></th><th>'+tw('share')+'</th><th>'+tw('int80')+'</th><th>'+tw('win')+'</th>'+(vs.threshold_probs?'<th>'+tw('thr')+'</th>':'')+(sc?'<th>'+tw('result')+'</th>':'')+'</tr></thead><tbody>';
    ids.forEach(function(j){h+='<tr><td><b>'+esc(j)+'</b></td><td>'+num(vs.shares[j],1)+'</td><td>'+num(vs.interval80[j][0],1)+'–'+num(vs.interval80[j][1],1)+'</td><td>'+pct(vs.winner_probs[j],0)+'</td>'+(vs.threshold_probs?'<td>'+pct(vs.threshold_probs[j],0)+'</td>':'')+(sc?'<td>'+(sc.winner===j?'<b>'+tw('result')+'</b>':'')+'</td>':'')+'</tr>';});
    var newc=vs.kind==='fallback'&&vs.shares.OTH===100&&Object.keys(vs.shares).every(function(k){return k==='OTH'||vs.shares[k]===0;});

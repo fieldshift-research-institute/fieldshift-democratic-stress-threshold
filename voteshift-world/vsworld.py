@@ -1,4 +1,6 @@
-"""VS-WORLD v1: VoteShift-prognoser för nationella val i hela världen (protokoll: config/protocol.json).
+"""VS-WORLD v1.1: VoteShift-prognoser för nationella val i hela världen (protokoll: config/protocol_v1_1.json).
+
+Låsningar gjorda före v1.1 hör till v1 (config/protocol.json) och ändras aldrig.
 
 Kommandon:
   python vsworld.py forecast data/polls/<id>.json        skriv prognos (VoteShift/reserv, M0, M1, M2, M3) till stdout
@@ -16,13 +18,17 @@ Indatafil för ett val (data/polls/<id>.json):
    "polls":[{"pollster":"Ifop","field_end":"2027-03-30","published":"2027-03-31","n":1200,"shares":{"RN":31,...}}],
    "markets":[{"source":"Polymarket","url":"...","captured_utc":"...","winner_probs":{"RN":0.55}}],
    "forecasters":[{"source":"...","url":"...","captured_utc":"...","winner_probs":{...},"shares":{...}}]}
+Saknas mätningar och de återkommande kandidaterna hade under 50 % tillsammans: lista ALLA på den officiella valsedeln i
+"parties" (nya får 0 i "previous") och sätt "ballot_complete": true när listan är fullständig (model_fallback_new).
 Endast standardbiblioteket används.
 """
 import json, sys, math, random, hashlib, datetime, statistics, os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROTOCOL_SHA = json.loads((HERE / "config" / "protocol.lock").read_text(encoding="utf-8"))["sha256"]
+PROTOCOL_SHA = json.loads((HERE / "config" / "protocol_v1_1.lock").read_text(encoding="utf-8"))["sha256"]
+PROTOCOL_VERSION = "1.1"
+NEW_LIMIT = 50.0  # model_fallback_new: under denna summa för återkommande kandidater (procent)
 DRAWS = 20000
 SEED0 = 20261128
 
@@ -81,11 +87,29 @@ def b2(polls, parties, cutoff):
     n_eff = sum(min(p.get("n") or 1000, 3000) for p in kept)
     return est, n_eff, kept, window
 
-def simulate(shares, sig, seed, threshold=None):
+def new_candidates(e, prev):
+    """model_fallback_new (v1.1): (andelar, återkommande, mottagare av resten), eller None när v1-reservmodellen gäller."""
+    returning = [j for j in prev if j != "OTH" and prev[j] > 0]
+    kept = sum(prev[j] for j in returning)
+    if kept >= NEW_LIMIT: return None
+    slots = [j for j in prev if j != "OTH" and prev[j] <= 0]
+    if "OTH" in prev and not e.get("ballot_complete"): slots.append("OTH")
+    if not slots and not returning: return None
+    scale = 1.0 if slots else 100.0 / kept
+    est = {j: prev[j] * scale if j in returning else ((100.0 - kept) / len(slots) if j in slots else 0.0) for j in prev}
+    return est, returning, slots
+
+def simulate(shares, sig, seed, threshold=None, split=None):
+    """split = (återkommande, mottagare): resten fördelas med Dirichlet(1, …, 1) i varje dragning (model_fallback_new)."""
     rnd = random.Random(seed); ids = list(shares)
     wins = {j: 0 for j in ids}; thr = {j: 0 for j in ids}; samples = {j: [] for j in ids}
     for _ in range(DRAWS):
-        x = {j: max(0.0, rnd.gauss(shares[j], sig[j])) for j in ids}
+        if split is None:
+            x = {j: max(0.0, rnd.gauss(shares[j], sig[j])) for j in ids}
+        else:
+            x = {j: max(0.0, rnd.gauss(shares[j], sig[j])) if j in split[0] else 0.0 for j in ids}
+            rest = max(0.0, 100.0 - sum(x.values())); g = {j: rnd.expovariate(1.0) for j in split[1]}; gt = sum(g.values()) or 1.0
+            for j in g: x[j] = rest * g[j] / gt
         t = sum(x.values()) or 1.0
         x = {j: v * 100.0 / t for j, v in x.items()}
         wins[max(x, key=x.get)] += 1
@@ -119,9 +143,18 @@ def forecast(e, seed_index=0):
         res["models"]["M1_poll_average"] = dict(simulate(m1, sig1, seed + 1, thr), polls_used=len(recent))
         res["group"] = "a" if res["competitive"] else "c"
     else:
-        sigf = {j: 2 * sigma_hist(prev[j]) for j in ids}
-        res["models"]["VoteShift"] = dict(simulate(prev, sigf, seed, thr), kind="fallback", label="reservmodell – inga mätningar")
-        res["group"] = "b" if res["competitive"] else "c"
+        nc = new_candidates(e, prev)
+        if nc:
+            est, returning, slots = nc
+            sigf = {j: 2 * sigma_hist(est[j]) for j in ids}
+            res["models"]["VoteShift"] = dict(simulate(est, sigf, seed, thr, split=(returning, slots)), kind="fallback",
+                                              label="reservmodell – nya kandidater, ingen information om styrkeförhållandet")
+            res["group"] = "b_new" if res["competitive"] else "c"
+            if not e.get("ballot_complete"): notes.add("valsedeln är inte märkt som fullständig: 'övriga' räknas som en ny kandidat")
+        else:
+            sigf = {j: 2 * sigma_hist(prev[j]) for j in ids}
+            res["models"]["VoteShift"] = dict(simulate(prev, sigf, seed, thr), kind="fallback", label="reservmodell – inga mätningar")
+            res["group"] = "b" if res["competitive"] else "c"
     sig0 = {j: 2 * sigma_hist(prev[j]) for j in ids}
     res["models"]["M0_previous"] = simulate(prev, sig0, seed + 2, thr)
     if e.get("markets"): res["models"]["M2_markets"] = e["markets"]
@@ -273,7 +306,7 @@ def site(out_js):
             cal[(e.get("iso3"), e.get("office"), e.get("date") or e.get("date_note"))] = e
     locks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "locks").glob("*.json"))] if (HERE / "locks").exists() else []
     scores = {json.loads(p.read_text(encoding="utf-8"))["id"]: json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "scores").glob("*.json"))} if (HERE / "scores").exists() else {}
-    data = {"generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "protocol_sha256": PROTOCOL_SHA,
+    data = {"generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "protocol_sha256": PROTOCOL_SHA, "protocol_version": PROTOCOL_VERSION,
             "calendar": sorted(cal.values(), key=lambda e: (e.get("date") or "9999", e.get("country", ""))),
             "locks": locks, "scores": scores, "board": board()}
     Path(out_js).write_text("window.VS_WORLD = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")

@@ -1,4 +1,4 @@
-> Unofficial English translation of the locked protocol [protocol.json](protocol.json). Only the original JSON file is binding; it is unchanged.
+> Unofficial English translation of the locked protocol [protocol.json](protocol.json). Only the original JSON file is binding; it is unchanged. Forecasts locked after 2026-12-25 follow [version 1.1](protocol_v1_1_en.md).
 
 # VS-WORLD v1 protocol (English rendering)
 

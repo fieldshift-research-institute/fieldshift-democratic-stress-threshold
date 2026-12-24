@@ -3,6 +3,7 @@
 Offline: no network call is made. The timestamp test only checks the DER request and the status parser.
 """
 import datetime as dt
+import hashlib
 import importlib.util
 import json
 import sys
@@ -70,6 +71,81 @@ class LockRules(unittest.TestCase):
     def test_published_lock_still_verifies(self):
         for p in (ROOT / "voteshift-world" / "locks").glob("*.json"):
             self.assertTrue(vs.verify(p), p.name)
+
+
+class NewCandidates(unittest.TestCase):
+    """Protocol v1.1 (deviations.md D5): model_fallback_new, and v1 forecasts that must not move."""
+
+    CONFIG = ROOT / "voteshift-world" / "config"
+
+    def forecast(self, previous, ids=None, polls=(), **extra):
+        ids = ids or list(previous)
+        e = {"id": "2027-06-01_TST_presidential", "country": "Test", "office": "presidential", "date": "2027-06-01",
+             "parties": [{"id": j, "name": j} for j in ids], "previous": {"shares": previous}, "polls": list(polls), **extra}
+        return vs.forecast(e, 7)
+
+    def test_both_protocol_versions_match_their_locks_and_v1_is_unchanged(self):
+        for name in ("protocol", "protocol_v1_1"):
+            lock = json.loads((self.CONFIG / f"{name}.lock").read_text(encoding="utf-8"))
+            self.assertEqual(hashlib.sha256((self.CONFIG / lock["file"]).read_bytes()).hexdigest(), lock["sha256"])
+        v1 = json.loads((self.CONFIG / "protocol.lock").read_text(encoding="utf-8"))["sha256"]
+        self.assertEqual(v1, "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4")
+        self.assertNotEqual(vs.PROTOCOL_SHA, v1)
+
+    def test_committed_v1_forecasts_are_reproduced_except_where_the_new_rule_applies(self):
+        base = ROOT / "voteshift-world"
+        same = 0
+        for p in sorted((base / "locks").glob("*.json")):
+            lock = json.loads(p.read_text(encoding="utf-8"))
+            raw = (base / "data" / "polls" / p.name).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != lock["input_sha256"] or lock["protocol_sha256"] == vs.PROTOCOL_SHA:
+                continue
+            seed = int(hashlib.sha256(lock["id"].encode()).hexdigest(), 16) % 100000
+            now = vs.forecast(json.loads(raw), seed)
+            self.assertEqual(now["models"]["M0_previous"], lock["models"]["M0_previous"], p.name)
+            if now["group"] == "b_new":
+                self.assertEqual(lock["id"], "2026-12-27_SRB_presidential")
+            else:
+                self.assertEqual(now["models"]["VoteShift"], lock["models"]["VoteShift"], p.name)
+            same += 1
+        self.assertGreaterEqual(same, 1)
+
+    def test_only_new_candidates_share_the_vote_equally(self):
+        f = self.forecast({"A": 0, "B": 0, "C": 0, "OTH": 100}, ballot_complete=True)
+        m = f["models"]["VoteShift"]
+        self.assertEqual(f["group"], "b_new")
+        self.assertEqual((m["shares"]["OTH"], m["winner_probs"]["OTH"], m["interval80"]["OTH"]), (0, 0, [0.0, 0.0]))
+        for j in "ABC":
+            self.assertAlmostEqual(m["shares"][j], 33.33, places=2)
+            self.assertAlmostEqual(m["winner_probs"][j], 1 / 3, delta=0.02)
+            self.assertAlmostEqual(m["interval80"][j][0], 5.1, delta=1)    # Beta(1, 2): 1 - sqrt(0.9)
+            self.assertAlmostEqual(m["interval80"][j][1], 68.4, delta=1)   # Beta(1, 2): 1 - sqrt(0.1)
+        self.assertEqual(f["models"]["M0_previous"]["winner_probs"]["OTH"], 1.0)
+
+    def test_a_small_returning_candidate_keeps_its_share(self):
+        m = self.forecast({"A": 2.1, "B": 0, "C": 0, "OTH": 97.9}, ballot_complete=True)["models"]["VoteShift"]
+        self.assertEqual(m["shares"], {"A": 2.1, "B": 48.95, "C": 48.95, "OTH": 0.0})
+        self.assertLess(m["winner_probs"]["A"], 0.01)
+
+    def test_incomplete_ballot_counts_others_as_one_new_candidate(self):
+        f = self.forecast({"A": 0, "B": 0, "OTH": 100})
+        self.assertAlmostEqual(f["models"]["VoteShift"]["shares"]["OTH"], 33.33, places=2)
+        self.assertEqual(len(f["notes"]), 1)
+
+    def test_the_limit_is_strictly_below_fifty_percent(self):
+        self.assertEqual(self.forecast({"A": 50, "B": 0, "OTH": 50}, ballot_complete=True)["group"], "b")
+        self.assertEqual(self.forecast({"A": 49.9, "B": 0, "OTH": 50.1}, ballot_complete=True)["group"], "b_new")
+
+    def test_complete_ballot_without_new_candidates_is_normalised(self):
+        m = self.forecast({"A": 30, "B": 10, "OTH": 60}, ballot_complete=True)["models"]["VoteShift"]
+        self.assertEqual(m["shares"], {"A": 75.0, "B": 25.0, "OTH": 0.0})
+
+    def test_polls_and_non_competitive_elections_keep_their_groups(self):
+        polls = [{"pollster": f"P{i}", "field_end": "2027-05-20", "published": "2027-05-21", "n": 1000,
+                  "shares": {"A": 60, "B": 40, "OTH": 0}} for i in range(3)]
+        prev = {"A": 0, "B": 0, "OTH": 100}
+        self.assertEqual(self.forecast(prev, polls=polls, ballot_complete=True)["group"], "a")
+        self.assertEqual(self.forecast(prev, competitive=False, ballot_complete=True)["group"], "c")
 
 
 class LockAlarm(unittest.TestCase):
