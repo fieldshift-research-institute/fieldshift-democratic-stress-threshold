@@ -1,4 +1,4 @@
-"""Run the slow reproducibility checks on the owner's server. Python standard library and git only.
+"""Run the slow reproducibility checks: weekly on GitHub, or on a server of our own. Python standard library and git only.
 
   python3 -I heavy_checks.py --work DIR
 

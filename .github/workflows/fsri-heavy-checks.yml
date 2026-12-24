@@ -1,0 +1,49 @@
+# FSRI heavy checks: recalculates the slow BrainShift and AI cyber resilience results and compares them with the
+# committed files (tools/server/heavy_checks.py). Checks only: no secrets, no write access, never publishes.
+# It never runs on pull requests, and it runs only the code on main. Standard GitHub-hosted runner, which is free for
+# public repositories. A FAIL makes the run fail. Never change a committed result to get a PASS; find the cause first.
+name: FSRI Heavy Checks
+
+on:
+  schedule:
+    - cron: "20 1 * * 0"   # Sundays 01:20 UTC; GitHub often starts scheduled runs hours later
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fsri-heavy-checks
+  cancel-in-progress: false
+
+jobs:
+  heavy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270   # the script stops its checks after 4 hours and still writes the report; GitHub's limit is 6 hours
+    env:
+      WORK: ${{ github.workspace }}/heavy-work
+    steps:
+      # Official actions pinned to full commit SHAs, the same as in the other workflows.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Run the slow checks side by side
+        shell: bash   # with pipefail, so that a FAIL is not hidden by tee
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python -I tools/server/heavy_checks.py --work "$WORK" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: fsri-heavy-checks-report
+          path: heavy-work/reports/
+          retention-days: 90
+          if-no-files-found: warn

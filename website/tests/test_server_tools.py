@@ -1,4 +1,4 @@
-"""tools/server: the slow checks on the owner's server. No network."""
+"""tools/server: the slow checks, run weekly on GitHub or on a server of our own. No network."""
 import importlib.util
 import re
 import shutil
@@ -58,6 +58,16 @@ class Separation(unittest.TestCase):
             text = f.read_text(encoding="utf-8")
             self.assertNotIn("self-hosted", text, f.name)
             self.assertEqual(set(re.findall(r"runs-on:\s*(.+)", text)), {"ubuntu-24.04"}, f.name)
+
+    def test_the_heavy_workflow_is_scheduled_read_only_and_never_runs_on_pull_requests(self):
+        text = (ROOT / ".github/workflows/fsri-heavy-checks.yml").read_text(encoding="utf-8")
+        on = text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertEqual(re.findall(r"^  (\w+):", on, re.M), ["schedule", "workflow_dispatch"])
+        self.assertEqual(re.findall(r"permissions:\n((?: +.+\n)+)", text), ["  contents: read\n"])
+        self.assertNotIn("secrets.", text)
+        self.assertIn("ref: main", text)
+        minutes = int(re.search(r"timeout-minutes: (\d+)", text)[1])
+        self.assertTrue(H.LIMIT / 60 < minutes < 360, minutes)
 
     def test_heavy_checks_have_no_credential(self):
         self.assertNotIn("LoadCredential", (D / "fsri-heavy-checks.service").read_text())
