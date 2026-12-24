@@ -64,6 +64,7 @@ var TW={
   prot:"Protokoll VS-WORLD v1 låst",board:"Poängtabell",model:"Modell",n:"Val",brier:"Brier (lägre bättre)",mae:"Medelfel, p.e.",logs:"Log score",
   verdict:"Bättre än VoteShift?",vsvs:"VoteShift mot",early:"för tidigt att avgöra",better:"VoteShift bättre",notshown:"inte visat",of:"av",
   none:"Inga val är poängsatta ännu. De första prognoserna låses i december 2026.",
+  noneA:"Inga val med mätningar är poängsatta ännu.",sepnote:"Grupperna redovisas var för sig enligt protokollet. Bara val med mätningar räknas mot kravet på minst 30 val, så det är för tidigt att avgöra vilken modell som är bäst.",
   cal:"Kommande val",date:"Valdag",country:"Land",office:"Val",system:"Valsystem",status:"Status",leg:"parlament",pres:"president",
   locks:"låses",locked:"låst",scored:"poängsatt",nodate:"datum ej fastställt",reserve:"reservmodell – inga mätningar",nc:"icke-konkurrensutsatt",
   fc:"Låsta prognoser",share:"Röstandel",int80:"80 %-intervall",win:"P(flest röster)",thr:"P(över spärren)",polls:"mätningar",
@@ -77,6 +78,7 @@ var TW={
   prot:"Protocol VS-WORLD v1 locked",board:"Scoreboard",model:"Model",n:"Elections",brier:"Brier (lower is better)",mae:"Mean error, pp",logs:"Log score",
   verdict:"Better than VoteShift?",vsvs:"VoteShift vs",early:"too early to tell",better:"VoteShift better",notshown:"not shown",of:"of",
   none:"No elections have been scored yet. The first forecasts lock in December 2026.",
+  noneA:"No elections with polls have been scored yet.",sepnote:"The groups are reported separately, as the protocol requires. Only elections with polls count towards the minimum of 30, so it is too early to tell which model is best.",
   cal:"Upcoming elections",date:"Election day",country:"Country",office:"Election",system:"Electoral system",status:"Status",leg:"parliament",pres:"president",
   locks:"locks",locked:"locked",scored:"scored",nodate:"date not set",reserve:"fallback model – no polls",nc:"non-competitive",
   fc:"Locked forecasts",share:"Vote share",int80:"80% interval",win:"P(most votes)",thr:"P(above threshold)",polls:"polls",
@@ -188,9 +190,16 @@ function world(){
  h+='<h3>'+tw('board')+'</h3>';
  if(!B.scored_elections){h+='<p>'+tw('none')+'</p>';}
  else{
+  if((B.group_a||0)<30)h+='<p class="note">'+tw('sepnote')+'</p>';
+  // protokollet (scoring.groups): grupp a, b och c redovisas var för sig
+  ['a','b','c'].forEach(function(g){
+  var rows=(B.table||[]).filter(function(r){return r.group===g;}), gl=tw('groups')[g];
+  if(!rows.length){if(g==='a')h+='<p>'+tw('noneA')+'</p>';return;}
+  h+='<h4 style="margin:14px 0 6px">'+gl.charAt(0).toUpperCase()+gl.slice(1)+'</h4>';
   h+='<div class="scroll"><table class="tbl"><thead><tr><th>'+tw('model')+'</th><th>'+tw('n')+'</th><th>'+tw('brier')+'</th><th>'+tw('mae')+'</th><th>'+tw('logs')+'</th></tr></thead><tbody>';
-  (B.table||[]).filter(function(r){return r.group==='a';}).forEach(function(r){var nm=r.model.split(':');h+='<tr><td>'+esc((TW[LANG].m[nm[0]]||TW[LANG].m[nm[0].slice(0,2)]||nm[0])+(nm[1]?' ('+nm[1]+')':''))+'</td><td>'+r.elections+'</td><td>'+num(r.brier,3)+'</td><td>'+num(r.mae,2)+'</td><td>'+num(r.log,3)+'</td></tr>';});
+  rows.forEach(function(r){var nm=r.model.split(':');h+='<tr><td>'+esc((TW[LANG].m[nm[0]]||TW[LANG].m[nm[0].slice(0,2)]||nm[0])+(nm[1]?' ('+nm[1]+')':''))+'</td><td>'+r.elections+'</td><td>'+num(r.brier,4)+'</td><td>'+num(r.mae,2)+'</td><td>'+num(r.log,4)+'</td></tr>';});
   h+='</tbody></table></div>';
+  });
  }
  var vo=B.vs_others||{}, keys=Object.keys(vo);
  if(keys.length){h+='<div class="scroll"><table class="tbl"><thead><tr><th>'+tw('vsvs')+'</th><th>'+tw('n')+'</th><th>'+tw('verdict')+'</th></tr></thead><tbody>';
