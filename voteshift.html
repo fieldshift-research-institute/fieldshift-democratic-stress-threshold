@@ -64,13 +64,14 @@ var TW={
   prot:"Protokoll VS-WORLD v{v} låst",board:"Poängtabell",model:"Modell",n:"Val",brier:"Brier (lägre bättre)",mae:"Medelfel, p.e.",logs:"Log score",
   verdict:"Bättre än VoteShift?",vsvs:"VoteShift mot",early:"för tidigt att avgöra",better:"VoteShift bättre",notshown:"inte visat",of:"av",
   none:"Inga val är poängsatta ännu. De första prognoserna låses i december 2026.",
+  newNote:"Resultaten i den här gruppen får inte användas som stöd för att VoteShift är bättre än M0. M0 får sämsta möjliga Brier när alla kandidater är nya och inga övriga finns på valsedeln.",
   noneA:"Inga val med mätningar är poängsatta ännu.",sepnote:"Grupperna redovisas var för sig enligt protokollet. Bara val med mätningar räknas mot kravet på minst 30 val, så det är för tidigt att avgöra vilken modell som är bäst.",
   cal:"Kommande val",date:"Valdag",country:"Land",office:"Val",system:"Valsystem",status:"Status",leg:"parlament",pres:"president",
   locks:"låses",locked:"låst",scored:"poängsatt",nodate:"datum ej fastställt",reserve:"reservmodell – inga mätningar",reserveNew:"reservmodell – nya kandidater, ingen information om styrkeförhållandet",nc:"icke-konkurrensutsatt",
   fc:"Låsta prognoser",share:"Röstandel",int80:"80 %-intervall",win:"P(flest röster)",thr:"P(över spärren)",polls:"mätningar",
   m:{VoteShift:"VoteShift",M0_previous:"M0: föregående val",M1_poll_average:"M1: enkelt mätningssnitt",M2:"Marknad",M3:"Prognosmakare"},
   newcand:"Varför 100 % på OTH? OTH betyder övriga. Det finns inga användbara mätningar inför valet, så reservmodellen utgår från förra valets resultat. Ingen av kandidaterna i tabellen ställde upp då, och därför hamnar alla röster på övriga. Siffrorna säger alltså ingenting om kandidaternas verkliga stöd. Det är en känd begränsning i det låsta protokollet. Prognosen ändras inte i efterhand och räknas i poängtabellen som alla andra.",
-  lockfile:"Låsfil",result:"Utfall",groups:{a:"med mätningar",b:"reservmodell",c:"icke-konkurrensutsatta"}},
+  lockfile:"Låsfil",result:"Utfall",groups:{a:"med mätningar",b:"reservmodell",b_new:"reservmodell för nya kandidater",c:"icke-konkurrensutsatta"}},
  en:{tab:"World: upcoming elections",h:"VoteShift worldwide: locked forecasts before every election",
   lead:"VoteShift makes a forecast for every national parliamentary and presidential election in the world. Each forecast is locked seven days before election day, given a SHA-256 hash and published on GitHub before anyone knows the result. After the election it is scored against the official result and compared with other models on the same election.",
   how:"How we decide whether VoteShift is the best",
@@ -78,13 +79,14 @@ var TW={
   prot:"Protocol VS-WORLD v{v} locked",board:"Scoreboard",model:"Model",n:"Elections",brier:"Brier (lower is better)",mae:"Mean error, pp",logs:"Log score",
   verdict:"Better than VoteShift?",vsvs:"VoteShift vs",early:"too early to tell",better:"VoteShift better",notshown:"not shown",of:"of",
   none:"No elections have been scored yet. The first forecasts lock in December 2026.",
+  newNote:"Results in this group may not be used as support for VoteShift being better than M0. M0 gets the worst possible Brier score when every candidate is new and there are no others on the ballot.",
   noneA:"No elections with polls have been scored yet.",sepnote:"The groups are reported separately, as the protocol requires. Only elections with polls count towards the minimum of 30, so it is too early to tell which model is best.",
   cal:"Upcoming elections",date:"Election day",country:"Country",office:"Election",system:"Electoral system",status:"Status",leg:"parliament",pres:"president",
   locks:"locks",locked:"locked",scored:"scored",nodate:"date not set",reserve:"fallback model – no polls",reserveNew:"fallback model – new candidates, no information on relative strength",nc:"non-competitive",
   fc:"Locked forecasts",share:"Vote share",int80:"80% interval",win:"P(most votes)",thr:"P(above threshold)",polls:"polls",
   m:{VoteShift:"VoteShift",M0_previous:"M0: previous election",M1_poll_average:"M1: simple poll average",M2:"Market",M3:"Forecaster"},
   newcand:"Why 100% for OTH? OTH means others. There are no usable polls for this election, so the fallback model starts from the previous result. None of the candidates in the table stood then, so the whole vote falls to others. The figures therefore say nothing about the candidates' actual support. This is a known limitation of the locked protocol. The forecast is not changed afterwards and counts in the scoreboard like every other forecast.",
-  lockfile:"Lock file",result:"Result",groups:{a:"with polls",b:"fallback model",c:"non-competitive"}}};
+  lockfile:"Lock file",result:"Result",groups:{a:"with polls",b:"fallback model",b_new:"fallback model for new candidates",c:"non-competitive"}}};
 var tw=function(k){return TW[LANG][k];};
 var T={
  sv:{eye:"FieldShift · VoteShift · forskningsprototyp",title:"VoteShift: vem vinner valet?",
@@ -191,11 +193,13 @@ function world(){
  if(!B.scored_elections){h+='<p>'+tw('none')+'</p>';}
  else{
   if((B.group_a||0)<30)h+='<p class="note">'+tw('sepnote')+'</p>';
-  // protokollet (scoring.groups): grupp a, b och c redovisas var för sig
-  ['a','b','c'].forEach(function(g){
-  var rows=(B.table||[]).filter(function(r){return r.group===g;}), gl=tw('groups')[g];
+  // protokollet (scoring.groups): grupperna redovisas var för sig; en okänd grupp visas sist med sitt id
+  var gs=['a','b','b_new','c'];(B.table||[]).forEach(function(r){if(gs.indexOf(r.group)<0)gs.push(r.group);});
+  gs.forEach(function(g){
+  var rows=(B.table||[]).filter(function(r){return r.group===g;}), gl=tw('groups')[g]||String(g);
   if(!rows.length){if(g==='a')h+='<p>'+tw('noneA')+'</p>';return;}
-  h+='<h4 style="margin:14px 0 6px">'+gl.charAt(0).toUpperCase()+gl.slice(1)+'</h4>';
+  h+='<h4 style="margin:14px 0 6px">'+esc(gl.charAt(0).toUpperCase()+gl.slice(1))+'</h4>';
+  if(g==='b_new')h+='<p class="note">'+tw('newNote')+'</p>';
   h+='<div class="scroll"><table class="tbl"><thead><tr><th>'+tw('model')+'</th><th>'+tw('n')+'</th><th>'+tw('brier')+'</th><th>'+tw('mae')+'</th><th>'+tw('logs')+'</th></tr></thead><tbody>';
   rows.forEach(function(r){var nm=r.model.split(':');h+='<tr><td>'+esc((TW[LANG].m[nm[0]]||TW[LANG].m[nm[0].slice(0,2)]||nm[0])+(nm[1]?' ('+nm[1]+')':''))+'</td><td>'+r.elections+'</td><td>'+num(r.brier,4)+'</td><td>'+num(r.mae,2)+'</td><td>'+num(r.log,4)+'</td></tr>';});
   h+='</tbody></table></div>';
