@@ -1,6 +1,6 @@
 # VS-WORLD: avvikelser från protokollet
 
-Protokollet `config/protocol.json` (SHA-256 i `config/protocol.lock`) ändras inte. Här redovisas avvikelser i genomförandet och ändringar i verktygen, med datum och skäl. Ingen låst prognos ändras eller tas bort.
+Protokollet `config/protocol.json` (SHA-256 i `config/protocol.lock`) ändras inte. En ny regel införs bara som en ny protokollversion i en egen fil (D5). Här redovisas avvikelser i genomförandet och ändringar i verktygen, med datum och skäl. Ingen låst prognos ändras eller tas bort.
 
 ## D1 (registrerad 2026-12-13): Gambia låstes utanför protokollets urval
 
@@ -38,3 +38,14 @@ Thomas beslut 2026-12-13: "Alla låsningar måste ske automatiskt enligt plan".
 - **Hur:** låsningen gjordes av jobbet `vsworld-autolock` (D3) i en monitorkörning som startades för hand (`workflow_dispatch`) på Thomas uppdrag. Den automatiska låsningen fanns inte före 2026-12-13.
 - **Låsningens tidpunkt:** låsningen gjordes fem dagar efter låsdagen och två dagar före valet. Det är tillåtet enligt protokollets regel `lock.late`, eftersom den gjordes mer än en dag före valet.
 - **Hantering:** som för Gambia (D1) står låsningen kvar orörd och poängsätts, i enlighet med regeln `claim_rule.no_cherry_picking`. Prognosen hör till grupp b. Om valet ska redovisas särskilt avgör Thomas.
+
+## D5 (beslutad 2026-12-25): protokoll v1.1, regel för nya kandidater
+
+Thomas beslut 2026-12-25: regeln godkänd. Beslutet togs före Serbiens presidentval 2026-12-27 och bygger inte på något utfall.
+
+- **Skäl:** i v1 får nya kandidater 0 i reservmodellen. I underlaget för Serbien ställde ingen av kandidaterna upp förra gången, så "övriga" fick 100 % trots att inga övriga finns på valsedeln.
+- **Ny version:** `config/protocol_v1_1.json`, SHA-256 `b798d01572f9c4fd8729d67e7509049bbb66fbd541b76274e8958d37fc58bf8d` (`config/protocol_v1_1.lock`). Protokoll v1 och dess låsning är oförändrade.
+- **Regeln (`model_fallback_new`):** den används när reservmodellen gäller och de återkommande kandidaterna hade mindre än 50 % tillsammans. De återkommande behåller sin andel. Resten fördelas slumpmässigt mellan de nya, där alla fördelningar är lika sannolika. "Övriga" får 0 när hela valsedeln är listad (`ballot_complete`).
+- **Gäller från:** prognoser som låses efter att v1.1 har införts på main. Gambia, Dominica och Serbien hör till v1. Deras låsningar ändras inte och poängsätts som de är.
+- **Redovisning:** valen får en egen grupp, `b_new`. M0 är oförändrad och får sämsta möjliga Brier när alla kandidater är nya. Resultat i gruppen får därför inte användas som stöd för att VoteShift är bättre än M0.
+- **Begränsning:** regeln gör inte prognosen träffsäkrare. Den anger att information saknas. Gränsen 50 % är ett val, inte ett uppmätt värde.

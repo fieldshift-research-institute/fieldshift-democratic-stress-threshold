@@ -57,7 +57,9 @@ def tree_fingerprint(commit):
 def read_forecasts(commit="HEAD"):
     """Return (entries, problems). Every lock that fails verification is reported and left out (fail-closed)."""
     sha = resolve(commit)
-    protocol_lock = json.loads(read_blob(sha, f"{PREFIX}/config/protocol.lock"))
+    # Every committed protocol version (deviations.md D5): a lock must carry the hash of one of them.
+    names = _git("ls-tree", "-r", "--name-only", sha, "--", f"{PREFIX}/config").stdout.decode().splitlines()
+    protocols = {json.loads(read_blob(sha, p))["sha256"] for p in names if p.endswith(".lock")}
     entries, problems = [], []
     scores = {p.rsplit("/", 1)[-1]: p for p in list_files(sha, "scores")}
     for path in list_files(sha, "locks"):
@@ -69,8 +71,8 @@ def read_forecasts(commit="HEAD"):
         if not verify_lock(lock):
             problems.append(f"{path}: SHA-256 does not match (lock rejected)")
             continue
-        if lock.get("protocol_sha256") != protocol_lock.get("sha256"):
-            problems.append(f"{path}: protocol hash differs from config/protocol.lock")
+        if lock.get("protocol_sha256") not in protocols:
+            problems.append(f"{path}: protocol hash matches no config/*.lock")
             continue
         vs = lock["models"].get("VoteShift", {})
         score = None

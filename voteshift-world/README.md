@@ -1,6 +1,6 @@
 # VS-WORLD: VoteShift för nationella val i hela världen
 
-**Status:** prospektiv studie från 2026-11-28. Varje prognos låses och publiceras före valdagen och poängsätts mot det officiella resultatet. Protokollet `config/protocol.json` är låst med SHA-256 i `config/protocol.lock`.
+**Status:** prospektiv studie från 2026-11-28. Varje prognos låses och publiceras före valdagen och poängsätts mot det officiella resultatet. Protokoll v1.1 (`config/protocol_v1_1.json`, låst i `config/protocol_v1_1.lock`) gäller prognoser som låses från och med 2026-12-25. Protokoll v1 (`config/protocol.json`, låst i `config/protocol.lock`) är oförändrat och gäller tidigare låsningar. Skillnaden beskrivs i `deviations.md`, D5.
 
 ## Hur det fungerar
 1. **Kalender:** `data/calendar_*.json` innehåller alla nationella parlaments- och presidentval med källor. Den uppdateras varje vecka.
@@ -15,6 +15,7 @@
 |---|---|
 | VoteShift | PollEngine B2 (tidsvikt, urvalsvikt, max 3 mätningar per institut, huseffekter) och 20 000 simuleringar |
 | VoteShift reserv | Används när mätningar saknas: föregående resultat med dubbel osäkerhet, märkt och poängsatt separat |
+| VoteShift reserv, nya kandidater (v1.1) | Används när mätningar saknas och de återkommande kandidaterna hade under 50 % tillsammans: resten av rösterna fördelas slumpmässigt mellan de nya. Alla på den officiella valsedeln listas i underlaget och `"ballot_complete": true` sätts när listan är fullständig. Redovisas som grupp `b_new` |
 | M0 | Föregående valresultat |
 | M1 | Enkelt snitt av mätningar de sista 14 dagarna |
 | M2 | Prediktionsmarknadens pris vid låsningen (bara vinnaren) |
