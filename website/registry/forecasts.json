@@ -388,5 +388,5 @@
  "generated_by": "tools/sync_research_registry.py",
  "note": "Generated from committed, hash-verified VS-WORLD lock files. Do not edit by hand.",
  "schema": "fsri-registry/forecasts/1",
- "source_tree": "0229786f80e6f6dcdfeb775f1378d9e4fdc36d8d"
+ "source_tree": "e74bb72c819aeca16cb3bb2ec34a0bedb600a57c"
 }
