@@ -1,7 +1,7 @@
 {
  "board": {
   "group_a": 0,
-  "protocol_sha256": "9b0e6b1ac82c3b7183b860d94297c2109eb57cfd2ef0a129e70a2afbea28f5b4",
+  "protocol_sha256": "b798d01572f9c4fd8729d67e7509049bbb66fbd541b76274e8958d37fc58bf8d",
   "scored_elections": 2,
   "table": [
    {
@@ -388,5 +388,5 @@
  "generated_by": "tools/sync_research_registry.py",
  "note": "Generated from committed, hash-verified VS-WORLD lock files. Do not edit by hand.",
  "schema": "fsri-registry/forecasts/1",
- "source_tree": "e74bb72c819aeca16cb3bb2ec34a0bedb600a57c"
+ "source_tree": "1f50cfa8635f75a4ccaf1d741da00f5423ca59e8"
 }

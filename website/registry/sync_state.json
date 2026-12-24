@@ -22,7 +22,7 @@
   "registry:works#content": "155302b80aef75c1d1e084026ef254c1515db3a9867a952a3e9ae9e4fd7f96b3",
   "security": "086b69622abaced0e2892db083b942b5278bb1577a045792d5a75b47df7d9e16",
   "templates": "a412dce9fff5f4eea1c4ced6e19151db09a4af6c1e403e97428cace74b23217c",
-  "vsworld": "e74bb72c819aeca16cb3bb2ec34a0bedb600a57c",
+  "vsworld": "1f50cfa8635f75a4ccaf1d741da00f5423ca59e8",
   "zenodo": "63afbb51cce591a6f1a543bdacef9ed571ce3088ff6b28c73259622b08038b92"
  },
  "schema": "fsri-sync-state/1"
