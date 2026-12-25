@@ -1,0 +1,87 @@
+/* Normative Congruence & Protection Capacity Lab. A separate stylesheet: fsri.css and other labs stay unchanged.
+   Series colours are checked for colour-vision deficiency in light and dark; series also differ by symbol, dash or hatching, and
+   every chart has a table. No inline styles (CSP style-src 'self'). */
+:root { --nvc-1: #2b63b5; --nvc-2: #a04a38; --nvc-3: #c98a12; --nvc-4: #15937c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nvc-1: #6a9ae8; --nvc-2: #c9573a; --nvc-3: #c0951f; --nvc-4: #2f9d8a; } }
+:root[data-theme="dark"] { --nvc-1: #6a9ae8; --nvc-2: #c9573a; --nvc-3: #c0951f; --nvc-4: #2f9d8a; }
+.nvc-banner { border-left: 4px solid var(--terracotta); padding: 0.5rem 0.9rem; margin: 0.6rem 0; background: var(--paper-2); }
+.nvc-subnav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; padding: 0; margin: 0.9rem 0; }
+.nvc-subnav a { display: inline-block; padding: 0.4rem 0.75rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; line-height: 1.5; }
+.nvc-subnav a[aria-current="page"] { background: var(--navy); color: var(--paper); border-color: var(--navy); font-weight: 600; }
+.nvc-list > li + li { margin-top: 0.5rem; }
+.nvc-list li { max-width: 46rem; }
+.nvc-url { overflow-wrap: anywhere; font-size: 0.85em; }
+.nvc-tool fieldset { border: 1px solid var(--rule); padding: 0.6rem 0.9rem; margin: 0; min-width: 0; }
+.nvc-tool legend { font-weight: 600; padding: 0 0.3rem; }
+.nvc-panels { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.nvc-control { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.75rem; margin: 0 0 0.7rem; }
+.nvc-control label { font-weight: 600; }
+.nvc-control input, .nvc-control select { grid-column: 1 / -1; width: 100%; font: inherit; min-height: 32px; }
+.nvc-control select, .nvc-control input[type="number"] { padding: 0.25rem 0.4rem; color: var(--ink); background: var(--white); border: 1px solid var(--rule); }
+.nvc-control input[type="range"] { accent-color: var(--nvc-1); }
+.nvc-control output { font-variant-numeric: tabular-nums; }
+.nvc-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0; }
+.nvc-button { font: inherit; font-weight: 600; padding: 0.4rem 0.9rem; min-height: 40px; border: 2px solid var(--navy); border-radius: 4px;
+  background: var(--navy); color: var(--paper); cursor: pointer; }
+.nvc-button.secondary { background: transparent; color: var(--navy); }
+.nvc-button[disabled] { opacity: 0.55; cursor: default; }
+.nvc-tool :focus-visible, .nvc-subnav a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.nvc-summary { font-weight: 600; max-width: 46rem; }
+.nvc-tool td, .nvc-tool tbody th { font-variant-numeric: tabular-nums; }
+.nvc-tool .nvc-numbers td, .nvc-tool .nvc-numbers thead th:not(:first-child) { text-align: right; }
+.nvc-note { font-size: 0.9em; color: var(--ink-2); max-width: 46rem; }
+span.nvc-note { font-weight: 400; }
+.table-wrap + .nvc-note { margin-top: 0.75rem; }
+.nvc-check { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0 0 0.7rem; }
+.nvc-check input { width: 1.25rem; height: 1.25rem; margin: 0.2rem 0 0; flex: none; accent-color: var(--nvc-1); }
+.nvc-control input[type="text"], .nvc-control input[type="date"], .nvc-control input[type="file"] { padding: 0.25rem 0.4rem; color: var(--ink); background: var(--white); border: 1px solid var(--rule); min-width: 0; }
+.nvc-control select { min-width: 0; max-width: 100%; }
+.nvc-tight { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 1rem; }
+.nvc-tool details { border: 1px solid var(--rule); padding: 0.4rem 0.9rem; }
+.nvc-tool summary { font-weight: 600; cursor: pointer; min-height: 32px; }
+.nvc-tool progress { width: 100%; max-width: 46rem; height: 0.6rem; accent-color: var(--nvc-1); }
+.nvc-empty { border: 1px dashed var(--ink-3); padding: 0.7rem 0.9rem; max-width: 46rem; margin: 0; }
+.nvc-panel-result { font-weight: 600; margin: 0; }
+.nvc-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.6rem 0; }
+.nvc-tags li { border: 1px solid var(--ink-3); border-radius: 3px; padding: 0.1rem 0.5rem; font-size: 0.82em; font-weight: 600; letter-spacing: 0.02em; }
+.nvc-tags .nvc-prereg { border: 2px dashed var(--terracotta); }
+.nvc-chart { margin-inline: 0; max-width: 46rem; }
+.nvc-chart figcaption { font-weight: 600; margin-bottom: 0.25rem; }
+.nvc-plot { display: block; width: 100%; height: auto; }
+.nvc-plot text { fill: var(--ink-2); font-size: 12px; }
+.nvc-plot .grid { stroke: var(--rule); stroke-width: 1; }
+.nvc-plot .axis { stroke: var(--ink-3); stroke-width: 1; }
+.nvc-plot .truth { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; }
+.nvc-plot .l1, .nvc-plot .l2, .nvc-plot .l3, .nvc-plot .l4 { fill: none; stroke-width: 2; }
+.nvc-plot .l1 { stroke: var(--nvc-1); }
+.nvc-plot .l2 { stroke: var(--nvc-2); stroke-dasharray: 7 4; }
+.nvc-plot .l3 { stroke: var(--nvc-3); stroke-dasharray: 2 4; }
+.nvc-plot .l4 { stroke: var(--nvc-4); stroke-dasharray: 10 3 2 3; }
+.nvc-plot .m1, .nvc-plot .m2, .nvc-plot .m3, .nvc-plot .m4 { stroke: var(--paper); stroke-width: 2; paint-order: stroke; }
+.nvc-plot .m1 { fill: var(--nvc-1); }
+.nvc-plot .m2 { fill: var(--nvc-2); }
+.nvc-plot .m3 { fill: var(--nvc-3); }
+.nvc-plot .m4 { fill: var(--nvc-4); }
+.nvc-plot .fX { fill: var(--nvc-1); }
+.nvc-plot .fN { fill: var(--nvc-2); }
+.nvc-plot .fM { stroke: var(--ink-3); stroke-width: 1; }
+.nvc-plot .hatch-bg { fill: var(--paper); }
+.nvc-plot .hatch { fill: var(--ink-3); }
+.nvc-plot text.inX, .nvc-plot text.inN { fill: #ffffff; font-weight: 600; }
+:root[data-theme="dark"] .nvc-plot text.inX, :root[data-theme="dark"] .nvc-plot text.inN { fill: #10151d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nvc-plot text.inX, :root:not([data-theme="light"]) .nvc-plot text.inN { fill: #10151d; } }
+.nvc-plot text.inM { font-weight: 600; fill: var(--ink); stroke: var(--paper); stroke-width: 5px; paint-order: stroke; }
+.nvc-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; padding: 0; margin: 0.25rem 0; font-size: 0.92em; }
+.nvc-legend svg.nvc-key { display: inline-block; width: 34px; height: 16px; margin-right: 0.4rem; vertical-align: middle; }
+.nvc-relations { list-style: none; padding: 0; margin: 0; max-width: 46rem; display: grid; gap: 0.75rem; }
+.nvc-relations li { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.6rem; align-items: center; max-width: none; }
+.nvc-relations .nvc-node { border: 1px solid var(--ink-3); border-radius: 4px; padding: 0.6rem 0.75rem; background: var(--white); height: 100%; }
+.nvc-relations .nvc-arrow { text-align: center; font-size: 0.88em; color: var(--ink-2); border-bottom: 2px dashed var(--ink-3); padding-bottom: 0.15rem; }
+@media (max-width: 40rem) { .nvc-relations li { grid-template-columns: 1fr; gap: 0.3rem; border-left: 2px dashed var(--ink-3); padding-left: 0.7rem; } .nvc-relations .nvc-arrow { text-align: left; border: 0; } }
+.nvc-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); margin-top: 1rem; }
+.nvc-cards .card { gap: 0.4rem; }
+.nvc-cards .card[hidden] { display: none; }
+.nvc-cards .card h3 { font-size: 1.05rem; margin: 0; overflow-wrap: anywhere; }
+.nvc-cards dl { margin: 0; }
+.nvc-cards dt { font-weight: 600; font-size: 0.88em; margin-top: 0.4rem; }
+.nvc-cards dd { margin: 0; overflow-wrap: anywhere; }

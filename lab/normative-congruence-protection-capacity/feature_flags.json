@@ -1,0 +1,10 @@
+{
+ "schema": "fsri-nvc-flags/1",
+ "flags": {
+  "NVC_PREVIEW": true,
+  "NVC_EMPIRICAL_DATA": false,
+  "NVC_LIVE_SIGNAL": false,
+  "NVC_DATA_COLLECTION": false
+ },
+ "note": "Only NVC_PREVIEW may be true. The generator stops the build if any of the other three is switched on."
+}

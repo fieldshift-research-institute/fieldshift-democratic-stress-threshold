@@ -635,6 +635,15 @@
    "reference": "FSRI-B19"
   },
   {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
+   "content_sha256": "19406c054ce5c5d629b8bd28952a4ab2ea5a5fa5da25b6b0e0155a5177c3e5b0",
+   "date": "2026-12-25",
+   "entry_id": "FSRI-TOOL-NORMATIVE-CONGRUENCE",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B50"
+  },
+  {
    "approved_by": "quotes.py verification under owner mandate FSRI-B19",
    "change_category": "A",
    "content_sha256": "ae795cebd08b0b4c184d39a04113405977a91e5af8de99c1b9ccb494adc658d8",

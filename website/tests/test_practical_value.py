@@ -113,7 +113,8 @@ class T02_Pages(unittest.TestCase):
         tool_pages = [f for f in files() if gate.LAB_PAGE.match(f) and not f.split("/")[1].startswith("index")
                       and not f.split("/")[1].startswith(("political-power-institutional-resilience",
                                                           "economic-security-transition-capacity",
-                                                          "ai-cyber-resilience"))]  # FS-ACR-01: test_acr.py checks its section
+                                                          "ai-cyber-resilience",  # FS-ACR-01: test_acr.py checks its section
+                                                          "normative-congruence-protection-capacity"))]  # FS-NVC-01: test_nvc.py
         self.assertGreaterEqual(len(tool_pages), 10)
         tools = {e["id"]: e for e in read_json(REGISTRY / "tools.json")["entries"]}
         by_page = {}

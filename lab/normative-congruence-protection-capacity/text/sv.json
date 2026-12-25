@@ -1,0 +1,1066 @@
+{
+ "module_name": "Normativ kongruens och faktisk skyddskapacitet",
+ "banner": "SYNTETISK DEMONSTRATION. INTE EMPIRISKT VALIDERAD.",
+ "label": "Alla siffror från modellerna är påhittade. De beskriver inget parti, inget land, ingen myndighet och ingen person, och inget här är en varningssignal.",
+ "tags": [
+  "FALLKANDIDAT",
+  "HYPOTESGENERERANDE",
+  "SYNTETISK DEMONSTRATION",
+  "INTE EMPIRISKT VALIDERAD"
+ ],
+ "prereg_tag": "Förregistrering: INTE REGISTRERAD",
+ "tags_label": "Forskningsstatus",
+ "subnav_label": "Sidor i labbet Normativ kongruens och faktisk skyddskapacitet",
+ "about_heading": "Om labbet",
+ "ingress": "Kan politiska referenspunkter förskjutas medan en persons egen ståndpunkt är oförändrad, och vad händer samtidigt med människors faktiska tillgång till skydd och med institutionell kontroll? Labbet gör frågan prövbar. Det besvarar den inte.",
+ "pv_note": "Förmodad nytta. Den har inte prövats med användare.",
+ "practical_value": [
+  "Håller isär en uttalad värdering, ett antaget beslut, faktisk tillgång och en försvagad procedur, så att det ena inte tas som bevis för det andra.",
+  "Visar hur mycket okända ärenden kan ändra ett mått på tillgång, innan måttet används i en jämförelse.",
+  "Låter en forskare se i förväg när en studiedesign ger falska fynd, till exempel med få reformer eller en gemensam orsak."
+ ],
+ "controls": {
+  "reset": "Återställ",
+  "json": "Exportera JSON",
+  "csv": "Exportera CSV",
+  "note": "Exporten innehåller syntetiska värden, indata och version. Filen skapas i din webbläsare. Inget skickas eller sparas.",
+  "preset": "Exempel",
+  "custom": "Egna värden",
+  "na": "inte mätt",
+  "yes": "ja",
+  "no": "nej",
+  "unknown": "okänt",
+  "undefined": "ej definierat",
+  "invalid": "Inget resultat. Ogiltiga indata: {r}"
+ },
+ "card": {
+  "meta": "Fördjupning av CapacityShift · syntetiska data · fallkandidat",
+  "enter": "Öppna labbet"
+ },
+ "nojs": "Den interaktiva delen kräver JavaScript. Tabellerna på sidan visar modellens referensvärden utan det.",
+ "na": "ej definierat",
+ "interval": "{a} till {b}",
+ "pages": {
+  "overview": {
+   "title": "Normativ kongruens och faktisk skyddskapacitet",
+   "nav": "Översikt",
+   "lead": "En syntetisk forskningsmodul om tre skilda saker: politisk förflyttning, faktisk tillgång och institutionell procedur.",
+   "description": "Syntetisk forskningsmodul: politiska referenspunkter, faktisk tillgång och institutionell procedur, var för sig. Fallkandidat, inte empiriskt validerad."
+  },
+  "moving_map": {
+   "title": "Simulator: Moving Map",
+   "nav": "Moving Map",
+   "lead": "Flytta en aktör, en persons egen ståndpunkt, den uppfattade referenspunkten och den uppfattade gränsen. Var och en rör sig bara när du flyttar den.",
+   "description": "Flytta fyra skilda storheter på en fast skala och se skillnaderna."
+  },
+  "capacity": {
+   "title": "Kapacitetssimulator",
+   "nav": "Kapacitet",
+   "lead": "Hur många av dem som formellt har rätt fick faktisk tillgång i tid, och hur mycket kan de okända ärendena ändra svaret?",
+   "description": "Tillgång, belagd utebliven tillgång och okänt för en kohort, med gränser i stället för gissningar."
+  },
+  "commitment_action": {
+   "title": "Matris: åtagande och handling",
+   "nav": "Åtagande–handling",
+   "lead": "Jämför vad en aktör åtog sig med vad samma aktör gjorde. Utan giltig matchning finns ingen slutsats.",
+   "description": "Matcha syntetiska åtaganden och handlingar på aktör, fråga, målgrupp, villkor, mandat och tid."
+  },
+  "boundary_cases": {
+   "title": "Gränsfallslabb: DemShift",
+   "nav": "Gränsfall",
+   "lead": "Vad en politik syftar till är en fråga. Om procedurer försvagats är en annan, och den kräver egna belägg.",
+   "description": "Klassa belägg om procedurer. Politikens riktning ändrar aldrig resultatet."
+  },
+  "case_observatory": {
+   "title": "Fallobservatorium och evidens",
+   "nav": "Fall och evidens",
+   "lead": "Utgångsfallet, källorna och vad var och en av dem kan och inte kan styrka.",
+   "description": "Tidslinje, påståenden och källregister för fallkandidaten, med tomma paneler där uppgifter saknas."
+  },
+  "methods": {
+   "title": "Forskningsmetod och hypoteser",
+   "nav": "Metod",
+   "lead": "Fyra hypoteser, vad som skulle tala emot var och en, och vad som måste beslutas innan några data samlas in.",
+   "description": "Hypoteser, kodbok, processpårning, intervjuer, analysplan och begränsningar."
+  },
+  "simulation_bench": {
+   "title": "Simuleringsbänk",
+   "nav": "Simuleringsbänk",
+   "lead": "Generera data där sanningen är känd och se hur ofta metoden får rätt.",
+   "description": "Monte Carlo-prövning av de tänkta metoderna på genererade data, körd i webbläsaren."
+  }
+ },
+ "preset_names": {
+  "movement": {
+   "S1": "S1: aktören flyttar, egen ståndpunkt ligger kvar",
+   "S2": "S2: egen ståndpunkt flyttar, referensen ligger kvar",
+   "S3": "S3: allt rör sig tillsammans",
+   "S4": "S4: inget rör sig",
+   "S5": "S5: gränsen mättes inte från början"
+  },
+  "capacity": {
+   "A": "A: tillgången sjunker, allt är känt",
+   "B": "B: mer statliga resurser, samma tillgång",
+   "C": "C: reglerna för vem som har rätt ändras",
+   "D": "D: 20 av 100 ärenden är okända",
+   "E": "E: ingen har längre rätt"
+  },
+  "boundary": {
+   "restrictive_ok": "Restriktiv politik, kontrollen fungerar",
+   "generous_weakened": "Mer generös politik, belagt svagare kontroll",
+   "analogy": "En moralisk analogi, inget institutionellt ingrepp",
+   "unknown": "En påstådd brist, ingen oberoende källa"
+  }
+ },
+ "overview": {
+  "status": {
+   "caption": "Status, var och en på sin egen axel",
+   "cols": [
+    "Axel",
+    "Nuläge"
+   ],
+   "axes": {
+    "software": "Programvara",
+    "research": "Forskning",
+    "evidence": "Data",
+    "preregistration": "Förregistrering",
+    "publication": "Publicering"
+   },
+   "values": {
+    "TESTED": "Motorn verifierad på syntetiska data",
+    "CASE_CANDIDATE": "Fallkandidat",
+    "SYNTHETIC_ONLY": "Enbart syntetiska, inte empiriskt validerade",
+    "DRAFT": "Inte registrerad. Ett privat utkast finns.",
+    "PREVIEW": "Förhandsversion för ägarens granskning",
+    "PRODUCTION": "Publicerad efter ägarens godkännande"
+   },
+   "note": "Godkända programtester höjer aldrig forskningsstatusen."
+  },
+  "question_heading": "Forskningsfråga",
+  "question": "Under vilka förutsättningar kan politiska referenspunkter och legitimitetsgränser förskjutas medan individens egen sakposition förblir stabil, och hur utvecklas samtidigt faktiskt handlingsutrymme och institutionella kontrollfunktioner?",
+  "layers_heading": "Tre skilda lager, aldrig en totalpoäng",
+  "layers_cols": [
+   "Lager",
+   "Vad det gäller",
+   "Vad det inte visar",
+   "Verktyg"
+  ],
+  "layers_rows": [
+   [
+    "Moving Map",
+    "Aktörens position A, egen ståndpunkt O, uppfattad referenspunkt R_demo och uppfattad gräns B_demo.",
+    "Att en ändring i A orsakar en ändring i R eller B.",
+    "moving_map"
+   ],
+   [
+    "CapacityShift",
+    "Faktisk tillgång för dem som formellt har rätt, skilt från institutionens mandat och resurser.",
+    "Att mer statlig kapacitet betyder mindre individuell tillgång, eller tvärtom.",
+    "capacity"
+   ],
+   [
+    "DemShift",
+    "Om procedurer som överprövning och likabehandling försvagats, med oberoende belägg.",
+    "Att en restriktiv politik är demokratisk erosion.",
+    "boundary_cases"
+   ]
+  ],
+  "layers_note": "R_demo och B_demo är demonstrationsvärden. De är inte Moving Maps enkätinstrument, och labbet ändrar inget i de befintliga modellerna.",
+  "map_heading": "Hypotetiska samband",
+  "map_lead": "Varje pil är en fråga, inget fynd. Ingen har prövats på verkliga data.",
+  "map_rows": [
+   [
+    "H1",
+    "Ändrad position hos aktören (ΔA)",
+    "Nästa uppfattade referenspunkt (R)"
+   ],
+   [
+    "H2",
+    "Verifierat gap mellan åtagande och handling",
+    "Lägre upplevd kongruens"
+   ],
+   [
+    "H3",
+    "Mer administrativ börda",
+    "Mindre praktisk tillgång senare (C)"
+   ],
+   [
+    "H4",
+    "Uttrycklig rättighetsförnekelse och försvagad procedur, tillsammans",
+    "Ett separat, senare institutionellt utfall"
+   ]
+  ],
+  "map_arrow": "kan föregå",
+  "kinds_heading": "Fyra slags utsagor",
+  "kinds_cols": [
+   "Slag",
+   "Innebörd",
+   "I labbet"
+  ],
+  "kinds_rows": [
+   [
+    "Observation",
+    "Något som en källa visar.",
+    "Några beslut och datum, vart och ett med källa och hur långt det kontrollerats."
+   ],
+   [
+    "Hypotes",
+    "Något som kan visa sig vara fel.",
+    "H1 till H4, alla oprövade."
+   ],
+   [
+    "Syntetiskt experiment",
+    "En prövning av en metod på påhittade data.",
+    "Alla simulatorer och simuleringsbänken."
+   ],
+   [
+    "Empiriskt resultat",
+    "En mätning av verkligheten.",
+    "Inga."
+   ]
+  ],
+  "parts_heading": "Verktyg",
+  "limits_heading": "Begränsningar",
+  "limits": [
+   "Utgångsfallet är en opinionstext. Den är ingen observation av ett asylbeslut, ett partis motiv eller demokratisk tillbakagång.",
+   "Ändrad sakpolitik är inte i sig demokratisk erosion. Samma beviskrav gäller alla politiska aktörer.",
+   "Varje del har en etablerad forskningslitteratur. Om en pilot inte visar ett avgränsat mervärde förblir labbet en beskrivande modul."
+  ]
+ },
+ "moving_map": {
+  "tool_heading": "Flytta markörerna",
+  "js": {
+   "t0": "Tidpunkt 0",
+   "t1": "Tidpunkt 1",
+   "names": {
+    "A": "A: aktörens position",
+    "O": "O: egen ståndpunkt",
+    "R_demo": "R_demo: uppfattad referenspunkt",
+    "B_demo": "B_demo: uppfattad gräns"
+   },
+   "missing": "inte mätt",
+   "chart": "Position vid tidpunkt 0 och 1",
+   "desc": "Fyra skilda linjer på en fast skala från 0 till 10. Tabellen nedanför visar samma tal.",
+   "y": "0 = minst restriktivt, 10 = mest restriktivt",
+   "caption": "Värden och skillnader",
+   "cols": [
+    "Storhet",
+    "t0",
+    "t1",
+    "Ändring"
+   ],
+   "rel": "O − R_demo: egen ståndpunkt relativt referensen",
+   "s_rel": "Personens egen ståndpunkt ändrades inte, men läget relativt referenspunkten gick från {a} till {b}.",
+   "s_own": "Personens egen ståndpunkt ändrades med {d}. Relativt referenspunkten gick den från {a} till {b}.",
+   "s_same": "Varken personens egen ståndpunkt eller dess läge relativt referenspunkten ändrades.",
+   "s_na": "Egen ståndpunkt eller referenspunkt saknas, så det relativa läget kan inte beräknas.",
+   "compare": "Jämför exemplen: ändring från tidpunkt 0 till 1",
+   "cmp_cols": [
+    "Exempel",
+    "A",
+    "O",
+    "R_demo",
+    "B_demo",
+    "O − R_demo"
+   ]
+  },
+  "ref_heading": "Definitioner",
+  "ref_cols": [
+   "Symbol",
+   "Betydelse i demonstrationen"
+  ],
+  "ref_rows": [
+   [
+    "A",
+    "En politisk aktörs konkreta position i en påhittad sakfråga."
+   ],
+   [
+    "O",
+    "Respondentens egen ståndpunkt i samma fråga."
+   ],
+   [
+    "R_demo",
+    "Var respondenten tror att en typisk väljare står. Inte den faktiska opinionen."
+   ],
+   [
+    "B_demo",
+    "Den övre gränsen för vad respondenten tror är allmänt godtaget. Ett hypotetiskt värde, ingen uppmätt norm och inget omdöme om vad som är rätt."
+   ]
+  ],
+  "read_heading": "Så läser du den",
+  "read": [
+   "Skalan är fast. Den centreras aldrig om mellan tidpunkterna.",
+   "Ingen storhet beräknas ur en annan. Att flytta A flyttar inte R_demo eller B_demo.",
+   "Ett värde som saknas förblir saknat. Det läses aldrig som noll.",
+   "Forskning tyder på att människors bild av andra färgas av den egna ståndpunkten. En verklig studie måste visa att O, R och B går att skilja åt."
+  ]
+ },
+ "capacity": {
+  "tool_heading": "En kohort, ett steg, två tidpunkter",
+  "js": {
+   "step": "Steg i processen",
+   "steps": [
+    "Få en ansökan registrerad",
+    "Få ärendet prövat",
+    "Få ett beslut överprövat"
+   ],
+   "t0": "Tidpunkt 0",
+   "t1": "Tidpunkt 1",
+   "X": "X: fick tillgång i tid",
+   "N": "N: belagd utebliven tillgång",
+   "M": "M: okänt",
+   "excluded": "Formellt uteslutna",
+   "E": "E: formellt berättigade (X + N + M)",
+   "known": "Vi vet vilka som formellt har rätt",
+   "def": "Samma definition av vem som har rätt vid båda tidpunkterna",
+   "mix": "Liknande ärendemix vid båda tidpunkterna",
+   "comparable": "Jämförbarhet",
+   "chart": "Andel av de berättigade",
+   "desc": "En stapel per tidpunkt, delad i tillgång, belagd utebliven tillgång och okänt. Tabellen visar samma tal.",
+   "nobar": "{t}: ingen stapel. {why}",
+   "short_UNDEFINED_E0": "ej definierat",
+   "short_DENOMINATOR_UNKNOWN": "okänd nämnare",
+   "short_INVALID": "ogiltigt",
+   "E0": "Ingen har rätt, så någon andel är inte definierad. Det är varken 0 eller 100 %.",
+   "UNK": "Antalet berättigade är okänt, så ingen andel kan beräknas.",
+   "caption": "Antal och andelar",
+   "cols": [
+    "Storhet",
+    "t0",
+    "t1"
+   ],
+   "C": "C: andel med faktisk tillgång",
+   "G": "G: praktiskt gap",
+   "cov": "Täckning: andel med känt utfall",
+   "obs": "Andel med tillgång bland enbart kända ärenden",
+   "obs_note": "Andelen bland kända ärenden kan vilseleda om de okända ärendena skiljer sig från de kända.",
+   "point": "Tillgången ändrades med {d} procentenheter.",
+   "bounds": "Tillgången ändrades med någonting mellan {a} och {b} procentenheter. De okända ärendena avgör var.",
+   "nocmp": "De två tidpunkterna kan inte jämföras.",
+   "flag_def": "Definitionen av vem som har rätt har ändrats.",
+   "flag_mix": "Ärendemixen har ändrats. En skillnad kan bero på mixen.",
+   "flag_den": "Minst en tidpunkt saknar ett användbart antal berättigade.",
+   "state": "Institutionen (en separat påhittad serie)",
+   "mandate": "Har mandat",
+   "resources": "Resurser, timmar",
+   "workload": "Arbetsbelastning, timmar",
+   "ratio": "Resurser i förhållande till belastning",
+   "state_cap": "Institutionens egen kapacitet",
+   "state_note": "Värdena används aldrig i måtten på tillgång. Mer resurser kan följas av högre, lägre eller oförändrad tillgång."
+  },
+  "ref_heading": "De fem exemplen",
+  "ref_cols": [
+   "Exempel",
+   "C vid tidpunkt 0",
+   "C vid tidpunkt 1",
+   "G vid tidpunkt 1",
+   "Ändring, procentenheter"
+  ],
+  "ref_nocmp": "ej jämförbart",
+  "read_heading": "Vad tillgång betyder här",
+  "read": [
+   "Tillgång betyder att kunna genomföra steget i tid. Det betyder inte att skydd beviljades.",
+   "Alla som har tillgång väljer inte att ansöka. Att avstå är inte samma sak som att bli hindrad.",
+   "De som är formellt uteslutna visas separat. De är en regeländring, inget praktiskt gap.",
+   "Med okända ärenden finns inget enskilt tal, bara lägsta och högsta möjliga värde."
+  ]
+ },
+ "commitment_action": {
+  "tool_heading": "Syntetiska poster",
+  "js": {
+   "warn": "Använd bara påhittade aktörer. Skriv inte in namn eller uppgifter om verkliga personer. Allt försvinner när du lämnar sidan.",
+   "f_actor": "Åtagandets aktör",
+   "f_match": "Matchning",
+   "f_verdict": "Bedömning",
+   "all": "Alla",
+   "none": "Ingen bedömning",
+   "matches": {
+    "match": "match",
+    "no_match": "ingen match",
+    "unknown": "okänt"
+   },
+   "verdicts": {
+    "fulfilled": "uppfyllt",
+    "partly": "delvis",
+    "contradicted": "motsagt",
+    "undecidable": "ej avgörbart",
+    "not_applicable": "ej tillämpligt"
+   },
+   "blocked": {
+    "NO_MATCH": "Blockerad: ingen match",
+    "MATCH_UNKNOWN": "Blockerad: matchning okänd",
+    "UNKNOWN_VERDICT": "Blockerad: okänd bedömning"
+   },
+   "fields": {
+    "actor": "aktör",
+    "policy": "sakfråga",
+    "target": "målgrupp",
+    "condition": "villkor",
+    "mandate": "mandat",
+    "time": "tid",
+    "from": "gäller från",
+    "to": "gäller till",
+    "date": "datum",
+    "text": "text",
+    "source_status": "källstatus",
+    "event_id": "händelse-ID (samma händelse = samma ID)",
+    "reason": "motivering"
+   },
+   "sources": {
+    "synthetic": "syntetisk",
+    "alleged": "påstådd",
+    "primary_document": "primärdokument",
+    "unknown": "okänd"
+   },
+   "caption": "Par av åtagande och handling",
+   "cols": [
+    "Par",
+    "Aktörer",
+    "Matchning",
+    "Skiljer sig eller okänt",
+    "Bedömning",
+    "Händelse",
+    "Källa",
+    "Motivering"
+   ],
+   "empty": "Inget par passar filtret.",
+   "shown": "Visar {a} av {b} par.",
+   "twice": "samma händelse, räknas en gång",
+   "detail": "Granska ett par",
+   "d_caption": "Fält för fält",
+   "d_cols": [
+    "Fält",
+    "Åtagande",
+    "Handling"
+   ],
+   "sum_cap": "Sammanfattning av alla par",
+   "sum_cols": [
+    "Mått",
+    "Värde"
+   ],
+   "share_c": "Motsagda, av avgörbara",
+   "share_p": "Delvis uppfyllda, av avgörbara",
+   "share_u": "Ej avgörbara, av relevanta",
+   "of": "{p} ({a} av {n})",
+   "no_dec": "ej definierat (n = 0)",
+   "no_match": "Ej matchade, ingen slutsats",
+   "unk_match": "Matchning okänd, ingen slutsats",
+   "dup": "Upprepade rapporter om samma händelse, räknas inte igen",
+   "conf": "Rapporter som säger emot varandra, satta till ej avgörbart",
+   "sum_note": "En motsägelse är inget bevis för hyckleri eller motiv. Andra förklaringar: olika tolkning, principkonflikt, rättsliga villkor, koalitionskompromiss, mandat, kapacitet. Det finns ingen totalpoäng.",
+   "add_c": "Lägg till åtagande",
+   "add_a": "Lägg till handling",
+   "add_p": "Lägg till par",
+   "add": "Lägg till",
+   "com": "Åtagande",
+   "act": "Handling",
+   "verdict": "Din bedömning",
+   "blank": "Ett tomt fält betyder okänt.",
+   "added": "Lade till {id}.",
+   "refused": "Inte tillagt eller inläst: {r}",
+   "import": "Läs in en JSON-fil med poster",
+   "loaded": "Läste in {n} par.",
+   "badjson": "filen är inte giltig JSON",
+   "toobig": "filen är större än 1 MB",
+   "note": "JSON-exporten kan läsas in igen. CSV-exporten innehåller paren.",
+   "examples": {
+    "Actor P": "Aktör P",
+    "Actor Q": "Aktör Q",
+    "General public": "Allmänheten",
+    "review of decisions": "överprövning av beslut",
+    "group G1": "grupp G1",
+    "group G2": "grupp G2",
+    "none": "inget",
+    "national": "nationellt",
+    "local": "lokalt",
+    "Everyone in the group shall be able to have a decision reviewed.": "Alla i gruppen ska kunna få ett beslut överprövat.",
+    "A widely shared value, not a commitment by a party.": "En allmänt delad värdering, inget åtagande av ett parti.",
+    "The review right is kept and funded.": "Rätten till överprövning behålls och finansieras.",
+    "The review right is removed for the group.": "Rätten till överprövning tas bort för gruppen.",
+    "A second report of the same decision.": "En andra rapport om samma beslut.",
+    "The right is kept, with a shorter time limit.": "Rätten behålls, med kortare tidsfrist.",
+    "A decision with an unknown date.": "Ett beslut med okänt datum.",
+    "A local decision outside the national mandate.": "Ett lokalt beslut utanför det nationella mandatet.",
+    "A decision after the period of the commitment.": "Ett beslut efter åtagandets period.",
+    "A proposal that was never decided.": "Ett förslag som aldrig beslutades.",
+    "same actor, group, mandate and period": "samma aktör, grupp, mandat och period",
+    "the right was removed": "rätten togs bort",
+    "same event, second source": "samma händelse, andra källan",
+    "kept, but harder to use": "kvar, men svårare att använda",
+    "date unknown, so the match is unknown": "datum okänt, så matchningen är okänd",
+    "other mandate": "annat mandat",
+    "outside the period": "utanför perioden",
+    "no decision was made": "inget beslut fattades",
+    "the public is not the acting party": "allmänheten är inte den som handlar"
+   }
+  },
+  "time_heading": "Från ord till utfall",
+  "time_lead": "Ett påhittat exempel. Varje steg har sitt eget datum och sin egen säkerhet.",
+  "time_cols": [
+   "Steg",
+   "Datum",
+   "Säkerhet"
+  ],
+  "stages": {
+   "statement": "Värdeutsaga",
+   "proposal": "Förslag",
+   "decision": "Beslut",
+   "implementation": "Faktiskt genomförande",
+   "outcome": "Utfall"
+  },
+  "certainty": {
+   "certain": "säkert",
+   "approximate": "ungefärligt",
+   "unknown": "okänt"
+  },
+  "order": {
+   "true": "Stegens ordning är bekräftad.",
+   "false": "Datumen ligger i fel ordning.",
+   "null": "Hela ordningen kan inte bekräftas, eftersom minst ett datum är okänt."
+  },
+  "rules_heading": "Regler",
+  "rules": [
+   "Aktör, sakfråga, målgrupp, villkor, mandat och tid måste alla stämma. En känd skillnad räcker för ingen match.",
+   "Om ett fält är okänt är matchningen okänd. Okänt läses aldrig som en motsägelse.",
+   "Bedömningen är en kodares omdöme. Programmet tolkar inte text eller avsikter.",
+   "En allmän tradition och ett partis politik är olika aktörer. De kan inte matchas."
+  ]
+ },
+ "boundary_cases": {
+  "tool_heading": "Politikens innehåll på en axel, procedur på en annan",
+  "js": {
+   "policy": "Hypotetiskt policyinnehåll",
+   "policies": {
+    "more_restrictive": "mer restriktivt",
+    "less_restrictive": "mindre restriktivt"
+   },
+   "act": "En institution har faktiskt agerat",
+   "procs": {
+    "legal_certainty": "Rättssäkerhet och rättelse",
+    "equal_treatment": "Likabehandling",
+    "oversight": "Kontroll och insyn",
+    "participation": "Deltagandefrihet"
+   },
+   "states": {
+    "preserved": "bevarad",
+    "weakened": "försvagad",
+    "unknown": "okänd"
+   },
+   "state": "Läge",
+   "sources": "Oberoende källor",
+   "panels": {
+    "DOCUMENTED_WEAKENED": "Belagt försvagad",
+    "DOCUMENTED_PRESERVED": "Belagt bevarad",
+    "ALLEGED_ONLY": "Endast påstådd brist: ingen oberoende källa",
+    "CLAIMED_ONLY": "Uppges fungera: ingen oberoende källa",
+    "UNKNOWN": "Okänt"
+   },
+   "classes": {
+    "PROCESS_EVIDENCE": "Processbelägg: minst en procedur är belagt försvagad.",
+    "NO_PROCESS_PROBLEM_FOUND": "Inget processproblem funnet: alla fyra procedurer är belagt bevarade.",
+    "DISCOURSE_ONLY": "Endast diskurs: inget institutionellt ingrepp har skett.",
+    "INSUFFICIENT_EVIDENCE": "Otillräcklig evidens: ingen slutsats kan dras."
+   },
+   "flip_same": "Med motsatt policyinnehåll blir resultatet detsamma.",
+   "flip_diff": "FEL: resultatet ändrades med policyinnehållet.",
+   "never": "Detta är inget index och inget larm. Inget förs vidare till DemShift.",
+   "grid": "Plats i de två dimensionerna",
+   "grid_cols": [
+    "Policyinnehåll",
+    "Ingen belagd brist",
+    "Belagd brist"
+   ],
+   "here": "● det här fallet"
+  },
+  "ref_heading": "De fyra exemplen",
+  "ref_cols": [
+   "Exempel",
+   "Policyinnehåll",
+   "Klassning av beläggen"
+  ],
+  "rules_heading": "Regler",
+  "rules": [
+   "En brist räknas som belagd bara med minst en källa som är oberoende av dem som påstår den.",
+   "Politikens riktning och partiet bakom den används aldrig i klassningen.",
+   "Förslag, antaget beslut, faktisk tillämpning, avvikelse och rättelse är olika saker och kräver var sitt belägg.",
+   "Att räkna källor är en minimiregel. Den bedömer inte hur bra de är."
+  ]
+ },
+ "case_observatory": {
+  "case_heading": "Utgångsfallet",
+  "case": [
+   "En ledare i Aftonbladet ställer julens ideal om medmänsklighet mot en migrationspolitik som skribenten uppfattar som mer restriktiv. Det är opinionsjournalistik från en oberoende socialdemokratisk ledarsida. Parafrasen bygger på artikeltext som användaren har tillhandahållit. Originalet är inte hämtat.",
+   "Jesu födelse och flykten från Herodes är religiösa berättelser. Moderna asylärenden kräver individuell bedömning, gällande regler och bevisning. Labbet säger inget om hur en sådan familj skulle bedömas."
+  ],
+  "claims_heading": "Vad texten styrker",
+  "claims_cols": [
+   "Parafras",
+   "Slags utsaga",
+   "Vad som kan dras för slutsats",
+   "Matchning med handling",
+   "Belägg",
+   "Källa"
+  ],
+  "types": {
+   "normative_judgement": "normativt omdöme",
+   "checkable_claim": "kontrollerbart påstående",
+   "policy_proposal": "policyförslag",
+   "adopted_decision": "antaget beslut",
+   "implementation": "verkställighet",
+   "hypothetical_analogy": "hypotetisk analogi",
+   "reception": "reception"
+  },
+  "match": {
+   "not_established": "ej etablerad",
+   "not_applicable": "ej tillämpligt",
+   "not_coded": "ej kodad"
+  },
+  "evidence": {
+   "not_applicable": "ej tillämpligt",
+   "not_verified": "ej verifierat",
+   "partly_checked": "delvis kontrollerat"
+  },
+  "time_heading": "Tidslinje",
+  "time_lead": "Datum för en händelse och datum för en text om den hålls isär. Okända datum förblir okända.",
+  "time_cols": [
+   "Datum",
+   "Steg",
+   "Händelse",
+   "Källa"
+  ],
+  "stages": {
+   "statement": "utsaga",
+   "proposal": "förslag",
+   "decision": "beslut",
+   "in_force": "ikraftträdande",
+   "implementation": "genomförande",
+   "outcome": "utfall",
+   "publication": "publicering"
+  },
+  "undated": "okänt",
+  "empty_heading": "Empiriska paneler",
+  "empty_lead": "Panelerna är tomma med avsikt. Inget värde visas förrän det finns en avgränsad mätning.",
+  "empty": [
+   [
+    "Aktörens position A",
+    "Inga data. Kräver kodade dokument i en fast sakfråga för alla relevanta partier."
+   ],
+   [
+    "Egen ståndpunkt O, referens R, gräns B",
+    "Inga data. Kräver en panel med samma frågor och fasta ankare."
+   ],
+   [
+    "Praktisk tillgång C",
+    "Inga data. Kräver en dokumenterad nämnare och antalet okända ärenden."
+   ],
+   [
+    "Procedurer",
+    "Inga data. Kräver oberoende granskningar av hur regler tillämpas."
+   ]
+  ],
+  "reg_heading": "Källregister",
+  "reg_lead": "Ingen källsida kunde öppnas när registret gjordes den 25 december 2026: byggmiljön nådde bara ett sökindex. Ingen källa är därför markerad som verifierad. Läs originalet före användning.",
+  "groups": {
+   "case": "Fallet",
+   "law": "Rätt och beslut",
+   "theory": "Teori",
+   "rival": "Tidigare forskning och konkurrerande förklaringar",
+   "method": "Metod",
+   "data": "Möjliga datakällor"
+  },
+  "read": {
+   "none": "inte nådd",
+   "metadata": "endast katalogpost",
+   "search_snippet": "endast sökträff",
+   "abstract": "sammanfattning",
+   "official_decision": "officiellt beslut",
+   "fulltext": "fulltext"
+  },
+  "strength": {
+   "none": "ingen",
+   "low": "låg",
+   "moderate": "måttlig",
+   "high": "hög"
+  },
+  "card": {
+   "claim": "Styrker",
+   "interpretation": "Vår tolkning",
+   "limits": "Begränsning",
+   "read": "Läst",
+   "strength": "Styrka här",
+   "checked": "Kontrollerad",
+   "hash": "Fingeravtryck",
+   "open": "Öppna källan",
+   "not_independent": "Del av själva fallet, inget oberoende belägg"
+  },
+  "js": {
+   "group": "Grupp",
+   "read": "Hur långt den lästs",
+   "all": "Alla",
+   "shown": "Visar {a} av {b} källor.",
+   "note": "Exporten innehåller de källor som visas, med fingeravtryck."
+  }
+ },
+ "methods": {
+  "hyp_heading": "Hypoteser",
+  "hyp_lead": "Alla fyra är oprövade. H1 är den enda som föreslås för en första konfirmatorisk studie.",
+  "hyp_fields": {
+   "measure": "Mått",
+   "rival": "Konkurrerande förklaringar",
+   "against": "Talar emot",
+   "phase": "Fas",
+   "evidence": "Belägg hittills"
+  },
+  "hyp": [
+   {
+    "id": "H1",
+    "title": "Aktörers förflyttning föregår en förskjutning av den uppfattade referenspunkten",
+    "measure": "Primärt utfall: R vid nästa våg, givet tidigare R, tidigare O och rivaler. B är sekundärt. O modelleras separat och hela panelen redovisas.",
+    "rival": "Opinionen rör sig först; gemensamma händelser; medieexponering; frågan tolkas olika över tid.",
+    "against": "R ligger kvar inom ett i förväg satt ekvivalensintervall, eller tidsordningen är omvänd. Bred osäkerhet är inkonklusiv.",
+    "phase": "Föreslagen konfirmatorisk studie. Inte registrerad.",
+    "evidence": "Inga. Endast syntetisk metodprövning."
+   },
+   {
+    "id": "H2",
+    "title": "Verifierade gap följs åt med lägre upplevd kongruens",
+    "measure": "Intervjuer först, senare ett neutralt mätinstrument.",
+    "rival": "Legitim kompromiss; olika tolkning av värdet; tidigare partisympati.",
+    "against": "Tydlig samstämmighet, eller en förklaring som godtas utan att förtroendet minskar.",
+    "phase": "Kvalitativ pilot efter etisk bedömning.",
+    "evidence": "Inga. Ingen syntetisk prövning, eftersom frågan är kvalitativ."
+   },
+   {
+    "id": "H3",
+    "title": "Mer administrativ börda följs åt med mindre praktisk tillgång senare",
+    "measure": "Börda mätt före och skilt från tillgången: krav, informationskostnad, tidsåtgång. Utfall: C med gränser.",
+    "rival": "Bemanning; externa kriser; ärendemix; ändrade formella rättigheter.",
+    "against": "Oförändrad eller bättre tillgång i jämförbara kohorter med precisa mått.",
+    "phase": "Eget framtida protokoll.",
+    "evidence": "Inga. Endast syntetisk metodprövning."
+   },
+   {
+    "id": "H4",
+    "title": "Uttrycklig rättighetsförnekelse tillsammans med försvagad procedur kan föregå ett senare institutionellt utfall",
+    "measure": "Ett separat utfall, aldrig härlett ur prediktorn, prövat på nya kontexter och senare perioder.",
+    "rival": "Historik och basfrekvens; policyinnehåll; händelsetryck.",
+    "against": "Ingen förbättring över en stark baslinje på orörda data, för många falsklarm eller för kort ledtid.",
+    "phase": "Separat långtidsstudie. Ingen modell för tidig varning.",
+    "evidence": "Inga. Endast syntetisk metodprövning."
+   }
+  ],
+  "prereg_heading": "Förregistrering: INTE REGISTRERAD",
+  "prereg": "Ett privat utkast finns. Ett fingeravtryck visar bara att en fil fanns. Det är ingen registrering.",
+  "fingerprint": "SHA-256 för utkastets manifest",
+  "blockers_heading": "Måste beslutas först",
+  "blockers": [
+   "Minsta effekt som har betydelse (δ) och ekvivalensintervallet, med motivering.",
+   "Tidsfördröjning, sakfråga, skalans formulering och vilka oberoende reformer eller kontexter som ingår.",
+   "Stickprovets storlek, utifrån antalet kontexter och inte bara antalet svarande.",
+   "Etikprövning, dataskydd och tillgång till data.",
+   "Läsning av primärkällorna i fulltext."
+  ],
+  "trace_heading": "Processpårning",
+  "trace": [
+   "Kandidatfönster: 2015–2016, 2022–2023 och 2026. Fasta perioder kring ett beslut jämförs med motsvarande dagar utan reform.",
+   "Alla relevanta riksdagspartier, minst två jämförbara sakområden och fall som talar emot hypotesen.",
+   "Pilot med 40–60 källposter. Antalet är till för att pröva kodboken, ingen styrkeberäkning.",
+   "Två kodare arbetar oberoende i slumpad ordning. Föreslagen grind: Krippendorffs alfa minst 0,80, med små celler redovisade. Om den missas revideras kodboken och en ny pilot görs. Alla råkoder sparas."
+  ],
+  "guide_heading": "Intervjuguide",
+  "guide_lead": "För 8–12 vuxna, efter etisk och dataskyddsmässig bedömning. Ingen intervju har genomförts.",
+  "guide": [
+   "Vad tolkar du som påstående, värdering respektive analogi?",
+   "Vilka alternativa förklaringar eller källor kan ändra bedömningen?",
+   "Hur skiljer du din egen position från din uppfattning av vad andra anser normalt eller godtagbart?",
+   "Vad skulle göra ett myndighetsförfarande tillgängligt och rättssäkert?"
+  ],
+  "guide_note": "Ingen tillfrågas om asylhistorik, religion, skyddsstatus eller politisk identitet. Intervjuer lagras aldrig här.",
+  "code_heading": "Kodboken i korthet",
+  "code_cols": [
+   "Grupp",
+   "Fält",
+   "Regel"
+  ],
+  "code_rows": [
+   [
+    "Källa och händelse",
+    "source_id, event_id, event_at, published_at, retrieved_at",
+    "Händelsens och textens datum är skilda. Två källor om samma händelse delar ID."
+   ],
+   [
+    "Påstående",
+    "claim_id, claim_type, actor, attributable_claim",
+    "Ett påstått motiv kodas som någons utsaga, aldrig som fakta."
+   ],
+   [
+    "Åtagande och handling",
+    "commitment_id, action_id, match, decision_code",
+    "Matchning först, bedömning sedan."
+   ],
+   [
+    "Moving Map",
+    "A, O, R, B",
+    "Fyra skilda observationer med fasta ankare."
+   ],
+   [
+    "Tillgång",
+    "F, R_access, P, U; E, X, N, M",
+    "Formell rätt, realiserbar tillgång, upplevd möjlighet, vilja och handling är skilda."
+   ],
+   [
+    "Procedur",
+    "procedure_id, independent_source_id, outcome, correction",
+    "Kräver en oberoende källa."
+   ],
+   [
+    "Kodning",
+    "coder_id, coder_version, disagreement, adjudication",
+    "Endast kodarens pseudonym. Råkoder skrivs aldrig över."
+   ],
+   [
+    "Saknas",
+    "NA, not_measured, unknown, not_applicable",
+    "Aldrig noll och aldrig ett misslyckande."
+   ]
+  ],
+  "plan_heading": "Analysplanen i korthet",
+  "plan": [
+   "Huvudskattning för H1: sambandet mellan en i förväg definierad ändring i A och nästa R, givet tidigare R, tidigare O och namngivna rivaler. Det är ett samband, ingen effekt.",
+   "Osäkerheten följer antalet oberoende kontexter, eftersom alla svarande i en kontext möter samma reform.",
+   "Möjliga svar: stöd, motbevis, inkonklusivt, ej prövbart. Avsaknad av signifikans är inget motbevis.",
+   "Extern validering i nya tider och platser, på data som ingen använt för anpassning."
+  ],
+  "tool_heading": "Självkontroll och syntetiska data",
+  "js": {
+   "check": "Jämför webbläsarens modell med referensen",
+   "all": "Alla {n} delar stämmer med referensen.",
+   "some": "{k} av {n} delar AVVIKER från referensen.",
+   "cap": "Självkontroll",
+   "cols": [
+    "Del",
+    "Resultat"
+   ],
+   "same": "lika",
+   "different": "AVVIKER",
+   "parts": {
+    "movement": "Förflyttning",
+    "movement_invalid": "Förflyttning, ogiltiga indata",
+    "capacity": "Kapacitet",
+    "capacity_edge": "Kapacitet, gränsfall",
+    "judgements": "Matchning",
+    "tally": "Sammanfattning av par",
+    "order_known": "Tidsordning",
+    "boundary": "Gränsfall"
+   },
+   "data": "Syntetiskt dataset",
+   "kinds": {
+    "h1": "H1: panel med kontexter och svarande",
+    "h3": "H3: kontor och tillgång",
+    "h4": "H4: fall med ett senare utfall"
+   },
+   "seed": "Startvärde (seed)",
+   "badseed": "Startvärdet måste vara ett heltal från 0 till 4294967295.",
+   "rows": "{n} rader, {k} kolumner. De första raderna:",
+   "preview": "Förhandsvisning av datasetet"
+  },
+  "model_heading": "Modellkort",
+  "model_cols": [
+   "Fråga",
+   "Svar"
+  ],
+  "model_rows": [
+   [
+    "Syfte",
+    "Undervisning och metodprövning med genererade data."
+   ],
+   [
+    "Inte till för",
+    "Bedömning av personer, partier, myndigheter eller länder; varningar; juridiska beslut; politisk rådgivning."
+   ],
+   [
+    "Data",
+    "Genererade från fasta startvärden. Inga verkliga observationer."
+   ],
+   [
+    "Integritet",
+    "Sidan har ingen spårning och sparar inget du skriver in."
+   ],
+   [
+    "Känd svaghet",
+    "Den genererade världen byggdes av samma personer som prövar metoderna."
+   ]
+  ],
+  "repro_heading": "Återskapa",
+  "repro": "Samma resultat kan räknas om från källkoden med Pythons standardbibliotek:"
+ },
+ "simulation_bench": {
+  "answer_heading": "Vad bänken visar",
+  "findings": [
+   "Utan sann effekt har den tänkta prövningen fel i {null} av körningarna, som avsett. Om varje svarande räknas som oberoende har den fel i {naive}.",
+   "Med sex kontexter hittas en liten effekt i {few} av körningarna. Fyra gånger så många svarande ger {more}. Åtta gånger så många kontexter ger {many}.",
+   "Om en gemensam orsak driver både aktören och referenspunkten rapporterar metoden en effekt som inte finns i {common} av körningarna. Bättre prediktion avslöjar inte felet.",
+   "Om en ändrad ärendemix ignoreras i H3 ser en börda utan effekt skadlig ut i {mix} av körningarna."
+  ],
+  "answer_note": "MOTORN VERIFIERAD PÅ SYNTETISKA DATA. Detta är egenskaper hos metoden i en påhittad värld. De säger inget om Sverige och bekräftar ingen hypotes.",
+  "tool_heading": "Kör själv",
+  "scenarios": {
+   "h1_null": "Ingen effekt",
+   "h1_small": "Liten effekt",
+   "h1_large": "Större effekt",
+   "h1_few_contexts_null": "Ingen effekt, 6 kontexter",
+   "h1_few_contexts": "Liten effekt, 6 kontexter",
+   "h1_many_contexts": "Liten effekt, 48 kontexter",
+   "h1_more_respondents": "Liten effekt, 6 kontexter, fler svarande",
+   "h1_noisy": "Liten effekt, mer brus",
+   "h1_strong_shocks_null": "Ingen effekt, starka gemensamma chocker",
+   "h1_reverse": "Ingen effekt, omvänd ordning: R driver A",
+   "h1_common_cause": "Ingen effekt, gemensam orsak",
+   "h1_error_in_A": "Större effekt, A mätt med fel",
+   "h1_missing_mcar": "Större effekt, slumpmässigt bortfall",
+   "h1_missing_mar": "Större effekt, bortfall beror på egen ståndpunkt",
+   "h1_missing_mnar": "Större effekt, bortfall beror på svaret",
+   "h3_null": "Ingen effekt av börda",
+   "h3_effect": "Börda minskar tillgång",
+   "h3_mix_adjusted": "Ingen effekt, ärendemixen ändras och justeras för",
+   "h3_mix_ignored": "Ingen effekt, ärendemixen ändras och ignoreras",
+   "h3_missing_mcar": "Effekt, slumpmässigt okända",
+   "h3_missing_mnar": "Effekt, utebliven tillgång oftare okänd",
+   "h4_null": "Prediktor utan information",
+   "h4_effect": "Prediktor med information"
+  },
+  "js": {
+   "family": "Studie",
+   "families": {
+    "h1": "H1: förflyttning",
+    "h3": "H3: tillgång",
+    "h4": "H4: endast illustration"
+   },
+   "scenario": "Scenario",
+   "params_h": "Parametrar",
+   "run_h": "Körning",
+   "params": {
+    "beta": "Sann effekt",
+    "K": "Kontexter i träningsdata",
+    "N": "Svarande per kontext",
+    "T": "Perioder",
+    "noise": "Brus",
+    "context_shock": "Gemensam chock per kontext",
+    "event": "Händelsetryck",
+    "reverse": "R driver A",
+    "common": "Gemensam orsak",
+    "error_R": "Mätfel i R",
+    "error_A": "Mätfel i A",
+    "missing": "Andel bortfall",
+    "missing_type": "Slags bortfall",
+    "size": "Personer per kontor och period",
+    "staffing": "Bemanningens effekt",
+    "difficult": "Svåra ärendens effekt",
+    "mix_with_burden": "Ärendemixen följer bördan",
+    "omit_mix": "Ignorera ärendemixen i analysen",
+    "train": "Träningsfall",
+    "calibration": "Kalibreringsfall",
+    "test": "Testfall",
+    "alarm_budget": "Andel fall som får ge larm",
+    "horizon": "Horisont, perioder",
+    "drift": "Skift i basfrekvens i testet"
+   },
+   "mtypes": {
+    "MCAR": "slumpmässigt",
+    "MAR": "beror på egen ståndpunkt",
+    "MNAR": "beror på själva svaret"
+   },
+   "reps": "Upprepningar",
+   "seed": "Startvärde (seed)",
+   "run": "Kör",
+   "stop": "Avbryt",
+   "progress": "{a} av {b} upprepningar",
+   "stopped": "Avbruten efter {a} av {b} upprepningar. Inget resultat visas för en ofullständig körning.",
+   "idle": "Välj ett scenario och tryck Kör.",
+   "stale": "Inställningarna har ändrats. Tryck Kör för nya resultat.",
+   "sum": "Sann effekt {b}. Skattning i medeltal {e}, fel {bias}. Prövningen rapporterar en effekt i {r} av {n} körningar. M1 förutsäger bättre än M0 i {g} av körningarna.",
+   "chart": "Fördelning av den skattade effekten",
+   "cdesc": "Staplarna visar hur många körningar som gav varje skattning. Den streckade linjen markerar sann effekt.",
+   "x": "Skattad effekt",
+   "y": "körningar",
+   "truth": "sann effekt",
+   "caption": "Resultat på genererade data",
+   "cols": [
+    "Mått",
+    "Medel eller andel",
+    "Mittersta 95 % av körningarna",
+    "Simuleringsfel"
+   ],
+   "measures": {
+    "estimate": "Skattad effekt",
+    "estimate_B": "Skattad effekt på B_demo",
+    "covered": "95 %-intervallet innehåller sanningen",
+    "rejected": "Prövningen rapporterar en effekt",
+    "rejected_naive": "Samma om svarande räknas som oberoende",
+    "rmse_M0": "Prediktionsfel M0 (RMSE)",
+    "rmse_M1": "Prediktionsfel M1 (RMSE)",
+    "mae_M0": "Medelabsolutfel M0",
+    "mae_M1": "Medelabsolutfel M1",
+    "rmse_persistence": "Prediktionsfel om inget ändras",
+    "gain": "M1:s förbättring över M0 på nya data",
+    "gain_positive": "M1 är bättre på nya data",
+    "gain_permuted": "Förbättring med A slumpvis omkastat",
+    "reverse_flag": "Varning för omvänd tidsordning",
+    "brier_M0": "Brier M0",
+    "brier_M1": "Brier M1",
+    "brier_base_rate": "Brier, endast basfrekvens",
+    "base_rate": "Utfallets basfrekvens",
+    "ap_M0": "Genomsnittlig precision M0",
+    "ap_M1": "Genomsnittlig precision M1",
+    "calibration_intercept": "Kalibrering, intercept (ideal 0)",
+    "calibration_slope": "Kalibrering, lutning (ideal 1)",
+    "truth_inside_bounds": "Sann tillgång inom gränserna",
+    "observed_share_bias": "Fel om bara kända ärenden används",
+    "coverage": "Andel ärenden med känt utfall",
+    "precision_M0": "Larm som stämde, M0",
+    "precision_M1": "Larm som stämde, M1",
+    "recall_M0": "Utfall som fick larm, M0",
+    "recall_M1": "Utfall som fick larm, M1",
+    "false_alarms_per_100_M0": "Falsklarm per 100 fall, M0",
+    "false_alarms_per_100_M1": "Falsklarm per 100 fall, M1",
+    "lead_M0": "Ledtid i perioder, M0",
+    "lead_M1": "Ledtid i perioder, M1"
+   },
+   "ci": "95 %-intervall för andelen: {a} till {b}",
+   "undefined": "ej definierat",
+   "skipped": "definierat i {a} av {n}",
+   "stored_same": "Samma tal som den sparade kommandoradskörningen med {n} upprepningar.",
+   "stored_diff": "AVVIKER från den sparade kommandoradskörningen med {n} upprepningar.",
+   "history": "Körningar vid detta besök",
+   "hcols": [
+    "Scenario",
+    "Ändrade inställningar",
+    "Upprepningar",
+    "Startvärde",
+    "Sann effekt",
+    "Skattning, medel",
+    "Rapporterar effekt",
+    "M1 bättre"
+   ],
+   "m": "M0 är baslinjen med tidigare utfall, egen ståndpunkt och händelser. M1 lägger till kandidaten. Båda ser samma data och prövas på nya kontexter i den sista perioden.",
+   "m4": "H4 är endast en illustration. Utfallet genereras för sig och härleds aldrig ur prediktorn."
+  },
+  "table_heading": "Alla sparade scenarier",
+  "table_lead": "{n} upprepningar vardera, beräknade i förväg från kommandoraden med startvärde {s}. Andelar har 95 %-intervall.",
+  "table_cols": [
+   "Scenario",
+   "Sann effekt",
+   "Skattningens fel",
+   "Rapporterar effekt",
+   "Intervallet innehåller sanningen",
+   "M1:s förbättring på nya data"
+  ],
+  "how_heading": "Vad som beräknas var",
+  "how": [
+   "Beräknas direkt: allt under Kör själv, i din webbläsare, med samma logik som på kommandoraden.",
+   "Beräknat i förväg: tabellen med sparade scenarier.",
+   "Inte gjort: någon analys av verkliga data, och den fullständiga styrkesimuleringen för ett protokoll. Den kräver beslut om effektstorlek och design.",
+   "Förbättringen för H1 är i RMSE och för H3 och H4 i Brier-poäng. Förbättringar kan inte jämföras mellan studierna."
+  ]
+ }
+}
