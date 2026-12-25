@@ -929,9 +929,9 @@ class Unchanged(unittest.TestCase):
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/approvals.json"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0:
-            from fsri_engine import acr, policy, water_staircase_proof as proof
+            from fsri_engine import acr, nvc, policy, water_staircase_proof as proof
             interface = set(policy.INTERFACE_IDS.values())
-            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL, acr.TOOL} | interface | LAB_TOOLS
+            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL, acr.TOOL, nvc.TOOL} | interface | LAB_TOOLS
             old = json.loads(r.stdout)["approvals"]
             new = json.loads((ROOT / "website/registry/approvals.json").read_text(encoding="utf-8"))["approvals"]
             # Automated flow records (FSRI-B22) may be added, never removed or changed.
