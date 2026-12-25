@@ -148,6 +148,22 @@ class NewCandidates(unittest.TestCase):
         self.assertEqual(self.forecast(prev, competitive=False, ballot_complete=True)["group"], "c")
 
 
+class ForecastPageText(unittest.TestCase):
+    """The forecasts page explains the rule that made the forecast and names the winner of a scored election."""
+
+    def test_texts_in_both_languages(self):
+        from fsri_engine.build import fallback_text, outcome_text
+        for lang in ("en", "sv"):
+            t = json.loads((ROOT / "website" / "content" / lang / "site.json").read_text(encoding="utf-8"))["pages"]["forecasts"]
+            old = {"kind": "fallback", "label": "reservmodell – inga mätningar"}
+            new = {"kind": "fallback", "label": "reservmodell – nya kandidater, ingen information om styrkeförhållandet"}
+            self.assertEqual(fallback_text(t, old), t["fallback"])
+            self.assertEqual(fallback_text(t, new), t["fallback_new"])
+            self.assertEqual(fallback_text(t, {"kind": "polls"}), "")
+            self.assertEqual(outcome_text(t, {"score": None}), t["outcome_pending"])
+            self.assertTrue(outcome_text(t, {"score": {"winner": "DLP"}}).endswith(": DLP"))
+
+
 class LockAlarm(unittest.TestCase):
     def alarms(self, elections, today, locked=(), not_locked=(), inputs=()):
         return [(d["id"], d["kind"]) for d in

@@ -58,8 +58,13 @@ def fallback_text(t, vs):
     """The reader's explanation of a forecast without polls; protocol v1.1 has its own rule for new candidates."""
     if vs.get("kind") != "fallback":
         return ""
-    # "fallback_new" needs an owner content approval; until then the v1 text, which would be wrong here, is left out.
-    return t.get("fallback_new", "") if "nya kandidater" in vs.get("label", "") else t["fallback"]
+    return t["fallback_new"] if "nya kandidater" in vs.get("label", "") else t["fallback"]
+
+
+def outcome_text(t, entry):
+    """The winner of a scored election, from its committed score file; otherwise that the outcome is not yet known."""
+    score = entry.get("score")
+    return t["outcome_pending"] if score is None else t["outcome_winner"].replace("{winner}", score["winner"])
 
 
 class BuildBlocked(RuntimeError):
@@ -220,7 +225,7 @@ class Builder:
             probs = sorted(vs["winner_probs"].items(), key=lambda kv: (-kv[1], kv[0]))
             prob_txt = ", ".join(f"{esc(k)} {v * 100:.1f} %" for k, v in probs if v >= 0.0005)
             model = esc(fallback_text(t, vs))
-            outcome = esc(t["outcome_pending"]) if e.get("score") is None else esc(ctx.ui("evidence"))
+            outcome = esc(outcome_text(t, e))
             cells = [f'<th scope="row">{esc(ctx.bi(e["name"]))}{preview_mark(ctx, d)}</th>',
                      f"<td>{esc(e['lock_date'])}</td>", f"<td>{prob_txt}<br><span class=\"meta\">{model}</span></td>",
                      f"<td>{outcome}</td>"]
@@ -937,7 +942,7 @@ class Builder:
                 f'<dt>{esc(t["lock_sha"])}</dt><dd><code class="hash">{esc(e["lock_sha256"])}</code></dd>'
                 f'<dt>{esc(t["protocol"])}</dt><dd><code class="hash">{esc(e["protocol_sha256"])}</code></dd>'
                 f'<dt>{esc(t["commit"])}</dt><dd>{commit_link} · {lock_link}</dd>'
-                f'<dt>{esc(t["outcome"])}</dt><dd>{esc(t["outcome_pending"]) if e.get("score") is None else ""}</dd></dl>'
+                f'<dt>{esc(t["outcome"])}</dt><dd>{esc(outcome_text(t, e))}</dd></dl>'
                 + (f'<p class="caveat">{esc(fallback_text(t, vs))}</p>' if vs.get("kind") == "fallback" else "")
                 + f'<div class="table-wrap"><table><caption>{esc(t["shares"])}</caption><tbody>{shares}</tbody></table></div>'
                 + (f'<p><strong>{esc(t["baselines"])}</strong></p><ul class="stack">{"".join(base)}</ul>' if base else "")
