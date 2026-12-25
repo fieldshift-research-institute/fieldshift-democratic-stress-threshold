@@ -104,8 +104,8 @@ class Lab:
         self.ref = read_json(DIR / "reference_results.json")
         self.bench = read_json(DIR / "bench_results.json")
         bad = _module("model").check_status(self.status)
-        if bad:
-            raise RuntimeError(f"governance/status.json: {bad}")
+        if bad.get("decision") != "ALLOW":
+            raise RuntimeError(f"governance/status.json: {bad.get('errors')}")
         reg = _module("register")
         self.evidence = reg.load()
         bad = reg.problems(self.evidence)

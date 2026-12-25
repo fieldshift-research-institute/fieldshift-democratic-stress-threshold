@@ -4,6 +4,7 @@ Movement, capacity bounds, matching, boundary cases and the status rules; the Mo
 leakage, seeds); the browser port; the evidence register; flags; the fail-closed production build; the pages.
 """
 import copy
+import hashlib
 import importlib.util
 import json
 import math
@@ -13,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -230,28 +232,150 @@ class Status(unittest.TestCase):
         self.s = json.loads((D / "governance" / "status.json").read_text(encoding="utf-8"))
 
     def test_current_status_is_modest_and_valid(self):
-        self.assertEqual(M.check_status(self.s), [])
+        self.assertEqual(M.check_status(self.s), {"decision": "ALLOW", "errors": [], "registration": "NONE"})
         self.assertEqual((self.s["research"], self.s["evidence"], self.s["empirically_validated"], self.s["fsri_id"]), ("CASE_CANDIDATE", "SYNTHETIC_ONLY", False, None))
         self.assertEqual((self.s["preregistration"]["registered"], self.s["preregistration"]["receipt"]), (False, None))
 
-    def test_registered_needs_a_receipt(self):
+    # Synthetic fixtures: reserved example addresses and an explicit mark. They pass only with fixture=True, which the build never uses.
+    H, NOW = hashlib.sha256(b"synthetic fixture").hexdigest(), datetime(2027, 6, 1, tzinfo=timezone.utc)
+
+    def registered(self):
         s = copy.deepcopy(self.s)
-        s["preregistration"].update(state="REGISTERED", registered=True)
-        self.assertTrue(M.check_status(s))
-        s["preregistration"]["receipt"] = {"registration_url": "https://example.org/x", "registration_id": "x", "registered_at": "2027-01-01T00:00:00Z"}
-        self.assertTrue(M.check_status(s))
+        ok = {"decision": "APPROVED", "by": "Synthetic Fixture", "at": "2027-01-01T00:00:00Z", "protocol_sha256": self.H}
+        s.update(synthetic_fixture=True, research="REGISTERED")
+        s["preregistration"] = {"state": "REGISTERED", "registered": True, "draft_sha256": self.H, "approvals": {k: dict(ok) for k in M.APPROVALS}, "receipt": {
+            "registration_url": "https://registry.example.org/abc12", "registration_id": "abc12", "registered_at": "2027-01-02T00:00:00Z", "protocol_sha256": self.H,
+            "verification": {"method": "PUBLIC_RECORD_OPENED_AND_COMPARED", "checked_by": "Synthetic Fixture", "checked_at": "2027-01-03T00:00:00+01:00",
+                             "registration_id": "abc12", "protocol_sha256": self.H}}}
+        return s
+
+    def codes(self, s, fixture=True):
+        r = M.check_status(s, fixture=fixture, now=self.NOW)
+        self.assertEqual(r["decision"], "DENY" if r["errors"] else "ALLOW")
+        self.assertTrue(all(set(e) == {"code", "field"} for e in r["errors"]))
+        return {e["code"] for e in r["errors"]}
+
+    def test_no_field_is_stated_twice(self):
+        """JSON keeps the last of two equal keys, so a repeated field could hide a contradiction."""
+        def once(pairs):
+            self.assertEqual(len({k for k, _v in pairs}), len(pairs), [k for k, _v in pairs])
+            return dict(pairs)
+        for f in ("governance/status.json", "feature_flags.json"):
+            json.loads((D / f).read_text(encoding="utf-8"), object_pairs_hook=once)
+
+    def test_a_complete_fixture_passes_only_as_a_fixture(self):
+        s = self.registered()
+        r = M.check_status(s, fixture=True, now=self.NOW)
+        self.assertEqual((r["decision"], r["registration"]), ("ALLOW", "ATTESTED_BY_A_PERSON_NOT_VERIFIED_BY_CODE"))
+        self.assertIn("UNKNOWN_FIELD", self.codes(s, fixture=False))
+        del s["synthetic_fixture"]
+        self.assertIn("BAD_RECEIPT", self.codes(s, fixture=False))   # reserved address in a real status
+        self.assertIn("MISSING_FIELD", self.codes(s))
+        s = self.registered()
+        s["preregistration"]["receipt"]["registration_url"] = "https://osf.io/abc12"
+        self.assertIn("BAD_RECEIPT", self.codes(s))                  # a real address cannot pose as a fixture
+        for f in (ROOT / "tools/fsri_engine/nvc.py", D / "bench.py", D / "register.py"):
+            self.assertNotIn("fixture", f.read_text(encoding="utf-8"), f.name)
+
+    def test_the_three_registered_fields_must_agree(self):
+        for flag in (True, False):
+            for state in ("DRAFT", "REGISTERED"):
+                for research in M.RESEARCH:
+                    s = self.registered()
+                    s["research"] = research
+                    s["preregistration"].update(registered=flag, state=state)
+                    all_yes = flag and state == "REGISTERED" and research == "REGISTERED"
+                    self.assertEqual(self.codes(s) == set(), all_yes, (flag, state, research))
+                    if not all_yes and (flag or state == "REGISTERED" or research == "REGISTERED"):
+                        self.assertIn("REGISTERED_CONTRADICTION", self.codes(s))
+
+    def test_malformed_receipts_are_denied(self):
+        bad = {"registration_url": ("http://registry.example.org/a", "https://", "https://registry", "https://registry.example.org", "https://registry.example.org/",
+                                    "https://u:p@registry.example.org/a", "https://registry.example.org:8443/a", "https://registry.example.org:x/a", "https://registry.example.org/a b",
+                                    "https://127.0.0.1/a", "https://[::1]/a", "https://[/a", "https://-a.example.org/a", "https://registry..example.org/a", " https://registry.example.org/a",
+                                    "https://registry.example.org/a\n", "HTTPS", "x", "", None, 1, True, ["https://registry.example.org/a"]),
+               "registration_id": ("", "x", "a b c", None, 7, True), "registered_at": ("t", "", "2027-01-02", "2027-01-02T00:00:00", "2027-02-30T00:00:00Z", "2027-01-02 00:00:00Z",
+                                                                               "2027-01-02T25:00:00Z", "2027-01-02T00:00:00+99:00", "2028-01-01T00:00:00Z", "0001-01-01T00:00:00+23:00\n", None, 1),
+               "protocol_sha256": ("h", "", "0" * 64, self.H[:63], self.H + "a", "g" * 64, self.H.upper(), self.H + "\n", None, 0)}
+        for k, values in bad.items():
+            for v in values:
+                s = self.registered()
+                s["preregistration"]["receipt"][k] = v
+                self.assertIn("BAD_RECEIPT", self.codes(s), (k, v))
+
+    def test_syntax_is_not_verification(self):
+        s = self.registered()
+        r = s["preregistration"]["receipt"]
+        self.assertEqual({k: M.check_receipt(r, True, self.NOW)[k] for k in ("syntax_ok", "attested", "externally_verified")},
+                         {"syntax_ok": True, "attested": True, "externally_verified": False})
+        for v in (None, True, "checked", {}, {**r["verification"], "method": "URL_SYNTAX"}, {**r["verification"], "registration_id": "other"},
+                  {**r["verification"], "protocol_sha256": "0" * 64}, {**r["verification"], "checked_at": "2027-01-01T00:00:00Z"}, {**r["verification"], "checked_by": " "}):
+            r["verification"] = v
+            self.assertEqual(self.codes(s), {"RECEIPT_NOT_ATTESTED"}, v)
+            self.assertFalse(M.check_receipt(r, True, self.NOW)["externally_verified"])
+
+    def test_registration_needs_every_approval_for_the_same_hash(self):
+        for k in M.APPROVALS:
+            for v, code in ((None, "APPROVAL_MISSING"), ("yes", "BAD_DECISION"), (True, "BAD_DECISION"), ({"decision": "APPROVED"}, "BAD_DECISION")):
+                s = self.registered()
+                s["preregistration"]["approvals"][k] = v
+                self.assertIn(code, self.codes(s), (k, v))
+            for change, code in (({"decision": "PENDING"}, "BAD_DECISION"), ({"protocol_sha256": hashlib.sha256(b"other").hexdigest()}, "HASH_MISMATCH"), ({"at": "2027-01-05T00:00:00Z"}, "APPROVED_AFTER_REGISTRATION")):
+                s = self.registered()
+                s["preregistration"]["approvals"][k].update(change)
+                self.assertEqual(self.codes(s), {code}, (k, change))
+        s = self.registered()
+        s["preregistration"]["draft_sha256"] = hashlib.sha256(b"other").hexdigest()
+        self.assertEqual(self.codes(s), {"HASH_MISMATCH"})
+
+    def test_anything_unclear_is_denied_without_an_exception(self):
+        junk = (None, True, False, 0, 1, 1.5, float("nan"), "", "x", [], ["x"], {}, {"x": 1})
+        for s in junk:
+            self.assertEqual(M.check_status(s)["decision"], "DENY", s)
+        nullable = {"fsri_id", "receipt", "approvals"}
+        for box in (lambda s: s, lambda s: s["preregistration"]):
+            for k in box(self.s):
+                s = copy.deepcopy(self.s)
+                del box(s)[k]
+                self.assertIn("MISSING_FIELD", self.codes(s, fixture=False), k)
+                for v in junk:
+                    if v == box(self.s)[k] and type(v) is type(box(self.s)[k]) or k in ("history", "rules") and v == ["x"]:
+                        continue
+                    s = copy.deepcopy(self.s)
+                    box(s)[k] = v
+                    self.assertTrue(self.codes(s, fixture=False), (k, v))
+            s = copy.deepcopy(self.s)
+            box(s)["extra"] = 1
+            self.assertEqual(self.codes(s, fixture=False), {"UNKNOWN_FIELD"})
         s = copy.deepcopy(self.s)
-        s["empirically_validated"] = True
-        self.assertTrue(M.check_status(s))
+        s["research"] = "unknown"
+        self.assertEqual(M.check_status(s)["errors"], [{"code": "UNKNOWN_STATUS", "field": "research"}])
+        s = copy.deepcopy(self.s)
+        s["preregistration"]["receipt"] = self.registered()["preregistration"]["receipt"]
+        self.assertEqual(self.codes(s, fixture=False), {"RECEIPT_WITHOUT_REGISTRATION"})
 
     def test_tests_and_commits_never_raise_the_status(self):
         eng = dict.fromkeys(M.ENGINEERING, True)
         for new in M.RESEARCH[1:]:
             self.assertFalse(M.status_change("CASE_CANDIDATE", new, eng)["allowed"], new)
-        full = {"registration_url": "https://osf.io/x", "registration_id": "x", "registered_at": "t", "protocol_sha256": "h", "owner_decision": "d"}
-        self.assertTrue(M.status_change("READY_FOR_REVIEW", "REGISTERED", full)["allowed"])
-        self.assertFalse(M.status_change("READY_FOR_REVIEW", "REGISTERED", {**full, "registration_url": "internal"})["allowed"])
-        self.assertFalse(M.status_change("CASE_CANDIDATE", "REGISTERED", full)["allowed"])
+
+    def test_status_changes_reject_placeholders(self):
+        go = lambda e, old="READY_FOR_REVIEW", new="REGISTERED", fixture=True: M.status_change(old, new, e, fixture=fixture, now=self.NOW)
+        full = {**self.registered()["preregistration"]["receipt"], "owner_decision": {"decision": "APPROVED", "by": "Synthetic Fixture", "at": "2027-01-01T00:00:00Z"}}
+        self.assertEqual(go(full), {"allowed": True, "missing": []})
+        self.assertEqual(go(full, fixture=False)["missing"], ["registration_url"])
+        self.assertFalse(go(full, old="CASE_CANDIDATE")["allowed"])
+        for k, v in (("registration_url", "internal"), ("registration_url", "https://osf.io/x"), ("registration_id", "x"), ("registered_at", "t"), ("protocol_sha256", "h"), ("owner_decision", "d"), ("owner_decision", True)):
+            self.assertEqual(go({**full, k: v}), {"allowed": False, "missing": [k]})
+        old = {"registration_url": "https://osf.io/x", "registration_id": "x", "registered_at": "t", "protocol_sha256": "h", "owner_decision": "d"}
+        self.assertEqual(len(go(old, fixture=False)["missing"]), 4)
+        for e in (None, [], "x", True):
+            self.assertFalse(go(e)["allowed"])
+        for bad in (None, [], {}, "x", 1):
+            self.assertEqual((go(full, old=bad)["missing"], go(full, new=bad)["missing"]), (["UNKNOWN_STATUS"], ["UNKNOWN_STATUS"]))
+        self.assertFalse(go({"draft_sha256": self.H, "complete_plan": "yes"}, "PREREG_DRAFT", "READY_FOR_REVIEW")["allowed"])
+        for i, new in enumerate(M.RESEARCH[1:]):
+            self.assertFalse(go(dict.fromkeys(M.NEEDS[new], "x"), M.RESEARCH[i], new)["allowed"], new)
 
 
 class Bench(unittest.TestCase):
@@ -411,6 +535,14 @@ class FlagsAndProduction(unittest.TestCase):
             return {**s, "empirically_validated": True} if Path(path).name == "status.json" else s
         with mock.patch.object(nvc, "read_json", lie), self.assertRaises(RuntimeError):
             nvc.Lab(Builder("preview", TMP / "lie"))
+
+    def test_the_build_refuses_every_unclear_status(self):
+        real, b = nvc.read_json, Builder("preview", TMP / "lie2")
+        f = Status("registered")
+        f.setUp()
+        for s in (f.registered(), {**f.s, "research": "unknown"}, {**f.s, "preregistration": None}, {}, []):
+            with mock.patch.object(nvc, "read_json", lambda p, s=s: s if Path(p).name == "status.json" else real(p)), self.assertRaises(RuntimeError):
+                nvc.Lab(b)
 
     def test_entry_binds_the_page_inputs(self):
         entry = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))["entries"]

@@ -12,7 +12,7 @@ files. Two shared files are changed by addition only: nine lines in `tools/fsri_
 
 - Production shows nothing from the lab until the owner approves the entry and the page inputs match the approved hash.
 - Flags for empirical data, live signals and data collection stop the build when switched on.
-- `REGISTERED` needs an external receipt. Passing tests never raises the research status.
+- `REGISTERED` needs a well-formed receipt, a named person's check of the public record and four approvals. The code checks form, not truth. Passing tests never raises the research status.
 - The pages make no network request, store nothing and use no inline script or style. Imported files pass the strict record check. Text
   that could run as a formula in a spreadsheet is neutralised in CSV.
 

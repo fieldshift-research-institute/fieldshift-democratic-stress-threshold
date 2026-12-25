@@ -5,16 +5,18 @@ Synthetic teaching and method model. Five separate parts, never combined into on
   2 capacity   E = X + N + M for one cohort and one step; a point value only when nothing is unknown, otherwise bounds
   3 matching   commitment against action of the same actor; no verdict without a match; unknown is never a contradiction
   4 boundary   evidence about procedures; the policy direction is stored but never read by the classification
-  5 status     which research status needs which evidence; REGISTERED needs an external receipt
+  5 status     which research status needs which evidence; anything unclear is DENY
 
   python -I model.py --check   recompute reference_results.json and compare
   python -I model.py --write   write reference_results.json
 """
 import json
 import math
+import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 MODEL_VERSION = (HERE / "VERSION").read_text(encoding="utf-8").strip()
@@ -324,39 +326,195 @@ RESEARCH = ("CASE_CANDIDATE", "EXPLORATORY_PILOT", "PREREG_DRAFT", "READY_FOR_RE
             "EMPIRICALLY_EVALUATED", "EXTERNALLY_VALIDATED")
 NEEDS = {
     "CASE_CANDIDATE": (), "EXPLORATORY_PILOT": ("owner_decision", "ethics_assessment"), "PREREG_DRAFT": ("draft_sha256",),
-    "READY_FOR_REVIEW": ("draft_sha256", "complete_plan"), "REGISTERED": ("registration_url", "registration_id", "registered_at", "protocol_sha256", "owner_decision"),
+    "READY_FOR_REVIEW": ("draft_sha256", "complete_plan"),
+    "REGISTERED": ("registration_url", "registration_id", "registered_at", "protocol_sha256", "owner_decision"),
     "CONFIRMATORY_DATA_COLLECTION": ("registration_id", "ethics_approval", "owner_decision"),
     "EMPIRICALLY_EVALUATED": ("registration_id", "report_url", "owner_decision"), "EXTERNALLY_VALIDATED": ("independent_report_url", "owner_decision")}
 ENGINEERING = {"tests_passed", "synthetic_results", "engine_tested", "commit"}
+APPROVALS = ("plan", "visibility", "ethics", "data_access")
+RECEIPT_KEYS = {"registration_url", "registration_id", "registered_at", "protocol_sha256", "verification"}
+STATUS_KEYS = {"schema", "working_id", "fsri_id", "parent_module", "software", "research", "evidence", "empirically_validated",
+               "preregistration", "history", "rules"}
+PREREG_KEYS = {"state", "registered", "receipt", "draft_sha256", "approvals"}
+_HOST = re.compile(r"(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]")
+_RESERVED = re.compile(r"(^|\.)(example|invalid|test|localhost|local|internal)$|(^|\.)example\.(com|net|org)$")
+_TIME = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?(Z|[+-]\d\d:\d\d)")
+_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{2,99}")
 
 
-def status_change(old, new, evidence):
-    """Allowed one step up at a time (or any step down) with every required piece of evidence. Passing tests is never evidence."""
-    if old not in RESEARCH or new not in RESEARCH:
+def url_syntax(x, fixture=False):
+    """Syntax only: a well-formed public HTTPS address. It says nothing about whether the page exists or what it holds.
+    Addresses reserved for examples pass only as unit-test fixtures, and nothing else passes as a fixture."""
+    if not isinstance(x, str) or not re.fullmatch(r"https://[!-~]+", x) or any(c in x for c in '\\"<>^`{|}'):
+        return False
+    try:
+        u = urlsplit(x)
+        host, port = u.hostname or "", u.port
+    except ValueError:
+        return False
+    return bool(_HOST.fullmatch(host)) and "@" not in u.netloc and port in (None, 443) and len(u.path) > 1 and bool(_RESERVED.search(host)) is fixture
+
+
+def timestamp(x, now=None):
+    """ISO 8601 date and time with an explicit offset, not in the future. Returns an aware datetime or None."""
+    if not isinstance(x, str) or not _TIME.fullmatch(x):
+        return None
+    try:
+        t = datetime.fromisoformat(x.replace("Z", "+00:00"))
+        return t if t <= (now or datetime.now(timezone.utc)) else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def digest(x):
+    """64 hexadecimal characters in lower case. One repeated character is a placeholder, not a digest."""
+    return isinstance(x, str) and bool(re.fullmatch(r"[0-9a-f]{64}", x)) and len(set(x)) > 1
+
+
+def identifier(x):
+    return isinstance(x, str) and bool(_ID.fullmatch(x))
+
+
+def decision(x, now=None):
+    """A recorded decision by a named person: {"decision": "APPROVED", "by": ..., "at": ...}. A bare string is not a decision."""
+    return (isinstance(x, dict) and x.get("decision") == "APPROVED" and isinstance(x.get("by"), str) and len(x["by"].strip()) >= 3
+            and timestamp(x.get("at"), now) is not None)
+
+
+def _evidence_ok(key, x, fixture, now):
+    if key.endswith("_url"):
+        return url_syntax(x, fixture)
+    if key.endswith("_sha256"):
+        return digest(x)
+    if key == "registered_at":
+        return timestamp(x, now) is not None
+    if key == "registration_id":
+        return identifier(x)
+    if key == "complete_plan":
+        return x is True
+    return key in ("owner_decision", "ethics_assessment", "ethics_approval") and decision(x, now)
+
+
+def status_change(old, new, evidence, fixture=False, now=None):
+    """Is the form of the evidence enough to propose a change? One step up at a time, or any step down. Passing tests is never
+    evidence. ALLOWED here records nothing and verifies nothing outside this file: the stored status must pass check_status."""
+    if not isinstance(old, str) or not isinstance(new, str) or old not in RESEARCH or new not in RESEARCH:
         return {"allowed": False, "missing": ["UNKNOWN_STATUS"]}
+    if not isinstance(evidence, dict):
+        return {"allowed": False, "missing": ["EVIDENCE_NOT_A_RECORD"]}
     i, j = RESEARCH.index(old), RESEARCH.index(new)
     if j <= i:
         return {"allowed": True, "missing": []}
     if j > i + 1 and not (old == "CASE_CANDIDATE" and new == "PREREG_DRAFT"):
         return {"allowed": False, "missing": ["ONE_STEP_AT_A_TIME"]}
-    missing = [k for k in NEEDS[new] if k in ENGINEERING or not evidence.get(k)]
-    if new == "REGISTERED" and "registration_url" not in missing and not str(evidence["registration_url"]).startswith("https://"):
-        missing.append("registration_url")
+    missing = [k for k in NEEDS[new] if k in ENGINEERING or not _evidence_ok(k, evidence.get(k), fixture, now)]
     return {"allowed": not missing, "missing": missing}
 
 
-def check_status(s):
-    """Problems in governance/status.json. The build stops when this is not empty."""
-    out, p = [], s["preregistration"]
-    if s["research"] not in RESEARCH:
-        out.append("unknown research status")
-    receipt = p.get("receipt") or {}
-    has = all(receipt.get(k) for k in NEEDS["REGISTERED"][:4])
-    if (p["registered"] or p["state"] == "REGISTERED" or RESEARCH.index(s["research"]) >= 4) and not has:
-        out.append("REGISTERED needs an external receipt")
-    if s["evidence"] == SYNTHETIC and (s["empirically_validated"] or RESEARCH.index(s["research"]) >= 6):
-        out.append("synthetic data cannot validate")
-    return out
+def check_receipt(r, fixture=False, now=None):
+    """Two separate answers. syntax_ok: the fields are well formed. attested: a named person records having opened the public
+    registry record and compared identifier and hash. This code never contacts a registry, so externally_verified is always False."""
+    bad = []
+    if not isinstance(r, dict) or set(r) != RECEIPT_KEYS:
+        return {"syntax_ok": False, "attested": False, "externally_verified": False, "bad": ["receipt"]}
+    for k in ("registration_url", "registration_id", "registered_at", "protocol_sha256"):
+        if not _evidence_ok(k, r[k], fixture, now):
+            bad.append(k)
+    v, attested = r["verification"], False
+    if not bad and isinstance(v, dict) and set(v) == {"method", "checked_by", "checked_at", "registration_id", "protocol_sha256"}:
+        t = timestamp(v["checked_at"], now)
+        attested = (v["method"] == "PUBLIC_RECORD_OPENED_AND_COMPARED" and isinstance(v["checked_by"], str) and len(v["checked_by"].strip()) >= 3
+                    and t is not None and t >= timestamp(r["registered_at"], now)
+                    and v["registration_id"] == r["registration_id"] and v["protocol_sha256"] == r["protocol_sha256"])
+    return {"syntax_ok": not bad, "attested": attested, "externally_verified": False, "bad": bad}
+
+
+def check_status(s, fixture=False, now=None):
+    """Check governance/status.json. Returns {"decision": "ALLOW" | "DENY", "errors": [{"code", "field"}], "registration": ...}.
+    Never raises on bad content. A missing, unknown, wrongly typed or contradictory field is DENY. The build uses fixture=False."""
+    errors = []
+
+    def deny(code, field):
+        errors.append({"code": code, "field": field})
+
+    def result(registration="NONE"):
+        return {"decision": "DENY" if errors else "ALLOW", "errors": errors, "registration": "INVALID" if errors else registration}
+
+    if not isinstance(s, dict):
+        deny("NOT_A_RECORD", "status")
+        return result()
+    keys = STATUS_KEYS | ({"synthetic_fixture"} if fixture else set())
+    for k in sorted(keys ^ set(s), key=str):
+        deny("MISSING_FIELD" if k in keys else "UNKNOWN_FIELD", str(k))
+    p = s.get("preregistration")
+    if not isinstance(p, dict):
+        deny("NOT_A_RECORD", "preregistration")
+    else:
+        for k in sorted(PREREG_KEYS ^ set(p), key=str):
+            deny("MISSING_FIELD" if k in PREREG_KEYS else "UNKNOWN_FIELD", f"preregistration.{k}")
+    if errors:
+        return result()
+
+    if fixture and s["synthetic_fixture"] is not True:
+        deny("NOT_MARKED_AS_FIXTURE", "synthetic_fixture")
+    for k, want in (("schema", "fsri-nvc-status/2"), ("working_id", "FS-NVC-01"), ("parent_module", "FSRI-LAB-CAPACITYSHIFT")):
+        if s[k] != want:
+            deny("WRONG_VALUE", k)
+    if s["fsri_id"] is not None and not identifier(s["fsri_id"]):
+        deny("WRONG_VALUE", "fsri_id")
+    if s["software"] not in ("TESTED", "NOT_TESTED"):
+        deny("UNKNOWN_STATUS", "software")
+    for k in ("history", "rules"):
+        if not isinstance(s[k], list) or not s[k]:
+            deny("WRONG_TYPE", k)
+    # This version holds synthetic data only, so nothing in it can be validated or carry a status that needs collected data.
+    if s["evidence"] != SYNTHETIC:
+        deny("ONLY_SYNTHETIC_DATA_HERE", "evidence")
+    if s["empirically_validated"] is not False:
+        deny("SYNTHETIC_CANNOT_VALIDATE", "empirically_validated")
+    known = isinstance(s["research"], str) and s["research"] in RESEARCH
+    if not known:
+        deny("UNKNOWN_STATUS", "research")
+    elif RESEARCH.index(s["research"]) > RESEARCH.index("REGISTERED"):
+        deny("SYNTHETIC_CANNOT_VALIDATE", "research")
+    if not isinstance(p["registered"], bool):
+        deny("WRONG_TYPE", "preregistration.registered")
+    if p["state"] not in ("DRAFT", "REGISTERED"):
+        deny("UNKNOWN_STATUS", "preregistration.state")
+    if not digest(p["draft_sha256"]):
+        deny("BAD_DIGEST", "preregistration.draft_sha256")
+    says = (p["registered"] is True, p["state"] == "REGISTERED", s["research"] == "REGISTERED")
+    if len(set(says)) != 1:
+        deny("REGISTERED_CONTRADICTION", "registered, state, research")
+
+    ap = p["approvals"]
+    if not isinstance(ap, dict) or set(ap) != set(APPROVALS):
+        deny("WRONG_TYPE", "preregistration.approvals")
+        ap = {}
+    for k in APPROVALS:
+        if ap.get(k) is not None and not decision(ap[k], now):
+            deny("BAD_DECISION", f"preregistration.approvals.{k}")
+    if not any(says):
+        if p["receipt"] is not None:
+            deny("RECEIPT_WITHOUT_REGISTRATION", "preregistration.receipt")
+        return result()
+
+    r = check_receipt(p["receipt"], fixture, now)
+    for k in r["bad"]:
+        deny("BAD_RECEIPT", f"preregistration.receipt.{k}")
+    if r["syntax_ok"] and not r["attested"]:
+        deny("RECEIPT_NOT_ATTESTED", "preregistration.receipt.verification")
+    if r["syntax_ok"] and p["receipt"]["protocol_sha256"] != p["draft_sha256"]:
+        deny("HASH_MISMATCH", "preregistration.receipt.protocol_sha256")
+    for k in APPROVALS:
+        a = ap.get(k)
+        if a is None:
+            deny("APPROVAL_MISSING", f"preregistration.approvals.{k}")
+        elif decision(a, now) and a.get("protocol_sha256") != p["draft_sha256"]:
+            deny("HASH_MISMATCH", f"preregistration.approvals.{k}")
+        elif decision(a, now) and r["syntax_ok"] and timestamp(a["at"], now) > timestamp(p["receipt"]["registered_at"], now):
+            deny("APPROVED_AFTER_REGISTRATION", f"preregistration.approvals.{k}")
+    return result("ATTESTED_BY_A_PERSON_NOT_VERIFIED_BY_CODE")
 
 
 # ---------- reference ----------

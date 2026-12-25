@@ -28,6 +28,7 @@ node website/tests/browser/nvc_check.mjs <chrome> <site_dir> <out_dir> [pages|en
 | `bench.py`, `bench_results.json` | Data-generating processes, estimators, Monte Carlo summaries |
 | `register.py`, `evidence.json` | Source, claim and event register with reading level and hash |
 | `feature_flags.json`, `governance/status.json` | Fail-closed flags and the status of each axis |
+| `docs/RELEASE_GATE.md` | What must hold, for one and the same commit, before a release |
 | `text/en.json`, `text/sv.json` | All page text |
 | `MODEL.md`, `MODEL_CARD.md`, `DATA_DICTIONARY.md` | Definitions, limits and fields |
 | `tools/fsri_engine/nvc.py` | Page generator |
