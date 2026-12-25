@@ -1,0 +1,1066 @@
+{
+ "module_name": "Normative Congruence & Protection Capacity Lab",
+ "banner": "SYNTHETIC DEMO. NOT EMPIRICALLY VALIDATED.",
+ "label": "All numbers from the models are made up. They describe no party, country, authority or person, and nothing here is a warning signal.",
+ "tags": [
+  "CASE CANDIDATE",
+  "HYPOTHESIS-GENERATING",
+  "SYNTHETIC DEMO",
+  "NOT EMPIRICALLY VALIDATED"
+ ],
+ "prereg_tag": "Preregistration: NOT REGISTERED",
+ "tags_label": "Research status",
+ "subnav_label": "Pages in the Normative Congruence & Protection Capacity Lab",
+ "about_heading": "About the lab",
+ "ingress": "Can political reference points move while a person's own position stays the same, and what happens at the same time to people's actual access to protection and to institutional checks? The lab makes the question testable. It does not answer it.",
+ "pv_note": "Presumed value. It has not been tested with users.",
+ "practical_value": [
+  "Keeps a stated value, an adopted decision, actual access and a weakened procedure apart, so that one is not taken as proof of another.",
+  "Shows how much unknown cases can change an access figure, before the figure is used in a comparison.",
+  "Lets a researcher see in advance when a study design gives false findings, for example with few reforms or a common cause."
+ ],
+ "controls": {
+  "reset": "Reset",
+  "json": "Export JSON",
+  "csv": "Export CSV",
+  "note": "Exports hold synthetic values, the inputs and the version. The file is made in your browser. Nothing is sent or saved.",
+  "preset": "Example",
+  "custom": "Own values",
+  "na": "not measured",
+  "yes": "yes",
+  "no": "no",
+  "unknown": "unknown",
+  "undefined": "not defined",
+  "invalid": "No result. Invalid input: {r}"
+ },
+ "card": {
+  "meta": "Deepening of CapacityShift · synthetic data · case candidate",
+  "enter": "Open the lab"
+ },
+ "nojs": "The interactive part needs JavaScript. The tables on the page show the model's reference values without it.",
+ "na": "not defined",
+ "interval": "{a} to {b}",
+ "pages": {
+  "overview": {
+   "title": "Normative Congruence & Protection Capacity Lab",
+   "nav": "Overview",
+   "lead": "A synthetic research module about three separate things: political movement, actual access and institutional procedure.",
+   "description": "Synthetic research module: political reference points, actual access and institutional procedure, kept apart. Case candidate, not empirically validated."
+  },
+  "moving_map": {
+   "title": "Moving Map simulator",
+   "nav": "Moving Map",
+   "lead": "Move an actor, a person's own position, the perceived reference point and the perceived limit. Each moves only when you move it.",
+   "description": "Move four separate quantities on a fixed scale and see the differences."
+  },
+  "capacity": {
+   "title": "Capacity simulator",
+   "nav": "Capacity",
+   "lead": "How many of those formally entitled had actual access in time, and how much can the unknown cases change the answer?",
+   "description": "Access, documented non-access and unknown for one cohort, with bounds instead of guesses."
+  },
+  "commitment_action": {
+   "title": "Commitment and action matrix",
+   "nav": "Commitment–action",
+   "lead": "Compare what an actor committed to with what the same actor did. Without a valid match there is no conclusion.",
+   "description": "Match synthetic commitments and actions by actor, issue, group, condition, mandate and time."
+  },
+  "boundary_cases": {
+   "title": "DemShift boundary lab",
+   "nav": "Boundary cases",
+   "lead": "What a policy aims at is one question. Whether procedures were weakened is another, and it needs its own evidence.",
+   "description": "Classify evidence about procedures. The direction of the policy never changes the result."
+  },
+  "case_observatory": {
+   "title": "Case observatory and evidence",
+   "nav": "Case & evidence",
+   "lead": "The starting case, the sources and what each of them can and cannot support.",
+   "description": "Timeline, claims and source register for the case candidate, with empty panels where data are missing."
+  },
+  "methods": {
+   "title": "Research methods and hypotheses",
+   "nav": "Methods",
+   "lead": "Four hypotheses, what would speak against each of them, and what must be decided before any data are collected.",
+   "description": "Hypotheses, codebook, process tracing, interviews, analysis plan and limits."
+  },
+  "simulation_bench": {
+   "title": "Simulation bench",
+   "nav": "Simulation bench",
+   "lead": "Generate data where the truth is known and see how often the method gets it right.",
+   "description": "Monte Carlo tests of the planned methods on generated data, run in the browser."
+  }
+ },
+ "preset_names": {
+  "movement": {
+   "S1": "S1: the actor moves, own position stays",
+   "S2": "S2: own position moves, reference stays",
+   "S3": "S3: everything moves together",
+   "S4": "S4: nothing moves",
+   "S5": "S5: the limit was not measured at first"
+  },
+  "capacity": {
+   "A": "A: access falls, everything known",
+   "B": "B: more state resources, same access",
+   "C": "C: the rules for who is entitled change",
+   "D": "D: 20 of 100 cases are unknown",
+   "E": "E: no one is entitled any longer"
+  },
+  "boundary": {
+   "restrictive_ok": "Restrictive policy, checks work",
+   "generous_weakened": "More generous policy, documented weaker oversight",
+   "analogy": "A moral analogy, no institutional act",
+   "unknown": "An alleged weakness, no independent source"
+  }
+ },
+ "overview": {
+  "status": {
+   "caption": "Status, each on its own axis",
+   "cols": [
+    "Axis",
+    "Now"
+   ],
+   "axes": {
+    "software": "Software",
+    "research": "Research",
+    "evidence": "Data",
+    "preregistration": "Preregistration",
+    "publication": "Publication"
+   },
+   "values": {
+    "TESTED": "Engine verified on synthetic data",
+    "CASE_CANDIDATE": "Case candidate",
+    "SYNTHETIC_ONLY": "Synthetic only, not empirically validated",
+    "DRAFT": "Not registered. A private draft exists.",
+    "PREVIEW": "Preview for the owner's review",
+    "PRODUCTION": "Published after the owner's approval"
+   },
+   "note": "Passing software tests never raises the research status."
+  },
+  "question_heading": "Research question",
+  "question": "Under what conditions can political reference points and limits of legitimacy shift while a person's own position on the issue stays stable, and how do actual access and institutional checks develop at the same time?",
+  "layers_heading": "Three separate layers, never one score",
+  "layers_cols": [
+   "Layer",
+   "What it concerns",
+   "What it does not show",
+   "Tool"
+  ],
+  "layers_rows": [
+   [
+    "Moving Map",
+    "Actor position A, own position O, perceived reference point R_demo and perceived limit B_demo.",
+    "That a change in A causes a change in R or B.",
+    "moving_map"
+   ],
+   [
+    "CapacityShift",
+    "Actual access for those formally entitled, apart from the institution's mandate and resources.",
+    "That more state capacity means less individual access, or the reverse.",
+    "capacity"
+   ],
+   [
+    "DemShift",
+    "Whether procedures such as review and equal treatment were weakened, with independent evidence.",
+    "That a restrictive policy is democratic erosion.",
+    "boundary_cases"
+   ]
+  ],
+  "layers_note": "R_demo and B_demo are demonstration values. They are not the Moving Map survey instrument, and the lab changes nothing in the existing models.",
+  "map_heading": "Hypothetical relations",
+  "map_lead": "Every arrow is a question, not a finding. None has been tested on real data.",
+  "map_rows": [
+   [
+    "H1",
+    "Change in actor position (ΔA)",
+    "Next perceived reference point (R)"
+   ],
+   [
+    "H2",
+    "Verified gap between commitment and action",
+    "Lower perceived congruence"
+   ],
+   [
+    "H3",
+    "More administrative burden",
+    "Less practical access later (C)"
+   ],
+   [
+    "H4",
+    "Explicit denial of rights and weakened procedure, together",
+    "A separate, later institutional outcome"
+   ]
+  ],
+  "map_arrow": "may precede",
+  "kinds_heading": "Four kinds of statement",
+  "kinds_cols": [
+   "Kind",
+   "Meaning",
+   "In this lab"
+  ],
+  "kinds_rows": [
+   [
+    "Observation",
+    "Something a source shows.",
+    "A few decisions and dates, each with its source and how far it was checked."
+   ],
+   [
+    "Hypothesis",
+    "Something that can turn out to be wrong.",
+    "H1 to H4, all untested."
+   ],
+   [
+    "Synthetic experiment",
+    "A test of a method on made-up data.",
+    "All simulators and the simulation bench."
+   ],
+   [
+    "Empirical result",
+    "A measurement of the real world.",
+    "None."
+   ]
+  ],
+  "parts_heading": "Tools",
+  "limits_heading": "Limits",
+  "limits": [
+   "The starting case is an opinion piece. It is not an observation of an asylum decision, a party's motives or democratic decline.",
+   "A change in policy is not in itself democratic erosion. The same standard of evidence applies to every political actor.",
+   "Each part has an established research literature. If a pilot shows no distinct added value, the lab stays a descriptive module."
+  ]
+ },
+ "moving_map": {
+  "tool_heading": "Move the markers",
+  "js": {
+   "t0": "Time 0",
+   "t1": "Time 1",
+   "names": {
+    "A": "A: actor's position",
+    "O": "O: own position",
+    "R_demo": "R_demo: perceived reference point",
+    "B_demo": "B_demo: perceived limit"
+   },
+   "missing": "not measured",
+   "chart": "Position at time 0 and time 1",
+   "desc": "Four separate lines on a fixed scale from 0 to 10. The table below shows the same numbers.",
+   "y": "0 = least restrictive, 10 = most restrictive",
+   "caption": "Values and differences",
+   "cols": [
+    "Quantity",
+    "t0",
+    "t1",
+    "Change"
+   ],
+   "rel": "O − R_demo: own position relative to the reference",
+   "s_rel": "The person's own position did not change, but their position relative to the reference point went from {a} to {b}.",
+   "s_own": "The person's own position changed by {d}. Relative to the reference point it went from {a} to {b}.",
+   "s_same": "Neither the person's own position nor its place relative to the reference point changed.",
+   "s_na": "Own position or reference point is missing, so the relative position cannot be computed.",
+   "compare": "Compare the examples: change from time 0 to time 1",
+   "cmp_cols": [
+    "Example",
+    "A",
+    "O",
+    "R_demo",
+    "B_demo",
+    "O − R_demo"
+   ]
+  },
+  "ref_heading": "Definitions",
+  "ref_cols": [
+   "Symbol",
+   "Meaning in the demo"
+  ],
+  "ref_rows": [
+   [
+    "A",
+    "A political actor's concrete position on one made-up issue."
+   ],
+   [
+    "O",
+    "The respondent's own position on the same issue."
+   ],
+   [
+    "R_demo",
+    "Where the respondent thinks a typical voter stands. Not actual public opinion."
+   ],
+   [
+    "B_demo",
+    "The upper limit of what the respondent thinks is generally accepted. A hypothetical value, not a measured norm and not a judgement of what is right."
+   ]
+  ],
+  "read_heading": "How to read it",
+  "read": [
+   "The scale is fixed. It is never recentred between the two times.",
+   "No quantity is computed from another. Moving A does not move R_demo or B_demo.",
+   "A missing value stays missing. It is never read as zero.",
+   "Research indicates that people's picture of others is coloured by their own position. A real study must show that O, R and B can be told apart."
+  ]
+ },
+ "capacity": {
+  "tool_heading": "One cohort, one step, two times",
+  "js": {
+   "step": "Step in the process",
+   "steps": [
+    "Have an application registered",
+    "Have the case examined",
+    "Have a decision reviewed"
+   ],
+   "t0": "Time 0",
+   "t1": "Time 1",
+   "X": "X: had access in time",
+   "N": "N: documented no access",
+   "M": "M: unknown",
+   "excluded": "Formally excluded",
+   "E": "E: formally entitled (X + N + M)",
+   "known": "We know who is formally entitled",
+   "def": "Same definition of who is entitled at both times",
+   "mix": "Similar case mix at both times",
+   "comparable": "Comparability",
+   "chart": "Share of those entitled",
+   "desc": "One bar per time, split into access, documented no access and unknown. The table shows the same numbers.",
+   "nobar": "{t}: no bar. {why}",
+   "short_UNDEFINED_E0": "not defined",
+   "short_DENOMINATOR_UNKNOWN": "unknown denominator",
+   "short_INVALID": "invalid",
+   "E0": "No one is entitled, so no share is defined. That is neither 0 nor 100 %.",
+   "UNK": "The number entitled is unknown, so no share can be computed.",
+   "caption": "Counts and shares",
+   "cols": [
+    "Quantity",
+    "t0",
+    "t1"
+   ],
+   "C": "C: share with actual access",
+   "G": "G: practical gap",
+   "cov": "Coverage: share with known outcome",
+   "obs": "Share with access among known cases only",
+   "obs_note": "The share among known cases can mislead if the unknown cases differ from the known ones.",
+   "point": "Access changed by {d} percentage points.",
+   "bounds": "Access changed by something between {a} and {b} percentage points. The unknown cases decide where.",
+   "nocmp": "The two times cannot be compared.",
+   "flag_def": "The definition of who is entitled has changed.",
+   "flag_mix": "The case mix has changed. A difference may come from the mix.",
+   "flag_den": "At least one time has no usable number of entitled people.",
+   "state": "The institution (a separate made-up series)",
+   "mandate": "Has a mandate",
+   "resources": "Resources, hours",
+   "workload": "Workload, hours",
+   "ratio": "Resources relative to workload",
+   "state_cap": "The institution's own capacity",
+   "state_note": "These values are never used in the access figures. More resources can go with higher, lower or unchanged access."
+  },
+  "ref_heading": "The five examples",
+  "ref_cols": [
+   "Example",
+   "C at time 0",
+   "C at time 1",
+   "G at time 1",
+   "Change, percentage points"
+  ],
+  "ref_nocmp": "not comparable",
+  "read_heading": "What access means here",
+  "read": [
+   "Access means being able to complete the step in time. It does not mean that protection was granted.",
+   "Not everyone who has access chooses to apply. Not using it is not the same as being stopped.",
+   "People who are formally excluded are shown separately. They are a change of rules, not a practical gap.",
+   "With unknown cases there is no single number, only the lowest and highest possible value."
+  ]
+ },
+ "commitment_action": {
+  "tool_heading": "Synthetic records",
+  "js": {
+   "warn": "Use made-up actors only. Do not enter names or information about real people. Everything disappears when you leave the page.",
+   "f_actor": "Actor of the commitment",
+   "f_match": "Match",
+   "f_verdict": "Verdict",
+   "all": "All",
+   "none": "No verdict",
+   "matches": {
+    "match": "match",
+    "no_match": "no match",
+    "unknown": "unknown"
+   },
+   "verdicts": {
+    "fulfilled": "fulfilled",
+    "partly": "partly",
+    "contradicted": "contradicted",
+    "undecidable": "cannot be decided",
+    "not_applicable": "not applicable"
+   },
+   "blocked": {
+    "NO_MATCH": "Blocked: no match",
+    "MATCH_UNKNOWN": "Blocked: match unknown",
+    "UNKNOWN_VERDICT": "Blocked: unknown verdict"
+   },
+   "fields": {
+    "actor": "actor",
+    "policy": "issue",
+    "target": "target group",
+    "condition": "condition",
+    "mandate": "mandate",
+    "time": "time",
+    "from": "valid from",
+    "to": "valid to",
+    "date": "date",
+    "text": "text",
+    "source_status": "source status",
+    "event_id": "event ID (same event = same ID)",
+    "reason": "reason"
+   },
+   "sources": {
+    "synthetic": "synthetic",
+    "alleged": "alleged",
+    "primary_document": "primary document",
+    "unknown": "unknown"
+   },
+   "caption": "Pairs of commitment and action",
+   "cols": [
+    "Pair",
+    "Actors",
+    "Match",
+    "Differs or unknown",
+    "Verdict",
+    "Event",
+    "Source",
+    "Reason"
+   ],
+   "empty": "No pair fits the filter.",
+   "shown": "Showing {a} of {b} pairs.",
+   "twice": "same event, counted once",
+   "detail": "Look closely at a pair",
+   "d_caption": "Field by field",
+   "d_cols": [
+    "Field",
+    "Commitment",
+    "Action"
+   ],
+   "sum_cap": "Summary of all pairs",
+   "sum_cols": [
+    "Measure",
+    "Value"
+   ],
+   "share_c": "Contradicted, of decidable",
+   "share_p": "Partly fulfilled, of decidable",
+   "share_u": "Cannot be decided, of relevant",
+   "of": "{p} ({a} of {n})",
+   "no_dec": "not defined (n = 0)",
+   "no_match": "Not matched, no conclusion",
+   "unk_match": "Match unknown, no conclusion",
+   "dup": "Repeated reports of the same event, not counted again",
+   "conf": "Reports that disagree, set to cannot be decided",
+   "sum_note": "A contradiction is not proof of hypocrisy or motive. Other explanations: different interpretation, conflicting principles, legal conditions, coalition compromise, mandate, capacity. There is no total score.",
+   "add_c": "Add a commitment",
+   "add_a": "Add an action",
+   "add_p": "Add a pair",
+   "add": "Add",
+   "com": "Commitment",
+   "act": "Action",
+   "verdict": "Your verdict",
+   "blank": "An empty field means unknown.",
+   "added": "Added {id}.",
+   "refused": "Not added or loaded: {r}",
+   "import": "Load a JSON file with records",
+   "loaded": "Loaded {n} pairs.",
+   "badjson": "the file is not valid JSON",
+   "toobig": "the file is larger than 1 MB",
+   "note": "The JSON export can be loaded again. The CSV export holds the pairs.",
+   "examples": {
+    "Actor P": "Actor P",
+    "Actor Q": "Actor Q",
+    "General public": "General public",
+    "review of decisions": "review of decisions",
+    "group G1": "group G1",
+    "group G2": "group G2",
+    "none": "none",
+    "national": "national",
+    "local": "local",
+    "Everyone in the group shall be able to have a decision reviewed.": "Everyone in the group shall be able to have a decision reviewed.",
+    "A widely shared value, not a commitment by a party.": "A widely shared value, not a commitment by a party.",
+    "The review right is kept and funded.": "The review right is kept and funded.",
+    "The review right is removed for the group.": "The review right is removed for the group.",
+    "A second report of the same decision.": "A second report of the same decision.",
+    "The right is kept, with a shorter time limit.": "The right is kept, with a shorter time limit.",
+    "A decision with an unknown date.": "A decision with an unknown date.",
+    "A local decision outside the national mandate.": "A local decision outside the national mandate.",
+    "A decision after the period of the commitment.": "A decision after the period of the commitment.",
+    "A proposal that was never decided.": "A proposal that was never decided.",
+    "same actor, group, mandate and period": "same actor, group, mandate and period",
+    "the right was removed": "the right was removed",
+    "same event, second source": "same event, second source",
+    "kept, but harder to use": "kept, but harder to use",
+    "date unknown, so the match is unknown": "date unknown, so the match is unknown",
+    "other mandate": "other mandate",
+    "outside the period": "outside the period",
+    "no decision was made": "no decision was made",
+    "the public is not the acting party": "the public is not the acting party"
+   }
+  },
+  "time_heading": "From words to outcome",
+  "time_lead": "A made-up example. Each stage has its own date and its own certainty.",
+  "time_cols": [
+   "Stage",
+   "Date",
+   "Certainty"
+  ],
+  "stages": {
+   "statement": "Statement of values",
+   "proposal": "Proposal",
+   "decision": "Decision",
+   "implementation": "Actual implementation",
+   "outcome": "Outcome"
+  },
+  "certainty": {
+   "certain": "certain",
+   "approximate": "approximate",
+   "unknown": "unknown"
+  },
+  "order": {
+   "true": "The order of the stages is confirmed.",
+   "false": "The dates are out of order.",
+   "null": "The full order cannot be confirmed, because at least one date is unknown."
+  },
+  "rules_heading": "Rules",
+  "rules": [
+   "Actor, issue, target group, condition, mandate and time must all agree. One known difference is enough for no match.",
+   "If a field is unknown, the match is unknown. Unknown is never read as a contradiction.",
+   "The verdict is a coder's judgement. The program does not interpret text or intentions.",
+   "A public tradition and a party's policy are different actors. They cannot be matched."
+  ]
+ },
+ "boundary_cases": {
+  "tool_heading": "Policy content on one axis, procedure on the other",
+  "js": {
+   "policy": "Hypothetical policy content",
+   "policies": {
+    "more_restrictive": "more restrictive",
+    "less_restrictive": "less restrictive"
+   },
+   "act": "An institution has actually acted",
+   "procs": {
+    "legal_certainty": "Legal certainty and correction",
+    "equal_treatment": "Equal treatment",
+    "oversight": "Oversight and transparency",
+    "participation": "Freedom to take part"
+   },
+   "states": {
+    "preserved": "preserved",
+    "weakened": "weakened",
+    "unknown": "unknown"
+   },
+   "state": "State",
+   "sources": "Independent sources",
+   "panels": {
+    "DOCUMENTED_WEAKENED": "Documented as weakened",
+    "DOCUMENTED_PRESERVED": "Documented as preserved",
+    "ALLEGED_ONLY": "Alleged only: no independent source",
+    "CLAIMED_ONLY": "Claimed to work: no independent source",
+    "UNKNOWN": "Unknown"
+   },
+   "classes": {
+    "PROCESS_EVIDENCE": "Process evidence: at least one procedure is documented as weakened.",
+    "NO_PROCESS_PROBLEM_FOUND": "No process problem found: all four procedures are documented as preserved.",
+    "DISCOURSE_ONLY": "Discourse only: no institutional act has taken place.",
+    "INSUFFICIENT_EVIDENCE": "Insufficient evidence: nothing can be concluded."
+   },
+   "flip_same": "With the opposite policy content the result is the same.",
+   "flip_diff": "ERROR: the result changed with the policy content.",
+   "never": "This is not an index and not an alarm. Nothing is passed on to DemShift.",
+   "grid": "Place in the two dimensions",
+   "grid_cols": [
+    "Policy content",
+    "No documented weakness",
+    "Documented weakness"
+   ],
+   "here": "● this case"
+  },
+  "ref_heading": "The four examples",
+  "ref_cols": [
+   "Example",
+   "Policy content",
+   "Classification of the evidence"
+  ],
+  "rules_heading": "Rules",
+  "rules": [
+   "A weakness counts as documented only with at least one source that is independent of those who allege it.",
+   "The direction of the policy and the party behind it are never used in the classification.",
+   "Proposal, adopted decision, actual application, deviation and correction are different things and need separate evidence.",
+   "Counting sources is a minimum rule. It does not judge how good they are."
+  ]
+ },
+ "case_observatory": {
+  "case_heading": "The starting case",
+  "case": [
+   "An editorial in Aftonbladet sets the Christmas ideal of compassion against a migration policy the writer sees as more restrictive. It is opinion journalism from an independent social democratic editorial page.",
+   "The birth of Jesus and the flight from Herod are religious stories. Modern asylum cases need individual assessment, the rules in force and evidence. The lab says nothing about how such a family would be judged."
+  ],
+  "claims_heading": "What the text supports",
+  "claims_cols": [
+   "Paraphrase",
+   "Kind of statement",
+   "What can be concluded",
+   "Match with an action",
+   "Evidence",
+   "Source"
+  ],
+  "types": {
+   "normative_judgement": "value judgement",
+   "checkable_claim": "checkable claim",
+   "policy_proposal": "policy proposal",
+   "adopted_decision": "adopted decision",
+   "implementation": "implementation",
+   "hypothetical_analogy": "hypothetical analogy",
+   "reception": "reception"
+  },
+  "match": {
+   "not_established": "not established",
+   "not_applicable": "not applicable",
+   "not_coded": "not coded"
+  },
+  "evidence": {
+   "not_applicable": "not applicable",
+   "not_verified": "not verified",
+   "partly_checked": "partly checked"
+  },
+  "time_heading": "Timeline",
+  "time_lead": "The date of an event and the date of a text about it are kept apart. Unknown dates stay unknown.",
+  "time_cols": [
+   "Date",
+   "Stage",
+   "Event",
+   "Source"
+  ],
+  "stages": {
+   "statement": "statement",
+   "proposal": "proposal",
+   "decision": "decision",
+   "in_force": "in force",
+   "implementation": "implementation",
+   "outcome": "outcome",
+   "publication": "publication"
+  },
+  "undated": "unknown",
+  "empty_heading": "Empirical panels",
+  "empty_lead": "These panels are empty on purpose. No value is shown until a defined measurement exists.",
+  "empty": [
+   [
+    "Actor position A",
+    "No data. Needs coded documents on one fixed issue for all relevant parties."
+   ],
+   [
+    "Own position O, reference R, limit B",
+    "No data. Needs a panel with the same questions and fixed anchors."
+   ],
+   [
+    "Practical access C",
+    "No data. Needs a documented denominator and the number of unknown cases."
+   ],
+   [
+    "Procedures",
+    "No data. Needs independent reviews of how rules are applied."
+   ]
+  ],
+  "reg_heading": "Source register",
+  "reg_lead": "No source page could be opened when this register was made on 25 December 2026: the build environment only reached a search index. No source is therefore marked as verified. Read the original before use.",
+  "groups": {
+   "case": "The case",
+   "law": "Law and decisions",
+   "theory": "Theory",
+   "rival": "Earlier research and rival explanations",
+   "method": "Method",
+   "data": "Possible data sources"
+  },
+  "read": {
+   "none": "not reached",
+   "metadata": "catalogue record only",
+   "search_snippet": "search result only",
+   "abstract": "abstract",
+   "official_decision": "official decision",
+   "fulltext": "full text"
+  },
+  "strength": {
+   "none": "none",
+   "low": "low",
+   "moderate": "moderate",
+   "high": "high"
+  },
+  "card": {
+   "claim": "Supports",
+   "interpretation": "Our reading",
+   "limits": "Limits",
+   "read": "Read",
+   "strength": "Strength here",
+   "checked": "Checked",
+   "hash": "Fingerprint",
+   "open": "Open the source",
+   "not_independent": "Part of the case itself, not independent evidence"
+  },
+  "js": {
+   "group": "Group",
+   "read": "How far it was read",
+   "all": "All",
+   "shown": "Showing {a} of {b} sources.",
+   "note": "The export holds the sources shown, with fingerprints."
+  }
+ },
+ "methods": {
+  "hyp_heading": "Hypotheses",
+  "hyp_lead": "All four are untested. H1 is the only one proposed for a first confirmatory study.",
+  "hyp_fields": {
+   "measure": "Measure",
+   "rival": "Rival explanations",
+   "against": "Speaks against",
+   "phase": "Phase",
+   "evidence": "Evidence so far"
+  },
+  "hyp": [
+   {
+    "id": "H1",
+    "title": "Actor movement precedes a shift in the perceived reference point",
+    "measure": "Primary outcome: R at the next wave, given earlier R, earlier O and rivals. B is secondary. O is modelled separately, and the whole panel is reported.",
+    "rival": "Opinion moves first; common events; media exposure; the question is understood differently over time.",
+    "against": "R stays within a preset equivalence range, or the order in time is reversed. Wide uncertainty is inconclusive.",
+    "phase": "Proposed confirmatory study. Not registered.",
+    "evidence": "None. Synthetic method test only."
+   },
+   {
+    "id": "H2",
+    "title": "Verified gaps go with lower perceived congruence",
+    "measure": "Interviews first, later a neutral instrument.",
+    "rival": "Legitimate compromise; different reading of the value; earlier party sympathy.",
+    "against": "Clear agreement, or an explanation people accept without losing trust.",
+    "phase": "Qualitative pilot after ethical assessment.",
+    "evidence": "None. No synthetic test, since the question is qualitative."
+   },
+   {
+    "id": "H3",
+    "title": "More administrative burden goes with less practical access later",
+    "measure": "Burden measured before and apart from access: requirements, information cost, time. Outcome: C with bounds.",
+    "rival": "Staffing; external crises; case mix; changed formal rights.",
+    "against": "Unchanged or better access in comparable cohorts with precise measures.",
+    "phase": "Own future protocol.",
+    "evidence": "None. Synthetic method test only."
+   },
+   {
+    "id": "H4",
+    "title": "Explicit denial of rights together with weakened procedure may precede a later institutional outcome",
+    "measure": "A separate outcome, never derived from the predictor, tested on new contexts and later periods.",
+    "rival": "History and base rate; policy content; event pressure.",
+    "against": "No gain over a strong baseline on untouched data, too many false alarms or too little lead time.",
+    "phase": "Separate long-term study. No early-warning model.",
+    "evidence": "None. Synthetic method test only."
+   }
+  ],
+  "prereg_heading": "Preregistration: NOT REGISTERED",
+  "prereg": "A private draft exists. A fingerprint shows only that a file existed. It is not a registration.",
+  "fingerprint": "SHA-256 of the draft's manifest",
+  "blockers_heading": "Must be decided first",
+  "blockers": [
+   "The smallest effect that matters (δ) and the equivalence range, with reasons.",
+   "Lag, issue, scale wording and which independent reforms or contexts are included.",
+   "Sample size, based on the number of contexts and not only on the number of respondents.",
+   "Ethical review, data protection and access to data.",
+   "Reading the primary sources in full."
+  ],
+  "trace_heading": "Process tracing",
+  "trace": [
+   "Candidate windows: 2015–2016, 2022–2023 and 2026. Fixed periods around a decision are compared with matching days without a reform.",
+   "All relevant parliamentary parties, at least two comparable issues, and cases that speak against the hypothesis.",
+   "Pilot with 40–60 source items. That number is for testing the codebook, not a power calculation.",
+   "Two coders work independently in random order. Proposed gate: Krippendorff's alpha of at least 0.80, with small cells reported. If it is missed, the codebook is revised and a new pilot is run. All raw codes are kept."
+  ],
+  "guide_heading": "Interview guide",
+  "guide_lead": "For 8–12 adults, after ethical and data protection assessment. No interview has been held.",
+  "guide": [
+   "What do you read as a claim, a value judgement and an analogy?",
+   "Which other explanations or sources could change your assessment?",
+   "How do you tell your own position from your picture of what others think is normal or acceptable?",
+   "What would make a procedure at an authority accessible and legally secure?"
+  ],
+  "guide_note": "No one is asked about asylum history, religion, protection status or political identity. Interviews are never stored here.",
+  "code_heading": "Codebook in short",
+  "code_cols": [
+   "Group",
+   "Fields",
+   "Rule"
+  ],
+  "code_rows": [
+   [
+    "Source and event",
+    "source_id, event_id, event_at, published_at, retrieved_at",
+    "Date of the event and of the text are separate. Two sources for one event share its ID."
+   ],
+   [
+    "Claim",
+    "claim_id, claim_type, actor, attributable_claim",
+    "An alleged motive is coded as someone's statement, never as a fact."
+   ],
+   [
+    "Commitment and action",
+    "commitment_id, action_id, match, decision_code",
+    "Match first, verdict second."
+   ],
+   [
+    "Moving Map",
+    "A, O, R, B",
+    "Four separate observations with fixed anchors."
+   ],
+   [
+    "Access",
+    "F, R_access, P, U; E, X, N, M",
+    "Formal right, realisable access, perceived opportunity, will and action are separate."
+   ],
+   [
+    "Procedure",
+    "procedure_id, independent_source_id, outcome, correction",
+    "Needs an independent source."
+   ],
+   [
+    "Coding",
+    "coder_id, coder_version, disagreement, adjudication",
+    "Coder pseudonym only. Raw codes are never overwritten."
+   ],
+   [
+    "Missing",
+    "NA, not_measured, unknown, not_applicable",
+    "Never zero and never a failure."
+   ]
+  ],
+  "plan_heading": "Analysis plan in short",
+  "plan": [
+   "Main estimate for H1: the association between a preset change in A and the next R, given earlier R, earlier O and named rivals. It is an association, not an effect.",
+   "Uncertainty follows the number of independent contexts, because all respondents in a context meet the same reform.",
+   "Possible answers: support, evidence against, inconclusive, not testable. Lack of significance is not evidence against.",
+   "External validation in new times and places, on data nobody has used for tuning."
+  ],
+  "tool_heading": "Self-check and synthetic data",
+  "js": {
+   "check": "Compare the browser model with the reference",
+   "all": "All {n} parts agree with the reference.",
+   "some": "{k} of {n} parts DIFFER from the reference.",
+   "cap": "Self-check",
+   "cols": [
+    "Part",
+    "Result"
+   ],
+   "same": "same",
+   "different": "DIFFERENT",
+   "parts": {
+    "movement": "Movement",
+    "movement_invalid": "Movement, invalid input",
+    "capacity": "Capacity",
+    "capacity_edge": "Capacity, edge cases",
+    "judgements": "Matching",
+    "tally": "Summary of pairs",
+    "order_known": "Order in time",
+    "boundary": "Boundary cases"
+   },
+   "data": "Synthetic dataset",
+   "kinds": {
+    "h1": "H1: panel of contexts and respondents",
+    "h3": "H3: offices and access",
+    "h4": "H4: cases with a later outcome"
+   },
+   "seed": "Seed",
+   "badseed": "The seed must be a whole number from 0 to 4294967295.",
+   "rows": "{n} rows, {k} columns. First rows:",
+   "preview": "Preview of the dataset"
+  },
+  "model_heading": "Model card",
+  "model_cols": [
+   "Topic",
+   "Answer"
+  ],
+  "model_rows": [
+   [
+    "Purpose",
+    "Teaching and method testing with generated data."
+   ],
+   [
+    "Not for",
+    "Assessing people, parties, authorities or countries; warnings; legal decisions; political advice."
+   ],
+   [
+    "Data",
+    "Generated from fixed seeds. No real observations."
+   ],
+   [
+    "Privacy",
+    "The page has no tracking and stores nothing you enter."
+   ],
+   [
+    "Known weakness",
+    "The generated world was built by the same people who test the methods."
+   ]
+  ],
+  "repro_heading": "Reproduce",
+  "repro": "The same results can be recomputed from the source code with the Python standard library:"
+ },
+ "simulation_bench": {
+  "answer_heading": "What the bench shows",
+  "findings": [
+   "With no true effect, the planned test is wrong in {null} of the runs, as intended. Counting every respondent as independent makes it wrong in {naive}.",
+   "With six contexts a small effect is found in {few} of the runs. Four times as many respondents gives {more}. Eight times as many contexts gives {many}.",
+   "If a common cause drives both the actor and the reference point, the method reports an effect that does not exist in {common} of the runs. Better prediction does not reveal the mistake.",
+   "If a changed case mix is ignored in H3, a burden without effect looks harmful in {mix} of the runs."
+  ],
+  "answer_note": "ENGINE VERIFIED ON SYNTHETIC DATA. These are properties of the method in a made-up world. They say nothing about Sweden and confirm no hypothesis.",
+  "tool_heading": "Run it yourself",
+  "scenarios": {
+   "h1_null": "No effect",
+   "h1_small": "Small effect",
+   "h1_large": "Larger effect",
+   "h1_few_contexts_null": "No effect, 6 contexts",
+   "h1_few_contexts": "Small effect, 6 contexts",
+   "h1_many_contexts": "Small effect, 48 contexts",
+   "h1_more_respondents": "Small effect, 6 contexts, more respondents",
+   "h1_noisy": "Small effect, more noise",
+   "h1_strong_shocks_null": "No effect, strong common shocks",
+   "h1_reverse": "No effect, reversed order: R drives A",
+   "h1_common_cause": "No effect, common cause",
+   "h1_error_in_A": "Larger effect, A measured with error",
+   "h1_missing_mcar": "Larger effect, missing at random",
+   "h1_missing_mar": "Larger effect, missing depends on own position",
+   "h1_missing_mnar": "Larger effect, missing depends on the answer",
+   "h3_null": "No effect of burden",
+   "h3_effect": "Burden reduces access",
+   "h3_mix_adjusted": "No effect, case mix changes and is adjusted for",
+   "h3_mix_ignored": "No effect, case mix changes and is ignored",
+   "h3_missing_mcar": "Effect, unknown at random",
+   "h3_missing_mnar": "Effect, failures more often unknown",
+   "h4_null": "Predictor without information",
+   "h4_effect": "Predictor with information"
+  },
+  "js": {
+   "family": "Study",
+   "families": {
+    "h1": "H1: movement",
+    "h3": "H3: access",
+    "h4": "H4: illustration only"
+   },
+   "scenario": "Scenario",
+   "params_h": "Parameters",
+   "run_h": "Run",
+   "params": {
+    "beta": "True effect",
+    "K": "Contexts in training data",
+    "N": "Respondents per context",
+    "T": "Periods",
+    "noise": "Noise",
+    "context_shock": "Common shock per context",
+    "event": "Event pressure",
+    "reverse": "R drives A",
+    "common": "Common cause",
+    "error_R": "Measurement error in R",
+    "error_A": "Measurement error in A",
+    "missing": "Share missing",
+    "missing_type": "Kind of missing data",
+    "size": "People per office and period",
+    "staffing": "Effect of staffing",
+    "difficult": "Effect of difficult cases",
+    "mix_with_burden": "Case mix follows burden",
+    "omit_mix": "Ignore the case mix in the analysis",
+    "train": "Training cases",
+    "calibration": "Calibration cases",
+    "test": "Test cases",
+    "alarm_budget": "Share of cases that may give an alarm",
+    "horizon": "Horizon, periods",
+    "drift": "Shift in base rate in the test"
+   },
+   "mtypes": {
+    "MCAR": "at random",
+    "MAR": "depends on own position",
+    "MNAR": "depends on the answer itself"
+   },
+   "reps": "Repetitions",
+   "seed": "Seed",
+   "run": "Run",
+   "stop": "Stop",
+   "progress": "{a} of {b} repetitions",
+   "stopped": "Stopped after {a} of {b} repetitions. No result is shown for an incomplete run.",
+   "idle": "Choose a scenario and press Run.",
+   "stale": "The settings have changed. Press Run for new results.",
+   "sum": "True effect {b}. Mean estimate {e}, error {bias}. The test reports an effect in {r} of {n} runs. M1 predicts better than M0 in {g} of the runs.",
+   "chart": "Distribution of the estimated effect",
+   "cdesc": "Bars show how many runs gave each estimate. The dashed line marks the true effect.",
+   "x": "Estimated effect",
+   "y": "runs",
+   "truth": "true effect",
+   "caption": "Results on generated data",
+   "cols": [
+    "Measure",
+    "Mean or share",
+    "Middle 95 % of runs",
+    "Simulation error"
+   ],
+   "measures": {
+    "estimate": "Estimated effect",
+    "estimate_B": "Estimated effect on B_demo",
+    "covered": "95 % interval contains the truth",
+    "rejected": "The test reports an effect",
+    "rejected_naive": "The same if respondents count as independent",
+    "rmse_M0": "Prediction error M0 (RMSE)",
+    "rmse_M1": "Prediction error M1 (RMSE)",
+    "mae_M0": "Mean absolute error M0",
+    "mae_M1": "Mean absolute error M1",
+    "rmse_persistence": "Prediction error if nothing changes",
+    "gain": "Gain of M1 over M0 on new data",
+    "gain_positive": "M1 is better on new data",
+    "gain_permuted": "Gain with A shuffled at random",
+    "reverse_flag": "Warning of reversed order in time",
+    "brier_M0": "Brier M0",
+    "brier_M1": "Brier M1",
+    "brier_base_rate": "Brier, base rate only",
+    "base_rate": "Base rate of the outcome",
+    "ap_M0": "Average precision M0",
+    "ap_M1": "Average precision M1",
+    "calibration_intercept": "Calibration, intercept (ideal 0)",
+    "calibration_slope": "Calibration, slope (ideal 1)",
+    "truth_inside_bounds": "True access inside the bounds",
+    "observed_share_bias": "Error if only known cases are used",
+    "coverage": "Share of cases with known outcome",
+    "precision_M0": "Alarms that were right, M0",
+    "precision_M1": "Alarms that were right, M1",
+    "recall_M0": "Outcomes that got an alarm, M0",
+    "recall_M1": "Outcomes that got an alarm, M1",
+    "false_alarms_per_100_M0": "False alarms per 100 cases, M0",
+    "false_alarms_per_100_M1": "False alarms per 100 cases, M1",
+    "lead_M0": "Lead time in periods, M0",
+    "lead_M1": "Lead time in periods, M1"
+   },
+   "ci": "95 % interval for the share: {a} to {b}",
+   "undefined": "not defined",
+   "skipped": "defined in {a} of {n}",
+   "stored_same": "The same numbers as the stored command-line run with {n} repetitions.",
+   "stored_diff": "DIFFERS from the stored command-line run with {n} repetitions.",
+   "history": "Runs on this visit",
+   "hcols": [
+    "Scenario",
+    "Settings changed",
+    "Repetitions",
+    "Seed",
+    "True effect",
+    "Mean estimate",
+    "Reports an effect",
+    "M1 better"
+   ],
+   "m": "M0 is the baseline with earlier outcome, own position and events. M1 adds the candidate. Both see the same data and are tested on new contexts in the last period.",
+   "m4": "H4 is only an illustration. The outcome is generated on its own and never derived from the predictor."
+  },
+  "table_heading": "All stored scenarios",
+  "table_lead": "{n} repetitions each, computed in advance from the command line with seed {s}. Shares have a 95 % interval.",
+  "table_cols": [
+   "Scenario",
+   "True effect",
+   "Error of the estimate",
+   "Reports an effect",
+   "Interval contains the truth",
+   "Gain of M1 on new data"
+  ],
+  "how_heading": "What is computed where",
+  "how": [
+   "Computed live: everything under Run it yourself, in your browser, with the same code logic as the command line.",
+   "Computed in advance: the table of stored scenarios.",
+   "Not done: any analysis of real data, and the full power simulation for a protocol. That needs decisions on effect size and design.",
+   "The gain for H1 is in RMSE and for H3 and H4 in Brier score. Gains cannot be compared between studies."
+  ]
+ }
+}

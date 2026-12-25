@@ -1,0 +1,1039 @@
+{
+ "schema": "fsri-nvc-evidence/1",
+ "note": "Edit a source, add a correction, then run register.py --seal. The register is not a truth index.",
+ "sources": [
+  {
+   "id": "NVC-S01",
+   "group": "case",
+   "type": "opinion",
+   "authors": "Anders Lindberg (as stated by the research owner)",
+   "year": null,
+   "title": "Jag tror SD hade deporterat Jesus",
+   "venue": "Aftonbladet Ledare",
+   "doi": null,
+   "url": "https://www.aftonbladet.se/ledare/a/GPagP6/jag-tror-sd-hade-deporterat-jesus",
+   "locator": null,
+   "published_at": null,
+   "published_precision": "unknown",
+   "read_level": "none",
+   "status": "NOT_REACHED",
+   "independent_of_case": false,
+   "strength": "none",
+   "claim": {
+    "en": "Opinion piece that contrasts the Christmas ideal of compassion with a migration policy the writer sees as more restrictive.",
+    "sv": "Opinionstext som ställer julens ideal om medmänsklighet mot en migrationspolitik som skribenten uppfattar som mer restriktiv."
+   },
+   "interpretation": {
+    "en": "Starting point for questions. It is not an observation of an asylum decision, not proof of a party's motives and not evidence of democratic backsliding.",
+    "sv": "Utgångspunkt för frågor. Texten är ingen observation av ett asylbeslut, inget belägg för ett partis motiv och inget belägg för demokratisk tillbakagång."
+   },
+   "limits": {
+    "en": "The page could not be opened when this register was made. Headline, writer and the paraphrase come from the research owner's reading on 2026-12-25. The calendar date of publication is unknown.",
+    "sv": "Sidan kunde inte öppnas när registret gjordes. Rubrik, skribent och parafras kommer från forskningsägarens läsning 2026-12-25. Publiceringsdatum är okänt."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "37ae06bf2f78e166c8e1400c9e92b2ed1df4854a05d9f1884ca8553bec8ec0a9"
+  },
+  {
+   "id": "NVC-S02",
+   "group": "law",
+   "type": "official_decision",
+   "authors": "Socialförsäkringsutskottet",
+   "year": 2026,
+   "title": "Utmönstring av permanent uppehållstillstånd och anpassning av svensk rätt till EU:s migrations- och asylpakt",
+   "venue": "Sveriges riksdag, betänkande 2025/26:SfU30",
+   "doi": null,
+   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/utmonstring-av-permanent-uppehallstillstand-och_hd01sfu30/",
+   "locator": "rskr. 2025/26:338; SFS 2026:1142",
+   "published_at": "2026-06-09",
+   "published_precision": "day",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "The Riksdag approved government bill 2025/26:262 on 9 June 2026. Permanent residence permits are phased out for people in need of protection, long-term residents and their relatives.",
+    "sv": "Riksdagen biföll proposition 2025/26:262 den 9 juni 2026. Permanent uppehållstillstånd utmönstras för skyddsbehövande, varaktigt bosatta och deras anhöriga."
+   },
+   "interpretation": {
+    "en": "One concrete rule change. It shows neither general continuity in policy nor how any case is actually handled.",
+    "sv": "En konkret regeländring. Den visar varken allmän kontinuitet i politiken eller hur något ärende faktiskt hanteras."
+   },
+   "limits": {
+    "en": "From search results only. Existing permits are reported as unaffected and not every permit category is covered. Transitional rules must be read in SFS 2026:1142 before coding.",
+    "sv": "Endast från sökresultat. Befintliga tillstånd uppges inte påverkas och alla tillståndskategorier omfattas inte. Övergångsbestämmelserna måste läsas i SFS 2026:1142 före kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "a8191ee8dbd4e4125f7e662e589c0172820d9ab03ccc942409bca4121d53294e"
+  },
+  {
+   "id": "NVC-S03",
+   "group": "law",
+   "type": "statute",
+   "authors": "Sveriges riksdag",
+   "year": 2005,
+   "title": "Utlänningslag (2005:716)",
+   "venue": "Svensk författningssamling",
+   "doi": null,
+   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/utlanningslag-2005716_sfs-2005-716/",
+   "locator": "12 kap.",
+   "published_at": "2005",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Chapter 12 contains bars to enforcing refusal-of-entry and expulsion decisions.",
+    "sv": "12 kap. innehåller hinder mot att verkställa avvisnings- och utvisningsbeslut."
+   },
+   "interpretation": {
+    "en": "Formal eligibility must be coded from the version in force on the day of each decision.",
+    "sv": "Formell behörighet måste kodas från den lydelse som gällde dagen för varje beslut."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "b4d2ffa1a79e544fb3c6c4fcfc3fc736e5dc2acf132d4f9364dc84f62ff42004"
+  },
+  {
+   "id": "NVC-S04",
+   "group": "law",
+   "type": "treaty",
+   "authors": "UNHCR",
+   "year": null,
+   "title": "The 1951 Refugee Convention",
+   "venue": "UNHCR",
+   "doi": null,
+   "url": "https://www.unhcr.org/about-unhcr/overview/1951-refugee-convention",
+   "locator": "Art. 33",
+   "published_at": null,
+   "published_precision": "unknown",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Article 33 bars returning refugees to places where life or freedom is threatened on Convention grounds, with narrow exceptions.",
+    "sv": "Artikel 33 förbjuder att flyktingar återsänds till platser där liv eller frihet hotas på konventionens grunder, med snäva undantag."
+   },
+   "interpretation": {
+    "en": "Background for defining formal rights. The lab draws no legal conclusion about any person or family, real or in a story.",
+    "sv": "Bakgrund för att definiera formella rättigheter. Labbet drar ingen juridisk slutsats om någon person eller familj, verklig eller i en berättelse."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "a19c86a8cea5d85280d37ba37bfeba19f4edba0dca435b33cb1c588c954ec6ab"
+  },
+  {
+   "id": "NVC-S05",
+   "group": "law",
+   "type": "statute",
+   "authors": "European Parliament and Council",
+   "year": 2024,
+   "title": "Regulation (EU) 2024/1347 on qualification for international protection",
+   "venue": "OJ L, 2024/1347, 22.5.2024",
+   "doi": null,
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1347/oj/eng",
+   "locator": null,
+   "published_at": "2024-05-14",
+   "published_precision": "day",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Sets directly applicable standards for who qualifies for international protection and what the protection contains.",
+    "sv": "Anger direkt tillämpliga normer för vem som har rätt till internationellt skydd och vad skyddet innehåller."
+   },
+   "interpretation": {
+    "en": "A change of eligibility rules in 2026 can change the denominator E. Cohorts before and after are not comparable without a flag.",
+    "sv": "Ändrade behörighetsregler 2026 kan ändra nämnaren E. Kohorter före och efter är inte jämförbara utan flagga."
+   },
+   "limits": {
+    "en": "From search results only. The application date, 12 June 2026, must be read in the regulation itself.",
+    "sv": "Endast från sökresultat. Tillämpningsdatumet, 12 juni 2026, måste läsas i själva förordningen."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "d3db1d12fed3be645cb2be44126cd989b2a0ca8a81a3388c0c28e1dfa7b07b82"
+  },
+  {
+   "id": "NVC-S06",
+   "group": "rival",
+   "type": "article",
+   "authors": "Moynihan, D.; Herd, P.; Harvey, H.",
+   "year": 2015,
+   "title": "Administrative Burden: Learning, Psychological, and Compliance Costs in Citizen-State Interactions",
+   "venue": "Journal of Public Administration Research and Theory 25(1), 43–69",
+   "doi": "10.1093/jopart/muu009",
+   "url": "https://doi.org/10.1093/jopart/muu009",
+   "locator": "pp. 43–69",
+   "published_at": "2015",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Describes burden as learning, psychological and compliance costs in contacts with the state.",
+    "sv": "Beskriver börda som kostnader för lärande, efterlevnad och psykologisk påfrestning i kontakter med staten."
+   },
+   "interpretation": {
+    "en": "Already covers most of H3. The lab adds bounds for unknown access, not a new concept.",
+    "sv": "Täcker redan det mesta av H3. Labbet tillför gränser för okänd tillgång, inget nytt begrepp."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "73741d462d4b4eedd33f135aa91b8a786d3a66f3f0fcae4c2f76627f7a1d970b"
+  },
+  {
+   "id": "NVC-S07",
+   "group": "rival",
+   "type": "article",
+   "authors": "Halling, A.; Baekgaard, M.",
+   "year": 2024,
+   "title": "Administrative Burden in Citizen–State Interactions: A Systematic Literature Review",
+   "venue": "Journal of Public Administration Research and Theory 34(2), 180–195",
+   "doi": "10.1093/jopart/muad023",
+   "url": "https://doi.org/10.1093/jopart/muad023",
+   "locator": null,
+   "published_at": "2024",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "A review of 119 papers reports that burdens are consequential and calls for validated measures.",
+    "sv": "En översikt av 119 artiklar rapporterar att bördor har konsekvenser och efterlyser validerade mått."
+   },
+   "interpretation": {
+    "en": "H3 should use a validated burden measure if one exists.",
+    "sv": "H3 bör använda ett validerat bördemått om ett finns."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "62b1f93cbd50854190cbf39e18b7207c5be7b4bcd1bea9a7f0eff359163434c8"
+  },
+  {
+   "id": "NVC-S08",
+   "group": "theory",
+   "type": "book",
+   "authors": "Dahl, R. A.",
+   "year": 1989,
+   "title": "Democracy and Its Critics",
+   "venue": "Yale University Press",
+   "doi": null,
+   "url": "https://yalebooks.yale.edu/book/9780300049381/",
+   "locator": null,
+   "published_at": "1989",
+   "published_precision": "year",
+   "read_level": "metadata",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Bibliographic record only. No claim or page is cited from this check.",
+    "sv": "Endast bibliografisk post. Inget påstående och ingen sida citeras från kontrollen."
+   },
+   "interpretation": {
+    "en": "Theoretical reference for participation and contestation. Not a data point.",
+    "sv": "Teoretisk referens för deltagande och konkurrens. Ingen datapunkt."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "4d028defe6708825936900e388b1f3da3529f065b9fcb263010abe565c3a1ae3"
+  },
+  {
+   "id": "NVC-S09",
+   "group": "theory",
+   "type": "article",
+   "authors": "Bermeo, N.",
+   "year": 2016,
+   "title": "On Democratic Backsliding",
+   "venue": "Journal of Democracy 27(1), 5–19",
+   "doi": "10.1353/jod.2016.0012",
+   "url": "https://doi.org/10.1353/jod.2016.0012",
+   "locator": "pp. 5–19",
+   "published_at": "2016",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Defines backsliding as state-led weakening or removal of the institutions that sustain a democracy.",
+    "sv": "Definierar tillbakagång som statligt ledd försvagning eller avveckling av de institutioner som bär upp en demokrati."
+   },
+   "interpretation": {
+    "en": "Supports the separation of policy content from procedure in the boundary lab. The article gives no threshold.",
+    "sv": "Stöder att sakpolitik och procedur hålls isär i gränsfallslabbet. Artikeln ger inget tröskelvärde."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "8f3ae7ee8f4422898bfcd398a4ec916f37b3c747d172e1df410abbca81745144"
+  },
+  {
+   "id": "NVC-S10",
+   "group": "theory",
+   "type": "article",
+   "authors": "Schneider, A.; Ingram, H.",
+   "year": 1993,
+   "title": "Social Construction of Target Populations: Implications for Politics and Policy",
+   "venue": "American Political Science Review 87(2), 334–347",
+   "doi": "10.2307/2939044",
+   "url": "https://doi.org/10.2307/2939044",
+   "locator": "pp. 334–347",
+   "published_at": "1993",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Argues that images of target groups shape the agenda, the choice of policy tools and the reasons given.",
+    "sv": "Hävdar att bilder av målgrupper formar dagordningen, valet av styrmedel och de skäl som anges."
+   },
+   "interpretation": {
+    "en": "Rival explanation for a gap between a commitment and an action.",
+    "sv": "Konkurrerande förklaring till ett gap mellan åtagande och handling."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "da8e8a276d891752d148ecbd474b7c21a673e9318ed294177ce020b731d65805"
+  },
+  {
+   "id": "NVC-S11",
+   "group": "theory",
+   "type": "article",
+   "authors": "Entman, R. M.",
+   "year": 1993,
+   "title": "Framing: Toward Clarification of a Fractured Paradigm",
+   "venue": "Journal of Communication 43(4), 51–58",
+   "doi": "10.1111/j.1460-2466.1993.tb01304.x",
+   "url": "https://doi.org/10.1111/j.1460-2466.1993.tb01304.x",
+   "locator": "pp. 51–58",
+   "published_at": "1993",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Treats framing as selecting some aspects of a perceived reality and making them more salient.",
+    "sv": "Beskriver inramning som att välja ut delar av en uppfattad verklighet och göra dem mer framträdande."
+   },
+   "interpretation": {
+    "en": "Used for coding the text, not for its effects on readers.",
+    "sv": "Används för att koda texten, inte för dess effekter på läsare."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "8a3803977411f08e26ed25f9797330ae85f5d9c21a8d06d33693133b094a79e4"
+  },
+  {
+   "id": "NVC-S12",
+   "group": "rival",
+   "type": "article",
+   "authors": "Meguid, B. M.",
+   "year": 2005,
+   "title": "Competition Between Unequals: The Role of Mainstream Party Strategy in Niche Party Success",
+   "venue": "American Political Science Review 99(3), 347–359",
+   "doi": "10.1017/S0003055405051701",
+   "url": "https://doi.org/10.1017/S0003055405051701",
+   "locator": "pp. 347–359",
+   "published_at": "2005",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Studies the role of mainstream party strategy in the success of niche parties.",
+    "sv": "Undersöker etablerade partiers strategi och dess roll för nischpartiers framgång."
+   },
+   "interpretation": {
+    "en": "Party strategy as a rival source of actor movement.",
+    "sv": "Partistrategi som konkurrerande källa till aktörers förflyttning."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "3dfa817e70ee6e43e87d939c1c32530321f813e0adb31ec47795ac88eebd5744"
+  },
+  {
+   "id": "NVC-S13",
+   "group": "rival",
+   "type": "article",
+   "authors": "Krause, W.; Cohen, D.; Abou-Chadi, T.",
+   "year": 2023,
+   "title": "Does accommodation work? Mainstream party strategies and the success of radical right parties",
+   "venue": "Political Science Research and Methods 11(1), 172–179",
+   "doi": "10.1017/psrm.2022.8",
+   "url": "https://doi.org/10.1017/psrm.2022.8",
+   "locator": "pp. 172–179",
+   "published_at": "2023",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Finds no evidence that accommodation lowers support for the radical right, using West European elections 1976–2017.",
+    "sv": "Finner inga belägg för att anpassning sänker stödet för radikalhögern, med västeuropeiska val 1976–2017."
+   },
+   "interpretation": {
+    "en": "Concerns vote shares. It is not a test of reference points or of democratic erosion.",
+    "sv": "Gäller röstandelar. Det är ingen prövning av referenspunkter eller demokratisk erosion."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "2d8b1c8df614e6bfc545104bb7e2198b8101375ccd1e316c2ce1a2d995799cf6"
+  },
+  {
+   "id": "NVC-S14",
+   "group": "theory",
+   "type": "book",
+   "authors": "Mudde, C.",
+   "year": 2019,
+   "title": "The Far Right Today",
+   "venue": "Polity",
+   "doi": null,
+   "url": "https://search.worldcat.org/title/1083715030",
+   "locator": null,
+   "published_at": "2019",
+   "published_precision": "year",
+   "read_level": "metadata",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Bibliographic record only. No claim is cited from this check.",
+    "sv": "Endast bibliografisk post. Inget påstående citeras från kontrollen."
+   },
+   "interpretation": {
+    "en": "Background reading.",
+    "sv": "Bakgrundsläsning."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "967088861e698f7085dd244d9e69546981f919cfbaf21af04fd910c4f1920da0"
+  },
+  {
+   "id": "NVC-S15",
+   "group": "rival",
+   "type": "article",
+   "authors": "Bursztyn, L.; Egorov, G.; Fiorin, S.",
+   "year": 2020,
+   "title": "From Extreme to Mainstream: The Erosion of Social Norms",
+   "venue": "American Economic Review 110(11), 3522–3548",
+   "doi": "10.1257/aer.20171175",
+   "url": "https://doi.org/10.1257/aer.20171175",
+   "locator": null,
+   "published_at": "2020",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Experiments indicate that an election result can change what people think others accept, and what they say in public.",
+    "sv": "Experiment tyder på att ett valresultat kan ändra vad människor tror att andra godtar och vad de säger offentligt."
+   },
+   "interpretation": {
+    "en": "Already separates own view from perceived norm. The separation in H1 is therefore not new.",
+    "sv": "Skiljer redan egen åsikt från uppfattad norm. Åtskillnaden i H1 är därför inte ny."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "5886d951901ad6cb3b86ba855e4c325cd145e9f3659245f8f4fe68a15b39cb11"
+  },
+  {
+   "id": "NVC-S16",
+   "group": "rival",
+   "type": "article",
+   "authors": "Bursztyn, L.; Yang, D. Y.",
+   "year": 2022,
+   "title": "Misperceptions About Others",
+   "venue": "Annual Review of Economics 14, 425–452",
+   "doi": null,
+   "url": "https://ideas.repec.org/a/anr/reveco/v14y2022p425-452.html",
+   "locator": null,
+   "published_at": "2022",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "A meta-analysis of 79 papers finds misperceptions of others widespread and strongly associated with one's own attitudes.",
+    "sv": "En metaanalys av 79 artiklar finner att felbedömningar av andra är vanliga och starkt förknippade med egna attityder."
+   },
+   "interpretation": {
+    "en": "Threat to H1: a measured R may partly reflect the respondent's own position O.",
+    "sv": "Hot mot H1: ett uppmätt R kan delvis spegla respondentens egen position O."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "36db48cbba4a13f748447d2a6c10c8cbdcbe1da4ae70a926b9c91f5aafd12e4e"
+  },
+  {
+   "id": "NVC-S17",
+   "group": "rival",
+   "type": "article",
+   "authors": "Daur, V.",
+   "year": 2025,
+   "title": "Legitimize or Delegitimize? Mainstream Party Strategy toward (Former) Pariah Parties and How Voters Respond",
+   "venue": "American Political Science Review 119(3), 1514–1529",
+   "doi": "10.1017/S0003055424000996",
+   "url": "https://doi.org/10.1017/S0003055424000996",
+   "locator": null,
+   "published_at": "2025",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Studies how voters respond when established parties treat former pariah parties as legitimate or not.",
+    "sv": "Undersöker hur väljare reagerar när etablerade partier behandlar tidigare utfrysta partier som legitima eller inte."
+   },
+   "interpretation": {
+    "en": "Closest existing work to the perceived limit B. Compare the instruments before a new one is built.",
+    "sv": "Det befintliga arbete som ligger närmast den uppfattade gränsen B. Jämför instrumenten innan ett nytt byggs."
+   },
+   "limits": {
+    "en": "From search results only. The DOI was derived from the publisher's address and must be checked.",
+    "sv": "Endast från sökresultat. DOI är härledd från förlagets adress och måste kontrolleras."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "ce3e6c0d2ac438b4efb56ae0c5fd2200662624660ac00f5b706f19efd4df04b7"
+  },
+  {
+   "id": "NVC-S18",
+   "group": "rival",
+   "type": "article",
+   "authors": "Selvanathan, H. P.; et al.",
+   "year": 2025,
+   "title": "Far-right movements in the Western world: How media exposure relates to normative beliefs and attitudes toward the far-right",
+   "venue": "Group Processes & Intergroup Relations 28(4), 774–794",
+   "doi": "10.1177/13684302241309554",
+   "url": "https://doi.org/10.1177/13684302241309554",
+   "locator": null,
+   "published_at": "2025",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Surveys in 15 democracies measure how common and how acceptable far-right groups are perceived to be.",
+    "sv": "Enkäter i 15 demokratier mäter hur vanliga och hur godtagbara högerextrema grupper uppfattas vara."
+   },
+   "interpretation": {
+    "en": "Media exposure is a rival explanation that H1 must measure.",
+    "sv": "Medieexponering är en konkurrerande förklaring som H1 måste mäta."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "0331818955a70682bb7d4261eacf12884a32f6a5400d6f88f58f80c99ef90d43"
+  },
+  {
+   "id": "NVC-S19",
+   "group": "rival",
+   "type": "article",
+   "authors": "Simonovits, G.",
+   "year": 2017,
+   "title": "Centrist by Comparison: Extremism and the Expansion of the Political Spectrum",
+   "venue": "Political Behavior 39(1), 157–175",
+   "doi": "10.1007/s11109-016-9351-y",
+   "url": "https://doi.org/10.1007/s11109-016-9351-y",
+   "locator": null,
+   "published_at": "2017",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Survey experiments indicate that adding extreme alternatives makes other proposals look more centrist.",
+    "sv": "Enkätexperiment tyder på att extrema alternativ får andra förslag att framstå som mer centrala."
+   },
+   "interpretation": {
+    "en": "The set of alternatives in the question can itself move R. Fixed anchors are necessary.",
+    "sv": "Vilka alternativ frågan visar kan i sig flytta R. Fasta ankare är nödvändiga."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "6aa7488c9bb150617801906ab0fa3f90b425134e6478c83a4e77606f0bcc8c34"
+  },
+  {
+   "id": "NVC-S20",
+   "group": "method",
+   "type": "article",
+   "authors": "Thomson, R.; Royed, T.; Naurin, E.; et al.",
+   "year": 2017,
+   "title": "The Fulfillment of Parties' Election Pledges: A Comparative Study on the Impact of Power Sharing",
+   "venue": "American Journal of Political Science 61(3), 527–542",
+   "doi": "10.1111/ajps.12313",
+   "url": "https://doi.org/10.1111/ajps.12313",
+   "locator": null,
+   "published_at": "2017",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Compares more than 20,000 pledges in 57 campaigns in 12 countries and relates fulfilment to power sharing.",
+    "sv": "Jämför mer än 20 000 vallöften i 57 valrörelser i 12 länder och relaterar uppfyllelse till maktdelning."
+   },
+   "interpretation": {
+    "en": "Established method for matching pledges and actions. The matrix here should follow its coding where possible.",
+    "sv": "Etablerad metod för att matcha löften och handlingar. Matrisen här bör följa dess kodning där det går."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "defe353049d178c83c06f077aaf304cf2c6fd6cad9a7527fe602529ffa9d365a"
+  },
+  {
+   "id": "NVC-S21",
+   "group": "method",
+   "type": "article",
+   "authors": "Leitgöb, H.; Seddig, D.; et al.",
+   "year": 2023,
+   "title": "Measurement invariance in the social sciences",
+   "venue": "Social Science Research 110, 102805",
+   "doi": "10.1016/j.ssresearch.2022.102805",
+   "url": "https://doi.org/10.1016/j.ssresearch.2022.102805",
+   "locator": null,
+   "published_at": "2023",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Reviews methods for telling real change from a changed interpretation of the question.",
+    "sv": "Går igenom metoder för att skilja verklig förändring från ändrad tolkning av frågan."
+   },
+   "interpretation": {
+    "en": "H1 needs an invariance test before any change in R is interpreted.",
+    "sv": "H1 kräver ett invarianstest innan någon förändring i R tolkas."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "1803a04d9ea33292979bc6342a299b0dbe4ea0f11c7da8f0c20634c55de09224"
+  },
+  {
+   "id": "NVC-S22",
+   "group": "method",
+   "type": "article",
+   "authors": "MacKinnon, J. G.; Webb, M. D.",
+   "year": 2018,
+   "title": "The wild bootstrap for few (treated) clusters",
+   "venue": "The Econometrics Journal 21(2), 114–135",
+   "doi": null,
+   "url": "https://econpapers.repec.org/RePEc:wly:emjrnl:v:21:y:2018:i:2:p:114-135",
+   "locator": null,
+   "published_at": "2018",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Reports that cluster-robust inference can fail with very few treated clusters.",
+    "sv": "Rapporterar att klusterrobust inferens kan slå fel med mycket få behandlade kluster."
+   },
+   "interpretation": {
+    "en": "Few reforms means few clusters, however many people answer. The test bench shows the same thing.",
+    "sv": "Få reformer betyder få kluster, hur många som än svarar. Testbänken visar samma sak."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "92ea7e22150c19873a4092517e22315b2015ddf041aa5c074870b60eeddb3cfa"
+  },
+  {
+   "id": "NVC-S23",
+   "group": "data",
+   "type": "dataset",
+   "authors": "Chapel Hill Expert Survey",
+   "year": null,
+   "title": "CHES-Europe",
+   "venue": "Chapel Hill Expert Survey",
+   "doi": null,
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "locator": null,
+   "published_at": null,
+   "published_precision": "unknown",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Expert placements of parties; the latest wave found is 2024.",
+    "sv": "Experters placering av partier; senaste funna våg är 2024."
+   },
+   "interpretation": {
+    "en": "Possible source for A. A 2024 wave does not measure 2026.",
+    "sv": "Möjlig källa för A. En våg från 2024 mäter inte 2026."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "6e07c7945d425725594dc28cca5302ac176cb798227950387f61854cb61772b1"
+  },
+  {
+   "id": "NVC-S24",
+   "group": "data",
+   "type": "dataset",
+   "authors": "SOM-institutet",
+   "year": 2023,
+   "title": "Svenska trender 1986–2022",
+   "venue": "Göteborgs universitet",
+   "doi": null,
+   "url": "https://www.gu.se/sites/default/files/2023-08/1.%20Svenska%20trender%201986-2022.pdf",
+   "locator": null,
+   "published_at": "2023",
+   "published_precision": "year",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Annual survey trends from random samples aged 16–90.",
+    "sv": "Årliga enkättrender från slumpmässiga urval, 16–90 år."
+   },
+   "interpretation": {
+    "en": "Possible source for O. It does not measure perceived R or B.",
+    "sv": "Möjlig källa för O. Mäter inte uppfattat R eller B."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "d71f7f8fd5d14b9368feb37a45e34a2cea9f3da8c4dd936baa6555358679a762"
+  },
+  {
+   "id": "NVC-S25",
+   "group": "data",
+   "type": "dataset",
+   "authors": "Migrationsverket",
+   "year": null,
+   "title": "Öppna data",
+   "venue": "Migrationsverket",
+   "doi": null,
+   "url": "https://www.migrationsverket.se/om-migrationsverket/statistik/oppna-data.html",
+   "locator": null,
+   "published_at": null,
+   "published_precision": "unknown",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Publishes open data and states that not all information can be released.",
+    "sv": "Publicerar öppna data och uppger att all information inte kan lämnas ut."
+   },
+   "interpretation": {
+    "en": "Possible source for X and N only if the denominator is documented.",
+    "sv": "Möjlig källa för X och N bara om nämnaren är dokumenterad."
+   },
+   "limits": {
+    "en": "From search results only. Statistics are reported as limited since 12 June 2026 and later counts as not comparable; check before use.",
+    "sv": "Endast från sökresultat. Statistiken uppges vara begränsad sedan 12 juni 2026 och senare antal inte jämförbara; kontrollera före användning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "d8998a6ef49754e60473b50f0aa8a4f810b130a39feb10398411c6bdb6566d1f"
+  },
+  {
+   "id": "NVC-S26",
+   "group": "data",
+   "type": "dataset",
+   "authors": "V-Dem Institute",
+   "year": 2026,
+   "title": "V-Dem dataset version 16",
+   "venue": "V-Dem Institute",
+   "doi": "10.23696/vdemds26",
+   "url": "https://www.v-dem.net/data/dataset-archive/",
+   "locator": null,
+   "published_at": "2026-03",
+   "published_precision": "month",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Version 16, March 2026, covers data through 2025.",
+    "sv": "Version 16, mars 2026, omfattar data till och med 2025."
+   },
+   "interpretation": {
+    "en": "Country-year estimates by experts. They cannot identify the effect of one law.",
+    "sv": "Expertskattningar per land och år. De kan inte identifiera effekten av en enskild lag."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "66945fdf94b22d037e62ab33bb916deaea080306a0b15146e7727fd1aee69306"
+  },
+  {
+   "id": "NVC-S27",
+   "group": "data",
+   "type": "dataset",
+   "authors": "Sveriges riksdag",
+   "year": null,
+   "title": "Riksdagens öppna data",
+   "venue": "Sveriges riksdag",
+   "doi": null,
+   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/",
+   "locator": null,
+   "published_at": null,
+   "published_precision": "unknown",
+   "read_level": "search_snippet",
+   "status": "PARTLY",
+   "independent_of_case": true,
+   "strength": "low",
+   "claim": {
+    "en": "Offers documents, votes and speeches for reuse with attribution.",
+    "sv": "Erbjuder dokument, voteringar och anföranden för återanvändning med källhänvisning."
+   },
+   "interpretation": {
+    "en": "Main candidate source for commitments and actions.",
+    "sv": "Främsta kandidatkälla för åtaganden och handlingar."
+   },
+   "limits": {
+    "en": "Only a search result was read, not the source itself. Read the original before any use in coding.",
+    "sv": "Bara en sökträff har lästs, inte själva källan. Läs originalet före all användning i kodning."
+   },
+   "retrieved": "2026-12-25",
+   "corrections": [],
+   "version_hash": "713355862beb0515ff67bc04f4bfcc11821e363145c9e77a946e456737d32c7c"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "NVC-C01",
+   "source_id": "NVC-S01",
+   "claim_type": "normative_judgement",
+   "actor": "writer",
+   "attributable": true,
+   "text": {
+    "en": "Contrast between the Christmas ideal and border policy.",
+    "sv": "Kontrast mellan julens ideal och gränspolitik."
+   },
+   "conclusion": {
+    "en": "A value judgement by the writer. The public's Christmas tradition and a party's policy are different actors, so no match is established.",
+    "sv": "En värdering av skribenten. Allmänhetens jultradition och ett partis politik är olika aktörer, så ingen matchning är etablerad."
+   },
+   "match_status": "not_established",
+   "evidence_status": "not_applicable",
+   "reviewed_level": "none"
+  },
+  {
+   "claim_id": "NVC-C02",
+   "source_id": "NVC-S01",
+   "claim_type": "hypothetical_analogy",
+   "actor": "writer",
+   "attributable": true,
+   "text": {
+    "en": "A thought experiment about how a present party would have treated Jesus.",
+    "sv": "Ett tankeexperiment om hur ett nutida parti hade behandlat Jesus."
+   },
+   "conclusion": {
+    "en": "An analogy to a religious story, not an outcome. No legal conclusion is drawn.",
+    "sv": "En analogi till en religiös berättelse, inget utfall. Ingen juridisk slutsats dras."
+   },
+   "match_status": "not_applicable",
+   "evidence_status": "not_applicable",
+   "reviewed_level": "none"
+  },
+  {
+   "claim_id": "NVC-C03",
+   "source_id": "NVC-S01",
+   "claim_type": "checkable_claim",
+   "actor": "writer",
+   "attributable": true,
+   "text": {
+    "en": "Migration policy shows continuity over time.",
+    "sv": "Migrationspolitiken visar kontinuitet över tid."
+   },
+   "conclusion": {
+    "en": "Can be tested with documents, but the text does not verify it.",
+    "sv": "Kan prövas med dokument, men texten verifierar det inte."
+   },
+   "match_status": "not_established",
+   "evidence_status": "not_verified",
+   "reviewed_level": "none"
+  },
+  {
+   "claim_id": "NVC-C04",
+   "source_id": "NVC-S02",
+   "claim_type": "adopted_decision",
+   "actor": "Riksdagen",
+   "attributable": true,
+   "text": {
+    "en": "Permanent residence permits are phased out for stated groups.",
+    "sv": "Permanent uppehållstillstånd utmönstras för angivna grupper."
+   },
+   "conclusion": {
+    "en": "A rule change. How it is applied is not known from the decision.",
+    "sv": "En regeländring. Hur den tillämpas framgår inte av beslutet."
+   },
+   "match_status": "not_coded",
+   "evidence_status": "partly_checked",
+   "reviewed_level": "search_snippet"
+  }
+ ],
+ "events": [
+  {
+   "event_id": "NVC-E01",
+   "stage": "decision",
+   "date": "2026-06-09",
+   "precision": "day",
+   "text": {
+    "en": "The Riksdag approves bill 2025/26:262.",
+    "sv": "Riksdagen bifaller proposition 2025/26:262."
+   },
+   "source_id": "NVC-S02"
+  },
+  {
+   "event_id": "NVC-E02",
+   "stage": "in_force",
+   "date": "2026-06-12",
+   "precision": "day",
+   "text": {
+    "en": "Regulation (EU) 2024/1347 starts to apply.",
+    "sv": "Förordning (EU) 2024/1347 börjar tillämpas."
+   },
+   "source_id": "NVC-S05"
+  },
+  {
+   "event_id": "NVC-E03",
+   "stage": "in_force",
+   "date": "2026-07-12",
+   "precision": "day",
+   "text": {
+    "en": "SFS 2026:1142 enters into force. Some connected changes are reported to start on 2 October 2026.",
+    "sv": "SFS 2026:1142 träder i kraft. Vissa anslutande ändringar uppges börja gälla 2 oktober 2026."
+   },
+   "source_id": "NVC-S02"
+  },
+  {
+   "event_id": "NVC-E04",
+   "stage": "publication",
+   "date": null,
+   "precision": "unknown",
+   "text": {
+    "en": "The editorial is published. The page showed the time 06.00 but no calendar date when the research owner read it on 2026-12-25.",
+    "sv": "Ledaren publiceras. Sidan visade klockslaget 06.00 men inget kalenderdatum när forskningsägaren läste den 2026-12-25."
+   },
+   "source_id": "NVC-S01"
+  },
+  {
+   "event_id": "NVC-E05",
+   "stage": "implementation",
+   "date": null,
+   "precision": "unknown",
+   "text": {
+    "en": "How the new rules are applied in practice: not measured.",
+    "sv": "Hur de nya reglerna tillämpas i praktiken: inte mätt."
+   },
+   "source_id": "NVC-S02"
+  },
+  {
+   "event_id": "NVC-E06",
+   "stage": "outcome",
+   "date": null,
+   "precision": "unknown",
+   "text": {
+    "en": "Practical access and quality for a defined cohort: not measured.",
+    "sv": "Praktisk tillgång och kvalitet för en avgränsad kohort: inte mätt."
+   },
+   "source_id": "NVC-S02"
+  }
+ ]
+}

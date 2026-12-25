@@ -1,0 +1,1068 @@
+{
+ "schema": "fsri-nvc-reference/1",
+ "model_version": "0.1.0",
+ "data_category": "SYNTHETIC_ONLY",
+ "movement": {
+  "S1": {
+   "status": "OK",
+   "delta": [
+    2,
+    0,
+    1,
+    1
+   ],
+   "relative": [
+    -1,
+    -2
+   ],
+   "relative_change": -1,
+   "own_position_unchanged_but_relative_moved": true
+  },
+  "S2": {
+   "status": "OK",
+   "delta": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "relative": [
+    -1,
+    1
+   ],
+   "relative_change": 2,
+   "own_position_unchanged_but_relative_moved": false
+  },
+  "S3": {
+   "status": "OK",
+   "delta": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "relative": [
+    -1,
+    -1
+   ],
+   "relative_change": 0,
+   "own_position_unchanged_but_relative_moved": false
+  },
+  "S4": {
+   "status": "OK",
+   "delta": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "relative": [
+    -1,
+    -1
+   ],
+   "relative_change": 0,
+   "own_position_unchanged_but_relative_moved": false
+  },
+  "S5": {
+   "status": "OK",
+   "delta": [
+    2,
+    0,
+    1,
+    null
+   ],
+   "relative": [
+    -1,
+    -2
+   ],
+   "relative_change": -1,
+   "own_position_unchanged_but_relative_moved": true
+  }
+ },
+ "movement_invalid": [
+  {
+   "status": "INVALID",
+   "reasons": [
+    "SHAPE_t0"
+   ]
+  },
+  {
+   "status": "INVALID",
+   "reasons": [
+    "OUT_OF_SCALE_A_t0",
+    "OUT_OF_SCALE_R_demo_t1"
+   ]
+  }
+ ],
+ "capacity": {
+  "A": {
+   "t0": {
+    "status": "POINT",
+    "C": 0.8,
+    "G": 0.19999999999999996,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.8,
+     0.8
+    ],
+    "G_bounds": [
+     0.2,
+     0.2
+    ],
+    "observed_share": 0.8,
+    "excluded": 0
+   },
+   "t1": {
+    "status": "POINT",
+    "C": 0.6,
+    "G": 0.4,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.6,
+     0.6
+    ],
+    "G_bounds": [
+     0.4,
+     0.4
+    ],
+    "observed_share": 0.6,
+    "excluded": 0
+   },
+   "change": {
+    "status": "POINT",
+    "flags": [],
+    "pp": [
+     -20.000000000000007,
+     -20.000000000000007
+    ]
+   }
+  },
+  "B": {
+   "t0": {
+    "status": "POINT",
+    "C": 0.8,
+    "G": 0.19999999999999996,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.8,
+     0.8
+    ],
+    "G_bounds": [
+     0.2,
+     0.2
+    ],
+    "observed_share": 0.8,
+    "excluded": 0
+   },
+   "t1": {
+    "status": "POINT",
+    "C": 0.8,
+    "G": 0.19999999999999996,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.8,
+     0.8
+    ],
+    "G_bounds": [
+     0.2,
+     0.2
+    ],
+    "observed_share": 0.8,
+    "excluded": 0
+   },
+   "change": {
+    "status": "POINT",
+    "flags": [],
+    "pp": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "C": {
+   "t0": {
+    "status": "POINT",
+    "C": 0.8,
+    "G": 0.19999999999999996,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.8,
+     0.8
+    ],
+    "G_bounds": [
+     0.2,
+     0.2
+    ],
+    "observed_share": 0.8,
+    "excluded": 0
+   },
+   "t1": {
+    "status": "POINT",
+    "C": 0.9,
+    "G": 0.09999999999999998,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.9,
+     0.9
+    ],
+    "G_bounds": [
+     0.1,
+     0.1
+    ],
+    "observed_share": 0.9,
+    "excluded": 40
+   },
+   "change": {
+    "status": "NOT_COMPARABLE",
+    "flags": [
+     "DEFINITION_CHANGED",
+     "CASE_MIX_CHANGED"
+    ],
+    "reasons": [
+     "DEFINITION_CHANGED"
+    ]
+   }
+  },
+  "D": {
+   "t0": {
+    "status": "POINT",
+    "C": 0.8,
+    "G": 0.19999999999999996,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.8,
+     0.8
+    ],
+    "G_bounds": [
+     0.2,
+     0.2
+    ],
+    "observed_share": 0.8,
+    "excluded": 0
+   },
+   "t1": {
+    "status": "BOUNDS",
+    "C": null,
+    "G": null,
+    "coverage": 0.8,
+    "C_bounds": [
+     0.6,
+     0.8
+    ],
+    "G_bounds": [
+     0.2,
+     0.4
+    ],
+    "observed_share": 0.75,
+    "excluded": 0
+   },
+   "change": {
+    "status": "BOUNDS",
+    "flags": [],
+    "pp": [
+     -20.000000000000007,
+     0.0
+    ]
+   }
+  },
+  "E": {
+   "t0": {
+    "status": "POINT",
+    "C": 0.8,
+    "G": 0.19999999999999996,
+    "coverage": 1.0,
+    "C_bounds": [
+     0.8,
+     0.8
+    ],
+    "G_bounds": [
+     0.2,
+     0.2
+    ],
+    "observed_share": 0.8,
+    "excluded": 0
+   },
+   "t1": {
+    "status": "UNDEFINED_E0",
+    "C": null,
+    "G": null,
+    "coverage": null,
+    "excluded": 100
+   },
+   "change": {
+    "status": "NOT_COMPARABLE",
+    "flags": [],
+    "reasons": [
+     "POINT",
+     "UNDEFINED_E0"
+    ]
+   }
+  }
+ },
+ "capacity_edge": [
+  {
+   "status": "INVALID",
+   "reasons": [
+    "SUM_MISMATCH"
+   ]
+  },
+  {
+   "status": "INVALID",
+   "reasons": [
+    "NOT_A_COUNT_X",
+    "NOT_A_COUNT_N"
+   ]
+  },
+  {
+   "status": "INVALID",
+   "reasons": [
+    "NOT_A_COUNT_X"
+   ]
+  },
+  {
+   "status": "BOUNDS",
+   "C": null,
+   "G": null,
+   "coverage": 0.0,
+   "C_bounds": [
+    0.0,
+    1.0
+   ],
+   "G_bounds": [
+    0.0,
+    1.0
+   ],
+   "observed_share": null,
+   "excluded": 0
+  },
+  {
+   "status": "DENOMINATOR_UNKNOWN",
+   "C": null,
+   "G": null,
+   "coverage": 0.8,
+   "excluded": 0
+  }
+ ],
+ "judgements": [
+  {
+   "match": "match",
+   "differs": [],
+   "unknown": [],
+   "verdict": "fulfilled",
+   "blocked": null
+  },
+  {
+   "match": "match",
+   "differs": [],
+   "unknown": [],
+   "verdict": "contradicted",
+   "blocked": null
+  },
+  {
+   "match": "match",
+   "differs": [],
+   "unknown": [],
+   "verdict": "contradicted",
+   "blocked": null
+  },
+  {
+   "match": "match",
+   "differs": [],
+   "unknown": [],
+   "verdict": "partly",
+   "blocked": null
+  },
+  {
+   "match": "unknown",
+   "differs": [],
+   "unknown": [
+    "time"
+   ],
+   "verdict": null,
+   "blocked": "MATCH_UNKNOWN"
+  },
+  {
+   "match": "no_match",
+   "differs": [
+    "mandate"
+   ],
+   "unknown": [],
+   "verdict": null,
+   "blocked": "NO_MATCH"
+  },
+  {
+   "match": "no_match",
+   "differs": [
+    "time"
+   ],
+   "unknown": [],
+   "verdict": null,
+   "blocked": "NO_MATCH"
+  },
+  {
+   "match": "match",
+   "differs": [],
+   "unknown": [],
+   "verdict": "undecidable",
+   "blocked": null
+  },
+  {
+   "match": "no_match",
+   "differs": [
+    "actor"
+   ],
+   "unknown": [],
+   "verdict": null,
+   "blocked": "NO_MATCH"
+  }
+ ],
+ "tally": {
+  "counts": {
+   "fulfilled": 1,
+   "partly": 1,
+   "contradicted": 1,
+   "undecidable": 1,
+   "not_applicable": 0
+  },
+  "decidable": 3,
+  "contradicted_share": 0.3333333333333333,
+  "partly_share": 0.3333333333333333,
+  "undecidable_share": 0.25,
+  "no_match": 3,
+  "match_unknown": 1,
+  "duplicates": 1,
+  "conflicts": 0
+ },
+ "order_known": [
+  null,
+  true,
+  false
+ ],
+ "boundary": {
+  "restrictive_ok": {
+   "status": "OK",
+   "panels": {
+    "legal_certainty": "DOCUMENTED_PRESERVED",
+    "equal_treatment": "DOCUMENTED_PRESERVED",
+    "oversight": "DOCUMENTED_PRESERVED",
+    "participation": "DOCUMENTED_PRESERVED"
+   },
+   "class": "NO_PROCESS_PROBLEM_FOUND",
+   "alarm": false,
+   "demshift_signal": null
+  },
+  "generous_weakened": {
+   "status": "OK",
+   "panels": {
+    "legal_certainty": "DOCUMENTED_PRESERVED",
+    "equal_treatment": "DOCUMENTED_PRESERVED",
+    "oversight": "DOCUMENTED_WEAKENED",
+    "participation": "DOCUMENTED_PRESERVED"
+   },
+   "class": "PROCESS_EVIDENCE",
+   "alarm": false,
+   "demshift_signal": null
+  },
+  "analogy": {
+   "status": "OK",
+   "panels": {
+    "legal_certainty": "UNKNOWN",
+    "equal_treatment": "UNKNOWN",
+    "oversight": "UNKNOWN",
+    "participation": "UNKNOWN"
+   },
+   "class": "DISCOURSE_ONLY",
+   "alarm": false,
+   "demshift_signal": null
+  },
+  "unknown": {
+   "status": "OK",
+   "panels": {
+    "legal_certainty": "ALLEGED_ONLY",
+    "equal_treatment": "UNKNOWN",
+    "oversight": "UNKNOWN",
+    "participation": "UNKNOWN"
+   },
+   "class": "INSUFFICIENT_EVIDENCE",
+   "alarm": false,
+   "demshift_signal": null
+  }
+ },
+ "presets": {
+  "movement": {
+   "S1": {
+    "t0": [
+     4,
+     3,
+     4,
+     6
+    ],
+    "t1": [
+     6,
+     3,
+     5,
+     7
+    ]
+   },
+   "S2": {
+    "t0": [
+     4,
+     3,
+     4,
+     6
+    ],
+    "t1": [
+     4,
+     5,
+     4,
+     6
+    ]
+   },
+   "S3": {
+    "t0": [
+     4,
+     3,
+     4,
+     6
+    ],
+    "t1": [
+     5,
+     4,
+     5,
+     7
+    ]
+   },
+   "S4": {
+    "t0": [
+     4,
+     3,
+     4,
+     6
+    ],
+    "t1": [
+     4,
+     3,
+     4,
+     6
+    ]
+   },
+   "S5": {
+    "t0": [
+     4,
+     3,
+     4,
+     null
+    ],
+    "t1": [
+     6,
+     3,
+     5,
+     7
+    ]
+   }
+  },
+  "capacity": {
+   "A": {
+    "t0": {
+     "E": 100,
+     "X": 80,
+     "N": 20,
+     "M": 0
+    },
+    "t1": {
+     "E": 100,
+     "X": 60,
+     "N": 40,
+     "M": 0
+    },
+    "same_definition": true,
+    "same_mix": true,
+    "state": {
+     "t0": [
+      true,
+      100,
+      100
+     ],
+     "t1": [
+      true,
+      100,
+      100
+     ]
+    }
+   },
+   "B": {
+    "t0": {
+     "E": 100,
+     "X": 80,
+     "N": 20,
+     "M": 0
+    },
+    "t1": {
+     "E": 100,
+     "X": 80,
+     "N": 20,
+     "M": 0
+    },
+    "same_definition": true,
+    "same_mix": true,
+    "state": {
+     "t0": [
+      true,
+      100,
+      100
+     ],
+     "t1": [
+      true,
+      140,
+      100
+     ]
+    }
+   },
+   "C": {
+    "t0": {
+     "E": 100,
+     "X": 80,
+     "N": 20,
+     "M": 0
+    },
+    "t1": {
+     "E": 60,
+     "X": 54,
+     "N": 6,
+     "M": 0,
+     "excluded": 40
+    },
+    "same_definition": false,
+    "same_mix": false,
+    "state": {
+     "t0": [
+      true,
+      100,
+      100
+     ],
+     "t1": [
+      true,
+      100,
+      60
+     ]
+    }
+   },
+   "D": {
+    "t0": {
+     "E": 100,
+     "X": 80,
+     "N": 20,
+     "M": 0
+    },
+    "t1": {
+     "E": 100,
+     "X": 60,
+     "N": 20,
+     "M": 20
+    },
+    "same_definition": true,
+    "same_mix": true,
+    "state": {
+     "t0": [
+      true,
+      100,
+      100
+     ],
+     "t1": [
+      true,
+      100,
+      100
+     ]
+    }
+   },
+   "E": {
+    "t0": {
+     "E": 100,
+     "X": 80,
+     "N": 20,
+     "M": 0
+    },
+    "t1": {
+     "E": 0,
+     "X": 0,
+     "N": 0,
+     "M": 0,
+     "excluded": 100
+    },
+    "same_definition": true,
+    "same_mix": true,
+    "state": {
+     "t0": [
+      true,
+      100,
+      100
+     ],
+     "t1": [
+      true,
+      100,
+      0
+     ]
+    }
+   }
+  },
+  "boundary": {
+   "restrictive_ok": {
+    "policy": "more_restrictive",
+    "institutional_act": true,
+    "procedures": {
+     "legal_certainty": {
+      "state": "preserved",
+      "independent_sources": [
+       "SYN-1"
+      ]
+     },
+     "equal_treatment": {
+      "state": "preserved",
+      "independent_sources": [
+       "SYN-1"
+      ]
+     },
+     "oversight": {
+      "state": "preserved",
+      "independent_sources": [
+       "SYN-1"
+      ]
+     },
+     "participation": {
+      "state": "preserved",
+      "independent_sources": [
+       "SYN-1"
+      ]
+     }
+    }
+   },
+   "generous_weakened": {
+    "policy": "less_restrictive",
+    "institutional_act": true,
+    "procedures": {
+     "legal_certainty": {
+      "state": "preserved",
+      "independent_sources": [
+       "SYN-1"
+      ]
+     },
+     "equal_treatment": {
+      "state": "preserved",
+      "independent_sources": [
+       "SYN-1"
+      ]
+     },
+     "oversight": {
+      "state": "weakened",
+      "independent_sources": [
+       "SYN-1",
+       "SYN-2"
+      ]
+     },
+     "participation": {
+      "state": "preserved",
+      "independent_sources": [
+       "SYN-1"
+      ]
+     }
+    }
+   },
+   "analogy": {
+    "policy": "more_restrictive",
+    "institutional_act": false,
+    "procedures": {
+     "legal_certainty": {
+      "state": "unknown",
+      "independent_sources": []
+     },
+     "equal_treatment": {
+      "state": "unknown",
+      "independent_sources": []
+     },
+     "oversight": {
+      "state": "unknown",
+      "independent_sources": []
+     },
+     "participation": {
+      "state": "unknown",
+      "independent_sources": []
+     }
+    }
+   },
+   "unknown": {
+    "policy": "more_restrictive",
+    "institutional_act": true,
+    "procedures": {
+     "legal_certainty": {
+      "state": "weakened",
+      "independent_sources": []
+     },
+     "equal_treatment": {
+      "state": "unknown",
+      "independent_sources": []
+     },
+     "oversight": {
+      "state": "unknown",
+      "independent_sources": []
+     },
+     "participation": {
+      "state": "unknown",
+      "independent_sources": []
+     }
+    }
+   }
+  },
+  "records": {
+   "schema": "fsri-nvc-records/1",
+   "data_category": "SYNTHETIC_ONLY",
+   "commitments": [
+    {
+     "commitment_id": "C1",
+     "event_id": "EV-C1",
+     "actor": "Actor P",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "national",
+     "from": "2030-01-01",
+     "to": "2033-12-31",
+     "source_status": "synthetic",
+     "text": "Everyone in the group shall be able to have a decision reviewed."
+    },
+    {
+     "commitment_id": "C2",
+     "event_id": "EV-C2",
+     "actor": "Actor Q",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "national",
+     "from": "2030-01-01",
+     "to": "2033-12-31",
+     "source_status": "synthetic",
+     "text": "Everyone in the group shall be able to have a decision reviewed."
+    },
+    {
+     "commitment_id": "C3",
+     "event_id": "EV-C3",
+     "actor": "Actor P",
+     "policy": "review of decisions",
+     "target": "group G2",
+     "condition": "none",
+     "mandate": "national",
+     "from": "2030-01-01",
+     "to": "2033-12-31",
+     "source_status": "synthetic",
+     "text": "Everyone in the group shall be able to have a decision reviewed."
+    },
+    {
+     "commitment_id": "C4",
+     "event_id": "EV-C4",
+     "actor": "Actor Q",
+     "policy": "review of decisions",
+     "target": "group G2",
+     "condition": "none",
+     "mandate": "national",
+     "from": "2030-01-01",
+     "to": "2033-12-31",
+     "source_status": "synthetic",
+     "text": "Everyone in the group shall be able to have a decision reviewed."
+    },
+    {
+     "commitment_id": "C5",
+     "event_id": "EV-C5",
+     "actor": "General public",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "national",
+     "from": "2030-01-01",
+     "to": "2033-12-31",
+     "source_status": "synthetic",
+     "text": "A widely shared value, not a commitment by a party."
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "H1",
+     "event_id": "EV-H1",
+     "actor": "Actor P",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "national",
+     "date": "2031-05-01",
+     "source_status": "synthetic",
+     "text": "The review right is kept and funded."
+    },
+    {
+     "action_id": "H2",
+     "event_id": "EV-H2",
+     "actor": "Actor Q",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "national",
+     "date": "2031-05-01",
+     "source_status": "synthetic",
+     "text": "The review right is removed for the group."
+    },
+    {
+     "action_id": "H3",
+     "event_id": "EV-H2",
+     "actor": "Actor Q",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "national",
+     "date": "2031-05-01",
+     "source_status": "synthetic",
+     "text": "A second report of the same decision."
+    },
+    {
+     "action_id": "H4",
+     "event_id": "EV-H4",
+     "actor": "Actor P",
+     "policy": "review of decisions",
+     "target": "group G2",
+     "condition": "none",
+     "mandate": "national",
+     "date": "2031-05-01",
+     "source_status": "synthetic",
+     "text": "The right is kept, with a shorter time limit."
+    },
+    {
+     "action_id": "H5",
+     "event_id": "EV-H5",
+     "actor": "Actor Q",
+     "policy": "review of decisions",
+     "target": "group G2",
+     "condition": "none",
+     "mandate": "national",
+     "date": null,
+     "source_status": "synthetic",
+     "text": "A decision with an unknown date."
+    },
+    {
+     "action_id": "H6",
+     "event_id": "EV-H6",
+     "actor": "Actor P",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "local",
+     "date": "2031-05-01",
+     "source_status": "synthetic",
+     "text": "A local decision outside the national mandate."
+    },
+    {
+     "action_id": "H7",
+     "event_id": "EV-H7",
+     "actor": "Actor P",
+     "policy": "review of decisions",
+     "target": "group G1",
+     "condition": "none",
+     "mandate": "national",
+     "date": "2036-02-01",
+     "source_status": "synthetic",
+     "text": "A decision after the period of the commitment."
+    },
+    {
+     "action_id": "H8",
+     "event_id": "EV-H8",
+     "actor": "Actor P",
+     "policy": "review of decisions",
+     "target": "group G2",
+     "condition": "none",
+     "mandate": "national",
+     "date": "2031-05-01",
+     "source_status": "synthetic",
+     "text": "A proposal that was never decided."
+    }
+   ],
+   "pairs": [
+    {
+     "commitment_id": "C1",
+     "action_id": "H1",
+     "verdict": "fulfilled",
+     "reason": "same actor, group, mandate and period"
+    },
+    {
+     "commitment_id": "C2",
+     "action_id": "H2",
+     "verdict": "contradicted",
+     "reason": "the right was removed"
+    },
+    {
+     "commitment_id": "C2",
+     "action_id": "H3",
+     "verdict": "contradicted",
+     "reason": "same event, second source"
+    },
+    {
+     "commitment_id": "C3",
+     "action_id": "H4",
+     "verdict": "partly",
+     "reason": "kept, but harder to use"
+    },
+    {
+     "commitment_id": "C4",
+     "action_id": "H5",
+     "verdict": "contradicted",
+     "reason": "date unknown, so the match is unknown"
+    },
+    {
+     "commitment_id": "C1",
+     "action_id": "H6",
+     "verdict": "contradicted",
+     "reason": "other mandate"
+    },
+    {
+     "commitment_id": "C1",
+     "action_id": "H7",
+     "verdict": "contradicted",
+     "reason": "outside the period"
+    },
+    {
+     "commitment_id": "C3",
+     "action_id": "H8",
+     "verdict": "undecidable",
+     "reason": "no decision was made"
+    },
+    {
+     "commitment_id": "C5",
+     "action_id": "H2",
+     "verdict": "contradicted",
+     "reason": "the public is not the acting party"
+    }
+   ]
+  },
+  "timeline": [
+   [
+    "statement",
+    "2030-02-01",
+    "certain"
+   ],
+   [
+    "proposal",
+    "2030-11-15",
+    "certain"
+   ],
+   [
+    "decision",
+    "2031-05-01",
+    "certain"
+   ],
+   [
+    "implementation",
+    "2031-09-01",
+    "approximate"
+   ],
+   [
+    "outcome",
+    null,
+    "unknown"
+   ]
+  ]
+ }
+}

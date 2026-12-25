@@ -1,0 +1,20 @@
+{
+ "schema": "fsri-nvc-status/1",
+ "working_id": "FS-NVC-01",
+ "fsri_id": null,
+ "parent_module": "FSRI-LAB-CAPACITYSHIFT",
+ "software": "TESTED",
+ "research": "CASE_CANDIDATE",
+ "evidence": "SYNTHETIC_ONLY",
+ "empirically_validated": false,
+ "preregistration": {"state": "DRAFT", "registered": false, "receipt": null, "draft_sha256": "714ddc3165d61d3555103cd1fada574e0902e9d0f36f00a1ee069f4fb98e477c"},
+ "history": [
+  {"date": "2026-12-25", "change": "Created as a synthetic deepening under CapacityShift on the owner's order FS-NVC-01."}
+ ],
+ "rules": [
+  "The research status moves one step at a time and needs the evidence listed in model.py (NEEDS). Passing tests is never such evidence.",
+  "REGISTERED needs an external receipt with address, identifier, time and protocol hash.",
+  "fsri_id stays null until the owner assigns a permanent identifier.",
+  "Publication status is not stored here: the pages derive it from the registry entry and its approval."
+ ]
+}

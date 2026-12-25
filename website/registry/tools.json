@@ -93,6 +93,13 @@
    "name": {"en": "AI Cyber Resilience & Early Warning Lab (synthetic)", "sv": "AI, cybermotståndskraft och tidig varning (syntetiskt labb)"}, "verbatim": [],
    "source_refs": [], "page_content_sha256": "6a7703887026a57cc90dbfd7058f30cc11b254e30f2d4abf3c74e4f34c23ec05",
    "publication_status": "APPROVED_FOR_PUBLICATION", "change_category": "F",
-   "last_verified": "2026-12-22"}
+   "last_verified": "2026-12-22"},
+  {"id": "FSRI-TOOL-NORMATIVE-CONGRUENCE", "type": "tool", "order": 104, "project": "FSRI-PRJ-CAPACITYSHIFT",
+   "url": "laboratory/normative-congruence-protection-capacity.html",
+   "url_sv": "laboratory/normative-congruence-protection-capacity_sv.html",
+   "name": {"en": "Normative Congruence & Protection Capacity Lab (synthetic)", "sv": "Normativ kongruens och faktisk skyddskapacitet (syntetiskt labb)"}, "verbatim": [],
+   "source_refs": [], "page_content_sha256": "33a64e9db84c700e1d016fec0db36d0d08e3f12a42ba3992f5398ce3724492c3",
+   "publication_status": "OWNER_REVIEW", "change_category": "F",
+   "last_verified": "2026-12-25"}
  ]
 }

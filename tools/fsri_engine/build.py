@@ -15,6 +15,7 @@ from pathlib import Path
 from . import ENGINE_VERSION
 from . import policy as pol
 from . import acr as acrmod
+from . import nvc as nvcmod
 from . import icd as icdmod
 from . import ppir as ppirmod
 from . import quotes
@@ -94,6 +95,7 @@ class Builder:
         self.ppir = None  # set in build() for preview builds only (FSRI-B39)
         self.icd = None  # set in build(); renders nothing in production (FSRI-B45)
         self.acr = None  # set in build(); production only after the owner's approval (FS-ACR-01)
+        self.nvc = None  # set in build(); production only after the owner's approval (FS-NVC-01)
         self.registry_digest = self._registry_digest()
 
     # ---------- policy ----------
@@ -424,6 +426,8 @@ class Builder:
             hub += self.icd.card(ctx) if (self.icd and m["module_id"] == icdmod.PARENT_MODULE) else ""
             # FS-ACR-01: the synthetic AI cyber resilience lab, in the same card
             hub += self.acr.card(ctx) if (self.acr and m["module_id"] == acrmod.PARENT_MODULE) else ""
+            # FS-NVC-01: the synthetic normative congruence lab, in the same card
+            hub += self.nvc.card(ctx) if (self.nvc and m["module_id"] == nvcmod.PARENT_MODULE) else ""
             # FSRI-B46: the proof-first method lab is a deepening inside the Water Staircase card, without a module ID
             hub += proof_card() if m["module_id"] == wsproof.PARENT_MODULE else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
@@ -1023,6 +1027,7 @@ class Builder:
         self.ppir = ppirmod.Hub(self)
         self.icd = icdmod.Entrance(self)  # FSRI-B45: preview only, fail-closed in production
         self.acr = acrmod.Lab(self)  # FS-ACR-01: production only with an approved entry and matching page hash
+        self.nvc = nvcmod.Lab(self)  # FS-NVC-01: the same rule
         # FSRI-B20: the start pages are kept byte for byte from the repository when the allowlist says so,
         # and the engine then generates no start page of its own.
         kept = set(self.allow.get("kept_start_pages", {}).get("files", []))
@@ -1067,6 +1072,7 @@ class Builder:
             self.ppir.build()
         self.icd.build()
         self.acr.build()
+        self.nvc.build()
         for e, d in self.visible("programmes"):
             self.page("research", f"programmes/{e['slug']}", self.programme_page(e, d))
         for e, d in self.visible("studies"):
@@ -1090,6 +1096,9 @@ class Builder:
             acr_stray = self.acr.stray(self.files)
             if acr_stray:
                 raise BuildBlocked(f"FS-ACR-01: files without an owner approval in a production build: {acr_stray[:3]}")
+            nvc_stray = self.nvc.stray(self.files)
+            if nvc_stray:
+                raise BuildBlocked(f"FS-NVC-01: files without an owner approval in a production build: {nvc_stray[:3]}")
         self.legacy()
         if self.mode == "production":
             self.check_ppir_links()
