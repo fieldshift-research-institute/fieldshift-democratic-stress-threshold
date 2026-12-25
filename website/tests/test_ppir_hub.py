@@ -921,16 +921,20 @@ class Unchanged(unittest.TestCase):
             previous["external_allowlist"] = [rule for rule in previous["external_allowlist"]
                                                if rule not in additions]
             self.assertEqual(current, previous)
-        # Only owner approvals of the PPIR production pages, the proof-first tool or the AI cyber resilience lab may differ.
+        # Only owner approvals of the PPIR production pages, the proof-first tool, the AI cyber resilience lab
+        # or the interface texts (FSRI-UI-*) may differ.
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/approvals.json"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0:
-            from fsri_engine import acr, water_staircase_proof as proof
-            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL, acr.TOOL}
+            from fsri_engine import acr, policy, water_staircase_proof as proof
+            interface = set(policy.INTERFACE_IDS.values())
+            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL, acr.TOOL} | interface
             old = json.loads(r.stdout)["approvals"]
             new = json.loads((ROOT / "website/registry/approvals.json").read_text(encoding="utf-8"))["approvals"]
             # Automated flow records (FSRI-B22) may be added, never removed or changed.
             self.assertEqual([x for x in old if _flow_record(x) and x not in new], [])
+            # Interface approvals may be added, never removed or changed.
+            self.assertEqual([x for x in old if x["entry_id"] in interface and x not in new], [])
             self.assertEqual([x for x in new if x["entry_id"] not in ours and not _flow_record(x)],
                              [x for x in old if x["entry_id"] not in ours and not _flow_record(x)])
             for x in new:
