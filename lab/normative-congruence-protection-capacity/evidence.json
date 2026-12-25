@@ -6,7 +6,7 @@
    "id": "NVC-S01",
    "group": "case",
    "type": "opinion",
-   "authors": "Anders Lindberg (as stated by the research owner)",
+   "authors": "Anders Lindberg (as stated in the article text supplied by the user)",
    "year": null,
    "title": "Jag tror SD hade deporterat Jesus",
    "venue": "Aftonbladet Ledare",
@@ -28,12 +28,17 @@
     "sv": "Utgångspunkt för frågor. Texten är ingen observation av ett asylbeslut, inget belägg för ett partis motiv och inget belägg för demokratisk tillbakagång."
    },
    "limits": {
-    "en": "The page could not be opened when this register was made. Headline, writer and the paraphrase come from the research owner's reading on 2026-12-25. The calendar date of publication is unknown.",
-    "sv": "Sidan kunde inte öppnas när registret gjordes. Rubrik, skribent och parafras kommer från forskningsägarens läsning 2026-12-25. Publiceringsdatum är okänt."
+    "en": "The page could not be opened when this register was made. Headline, writer and the paraphrase come from article text supplied by the user. That text has not been compared with the original. The calendar date of publication is unknown.",
+    "sv": "Sidan kunde inte öppnas när registret gjordes. Rubrik, skribent och parafras kommer från artikeltext som användaren har tillhandahållit. Texten är inte jämförd med originalet. Publiceringsdatum är okänt."
    },
-   "retrieved": "2026-12-25",
-   "corrections": [],
-   "version_hash": "37ae06bf2f78e166c8e1400c9e92b2ed1df4854a05d9f1884ca8553bec8ec0a9"
+   "retrieved": null,
+   "corrections": [
+    {
+     "date": "2026-12-25",
+     "change": "Provenance corrected: supplied article text, original not retrieved. Claim and status unchanged."
+    }
+   ],
+   "version_hash": "93d033b21e05c42369ef9c783fb6eb58055fa5bc0ed3c2e86c4c3a72bc8672e0"
   },
   {
    "id": "NVC-S02",
@@ -1008,8 +1013,8 @@
    "date": null,
    "precision": "unknown",
    "text": {
-    "en": "The editorial is published. The page showed the time 06.00 but no calendar date when the research owner read it on 2026-12-25.",
-    "sv": "Ledaren publiceras. Sidan visade klockslaget 06.00 men inget kalenderdatum när forskningsägaren läste den 2026-12-25."
+    "en": "The editorial is published. The article text supplied by the user gives the time 06.00 but no calendar date. The original has not been retrieved.",
+    "sv": "Ledaren publiceras. Artikeltexten som användaren har tillhandahållit anger klockslaget 06.00 men inget kalenderdatum. Originalet är inte hämtat."
    },
    "source_id": "NVC-S01"
   },

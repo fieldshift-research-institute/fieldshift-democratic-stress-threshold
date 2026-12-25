@@ -512,6 +512,21 @@ class Evidence(unittest.TestCase):
         self.assertTrue(case)
         self.assertFalse([c for c in case if c["claim_type"] in ("adopted_decision", "implementation")])
 
+    def test_the_article_is_attributed_to_supplied_text_and_not_to_a_reading(self):
+        s = next(s for s in R.load()["sources"] if s["id"] == "NVC-S01")
+        self.assertEqual((s["status"], s["read_level"], s["strength"], s["retrieved"]), ("NOT_REACHED", "none", "none", None))
+        for k, v in (("retrieved", "2026-12-25"), ("status", "PARTLY")):
+            bad = R.load()
+            bad["sources"][0][k] = v
+            bad["sources"][0]["version_hash"] = R.digest(bad["sources"][0])
+            self.assertTrue(R.problems(bad), k)
+        for ext, says, never in (("", "article text supplied by the user", r"owner's reading|owner read"), ("_sv", "artikeltext som användaren har tillhandahållit", r"ägarens läsning|ägaren läste")):
+            html = read(f"{nvc.BASE}-case-observatory{ext}.html")
+            self.assertIn(says, html)
+            self.assertNotRegex(html, never)
+            card = html.split('id="nvc-s01"', 1)[1].split("</article>", 1)[0]
+            self.assertNotRegex(card, r"2026-12-25")
+
     def test_no_private_links_addresses_or_case_ids(self):
         for f in [*D.rglob("*"), *(ROOT / "website/assets").glob("lab-nvc*"), ROOT / "tools/fsri_engine/nvc.py"]:
             if f.is_file() and f.suffix != ".pyc":

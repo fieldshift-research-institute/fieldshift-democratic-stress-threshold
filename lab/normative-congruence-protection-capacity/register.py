@@ -52,6 +52,8 @@ def problems(data):
             out.append(f"{rid}: a source that was not opened cannot be VERIFIED")
         if (r["status"] == "NOT_REACHED") != (r["read_level"] == "none") or (r["read_level"] == "none" and r["strength"] != "none"):
             out.append(f"{rid}: status, read level and strength disagree")
+        if (r["read_level"] == "none") != (r["retrieved"] is None):
+            out.append(f"{rid}: a source that was not reached has no retrieval date, and every other source has one")
         if r["read_level"] not in OPENED and r["strength"] not in ("none", "low"):
             out.append(f"{rid}: strength above low without opening the source")
         if not str(r["url"]).startswith("https://"):

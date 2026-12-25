@@ -254,11 +254,12 @@ class Lab:
         facts = [(k["claim"], s["claim"][ctx.lang]), (k["interpretation"], s["interpretation"][ctx.lang]), (k["limits"], s["limits"][ctx.lang]),
                  (k["read"], c["read"][s["read_level"]]), (k["strength"], c["strength"][s["strength"]])]
         dl = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in facts)
+        checked = f'{k["checked"]} {s["retrieved"]}' if s["retrieved"] else c["read"]["none"]
         own = "" if s["independent_of_case"] else _note(k["not_independent"])
         return (f'<article class="card nvc-source" id="{esc(s["id"].lower())}" data-id="{esc(s["id"])}"><p class="meta">{esc(s["id"])} · {esc(c["groups"][s["group"]])}</p>'
                 f'<h3>{esc(s["title"])}</h3><p class="nvc-note">{esc(meta)}</p>{own}<dl>{dl}</dl>'
                 f'<p><a href="{esc(s["url"])}" rel="noopener noreferrer">{esc(k["open"])}<span class="visually-hidden">: {esc(s["title"])}</span></a></p>'
-                f'<p class="nvc-note">{esc(k["checked"])} {esc(s["retrieved"])} · {esc(k["hash"])} <code>{esc(s["version_hash"][:10])}</code></p></article>')
+                f'<p class="nvc-note">{esc(checked)} · {esc(k["hash"])} <code>{esc(s["version_hash"][:10])}</code></p></article>')
 
     def case_observatory(self, ctx):
         c, ev = self.T(ctx)["case_observatory"], self.evidence
