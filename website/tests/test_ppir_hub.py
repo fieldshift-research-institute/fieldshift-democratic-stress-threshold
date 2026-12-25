@@ -545,11 +545,13 @@ class FlagsAndProduction(unittest.TestCase):
         self.assertIn('id="government"', sv)
         for f in want:
             html_ = (TMP / "prod-approved" / f).read_text(encoding="utf-8")
-            # the stand-alone tools are not published (FSRI-B43 (1)): no link to them
-            self.assertNotIn("power-index_sv.html", html_, f)
-            self.assertNotIn('href="conflict-feedback', html_, f)
-            self.assertNotIn('"../laboratory/conflict-feedback', html_, f)
             lang = "sv" if f.endswith("_sv.html") else "en"
+            # the stand-alone tools are published (FSRI-B49): linked from their own page only, and the target exists
+            for tool, suffix in (("power-index", "-mandate-vs-power"), ("conflict-feedback", "-conflict-feedback")):
+                target = f"laboratory/{tool}{'_sv' if lang == 'sv' else ''}.html"
+                own = f == f"laboratory/{ppir.SLUG}{suffix}{'_sv' if lang == 'sv' else ''}.html"
+                self.assertEqual(f'href="../{target}"' in html_, own, (f, target))
+                self.assertIn(target, files)
             t = json.loads((D / f"text/{lang}.json").read_text(encoding="utf-8"))
             self.assertIn(escape(t["status_detail_all"], quote=False), html_.replace("&#x27;", "'"), f)
             text = ppir.Hub._visible(html_).lower()
@@ -885,6 +887,7 @@ class Register(unittest.TestCase):
 # Registry files the owner-mandated automated flows (FSRI-B22) and the VS-WORLD lock chain may change on any
 # branch. Their own guards are record_flow_approvals.py, test_flow_approvals.py and the production gate.
 FLOW_REGISTRY_FILES = ("website/registry/forecasts.json", "website/registry/sync_state.json")
+LAB_TOOLS = {"FSRI-TOOL-POWER-INDEX", "FSRI-TOOL-CONFLICT-FEEDBACK", "FSRI-TOOL-TWO-STAGE"}  # FSRI-B49
 FLOW_APPROVAL_FLOWS = ("vsworld-locked-forecasts", "metadata-reconciliation")
 
 
@@ -922,13 +925,13 @@ class Unchanged(unittest.TestCase):
                                                if rule not in additions]
             self.assertEqual(current, previous)
         # Only owner approvals of the PPIR production pages, the proof-first tool, the AI cyber resilience lab
-        # or the interface texts (FSRI-UI-*) may differ.
+        # the interface texts (FSRI-UI-*) or the three lab tools of FSRI-B49 may differ.
         r = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:website/registry/approvals.json"],
                            capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0:
             from fsri_engine import acr, policy, water_staircase_proof as proof
             interface = set(policy.INTERFACE_IDS.values())
-            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL, acr.TOOL} | interface
+            ours = set(ppir.PRODUCTION_PAGES.values()) | {proof.TOOL, acr.TOOL} | interface | LAB_TOOLS
             old = json.loads(r.stdout)["approvals"]
             new = json.loads((ROOT / "website/registry/approvals.json").read_text(encoding="utf-8"))["approvals"]
             # Automated flow records (FSRI-B22) may be added, never removed or changed.
@@ -949,6 +952,12 @@ class Unchanged(unittest.TestCase):
             ours.add(proof.TOOL)
             from fsri_engine import acr  # FS-ACR-01: one added entry, checked in test_acr.py
             ours.add(acr.TOOL)
+            # FSRI-B49: for the three lab tools only the publication status may differ.
+            def without_status(entries):
+                return [{k: v for k, v in e.items() if k != "publication_status"} for e in entries if e["id"] in LAB_TOOLS]
+            current = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))["entries"]
+            self.assertEqual(without_status(current), without_status(json.loads(r.stdout)["entries"]))
+            ours |= LAB_TOOLS
             old = [e for e in json.loads(r.stdout)["entries"] if e["id"] not in ours]
             new = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))
             self.assertEqual([e for e in new["entries"] if e["id"] not in ours], old)

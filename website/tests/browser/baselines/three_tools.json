@@ -1,0 +1,187 @@
+{
+ "note": "Visual baseline of three lab tools. Regenerate only with a written reason (FSRI_LAB_QUALITY_GATE.md section 4).",
+ "svg": {
+  "power-index:default": "55e8f7789a03bf083a74bd5a5419cc612faf5f0a5ac073cb867b1b607315f92f",
+  "power-index:dummies": "1f00c3b3b6921a59380b9027f777594f2eba962f655416253c875f282814bb46",
+  "power-index:no_majority": "dd1bede20c10f5a066ef9ab1ae1283b1a2d0cf17e6eaef31318792dd9b519afe",
+  "power-index:restricted": "5b797e32484cd56ad9666bb3cca3b2aad53abdb1b7b7c1267488898d28850d5d",
+  "conflict-feedback:default": "355d04f863df18941b37dc67bb733aeab7703ef967e6e2d2cff90ba159ce7ce1",
+  "conflict-feedback:escalation": "2461c7d2a33c8830baa99700398a414f62fc9cfda8f5774cb41ca13f9c187eeb",
+  "conflict-feedback:oscillation": "86a8b9456995b793c9e595f6641cd75ade271448ff72e13e1fb1b23ddb6fd97e",
+  "conflict-feedback:outside": "d3ac5c50f2fa0429678675434c0d7e2f3c86c66a3f1cfb40a0f4b6c6cca0977a",
+  "two-stage:default": "c1e339602fe4007103c2a49784d5cf692547d55b76baff8437466c64e7af929d",
+  "two-stage:no_signal": "9cd3a080f8df9349f0e44a3c56551ba99c602d7b895a3ee5ee5364a6e98d6acb",
+  "two-stage:other_seed": "709411a0e746ef23256394c3bd4e334b8d2eebe527d560ae21fa233ad4dfbbb5",
+  "two-stage:strong_signal": "ff4aea9abf4496702d90b89454cf618029228df728ae7ab69829f04df2e1d979"
+ },
+ "layout": {
+  "power-index:en@320": {
+   "size": [
+    230,
+    125
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "power-index:en@375": {
+   "size": [
+    285,
+    154
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "power-index:en@768": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "power-index:en@1440": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "power-index:sv@320": {
+   "size": [
+    230,
+    125
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "power-index:sv@375": {
+   "size": [
+    285,
+    154
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "power-index:sv@768": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "power-index:sv@1440": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(79, 93, 107)"
+  },
+  "conflict-feedback:en@320": {
+   "size": [
+    230,
+    125
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "conflict-feedback:en@375": {
+   "size": [
+    285,
+    154
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "conflict-feedback:en@768": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "conflict-feedback:en@1440": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "conflict-feedback:sv@320": {
+   "size": [
+    230,
+    125
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "conflict-feedback:sv@375": {
+   "size": [
+    285,
+    154
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "conflict-feedback:sv@768": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "conflict-feedback:sv@1440": {
+   "size": [
+    640,
+    347
+   ],
+   "colour": "rgb(13, 34, 71)"
+  },
+  "two-stage:en@320": {
+   "size": [
+    230,
+    133
+   ],
+   "colour": "rgb(255, 255, 255)"
+  },
+  "two-stage:en@375": {
+   "size": [
+    285,
+    164
+   ],
+   "colour": "rgb(255, 255, 255)"
+  },
+  "two-stage:en@768": {
+   "size": [
+    640,
+    369
+   ],
+   "colour": "rgb(255, 255, 255)"
+  },
+  "two-stage:en@1440": {
+   "size": [
+    640,
+    369
+   ],
+   "colour": "rgb(255, 255, 255)"
+  },
+  "two-stage:sv@320": {
+   "size": [
+    230,
+    133
+   ],
+   "colour": "rgb(255, 255, 255)"
+  },
+  "two-stage:sv@375": {
+   "size": [
+    285,
+    164
+   ],
+   "colour": "rgb(255, 255, 255)"
+  },
+  "two-stage:sv@768": {
+   "size": [
+    640,
+    369
+   ],
+   "colour": "rgb(255, 255, 255)"
+  },
+  "two-stage:sv@1440": {
+   "size": [
+    640,
+    369
+   ],
+   "colour": "rgb(255, 255, 255)"
+  }
+ }
+}

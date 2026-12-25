@@ -52,6 +52,12 @@ jobs:
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           test -n "$CHROME" || { echo "no Chrome on the runner: NOT RUN"; exit 1; }
           node website/tests/browser/lab_tool_check.mjs "$CHROME" _site lab-tool-check
+      # FSRI-B49 / G5: power index, conflict feedback and two-stage pages against their reference models.
+      - name: Three lab tools browser and visual regression check
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          test -n "$CHROME" || { echo "no Chrome on the runner: NOT RUN"; exit 1; }
+          node website/tests/browser/three_tools_check.mjs "$CHROME" _site three-tools-check
       # FSRI-B39: the shared entrance under CapacityShift (preview only): all pages, the four simulators, exports.
       - name: PPIR entrance browser check
         run: |
@@ -74,6 +80,7 @@ jobs:
             website-gate-report.json
             sync-report.json
             lab-tool-check/
+            three-tools-check/
             ppir-check/
             acr-check/
           retention-days: 30

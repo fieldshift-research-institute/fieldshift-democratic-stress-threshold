@@ -590,6 +590,15 @@
    "reference": "FSRI-B19"
   },
   {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
+   "content_sha256": "8bea751494eb8d74ee6591f47bfe9fb77cbebeaba302cd22ff81c589ea8a5aee",
+   "date": "2026-12-25",
+   "entry_id": "FSRI-TOOL-CONFLICT-FEEDBACK",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B49"
+  },
+  {
    "approved_by": "quotes.py verification under owner mandate FSRI-B19",
    "change_category": "A",
    "content_sha256": "f2885463a244f6e9f899f1f4a8cac82b660e132331ef44cb29e688989aa37bd5",
@@ -642,6 +651,15 @@
    "entry_id": "FSRI-TOOL-POLLSHIFT",
    "kind": "PUBLISHED_SOURCE_VERBATIM",
    "reference": "FSRI-B19"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
+   "content_sha256": "fbfa4acad061a74a2a6e5a6e3f474e8179ca642541f03b6b705af49699dfd918",
+   "date": "2026-12-25",
+   "entry_id": "FSRI-TOOL-POWER-INDEX",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B49"
   },
   {
    "approved_by": "Thomas Hedlund Leijon",
@@ -714,6 +732,15 @@
    "entry_id": "FSRI-TOOL-SCIENCE",
    "kind": "PUBLISHED_SOURCE_VERBATIM",
    "reference": "FSRI-B19"
+  },
+  {
+   "approved_by": "Thomas Hedlund Leijon",
+   "change_category": "F",
+   "content_sha256": "b0fcf6fd00619af284adc68e4758adac2ee00c7baa7550e293a2b0e664331e2a",
+   "date": "2026-12-25",
+   "entry_id": "FSRI-TOOL-TWO-STAGE",
+   "kind": "OWNER_DECISION",
+   "reference": "FSRI-B49"
   },
   {
    "approved_by": "quotes.py verification under owner mandate FSRI-B19",

@@ -796,7 +796,7 @@ class Builder:
     TWO_STAGE_TOOL = "FSRI-TOOL-TWO-STAGE"
 
     def two_stage(self, ctx):
-        """FSRI-DEM-004: two-stage resilience lab for a planned module (preview only until G5).
+        """FSRI-DEM-004: two-stage resilience lab for a planned module (published under FSRI-B49).
 
         The page shows the preregistered question, the four stage-2 variables and the lock of the preregistration.
         The interactive part and the static table use synthetic data only (lab/two-stage-resilience/model.py);

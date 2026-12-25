@@ -201,7 +201,6 @@ class ToolPage(unittest.TestCase):
             t = read_json(ROOT / "website" / "content" / lang / "site.json")["pages"]["two_stage"]
             html = (SITE / name).read_text(encoding="utf-8")
             self.assertIn(t["result_label"], html)
-            self.assertIn('class="preview-mark"', html)  # OWNER_REVIEW: preview only
             self.assertIn('<script src="../assets/lab-two-stage.js" defer></script>', html)
             self.assertNotIn("<script>", html)
             self.assertIn('id="reference"', html)
@@ -227,7 +226,9 @@ class ToolPage(unittest.TestCase):
 
     def test_production_without_approval_has_no_tool(self):
         b = Builder("production", TMP / "prod-unused")
-        self.assertFalse(any(e["id"] == "FSRI-TOOL-TWO-STAGE" for e, _ in b.visible("tools")))
+        b.approvals = {}
+        self.assertFalse(any(e["id"] == "FSRI-TOOL-TWO-STAGE" for e, _ in b.visible("tools")),
+                         "status alone must not publish without a recorded approval")
 
     def test_result_page_text_is_consistent_with_the_lock(self):
         res = json.loads((LAB / "test_results.json").read_text(encoding="utf-8"))["primary"]
@@ -263,7 +264,7 @@ class Register(unittest.TestCase):
         self.assertEqual(planned[0]["tools"], ["FSRI-TOOL-TWO-STAGE"])
         tools = read_json(REGISTRY / "tools.json")
         entry = next(e for e in tools["entries"] if e["id"] == "FSRI-TOOL-TWO-STAGE")
-        self.assertEqual(entry["publication_status"], "OWNER_REVIEW")
+        self.assertEqual(entry["publication_status"], "APPROVED_FOR_PUBLICATION")  # FSRI-B49
 
     def test_current_register_is_valid(self):
         self.assertEqual(regmod.check(regmod.load()), [])
