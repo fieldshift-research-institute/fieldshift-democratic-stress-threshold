@@ -234,5 +234,22 @@ class TimestampRequest(unittest.TestCase):
         self.assertIsNone(vs.stamp_status(b""))
 
 
+class ScoreGroupsOnThePage(unittest.TestCase):
+    """Every score group vsworld.py can assign has a label in both languages and a table on voteshift.html."""
+
+    def test_every_group_is_shown(self):
+        import re
+        code = (ROOT / "voteshift-world" / "vsworld.py").read_text(encoding="utf-8")
+        page = (ROOT / "voteshift.html").read_text(encoding="utf-8")
+        assigned = {g for line in code.splitlines() if 'res["group"] =' in line
+                    for g in re.findall(r'"([a-z_]+)"(?= if| *$|\s*#)', line.split("=", 1)[1])}
+        self.assertLessEqual({"a", "b", "b_new", "c"}, assigned)
+        shown = set(re.findall(r"'([a-z_]+)'", re.search(r"var gs=\[([^\]]*)\]", page).group(1)))
+        self.assertEqual(shown, assigned)
+        labels = [set(re.findall(r"([a-z_]+):", x)) for x in re.findall(r"groups:\{([^}]*)\}", page)]
+        self.assertEqual(labels, [assigned, assigned])
+        self.assertIn("gs.push(r.group)", page)     # a group the page does not know is still shown
+
+
 if __name__ == "__main__":
     unittest.main()
