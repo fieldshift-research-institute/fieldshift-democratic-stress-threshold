@@ -545,11 +545,13 @@ class FlagsAndProduction(unittest.TestCase):
         self.assertIn('id="government"', sv)
         for f in want:
             html_ = (TMP / "prod-approved" / f).read_text(encoding="utf-8")
-            # the stand-alone tools are not published (FSRI-B43 (1)): no link to them
-            self.assertNotIn("power-index_sv.html", html_, f)
-            self.assertNotIn('href="conflict-feedback', html_, f)
-            self.assertNotIn('"../laboratory/conflict-feedback', html_, f)
             lang = "sv" if f.endswith("_sv.html") else "en"
+            # the stand-alone tools are published (FSRI-B49): linked from their own page only, and the target exists
+            for tool, suffix in (("power-index", "-mandate-vs-power"), ("conflict-feedback", "-conflict-feedback")):
+                target = f"laboratory/{tool}{'_sv' if lang == 'sv' else ''}.html"
+                own = f == f"laboratory/{ppir.SLUG}{suffix}{'_sv' if lang == 'sv' else ''}.html"
+                self.assertEqual(f'href="../{target}"' in html_, own, (f, target))
+                self.assertIn(target, files)
             t = json.loads((D / f"text/{lang}.json").read_text(encoding="utf-8"))
             self.assertIn(escape(t["status_detail_all"], quote=False), html_.replace("&#x27;", "'"), f)
             text = ppir.Hub._visible(html_).lower()
