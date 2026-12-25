@@ -174,18 +174,19 @@ class ToolPages(unittest.TestCase):
         text = json.dumps(lab) + (ROOT / "website/registry/tools.json").read_text(encoding="utf-8")
         self.assertNotIn("UPCOMING_RESEARCH", text)
 
-    def test_tools_are_withheld_from_production(self):
+    def test_tools_are_withheld_from_production_without_approval(self):
         b = Builder("production", TMP / "prod-unused")
+        b.approvals = {}
         visible = {e["id"] for e, _ in b.visible("tools")}
         for tid in TOOLS:
             self.assertNotIn(tid, visible)
         tools = json.loads((ROOT / "website/registry/tools.json").read_text(encoding="utf-8"))["entries"]
         for e in tools:
             if e["id"] in TOOLS:
-                self.assertEqual(e["publication_status"], "OWNER_REVIEW")
-                approved = dict(copy.deepcopy(e), publication_status="APPROVED_FOR_PUBLICATION")
-                self.assertFalse(Builder("production", TMP / "prod-unused").decide(approved).publish,
-                                 "status alone must not publish without a recorded approval")
+                self.assertEqual(e["publication_status"], "APPROVED_FOR_PUBLICATION")  # FSRI-B49
+                changed = dict(copy.deepcopy(e), name={"en": "Changed", "sv": "Ändrad"})
+                self.assertFalse(Builder("production", TMP / "prod-unused").decide(changed).publish,
+                                 "a changed tool must lose its approval")
 
 class CaseRegister(unittest.TestCase):
     def setUp(self):

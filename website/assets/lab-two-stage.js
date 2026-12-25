@@ -226,13 +226,17 @@
       byId("ts-results").hidden = false;
       status.textContent = T.done;
     }
+    function showValue(k) {
+      var v = byId("ts-" + k).value;
+      byId("ts-" + k + "-out").textContent = sv ? v.replace(".", ",") : v;
+    }
     keys.forEach(function (k) {
-      var input = byId("ts-" + k), out = byId("ts-" + k + "-out");
-      input.addEventListener("input", function () { out.textContent = input.value; });
+      byId("ts-" + k).addEventListener("input", function () { showValue(k); });
+      showValue(k);
     });
     byId("ts-run").addEventListener("click", show);
     byId("ts-reset").addEventListener("click", function () {
-      keys.forEach(function (k) { byId("ts-" + k).value = DEFAULTS[k]; byId("ts-" + k + "-out").textContent = DEFAULTS[k]; });
+      keys.forEach(function (k) { byId("ts-" + k).value = DEFAULTS[k]; showValue(k); });
       byId("ts-seed").value = DEFAULTS.seed;
       show();
     });
