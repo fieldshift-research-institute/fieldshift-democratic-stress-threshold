@@ -153,7 +153,7 @@ class ToolPages(unittest.TestCase):
         for name, js, label in self.PAGES:
             html = (SITE / name).read_text(encoding="utf-8")
             self.assertIn(label, html, name)
-            self.assertIn('class="preview-mark"', html, name)  # not approved yet: preview only until G5
+            self.assertNotIn('class="preview-mark"', html, name)  # approved and recorded: FSRI-B49
             self.assertIn(f'<script src="../assets/{js}" defer></script>', html, name)
             self.assertNotIn("<script>", html, name)
             self.assertIn('id="reference"', html, name)  # static fallback without JavaScript
