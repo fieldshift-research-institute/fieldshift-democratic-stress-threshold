@@ -952,6 +952,8 @@ class Unchanged(unittest.TestCase):
             ours.add(proof.TOOL)
             from fsri_engine import acr  # FS-ACR-01: one added entry, checked in test_acr.py
             ours.add(acr.TOOL)
+            from fsri_engine import nvc  # FS-NVC-01: one added entry, checked in test_nvc.py
+            ours.add(nvc.TOOL)
             # FSRI-B49: for the three lab tools only the publication status may differ.
             def without_status(entries):
                 return [{k: v for k, v in e.items() if k != "publication_status"} for e in entries if e["id"] in LAB_TOOLS]

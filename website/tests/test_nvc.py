@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from fsri_engine import nvc  # noqa: E402
 from fsri_engine import policy as pol  # noqa: E402
 from fsri_engine.build import Builder, build  # noqa: E402
+from fsri_engine.sanitize import esc  # noqa: E402
 
 D = ROOT / "lab" / "normative-congruence-protection-capacity"
 
@@ -454,6 +455,11 @@ class Pages(unittest.TestCase):
                 "sv": ("FALLKANDIDAT", "HYPOTESGENERERANDE", "SYNTETISK DEMONSTRATION", "INTE EMPIRISKT VALIDERAD", "INTE REGISTRERAD")}
         for lang, name, html in self.each():
             self.assertEqual(re.findall(r'<section class="section" id="([^"]+)"', html)[:2], ["about-module", "practical-value"], name)
+            section = html.split('id="practical-value"', 1)[1].split("</section>", 1)[0]
+            text = json.loads((D / "text" / f"{lang}.json").read_text(encoding="utf-8"))
+            self.assertIn({"en": "Potential practical value", "sv": "Presumtiv praktisk nytta"}[lang], section, name)
+            for point in text["practical_value"]:
+                self.assertIn(esc(point), section, name)
             tags = html.split('class="nvc-tags"', 1)[1].split("</ul>", 1)[0]
             for w in want[lang]:
                 self.assertIn(w, tags, name)
