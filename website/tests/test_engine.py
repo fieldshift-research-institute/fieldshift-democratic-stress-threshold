@@ -523,6 +523,15 @@ class T07b_NameForm(unittest.TestCase):
             self.assertIn("FieldShift Research Institute", html, p)
             self.assertNotRegex(html, r"Field[ -]Shift")
 
+    def test_start_pages_lead_to_all_research_modules(self):
+        """Owner request 2026-12-27: menu, hero and site map link to the laboratory, in the reader's language."""
+        base = "https://fieldshift.org/"
+        en, sv = "laboratory/index.html", "laboratory/index_sv.html"
+        for p, own in (("index.html", en), ("index_sv.html", sv)):
+            link = f'href="{base}{own}" data-href-en="{base}{en}" data-href-sv="{base}{sv}"'
+            self.assertEqual(page(p).count(link), 3, p)
+            self.assertIn("<main", page(own), "the linked page is part of the built site")
+
     def test_no_trademark_sign_anywhere(self):
         """Owner request 2026-12-08: no trademark sign on fieldshift.org; the gate fails if one comes back."""
         from fsri_engine.components import wordmark
