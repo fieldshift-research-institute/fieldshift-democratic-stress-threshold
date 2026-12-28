@@ -1,7 +1,7 @@
 {
  "fingerprints": {
   "content": "c4e5e7509eabfdc37535bd56cf34451bf86abc408a51eb6b48828e282eb6c171",
-  "governance": "17de4bb8aac8a33c67308188172ea068563dc5c3174a59c27af995fd89d35b43",
+  "governance": "26c5cad3773621bad54a51f7d1e2ec4f8c2effc953784f437859d0125607f93b",
   "registry:datasets": "46a2a7905c036c5d220e4b975770d3f3c8db5f5b55c81e5b9a0f8ddbc2fa8a81",
   "registry:datasets#content": "1d69c636abc18173435789d011f8a4ef08acf8e5ee2dc909d97966d2664124da",
   "registry:programmes": "fada611137423abffbd764589ff97edc824afc5c9feb367ecf63ea7340d82eba",
@@ -14,15 +14,15 @@
   "registry:statements#content": "2415f10ba9bc381c41733f6be39da6e1853a283e3c67869e4fb7161b76aa13b9",
   "registry:studies": "94f48ab568bd047d7c636141ed6b024e873f94ab7ffd241d5bf7dc1cd8a7f4fa",
   "registry:studies#content": "97aed5ec10ceaaea5b5bcf0328d2c30e8d23a8864f755fca6dbf403c6ab0afec",
-  "registry:tools": "3e8a8b51300583d79ae6b7ce934b10c398d0bd1abaf1f3b2f0c4b2e31311e301",
-  "registry:tools#content": "1e27d7e0c7dbb47be44dac56388ad531de0218ff28fffbb7bbfa53e8469c4452",
+  "registry:tools": "cd03111eb2dc1e6d913bb9d886eee45d7ed8369ad5289847c4563e2389ea0eb5",
+  "registry:tools#content": "815aa29301253202ad41f3e2804c34186a211e9f8b7d04a00a8fcfd81f371c74",
   "registry:updates": null,
   "registry:updates#content": null,
   "registry:works": "d5fd2731a6f9821ef7e32fa5ca70a38c3e0d079154a9d280bafa522ec8f4ddf0",
   "registry:works#content": "155302b80aef75c1d1e084026ef254c1515db3a9867a952a3e9ae9e4fd7f96b3",
   "security": "086b69622abaced0e2892db083b942b5278bb1577a045792d5a75b47df7d9e16",
-  "templates": "d4559dae78fd510072417b30bccde355f6cd92310716545097f13bb6984c4b2e",
-  "vsworld": "1f50cfa8635f75a4ccaf1d741da00f5423ca59e8",
+  "templates": "59f90d9069e0128dffd185b0cf40d1898231364b32b277cf1881c81bf6547662",
+  "vsworld": "fd69f6af21ddea556551a0049b010981810e911d",
   "zenodo": "63afbb51cce591a6f1a543bdacef9ed571ce3088ff6b28c73259622b08038b92"
  },
  "schema": "fsri-sync-state/1"
