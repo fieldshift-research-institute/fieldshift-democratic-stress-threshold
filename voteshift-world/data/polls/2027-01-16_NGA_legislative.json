@@ -1,0 +1,72 @@
+{
+ "id": "2027-01-16_NGA_legislative",
+ "country": "Nigeria",
+ "iso3": "NGA",
+ "office": "legislative",
+ "date": "2027-01-16",
+ "threshold": null,
+ "competitive": true,
+ "competitive_note": "Same assessment as the presidential input: the election article describes genuine multi-party opposition. INEC's final list of House candidates (360 seats) has several hundred candidates each for APC, ADC, NDC and PDP.",
+ "parties": [
+  {
+   "id": "APC",
+   "name": "All Progressives Congress (Tinubu)"
+  },
+  {
+   "id": "PDP",
+   "name": "People's Democratic Party"
+  },
+  {
+   "id": "LP",
+   "name": "Labour Party"
+  },
+  {
+   "id": "NNPP",
+   "name": "New Nigeria Peoples Party"
+  },
+  {
+   "id": "ADC",
+   "name": "African Democratic Congress (Atiku)"
+  },
+  {
+   "id": "NDC",
+   "name": "Nigeria Democratic Congress (Obi, Kwankwaso; new party 2026)"
+  },
+  {
+   "id": "OTH",
+   "name": "Others: APGA, SDP, YPP, APM, ADP and other parties"
+  }
+ ],
+ "parties_rule": "Protocol Q1: parties with at least 2 % in the previous election, plus 'others'. ADC and NDC are also listed because their presidential candidates have more than 2 % in recent polls and they field candidates in most constituencies; without own ids they would be merged in OTH, which could then wrongly count as the largest 'party'. Votes in 2023 follow the party, not the politicians: Obi (LP to NDC), Kwankwaso (NNPP to NDC) and Atiku (PDP to ADC) have changed party.",
+ "previous": {
+  "date": "2023-02-25",
+  "source": "PRELIMINARY, NOT AN OFFICIAL NATIONAL TOTAL. Computed from constituency votes published by Stears (https://www.stears.co/elections/2023/house-of-representatives/)",
+  "shares": {
+   "APC": 39.11,
+   "PDP": 34.89,
+   "LP": 12.8,
+   "NNPP": 5.13,
+   "ADC": 0.0,
+   "NDC": 0.0,
+   "OTH": 8.07
+  },
+  "detail": "No official national vote total by party for the House was found: INEC's 2023 report (Annexure 5) gives only the winning party per constituency, and Wikipedia gives seats. Stears publishes votes for APC, PDP, LP and NNPP and the total votes; 216 of 360 constituencies are usable (15,037,862 votes). 140 have no votes published and 4 were excluded because the party votes exceed the total (FC/080/CR, FC/081/CR, FC/094/EB, FC/108/ED). Party votes: APC 5,880,616, PDP 5,246,846, LP 1,925,404, NNPP 771,255. OTH is the total minus these four. ADC's 2023 share is not reported separately and is included in OTH; its 0 here is therefore not a measured value. NDC did not exist in 2023. Cross-check: a search engine's summary of Poliwave's table (about 23.1 million votes; the page itself blocks automated reading and was not opened) gives APC 40.0, PDP 35.7, LP 11.9, NNPP 6.0. Replace with an official total if one is found before the lock."
+ },
+ "polls": [],
+ "polls_note": "No national poll of voting intention for the House found (searched 2026-12-28). Presidential polls are not used for the House.",
+ "markets": [],
+ "markets_note": "Polymarket has a market (https://polymarket.com/event/nigerian-house-of-representatives-election-winner), read 2026-12-28T05:16Z, but it is not used: it is thin (volume about USD 10,533) with wide spreads, and it resolves on most seats, not most votes. Bid/ask: APC 0.84/0.93; ADC 0.005/0.036; NDC 0.003/0.174; PDP 0.003/0.05; LP 0.004/0.05; NNPP 0.003/0.023. Reconsider at the next refresh if it has become liquid.",
+ "forecasters": [],
+ "forecasters_note": "No published vote-share or probability forecast by an established modeller found (2026-12-28).",
+ "notes": "First-past-the-post in 360 constituencies; the forecast concerns national vote shares and the party with most votes, not seats. Many members have changed party since 2023, so the fallback model is a weak basis here. Scoring needs a national vote total by party; INEC did not publish one in its 2023 report, so it may have to be summed from constituency results. If no reliable total exists within 60 days, this must be reported.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2027_Nigerian_general_election",
+  "https://en.wikipedia.org/wiki/2023_Nigerian_House_of_Representatives_election",
+  "https://www.stears.co/elections/2023/house-of-representatives/",
+  "https://thenigerialawyer.com/wp-content/uploads/2024/02/INEC-REPORT-2023.pdf",
+  "https://www.inecnigeria.org/documents/2027%20REPS%20FINAL%20LIST%20OF%20CANDIDATES.pdf",
+  "https://polymarket.com/event/nigerian-house-of-representatives-election-winner"
+ ],
+ "lock_note": "Lock day 2027-01-09 (23:59 UTC); autolock locks at the first daily run after that, normally 2027-01-10. Prepared 2026-12-28; to be refreshed by the run on 2027-01-04.",
+ "prepared_utc": "2026-12-28T05:16Z"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "2027-01-27_KGZ_presidential",
+ "country": "Kyrgyzstan",
+ "iso3": "KGZ",
+ "office": "presidential",
+ "date": "2027-01-27",
+ "threshold": null,
+ "competitive": true,
+ "competitive_note": "PRELIMINARY, to be reviewed before the lock day. Nine candidates are registered, among them Sooronkulova (Reform in 2021) and former MP Masaliev. The election article describes democratic backsliding and restrictions on the political opposition; the CACI Analyst (2026-12-17) writes that serious competitors have been sidelined and calls the election less a contest than a test. Neither says that there is no real opposition, which is what the protocol's flag requires, so the same test as for Gambia, Dominica, Serbia and Nigeria gives competitive. The ODIHR needs assessment report (26 Nov 2026) could not be retrieved (HTTP 403) and has not been read. ODIHR publishes an interim report about two weeks before the vote. If ODIHR or the election article states that there is no real opposition, set competitive to false (group c). The flag changes only the group, not the forecast.",
+ "parties": [
+  {
+   "id": "JAPAROV",
+   "name": "Sadyr Japarov (incumbent)"
+  },
+  {
+   "id": "OTH",
+   "name": "Others: Klara Sooronkulova, Syimyk Zhapykeev, Azamat Esenbekov, Akay Kydyrov, Baktybek Kalmamatov, Aimen Kasenov, Iskhak Masaliev, Bakytbek Adylov (and 'against all', if it is on the ballot)"
+  }
+ ],
+ "parties_rule": "Protocol Q1: candidates with at least 2 % in the previous election or in the poll average, plus 'others'. Of the nine registered candidates only Japarov reaches 2 %. Three others also stood in 2021, all below 2 %: Sooronkulova 1.01, Kasenov 0.92, Kalmamatov 0.50. Candidates from 2021 who do not stand are counted in OTH, as in the earlier inputs. The returning named candidate had more than 50 %, so model_fallback applies and model_fallback_new (v1.1) does not; the ballot is therefore not listed in full and ballot_complete is not set.",
+ "previous": {
+  "date": "2021-01-10",
+  "source": "CEC result, % of valid votes including 'against all' (1,384,466), via https://en.wikipedia.org/wiki/2021_Kyrgyz_presidential_election",
+  "shares": {
+   "JAPAROV": 79.83,
+   "OTH": 20.17
+  },
+  "detail": "Votes: Japarov 1105248, Madumarov 94741, Tolbayev 32979, Arstanbek 23583, Segizbaev 20335, Tashov 16383, Sooronkulova 14005, Kasenov 12684, Kochkorov 9397, Isaev 8038, Abakirov 6996, Kalmamatov 6893, Asanov 6885, Jeenbekov 2652, Imanaliev 2490, Baiguttiev 1327, Abdyldayev 1157, Against all 18673. The rows sum exactly to the valid votes. Press reports give 79.2 %, which is the share of all ballots cast (1,105,248 / 1,395,513). Russian Wikipedia has slightly different counts (Japarov 1,116,990 = 79.84 %); no result page of the CEC with the final figures was found. The difference is 0.01 percentage points."
+ },
+ "polls": [],
+ "polls_note": "No vote-intention poll found (English and Russian searches 2026-12-25; the election article has no polling section). Japarov's own statement that he could win 90 % is a claim, not a poll. Signature counts are not polls and are not used.",
+ "markets": [],
+ "markets_note": "No market on this election found at Polymarket (public search API: Kyrgyzstan, Kyrgyz, Japarov) or Kalshi (elections series), 2026-12-25T01:26Z.",
+ "forecasters": [],
+ "forecasters_note": "No probability or vote-share forecast by an established modeller found 2026-12-25.",
+ "notes": "Two-round majority system; a runoff would be locked separately (presidential-r2). Ballot order by CEC draw 2026-12-21: 1 Sooronkulova, 2 Zhapykeev, 3 Esenbekov, 4 Kydyrov, 5 Kalmamatov, 6 Kasenov, 7 Masaliev, 8 Japarov, 9 Adylov. Not confirmed: whether 'against all' is printed on the ballot; kaktus.media lists it after the nine candidates, the CEC draw notice does not mention it. It belongs to OTH either way. In 2021 it got 1.35 %. When scoring, use shares of valid votes on the same basis. Two applicants were refused registration for too few signatures (Medeer, Abylov). Registration can still change through court rulings or withdrawals.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2027_Kyrgyz_presidential_election",
+  "https://en.wikipedia.org/wiki/2021_Kyrgyz_presidential_election",
+  "https://www.shailoo.gov.kg/ru/news/8882/",
+  "https://economist.kg/vlast/2026/12/20/tsik-zaregistrirovala-deviat-kandidatov-v-prezidenty-kyrgyzstana-i-otkazala-dvoim/",
+  "https://vesti.kg/vybory/item/154309-tsik-zaregistrirovala-devyat-kandidatov-v-prezidenty-kyrgyzstana-spisok.html",
+  "https://kaktus.media/doc/558860_vybory_prezidenta_2027._kto_iz_kandidatov_na_kakom_meste_v_izbiratelnom_bulletene.html",
+  "https://www.cacianalyst.org/publications/analytical-articles/item/14016-the-kyrgyz-republics-upcoming-2027-election.html",
+  "https://timesca.com/kyrgyzstan-presidential-election-11-candidates-japarov/",
+  "https://www.commonspace.eu/news/nine-candidates-registered-kyrgyz-presidential-election-osce-opens-observation-mission"
+ ],
+ "lock_note": "Lock day 2027-01-20 (23:59 UTC); autolock locks at the first daily run after that, normally 2027-01-21. Before then: look for polls, markets and withdrawals again, and read the ODIHR interim report for the competitive flag.",
+ "prepared_utc": "2026-12-25T01:27Z"
+}
