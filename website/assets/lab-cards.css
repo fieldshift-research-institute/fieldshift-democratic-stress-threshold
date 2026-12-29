@@ -1,0 +1,9 @@
+/* Laboratory page: every module card leads on (owner request 2026-12-29). .go is the visible link; in a .has-go card
+   it covers the whole card, as on the start page. Other links, tables and nested cards stay on top of it. */
+.card.has-go { position: relative; }
+.card.has-go:hover { box-shadow: 0 0 0 2px var(--navy-accent); }
+.has-go .go { font-weight: 600; }
+.has-go .go::after { content: ""; position: absolute; inset: 0; }
+.has-go .go:focus-visible { outline: none; }
+.has-go .go:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+.has-go a:not(.go), .has-go .table-wrap, .has-go .card { position: relative; z-index: 1; }

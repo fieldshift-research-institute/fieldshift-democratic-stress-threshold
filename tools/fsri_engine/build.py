@@ -374,12 +374,39 @@ class Builder:
                                        self.practical_value(ctx, m, planned))
         raise ValueError(f"{tool_id} belongs to no lab module")
 
+    # Where the card of a planned module without a tool leads. The register names no target, so only places that exist
+    # are listed: the research track its published basis builds on, or the start page section about the area.
+    PLANNED_TARGETS = {
+        "FSRI-LAB-CAPABILITYGAP": "FSRI-PRJ-CAPACITYSHIFT", "FSRI-LAB-LEGITIMACYSHIFT": "FSRI-PRJ-CAPACITYSHIFT",
+        "FSRI-LAB-PROVENANCE": "registry", "FSRI-LAB-CLIMATESHIFT": "domains", "FSRI-LAB-EDUSHIFT": "domains",
+        "FSRI-LAB-HEALTHSHIFT": "domains"}
+
+    def track_url(self, ctx, pid):
+        """The project's card on the research page, or None when this build does not publish the project."""
+        p = self.reg.get(pid)
+        return f'{ctx.page_url("research")}#{pid.lower()}' if p and self.decide(p).publish else None
+
+    def go_link(self, ctx, url, name):
+        """The main link of a lab card, worded only with approved text."""
+        return f'<p class="card-links">{link(ctx, url, ctx.ui("read_more") + ": " + name, cls="go")}</p>'
+
+    def planned_go(self, ctx, m):
+        target = self.PLANNED_TARGETS.get(m["module_id"], "")
+        track = self.track_url(ctx, target)
+        if track:
+            return self.go_link(ctx, track, ctx.bi(self.reg.get(target)["name"]))
+        if target and not target.startswith("FSRI-"):
+            return self.go_link(ctx, f'{ctx.page_url("index")}#{target}', ctx.bi(m["name"]))
+        # No page of its own yet: the steps every study has to pass, under that section's own heading
+        return self.go_link(ctx, f'{ctx.page_url("methodology")}#lifecycle', ctx.t["pages"]["methodology"]["lifecycle_heading"])
+
     def laboratory(self, ctx):
         """FSRI-B24 (A1): static lab entrance and fallback presentation of the last verified module state."""
         t = ctx.t["pages"]["laboratory"]
         crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")),
                   (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools"))]
         parts = [page_head(ctx, t["title"], t["lead"], crumbs),
+                 f'<link rel="stylesheet" href="{esc(ctx.root)}assets/lab-cards.css">',
                  section("static", t["static_heading"], f'<p>{esc(t["static_text"])}</p>')]
         items = self.visible("lab")
         tools = {e["id"]: (e, d) for e, d in self.visible("tools")}
@@ -390,8 +417,8 @@ class Builder:
         heads = (t["project"], t["level"], t["validation"], t["reproducibility"], t["peer_review"])
 
         def project_name(pid):
-            p = self.reg.get(pid)
-            return ctx.bi(p["name"]) if p and self.decide(p).publish else pid
+            url = self.track_url(ctx, pid)
+            return link(ctx, url, ctx.bi(self.reg.get(pid)["name"])) if url else esc(pid)
 
         def proof_card():
             if wsproof.TOOL not in tools:
@@ -407,7 +434,7 @@ class Builder:
 
         def module_card(m, d):
             rows = "".join(
-                f'<tr><th scope="row">{esc(project_name(p["project"]))}</th>'
+                f'<tr><th scope="row">{project_name(p["project"])}</th>'
                 f'<td>{esc(t["levels"][p["level"]])}</td><td>{esc(t["evidence"][p["validation"]])}</td>'
                 f'<td>{esc(t["evidence"][p["reproducibility"]])}</td><td>{esc(t["evidence"][p["peer_review"]])}</td></tr>'
                 for p in m["projects"])
@@ -430,19 +457,24 @@ class Builder:
             hub += self.nvc.card(ctx) if (self.nvc and m["module_id"] == nvcmod.PARENT_MODULE) else ""
             # FSRI-B46: the proof-first method lab is a deepening inside the Water Staircase card, without a module ID
             hub += proof_card() if m["module_id"] == wsproof.PARENT_MODULE else ""
+            go = next((self.go_link(ctx, self.track_url(ctx, p["project"]), ctx.bi(self.reg.get(p["project"])["name"]))
+                       for p in m["projects"] if self.track_url(ctx, p["project"])), "")
+            cls += " has-go" if go else ""
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["technical"])}: {esc(t["grades"][m["technical_grade"]])}</p>'
-                    f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}{hub}</article>')
+                    f'{self.practical_value_card(ctx, m, False)}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>{tool_html}{hub}{go}</article>')
         body = '<div class="stack">' + "".join(module_card(m, d) for m, d in current) + "</div>" if current else empty(ctx)
         parts.append(section("modules", t["modules_heading"], body, lead=t["approved_note"]))
         planned = [(m, d) for e, d in items for m in e.get("planned", [])]
 
         def planned_card(m, d):
-            cls = "card is-preview" if d.preview_only else "card"
+            cls = "card is-preview has-go" if d.preview_only else "card has-go"
             # FSRI-B33: a planned module may have a demonstration tool; it is listed only when publishable in this build
-            links = [f'<li>{link(ctx, tools[tid][0]["url"], ctx.bi(tools[tid][0]["name"]), tools[tid][0].get("url_sv"))}'
-                     f'{preview_mark(ctx, tools[tid][1])}</li>' for tid in m.get("tools", []) if tid in tools]
-            tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else ""
+            # and its first tool is then the main link of the card
+            links = [f'<li>{link(ctx, te["url"], ctx.bi(te["name"]), te.get("url_sv"), cls="" if i else "go")}'
+                     f'{preview_mark(ctx, td)}</li>'
+                     for i, (te, td) in enumerate(tools[tid] for tid in m.get("tools", []) if tid in tools)]
+            tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else self.planned_go(ctx, m)
             return (f'<article class="{cls}" id="{esc(m["module_id"].lower())}"><h3>{esc(ctx.bi(m["name"]))}{preview_mark(ctx, d)}</h3>'
                     f'<p class="meta"><code>{esc(m["module_id"])}</code> · {esc(t["kinds"][m["kind"]])}</p>'
                     f'{self.practical_value_card(ctx, m, True)}<p>{esc(ctx.bi(m["summary"]))}</p><p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(m["basis"]))}</p>'
@@ -1041,6 +1073,7 @@ class Builder:
             self.page(key, base, fn)
         if self.visible("lab"):  # FSRI-B24: no laboratory page without a publishable lab register
             self.page("data_tools", "laboratory/index", self.laboratory)
+            self.emit("assets/lab-cards.css", (ASSETS / "lab-cards.css").read_bytes())
         if any(e["id"] == self.WATER_STAIRCASE_TOOL for e, _ in self.visible("tools")):  # FSRI-B24 (A3), preview until G5
             self.page("data_tools", "laboratory/water-staircase", self.water_staircase)
             self.emit("assets/lab-water-staircase.js", (ASSETS / "lab-water-staircase.js").read_bytes())
