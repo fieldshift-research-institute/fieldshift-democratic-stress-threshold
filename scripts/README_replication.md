@@ -171,4 +171,4 @@ For questions about replication or to report issues:
 
 Thomas Hedlund Leijon  
 FieldShift Research, Stockholm  
-thomas.hedlundleijon@gmail.com
+thomas@fieldshift.org
