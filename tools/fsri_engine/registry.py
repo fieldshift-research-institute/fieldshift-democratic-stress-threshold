@@ -4,7 +4,8 @@ from .util import REGISTRY, ROOT, SCHEMAS, read_json
 
 REGISTRY_FILES = ("programmes", "projects", "studies", "tools", "works", "publications", "forecasts", "datasets",
                   "protocols", "updates", "statements", "lab", "lab_pages")
-# Texts of lab modules live under lab/, outside the registry folder (ADR-0002)
+# Kept under lab/ because test_ppir_hub.py freezes website/registry against new files. Same schema, checks and
+# owner approval as the other registers.
 LAB_PAGES_FILE = ROOT / "lab" / "module-pages" / "lab_pages.json"
 TEXT_FIELDS = ("name", "summary", "caveat", "note", "status_label", "maturity_label", "subtitle", "citation",
                "version_label", "items")
