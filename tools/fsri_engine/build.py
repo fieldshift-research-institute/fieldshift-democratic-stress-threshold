@@ -51,6 +51,7 @@ def registry_digest():
         parts[path.relative_to(WEBSITE).as_posix()] = sha256_bytes(path.read_bytes())
     for path in sorted(list(TEMPLATES.glob("*")) + list(ASSETS.glob("*"))):
         parts[path.relative_to(WEBSITE).as_posix()] = sha256_bytes(path.read_bytes())
+    parts["lab_pages"] = sha256_bytes(regmod.LAB_PAGES_FILE.read_bytes())
     parts["engine"] = ENGINE_VERSION
     return sha256_obj(parts)
 

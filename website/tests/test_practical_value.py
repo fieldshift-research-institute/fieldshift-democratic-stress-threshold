@@ -122,6 +122,9 @@ class T02_Pages(unittest.TestCase):
             for tid in m.get("tools", []):
                 slug = tools[tid]["url"].rsplit("/", 1)[-1].removesuffix(".html")
                 by_page[slug] = m
+        modules = {m["module_id"]: m for m, _ in lab_modules()}
+        for e in regmod.load().by_type["lab_pages"]:  # the deepening pages of planned modules
+            by_page.update({p["slug"]: modules[p["module_id"]] for p in e["pages"]})
         for f in tool_pages:
             raw = (SITE / f).read_text(encoding="utf-8")
             self.assertEqual(gate.SECTION_ID.findall(raw)[1], "practical-value", f)

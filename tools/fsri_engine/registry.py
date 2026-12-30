@@ -1,9 +1,11 @@
 """Load and validate the public registry (layer 2). Every problem is reported; nothing is silently skipped."""
 from .schema import validate
-from .util import REGISTRY, SCHEMAS, read_json
+from .util import REGISTRY, ROOT, SCHEMAS, read_json
 
 REGISTRY_FILES = ("programmes", "projects", "studies", "tools", "works", "publications", "forecasts", "datasets",
                   "protocols", "updates", "statements", "lab", "lab_pages")
+# Texts of lab modules live under lab/, outside the registry folder (ADR-0002)
+LAB_PAGES_FILE = ROOT / "lab" / "module-pages" / "lab_pages.json"
 TEXT_FIELDS = ("name", "summary", "caveat", "note", "status_label", "maturity_label", "subtitle", "citation",
                "version_label", "items")
 
@@ -28,7 +30,7 @@ class Registry:
 def load(root=REGISTRY):
     files = {}
     for fname in REGISTRY_FILES:
-        path = root / f"{fname}.json"
+        path = LAB_PAGES_FILE if fname == "lab_pages" else root / f"{fname}.json"
         files[fname] = read_json(path) if path.exists() else {"schema": f"fsri-registry/{fname}/1", "entries": []}
     return Registry(files)
 
