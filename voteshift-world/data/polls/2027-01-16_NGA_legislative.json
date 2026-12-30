@@ -55,7 +55,7 @@
  "polls": [],
  "polls_note": "No national poll of voting intention for the House found (searched 2026-12-28). Presidential polls are not used for the House.",
  "markets": [],
- "markets_note": "Polymarket has a market (https://polymarket.com/event/nigerian-house-of-representatives-election-winner), read 2026-12-28T05:16Z, but it is not used: it is thin (volume about USD 10,533) with wide spreads, and it resolves on most seats, not most votes. Bid/ask: APC 0.84/0.93; ADC 0.005/0.036; NDC 0.003/0.174; PDP 0.003/0.05; LP 0.004/0.05; NNPP 0.003/0.023. Reconsider at the next refresh if it has become liquid.",
+ "markets_note": "Polymarket has a market (https://polymarket.com/event/nigerian-house-of-representatives-election-winner), read 2026-12-28T05:16Z, but it is not used: it is thin (volume about USD 10,533) with wide spreads, and it resolves on most seats, not most votes. Bid/ask: APC 0.84/0.93; ADC 0.005/0.036; NDC 0.003/0.174; PDP 0.003/0.05; LP 0.004/0.05; NNPP 0.003/0.023. Re-checked 2026-12-30T08:02Z: still thin (volume about USD 10,538; APC 0.85/0.94), not used. Reconsider at the next refresh if it has become liquid.",
  "forecasters": [],
  "forecasters_note": "No published vote-share or probability forecast by an established modeller found (2026-12-28).",
  "notes": "First-past-the-post in 360 constituencies; the forecast concerns national vote shares and the party with most votes, not seats. Many members have changed party since 2023, so the fallback model is a weak basis here. Scoring needs a national vote total by party; INEC did not publish one in its 2023 report, so it may have to be summed from constituency results. If no reliable total exists within 60 days, this must be reported.",
@@ -68,5 +68,5 @@
   "https://polymarket.com/event/nigerian-house-of-representatives-election-winner"
  ],
  "lock_note": "Lock day 2027-01-09 (23:59 UTC); autolock locks at the first daily run after that, normally 2027-01-10. Prepared 2026-12-28; to be refreshed by the run on 2027-01-04.",
- "prepared_utc": "2026-12-28T05:16Z"
+ "prepared_utc": "2026-12-30T08:02Z"
 }

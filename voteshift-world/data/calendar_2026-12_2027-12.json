@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-30",
  "sources": [
   "https://en.wikipedia.org/wiki/2026_national_electoral_calendar",
   "https://en.wikipedia.org/wiki/2027_national_electoral_calendar",
@@ -110,7 +110,7 @@
    "iso3": "SRB",
    "office": "presidential",
    "date": "2026-12-27",
-   "date_note": "Called 26 Nov 2026 by the Speaker of the National Assembly (article checked 2026-12-07); date reconfirmed 2026-12-13; reconfirmed 2026-12-21 Held 27 Dec 2026. Preliminary RIK count (98.64 % of polling stations, Wikipedia 2026-12-28) shows a first-round majority, so no runoff is expected; to be confirmed with the final result.",
+   "date_note": "Called 26 Nov 2026 by the Speaker of the National Assembly (article checked 2026-12-07); date reconfirmed 2026-12-13; reconfirmed 2026-12-21 Held 27 Dec 2026. Preliminary RIK count (98.64 % of polling stations, Wikipedia 2026-12-28) shows a first-round majority, so no runoff is expected; to be confirmed with the final result. Update 2026-12-30: RIK adopted preliminary results on 28 Dec (99.13 % of polling stations): Saičić 84.82, Dačić 8.47, Karić 4.17 (% of voters who voted, per CRTA; not of valid votes). Majority secured, so no second round. Voting annulled at 8 polling stations; RIK final report not found yet.",
    "date_status": "scheduled",
    "system": "two-round majority",
    "seats": null,

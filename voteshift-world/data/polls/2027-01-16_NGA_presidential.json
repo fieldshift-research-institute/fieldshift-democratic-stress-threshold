@@ -38,17 +38,17 @@
   "detail": "Tinubu (APC) 8,794,726 = 36.61; Atiku (PDP) 6,984,520 = 29.07; Obi (LP) 6,101,533 = 25.40; Kwankwaso (NNPP) 1,496,687 = 6.23 (computed from the valid-vote total; the infobox's 6.40 does not match it); others 2.69. OTH = 100 - 91.08. In 2023 Atiku stood for PDP and Obi for LP; the ids follow the candidates."
  },
  "polls": [],
- "polls_note": "No Wikipedia polling page; the election article lists no polls. Found but not used: (1) 774 Elections, telephone, n about 13,000, fieldwork 'November 2026' with no exact dates stated, published 2026-12-18; raw shares of all respondents Tinubu 30.8, Obi 20.7, Atiku 16.2 (undecided/declined 30.9, others not reported); modelled after allocation Tinubu 40.3, Obi 32.6, Atiku 23.2 (https://nairametrics.com/2026/12/18/tinubu-leads-with-40-3-vote-intention-as-atiku-obi-trail-in-election-survey/). Left out because the fieldwork end date is not stated and the shares for other candidates are not published; reconsider at the next refresh if the report gives dates. (2) SBM Intelligence Voter Sentiment Tracker wave 3, 21-30 Nov 2026, published 2026-12-09, n=1,135, unweighted face-to-face convenience sample in 14 states, SBM says it is not a national projection: Obi 49.1, Atiku 21.8, Tinubu 17.3 (https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/). Not national, not used. (3) Oxford-Metro Analytics online self-selected poll: excluded. Even with (1) and (2) there would be fewer than 3 polls, so the fallback model applies either way. Re-checked 2026-12-28: no new national poll found, and the fieldwork end date of the 774 Elections poll is still not stated in the sources found.",
+ "polls_note": "No Wikipedia polling page; the election article lists no polls. Found but not used: (1) 774 Elections, telephone, n about 13,000, fieldwork 'November 2026' with no exact dates stated, published 2026-12-18; raw shares of all respondents Tinubu 30.8, Obi 20.7, Atiku 16.2 (undecided/declined 30.9, others not reported); modelled after allocation Tinubu 40.3, Obi 32.6, Atiku 23.2 (https://nairametrics.com/2026/12/18/tinubu-leads-with-40-3-vote-intention-as-atiku-obi-trail-in-election-survey/). Left out because the fieldwork end date is not stated and the shares for other candidates are not published; reconsider at the next refresh if the report gives dates. (2) SBM Intelligence Voter Sentiment Tracker wave 3, 21-30 Nov 2026, published 2026-12-09, n=1,135, unweighted face-to-face convenience sample in 14 states, SBM says it is not a national projection: Obi 49.1, Atiku 21.8, Tinubu 17.3 (https://nairametrics.com/2026/12/09/peter-obi-gets-49-1-vote-intention-atiku-and-tinubu-trail-in-sbm-survey/). Not national, not used. (3) Oxford-Metro Analytics online self-selected poll: excluded. Even with (1) and (2) there would be fewer than 3 polls, so the fallback model applies either way. Re-checked 2026-12-28: no new national poll found, and the fieldwork end date of the 774 Elections poll is still not stated in the sources found. Re-checked 2026-12-30: unchanged.",
  "markets": [
   {
    "source": "Polymarket",
    "url": "https://polymarket.com/event/nigerian-presidential-election-winner-20260602162945585",
-   "captured_utc": "2026-12-28T05:16Z",
-   "capture_note": "Mid prices via the public Polymarket API (gamma-api), event volume about USD 333k, liquidity about USD 240k (bid/ask, 0 = no bid): Rotimi Amaechi 0/0.001; Rabiu Kwankwaso 0/0.001; Peter Obi 0.11/0.15; Bola Tinubu 0.84/0.85; Omoyele Sowore 0/0.001; Atiku Abubakar 0.007/0.019; Seyi Makinde 0/0.001; Sandy Onor 0/0.001. Candidates other than the three are summed into OTH. The market resolves on the overall winner including any runoff, not the first-round plurality. Previous capture 2026-12-21: Tinubu 0.835, Obi 0.15, Atiku 0.022, OTH 0.0065.",
+   "captured_utc": "2026-12-30T08:02Z",
+   "capture_note": "Mid prices via the public Polymarket API (gamma-api), event volume about USD 335k, liquidity about USD 405k (bid/ask, 0 = no bid): Rotimi Amaechi 0/0.001; Rabiu Kwankwaso 0/0.001; Peter Obi 0.12/0.14; Bola Tinubu 0.85/0.87; Omoyele Sowore 0/0.001; Atiku Abubakar 0.014/0.043; Seyi Makinde 0/0.001; Sandy Onor 0/0.001. Candidates other than the three are summed into OTH. The market resolves on the overall winner including any runoff, not the first-round plurality. Previous capture 2026-12-28: Tinubu 0.845, Obi 0.13, Atiku 0.013, OTH 0.0025.",
    "winner_probs": {
-    "TINUBU": 0.845,
+    "TINUBU": 0.86,
     "OBI": 0.13,
-    "ATIKU": 0.013,
+    "ATIKU": 0.0285,
     "OTH": 0.0025
    }
   }
@@ -71,6 +71,6 @@
   "https://www.legit.ng/politics/1748813-btreaking-inec-takes-decision-retaining-atikus-2027-election/",
   "https://www.naijanews.com/2026/12/27/no-decision-atikus-candidacy-inec/"
  ],
- "lock_note": "Lock day 2027-01-09 (23:59 UTC); autolock locks at the first daily run after that, normally 2027-01-10. Prepared 2026-12-21, refreshed 2026-12-28; to be refreshed again by the run on 2027-01-04.",
- "prepared_utc": "2026-12-28T05:16Z"
+ "lock_note": "Lock day 2027-01-09 (23:59 UTC); autolock locks at the first daily run after that, normally 2027-01-10. Prepared 2026-12-21, refreshed 2026-12-28 and 2026-12-30; to be refreshed again by the run on 2027-01-04.",
+ "prepared_utc": "2026-12-30T08:02Z"
 }

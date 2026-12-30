@@ -28,9 +28,9 @@
   "detail": "Votes: Japarov 1105248, Madumarov 94741, Tolbayev 32979, Arstanbek 23583, Segizbaev 20335, Tashov 16383, Sooronkulova 14005, Kasenov 12684, Kochkorov 9397, Isaev 8038, Abakirov 6996, Kalmamatov 6893, Asanov 6885, Jeenbekov 2652, Imanaliev 2490, Baiguttiev 1327, Abdyldayev 1157, Against all 18673. The rows sum exactly to the valid votes. Press reports give 79.2 %, which is the share of all ballots cast (1,105,248 / 1,395,513). Russian Wikipedia has slightly different counts (Japarov 1,116,990 = 79.84 %); no result page of the CEC with the final figures was found. The difference is 0.01 percentage points."
  },
  "polls": [],
- "polls_note": "No vote-intention poll found (English and Russian searches 2026-12-25; the election article has no polling section). Japarov's own statement that he could win 90 % is a claim, not a poll. Signature counts are not polls and are not used.",
+ "polls_note": "No vote-intention poll found (English and Russian searches 2026-12-25; the election article has no polling section). Japarov's own statement that he could win 90 % is a claim, not a poll. Signature counts are not polls and are not used. Re-checked 2026-12-30: no poll found.",
  "markets": [],
- "markets_note": "No market on this election found at Polymarket (public search API: Kyrgyzstan, Kyrgyz, Japarov) or Kalshi (elections series), 2026-12-25T01:26Z.",
+ "markets_note": "No market on this election found at Polymarket (public search API: Kyrgyzstan, Kyrgyz, Japarov) or Kalshi (elections series), 2026-12-25T01:26Z. Polymarket re-checked 2026-12-30T08:02Z: none.",
  "forecasters": [],
  "forecasters_note": "No probability or vote-share forecast by an established modeller found 2026-12-25.",
  "notes": "Two-round majority system; a runoff would be locked separately (presidential-r2). Ballot order by CEC draw 2026-12-21: 1 Sooronkulova, 2 Zhapykeev, 3 Esenbekov, 4 Kydyrov, 5 Kalmamatov, 6 Kasenov, 7 Masaliev, 8 Japarov, 9 Adylov. Not confirmed: whether 'against all' is printed on the ballot; kaktus.media lists it after the nine candidates, the CEC draw notice does not mention it. It belongs to OTH either way. In 2021 it got 1.35 %. When scoring, use shares of valid votes on the same basis. Two applicants were refused registration for too few signatures (Medeer, Abylov). Registration can still change through court rulings or withdrawals.",
@@ -46,5 +46,5 @@
   "https://www.commonspace.eu/news/nine-candidates-registered-kyrgyz-presidential-election-osce-opens-observation-mission"
  ],
  "lock_note": "Lock day 2027-01-20 (23:59 UTC); autolock locks at the first daily run after that, normally 2027-01-21. Before then: look for polls, markets and withdrawals again, and read the ODIHR interim report for the competitive flag.",
- "prepared_utc": "2026-12-25T01:27Z"
+ "prepared_utc": "2026-12-30T08:02Z"
 }
