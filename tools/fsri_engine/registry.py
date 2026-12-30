@@ -3,7 +3,7 @@ from .schema import validate
 from .util import REGISTRY, SCHEMAS, read_json
 
 REGISTRY_FILES = ("programmes", "projects", "studies", "tools", "works", "publications", "forecasts", "datasets",
-                  "protocols", "updates", "statements", "lab")
+                  "protocols", "updates", "statements", "lab", "lab_pages")
 TEXT_FIELDS = ("name", "summary", "caveat", "note", "status_label", "maturity_label", "subtitle", "citation",
                "version_label", "items")
 
@@ -91,6 +91,26 @@ def check(reg, schemas_root=SCHEMAS):
         ids = [m.get("module_id") for m in e.get("modules", []) + e.get("planned", [])]
         for mid in sorted({i for i in ids if ids.count(i) > 1}):
             errors.append(f"{e['id']}: module id {mid} is used more than once")
+    # Deepening pages: only for planned modules, with links to known modules and the same content in both languages.
+    lab = reg.by_type.get("lab", [])
+    planned_ids = {m.get("module_id") for e in lab for m in e.get("planned", [])}
+    module_ids = planned_ids | {m.get("module_id") for e in lab for m in e.get("modules", [])}
+    for e in reg.by_type.get("lab_pages", []):
+        for p in e.get("pages", []):
+            mid = p.get("module_id")
+            if mid not in planned_ids:
+                errors.append(f"{e['id']}: page for {mid}, which is not a planned module")
+            for r in p.get("related", []):
+                if r not in module_ids:
+                    errors.append(f"{e['id']}: {p.get('slug')} is related to unknown module {r}")
+            for key, sec in p.items():
+                for field in ("text", "items") if isinstance(sec, dict) and "text" in sec else ():
+                    if len(sec.get(field, {}).get("en", [])) != len(sec.get(field, {}).get("sv", [])):
+                        errors.append(f"{e['id']}: {p.get('slug')} {key}.{field} differs in length between en and sv")
+        for key in ("module_id", "slug"):
+            vals = [p.get(key) for p in e.get("pages", [])]
+            for v in sorted({v for v in vals if vals.count(v) > 1}):
+                errors.append(f"{e['id']}: {key} {v} is used more than once")
     xw = read_json(REGISTRY / "crosswalk.json") if (REGISTRY / "crosswalk.json").exists() else {"entries": []}
     fsri_ids = [c["fsri_id"] for c in xw["entries"]]
     legacy = [c["legacy_id"] for c in xw["entries"]]

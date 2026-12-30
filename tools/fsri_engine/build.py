@@ -390,7 +390,55 @@ class Builder:
         """The main link of a lab card, worded only with approved text."""
         return f'<p class="card-links">{link(ctx, url, ctx.ui("read_more") + ": " + name, cls="go")}</p>'
 
+    def lab_pages(self):
+        """The deepening pages this build may show, by module ID, with their register entry and decision."""
+        return {p["module_id"]: (p, e, d) for e, d in self.visible("lab_pages") for p in e["pages"]}
+
+    def lab_module_page(self, page, entry, decision):
+        """Deepening page of a planned module. Name, practical value and basis are the approved texts of lab.json."""
+        modules = {m["module_id"]: m for e in self.reg.by_type["lab"] for m in e["modules"] + e.get("planned", [])}
+        module = modules[page["module_id"]]
+
+        def fn(ctx):
+            t = ctx.t["pages"]["laboratory"]
+            heads = {k: ctx.bi(v) for k, v in entry["headings"].items()}
+            name = ctx.bi(module["name"])
+            crumbs = [(ctx.t["nav"]["home"], ctx.page_url("index")), (ctx.t["nav"]["data_tools"], ctx.page_url("data-tools")),
+                      (t["title"], ctx.page_url("laboratory/index"))]
+
+            def body(key):
+                s = page[key]
+                tag, cls = ("ol", "steps") if s.get("ordered") else ("ul", "stack")
+                items = "".join(f"<li>{esc(x)}</li>" for x in ctx.bi(s.get("items", {})) or ())
+                return "".join(f"<p>{esc(x)}</p>" for x in ctx.bi(s["text"])) + (f'<{tag} class="{cls}">{items}</{tag}>' if items else "")
+
+            def related(mid):
+                other = self.lab_pages().get(mid)
+                url = (ctx.page_url(f'laboratory/{other[0]["slug"]}') if other
+                       else f'{ctx.page_url("laboratory/index")}#{mid.lower()}')
+                return f'<li>{link(ctx, url, ctx.bi(modules[mid]["name"]))}</li>'
+            meta = (f'<p class="meta"><code>{esc(module["module_id"])}</code> · {esc(t["kinds"][module["kind"]])}'
+                    f'{preview_mark(ctx, decision)}</p>')
+            status = (body("status") + f'<p><strong>{esc(t["basis"])}:</strong> {esc(ctx.bi(module["basis"]))}</p>'
+                      f'<p class="meta">{esc(t["level"])}: {esc(t["planned_level"])}</p>')
+            lifecycle = ctx.t["pages"]["methodology"]["lifecycle_heading"]
+            links = ("".join(related(mid) for mid in page["related"])
+                     + f'<li>{link(ctx, ctx.page_url("methodology") + "#lifecycle", lifecycle)}</li>')
+            parts = [page_head(ctx, name, ctx.bi(page["lead"]), crumbs),
+                     section("about", heads["about"], meta + body("about")),
+                     section("practical-value", t["pv_heading"], self.practical_value(ctx, module, True)),
+                     section("questions", heads["questions"], body("questions")),
+                     section("shift", heads["shift"], body("shift")),
+                     section("testing", heads["testing"], body("testing")),
+                     section("status", heads["status"], status),
+                     section("related", heads["related"], f'<ul class="stack">{links}</ul>')]
+            return name, ctx.bi(page["lead"]), "".join(parts)
+        return fn
+
     def planned_go(self, ctx, m):
+        own = self.lab_pages().get(m["module_id"])
+        if own:
+            return self.go_link(ctx, ctx.page_url(f'laboratory/{own[0]["slug"]}'), ctx.bi(m["name"]))
         target = self.PLANNED_TARGETS.get(m["module_id"], "")
         track = self.track_url(ctx, target)
         if track:
@@ -1074,6 +1122,8 @@ class Builder:
         if self.visible("lab"):  # FSRI-B24: no laboratory page without a publishable lab register
             self.page("data_tools", "laboratory/index", self.laboratory)
             self.emit("assets/lab-cards.css", (ASSETS / "lab-cards.css").read_bytes())
+            for page, entry, decision in self.lab_pages().values():
+                self.page("data_tools", f'laboratory/{page["slug"]}', self.lab_module_page(page, entry, decision))
         if any(e["id"] == self.WATER_STAIRCASE_TOOL for e, _ in self.visible("tools")):  # FSRI-B24 (A3), preview until G5
             self.page("data_tools", "laboratory/water-staircase", self.water_staircase)
             self.emit("assets/lab-water-staircase.js", (ASSETS / "lab-water-staircase.js").read_bytes())
