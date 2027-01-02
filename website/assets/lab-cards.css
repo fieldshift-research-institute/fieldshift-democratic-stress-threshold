@@ -2,6 +2,7 @@
    it covers the whole card, as on the start page. Other links, tables and nested cards stay on top of it. */
 .card.has-go { position: relative; }
 .card.has-go:hover { box-shadow: 0 0 0 2px var(--navy-accent); }
+.card.has-go:has(.card.has-go:hover) { box-shadow: none; }
 .has-go .go { font-weight: 600; }
 .has-go .go::after { content: ""; position: absolute; inset: 0; }
 .has-go .go:focus-visible { outline: none; }

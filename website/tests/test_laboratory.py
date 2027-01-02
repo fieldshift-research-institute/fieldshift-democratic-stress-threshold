@@ -46,7 +46,7 @@ class LaboratoryPage(unittest.TestCase):
                 self.assertIn(f'id="{mid.lower()}"', html, (name, mid))
             _, proof_decision = Builder("preview", TMP / "unused").statement(proof.TOOL)
             preview_card = int(proof_decision.preview_only)
-            css_class = "card is-preview" if preview_card else "card"
+            css_class = "card is-preview has-go" if preview_card else "card has-go"
             self.assertEqual(html.count("is-preview"), preview_card)
             # FSRI-B46: the proof-first card sits inside the Water Staircase card and shows no module ID of its own
             parent = html[html.index(f'id="{proof.PARENT_MODULE.lower()}"'):]

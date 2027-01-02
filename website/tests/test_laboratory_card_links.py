@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from fsri_engine import water_staircase_proof as wsproof  # noqa: E402
 from fsri_engine.build import Builder, build  # noqa: E402
 from fsri_engine.policy import Decision  # noqa: E402
 from fsri_engine.util import REGISTRY, read_json  # noqa: E402
@@ -82,6 +83,22 @@ class LaboratoryCardLinks(unittest.TestCase):
                 self.assertEqual(len(page.cards[mid]["go"]), 1, (mode, name, mid))
                 self.assertTrue(page.cards[mid]["has_go"], (mode, name, mid))
             self.assertEqual(page.nested_links, 0, (mode, name))
+
+    def test_a_deepening_card_with_one_link_is_clickable_as_a_whole(self):
+        for mode, _lang, name, page in self.pages():
+            nested = {k: c for k, c in page.cards.items() if not k.startswith("fsri-lab-")}
+            published = {"ppir-hub-card", "acr-card", "nvc-card", wsproof.ANCHOR}
+            self.assertLessEqual(published, set(nested), (mode, name))
+            for k, card in nested.items():
+                if len(card["go"] + card["links"]) == 1:
+                    self.assertEqual((card["has_go"], len(card["go"])), (True, 1), (mode, name, k))
+            for k in published:
+                self.assertEqual((nested[k]["has_go"], len(nested[k]["go"])), (True, 1), (mode, name, k))
+
+    def test_a_card_with_several_links_is_left_as_it_is(self):
+        several = '<div class="card"><a href="a">A</a><a href="b">B</a></div>'
+        self.assertEqual(Builder.whole_card(several), several)
+        self.assertEqual(Builder.whole_card(""), "")
 
     def test_the_targets_exist(self):
         cache = {}
