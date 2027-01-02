@@ -386,6 +386,14 @@ class Builder:
         p = self.reg.get(pid)
         return f'{ctx.page_url("research")}#{pid.lower()}' if p and self.decide(p).publish else None
 
+    @staticmethod
+    def whole_card(card):
+        """A deepening card inside a module card, with its only link covering the card. Done here and not in the modules'
+        own files, because the owner's approvals are bound to the hash of those files. Several links: left as it is."""
+        if card.count("<a ") != 1:
+            return card
+        return card.replace('" id="', ' has-go" id="', 1).replace("<a ", '<a class="go" ', 1)
+
     def go_link(self, ctx, url, name):
         """The main link of a lab card, worded only with approved text."""
         return f'<p class="card-links">{link(ctx, url, ctx.ui("read_more") + ": " + name, cls="go")}</p>'
@@ -448,15 +456,15 @@ class Builder:
             tool_html = f'<p class="meta">{esc(t["tools"])}</p><ul class="stack">{"".join(links)}</ul>' if links else ""
             cls = "card is-preview" if d.preview_only else "card"
             # FSRI-B39: the preview-only PPIR entrance sits inside the CapacityShift card (no module of its own)
-            hub = self.ppir.card(ctx) if (self.ppir and m["module_id"] == ppirmod.PARENT_MODULE) else ""
+            hub = self.whole_card(self.ppir.card(ctx)) if (self.ppir and m["module_id"] == ppirmod.PARENT_MODULE) else ""
             # FSRI-B45: the preview-only ICD deepening sits inside the same card, after the PPIR entrance
-            hub += self.icd.card(ctx) if (self.icd and m["module_id"] == icdmod.PARENT_MODULE) else ""
+            hub += self.whole_card(self.icd.card(ctx)) if (self.icd and m["module_id"] == icdmod.PARENT_MODULE) else ""
             # FS-ACR-01: the synthetic AI cyber resilience lab, in the same card
-            hub += self.acr.card(ctx) if (self.acr and m["module_id"] == acrmod.PARENT_MODULE) else ""
+            hub += self.whole_card(self.acr.card(ctx)) if (self.acr and m["module_id"] == acrmod.PARENT_MODULE) else ""
             # FS-NVC-01: the synthetic normative congruence lab, in the same card
-            hub += self.nvc.card(ctx) if (self.nvc and m["module_id"] == nvcmod.PARENT_MODULE) else ""
+            hub += self.whole_card(self.nvc.card(ctx)) if (self.nvc and m["module_id"] == nvcmod.PARENT_MODULE) else ""
             # FSRI-B46: the proof-first method lab is a deepening inside the Water Staircase card, without a module ID
-            hub += proof_card() if m["module_id"] == wsproof.PARENT_MODULE else ""
+            hub += self.whole_card(proof_card()) if m["module_id"] == wsproof.PARENT_MODULE else ""
             go = next((self.go_link(ctx, self.track_url(ctx, p["project"]), ctx.bi(self.reg.get(p["project"])["name"]))
                        for p in m["projects"] if self.track_url(ctx, p["project"])), "")
             cls += " has-go" if go else ""
