@@ -1,0 +1,587 @@
+{
+ "$defs": {
+  "bilingual": {
+   "additionalProperties": false,
+   "properties": {
+    "en": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "sv": {
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "en",
+    "sv"
+   ],
+   "type": "object"
+  },
+  "date": {
+   "format": "date",
+   "type": "string"
+  },
+  "entry": {
+   "additionalProperties": false,
+   "properties": {
+    "canonical_url": {
+     "$ref": "#/$defs/relurl"
+    },
+    "caveat": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "change_category": {
+     "enum": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "type": "string"
+    },
+    "headings": {
+     "additionalProperties": false,
+     "properties": {
+      "about": {
+       "$ref": "#/$defs/bilingual"
+      },
+      "questions": {
+       "$ref": "#/$defs/bilingual"
+      },
+      "related": {
+       "$ref": "#/$defs/bilingual"
+      },
+      "shift": {
+       "$ref": "#/$defs/bilingual"
+      },
+      "status": {
+       "$ref": "#/$defs/bilingual"
+      },
+      "testing": {
+       "$ref": "#/$defs/bilingual"
+      }
+     },
+     "required": [
+      "about",
+      "questions",
+      "shift",
+      "testing",
+      "status",
+      "related"
+     ],
+     "type": "object"
+    },
+    "historical_urls": {
+     "items": {
+      "format": "uri-https",
+      "type": "string"
+     },
+     "type": "array",
+     "uniqueItems": true
+    },
+    "id": {
+     "pattern": "^(FSRI-[A-Z]+-[A-Z0-9-]+|FS-[0-9]{3}|FS-ADS-[0-9]{3})$",
+     "type": "string"
+    },
+    "last_verified": {
+     "$ref": "#/$defs/date"
+    },
+    "links": {
+     "items": {
+      "$ref": "#/$defs/link"
+     },
+     "type": "array"
+    },
+    "maturity_label": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "name": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "note": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "order": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "pages": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "about": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         },
+         "ordered": {
+          "type": "boolean"
+         },
+         "text": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         }
+        },
+        "required": [
+         "text"
+        ],
+        "type": "object"
+       },
+       "lead": {
+        "$ref": "#/$defs/bilingual"
+       },
+       "module_id": {
+        "pattern": "^FSRI-LAB-[A-Z0-9-]+$",
+        "type": "string"
+       },
+       "questions": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         },
+         "ordered": {
+          "type": "boolean"
+         },
+         "text": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         }
+        },
+        "required": [
+         "text"
+        ],
+        "type": "object"
+       },
+       "related": {
+        "items": {
+         "pattern": "^FSRI-LAB-[A-Z0-9-]+$",
+         "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+       },
+       "shift": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         },
+         "ordered": {
+          "type": "boolean"
+         },
+         "text": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         }
+        },
+        "required": [
+         "text"
+        ],
+        "type": "object"
+       },
+       "slug": {
+        "pattern": "^[a-z0-9-]+$",
+        "type": "string"
+       },
+       "status": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         },
+         "ordered": {
+          "type": "boolean"
+         },
+         "text": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         }
+        },
+        "required": [
+         "text"
+        ],
+        "type": "object"
+       },
+       "testing": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         },
+         "ordered": {
+          "type": "boolean"
+         },
+         "text": {
+          "additionalProperties": false,
+          "properties": {
+           "en": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           },
+           "sv": {
+            "items": {
+             "minLength": 1,
+             "type": "string"
+            },
+            "type": "array"
+           }
+          },
+          "required": [
+           "en",
+           "sv"
+          ],
+          "type": "object"
+         }
+        },
+        "required": [
+         "text"
+        ],
+        "type": "object"
+       }
+      },
+      "required": [
+       "module_id",
+       "slug",
+       "lead",
+       "related",
+       "about",
+       "questions",
+       "shift",
+       "testing",
+       "status"
+      ],
+      "type": "object"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "programme": {
+     "pattern": "^FSRI-PRG-[0-9]{3}$",
+     "type": "string"
+    },
+    "project": {
+     "pattern": "^FSRI-PRJ-[A-Z0-9-]+$",
+     "type": "string"
+    },
+    "publication_status": {
+     "enum": [
+      "PRIVATE",
+      "INTERNAL_RESEARCH",
+      "DRAFT",
+      "WORKING_PAPER",
+      "OWNER_REVIEW",
+      "APPROVED_FOR_PUBLICATION",
+      "PUBLISHED",
+      "SUPERSEDED",
+      "WITHDRAWN",
+      "BLOCKED"
+     ],
+     "type": "string"
+    },
+    "source_refs": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array",
+     "uniqueItems": true
+    },
+    "status_label": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "summary": {
+     "$ref": "#/$defs/bilingual"
+    },
+    "sync": {
+     "type": "object"
+    },
+    "type": {
+     "const": "lab_pages"
+    },
+    "url": {
+     "$ref": "#/$defs/relurl"
+    },
+    "url_sv": {
+     "$ref": "#/$defs/relurl"
+    },
+    "verbatim": {
+     "items": {
+      "pattern": "^[a-z_]+\\.(en|sv)$",
+      "type": "string"
+     },
+     "type": "array",
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "name",
+    "publication_status",
+    "change_category",
+    "source_refs",
+    "last_verified",
+    "headings",
+    "pages"
+   ],
+   "type": "object"
+  },
+  "link": {
+   "additionalProperties": false,
+   "properties": {
+    "label_key": {
+     "pattern": "^[a-z0-9_]+$",
+     "type": "string"
+    },
+    "url": {
+     "$ref": "#/$defs/relurl"
+    },
+    "url_sv": {
+     "$ref": "#/$defs/relurl"
+    }
+   },
+   "required": [
+    "label_key",
+    "url"
+   ],
+   "type": "object"
+  },
+  "relurl": {
+   "minLength": 1,
+   "pattern": "^(https://|[A-Za-z0-9_./#?=-]+$)",
+   "type": "string"
+  }
+ },
+ "$id": "https://fieldshift.org/schemas/lab_pages.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "board": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "entries": {
+   "items": {
+    "$ref": "#/$defs/entry"
+   },
+   "type": "array"
+  },
+  "generated_by": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
+  },
+  "schema": {
+   "pattern": "^fsri-registry/lab_pages/[0-9]+$",
+   "type": "string"
+  },
+  "source_tree": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "required": [
+  "schema",
+  "entries"
+ ],
+ "title": "FSRI registry: lab_pages",
+ "type": "object"
+}

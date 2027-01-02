@@ -68,6 +68,13 @@ LAB_PLANNED = {"type": "array", "items": {
                    "summary": {"$ref": "#/$defs/bilingual"}, "basis": {"$ref": "#/$defs/bilingual"},
                    # FSRI-B33: a planned module may name a demonstration tool (no level, no project)
                    "tools": {"type": "array", "items": {"type": "string", "pattern": r"^FSRI-TOOL-[A-Z0-9-]+$"}, "uniqueItems": True}}}}
+# Deepening pages of planned modules (owner request 2026-12-30): the same five sections on every page.
+LAB_PAGE_SECTIONS = ["about", "questions", "shift", "testing", "status"]
+LAB_TEXTS = {"type": "object", "required": ["en", "sv"], "additionalProperties": False,
+             "properties": {k: {"type": "array", "items": {"type": "string", "minLength": 1}} for k in ("en", "sv")}}
+LAB_SECTION = {"type": "object", "required": ["text"], "additionalProperties": False,
+               "properties": {"text": LAB_TEXTS, "items": LAB_TEXTS, "ordered": {"type": "boolean"}}}
+LAB_MODULE_ID = {"type": "string", "pattern": r"^FSRI-LAB-[A-Z0-9-]+$"}
 TYPES = {
     "programmes": ("programme", ["slug", "summary", "status_label", "maturity_code"],
                    {"slug": {"type": "string", "pattern": r"^[a-z0-9-]+$"}, "maturity_code": {"enum": MATURITY}}),
@@ -124,6 +131,15 @@ TYPES = {
                            "properties": {"project": {"type": "string", "pattern": r"^FSRI-PRJ-[A-Z0-9-]+$"},
                                           "level": {"enum": LAB_LEVELS}, "validation": {"enum": LAB_EVIDENCE},
                                           "reproducibility": {"enum": LAB_EVIDENCE}, "peer_review": {"enum": LAB_EVIDENCE}}}}}}}, "planned": LAB_PLANNED}),
+    "lab_pages": ("lab_pages", ["headings", "pages"], {
+        "headings": {"type": "object", "required": LAB_PAGE_SECTIONS + ["related"], "additionalProperties": False,
+                     "properties": {k: {"$ref": "#/$defs/bilingual"} for k in LAB_PAGE_SECTIONS + ["related"]}},
+        "pages": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "required": ["module_id", "slug", "lead", "related"] + LAB_PAGE_SECTIONS, "additionalProperties": False,
+            "properties": {"module_id": LAB_MODULE_ID, "slug": {"type": "string", "pattern": r"^[a-z0-9-]+$"},
+                           "lead": {"$ref": "#/$defs/bilingual"},
+                           "related": {"type": "array", "minItems": 1, "items": LAB_MODULE_ID, "uniqueItems": True},
+                           **{k: LAB_SECTION for k in LAB_PAGE_SECTIONS}}}}}),
     "updates": ("update", ["date", "change_type", "summary", "evidence_url"],
                 {"date": {"$ref": "#/$defs/date"}, "change_type": {"type": "string"},
                  "version_ref": {"type": "string"}, "evidence_url": {"$ref": "#/$defs/relurl"}}),

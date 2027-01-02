@@ -1,0 +1,701 @@
+{
+ "schema": "fsri-registry/lab_pages/1",
+ "note": "Texts of the deepening pages that planned lab modules lead to (owner request 2026-12-30). Kept apart from lab.json and site.json, so approving or withholding them never affects the approved texts there. Name, practical value and basis of each module are read from lab.json.",
+ "entries": [
+  {
+   "id": "FSRI-REG-LAB-PAGES",
+   "type": "lab_pages",
+   "order": 20,
+   "name": {
+    "en": "Deepening pages for planned lab modules",
+    "sv": "Fördjupningar till planerade labbmoduler"
+   },
+   "headings": {
+    "about": {
+     "en": "What the programme studies",
+     "sv": "Vad programmet studerar"
+    },
+    "questions": {
+     "en": "Questions to be tested",
+     "sv": "Frågor som ska prövas"
+    },
+    "shift": {
+     "en": "What would count as a shift",
+     "sv": "Vad som skulle räknas som en förskjutning"
+    },
+    "testing": {
+     "en": "How it could be tested",
+     "sv": "Så skulle det kunna prövas"
+    },
+    "status": {
+     "en": "What exists and what is missing",
+     "sv": "Vad som finns och vad som saknas"
+    },
+    "related": {
+     "en": "Related modules",
+     "sv": "Hör ihop med"
+    }
+   },
+   "pages": [
+    {
+     "module_id": "FSRI-LAB-NORMSHIFT",
+     "slug": "normshift",
+     "lead": {
+      "en": "How do norms emerge, how do they spread, and when have the norms of a society really changed?",
+      "sv": "Hur uppstår normer, hur sprids de och när har ett samhälles normer verkligen förändrats?"
+     },
+     "about": {
+      "text": {
+       "en": [
+        "NormShift studies norms, legitimacy and social acceptance as states of a society. The question is not whether a norm is morally right or wrong, but what the normative state looks like and how it changes.",
+        "The programme is meant as an umbrella. JusticeShift, TrustShift, LegitimacyShift and RightsShift are planned sub-programmes, each with a narrower question."
+       ],
+       "sv": [
+        "NormShift studerar normer, legitimitet och social acceptans som tillstånd i ett samhälle. Frågan är inte om en norm är moraliskt rätt eller fel, utan hur det normativa läget ser ut och hur det förändras.",
+        "Programmet är tänkt som ett paraply. JusticeShift, TrustShift, LegitimacyShift och RightsShift är planerade delprogram som tar var sin smalare fråga."
+       ]
+      }
+     },
+     "questions": {
+      "text": {
+       "en": [],
+       "sv": []
+      },
+      "items": {
+       "en": [
+        "How do normative states change over time?",
+        "How do new norms emerge, how do they spread and how do they come to be taken for granted?",
+        "Can a shift in norms be detected before laws and institutions change?",
+        "Do norms and the justice system influence each other in both directions? A new law can change norms, and changed norms can lead to new laws."
+       ],
+       "sv": [
+        "Hur förändras normativa tillstånd över tid?",
+        "Hur uppstår nya normer, hur sprids de och hur blir de självklara?",
+        "Går en normförskjutning att upptäcka innan lagar och institutioner förändras?",
+        "Påverkar normer och rättsväsende varandra i båda riktningarna? En ny lag kan förändra normer, och förändrade normer kan leda till nya lagar."
+       ]
+      },
+      "ordered": false
+     },
+     "shift": {
+      "text": {
+       "en": [
+        "A shift is a lasting change in how the system works, and it must be statistically distinguishable from ordinary variation. A brief outcry, a much-discussed event or a reworded survey question therefore does not count."
+       ],
+       "sv": [
+        "En förskjutning är en varaktig förändring i hur systemet fungerar, och den ska gå att skilja statistiskt från vanliga svängningar. En kort proteststorm, en omtalad händelse eller en omformulerad enkätfråga räknas alltså inte."
+       ]
+      }
+     },
+     "testing": {
+      "text": {
+       "en": [
+        "The institute's planning document proposes an order in which an index comes last, not first:"
+       ],
+       "sv": [
+        "Institutets planeringsdokument föreslår en ordning där ett index kommer sist, inte först:"
+       ]
+      },
+      "items": {
+       "en": [
+        "Define the concepts.",
+        "Describe the dimensions of a normative state.",
+        "Decide how each dimension can be measured.",
+        "Run pilot studies.",
+        "Validate the measures. Only then can an index be considered."
+       ],
+       "sv": [
+        "Definiera begreppen.",
+        "Beskriv vilka dimensioner ett normativt tillstånd har.",
+        "Bestäm hur varje dimension kan mätas.",
+        "Gör pilotstudier.",
+        "Validera måtten. Först därefter kan ett index bli aktuellt."
+       ]
+      },
+      "ordered": true
+     },
+     "status": {
+      "text": {
+       "en": [
+        "The concept of a normative system state is a candidate foundational concept: a defined object of research, not a proven theory. There is no testing protocol, no data and no tool."
+       ],
+       "sv": [
+        "Begreppet normativt systemtillstånd är en kandidat till grundbegrepp: ett avgränsat forskningsobjekt, inte en bevisad teori. Det finns inget testprotokoll, inga data och inget verktyg."
+       ]
+      }
+     },
+     "related": [
+      "FSRI-LAB-JUSTICESHIFT",
+      "FSRI-LAB-TRUSTSHIFT",
+      "FSRI-LAB-LEGITIMACYSHIFT",
+      "FSRI-LAB-RIGHTSSHIFT"
+     ]
+    },
+    {
+     "module_id": "FSRI-LAB-JUSTICESHIFT",
+     "slug": "justiceshift",
+     "lead": {
+      "en": "When has justice in a legal system or an institution changed in a lasting way?",
+      "sv": "När har rättvisan i ett rättssystem eller en institution förändrats på ett varaktigt sätt?"
+     },
+     "about": {
+      "text": {
+       "en": [
+        "JusticeShift studies legal systems, legislation, the rule of law, proportionality and institutional justice. It is a planned sub-programme of NormShift with a narrower question: how legal and institutional states change.",
+        "The first study is deliberately small. It concerns perceived procedural justice, that is, whether people feel that an institution treats them fairly, and the legitimacy of the institution."
+       ],
+       "sv": [
+        "JusticeShift studerar rättssystem, lagstiftning, rättssäkerhet, proportionalitet och institutionell rättvisa. Det är ett planerat delprogram inom NormShift, men med en smalare fråga: hur rättsliga och institutionella tillstånd förändras.",
+        "Den första studien är avsiktligt liten. Den gäller upplevd procedurrättvisa, alltså om människor uppfattar att en institution behandlar dem rättvist, och institutionens legitimitet."
+       ]
+      }
+     },
+     "questions": {
+      "text": {
+       "en": [],
+       "sv": []
+      },
+      "items": {
+       "en": [
+        "Can a lasting change in perceived justice be told apart from a temporary reaction to a scandal?",
+        "Does a shift in perceived justice come before the decline in legitimacy that conventional measures show? This is a hypothesis to be tested, not an assumption.",
+        "Do legal and normative states influence each other through feedback?"
+       ],
+       "sv": [
+        "Går det att skilja en varaktig förändring i upplevd rättvisa från en tillfällig reaktion på en skandal?",
+        "Kommer en förskjutning i upplevd rättvisa före den nedgång i legitimitet som vanliga mått visar? Det är en hypotes som ska prövas, inte ett antagande.",
+        "Påverkar rättsliga och normativa tillstånd varandra genom återkoppling?"
+       ]
+      },
+      "ordered": false
+     },
+     "shift": {
+      "text": {
+       "en": [
+        "A shift is a lasting change in how the system works, and it must be statistically distinguishable from ordinary variation. Repeated measurements are therefore required: a fall in a single survey wave can never count as a JusticeShift."
+       ],
+       "sv": [
+        "En förskjutning är en varaktig förändring i hur systemet fungerar, och den ska gå att skilja statistiskt från vanliga svängningar. Därför krävs upprepade mätningar: en nedgång i en enda mätomgång kan aldrig räknas som en JusticeShift."
+       ]
+      }
+     },
+     "testing": {
+      "text": {
+       "en": [
+        "The institute's testing protocols for narrow domains (version 1.0) describe the path for the first study, JS-001. In brief:"
+       ],
+       "sv": [
+        "Institutets testprotokoll för avgränsade domäner (version 1.0) beskriver vägen för den första studien, JS-001. I korthet:"
+       ]
+      },
+      "items": {
+       "en": [
+        "Choose one institution, such as the police, a court, a school or a public agency, and a single primary measure.",
+        "Use a validated questionnaire or a documented data series with repeated measurements.",
+        "Simulate cases without a real shift: stable perception, a temporary scandal, a slow trend, changed question wording and a changed mix of respondents.",
+        "Compare with established statistical methods.",
+        "Freeze the method, preregister the study and run it once on untouched data. Report false alarms as well.",
+        "Repeat in another institution and then on future waves."
+       ],
+       "sv": [
+        "Välj en institution, till exempel polis, domstol, skola eller myndighet, och ett enda huvudmått.",
+        "Använd ett validerat frågeformulär eller en dokumenterad dataserie med upprepade mätningar.",
+        "Simulera lägen utan verklig förskjutning: stabil uppfattning, tillfällig skandal, långsam trend, ändrad frågeformulering och ändrad sammansättning av de svarande.",
+        "Jämför med etablerade statistiska metoder.",
+        "Lås metoden, förregistrera studien och kör den en gång på orörda data. Redovisa även falska larm.",
+        "Upprepa i en annan institution och därefter på kommande mätningar."
+       ]
+      },
+      "ordered": true
+     },
+     "status": {
+      "text": {
+       "en": [
+        "The protocol describes the path but is not ready to run: the dataset, exact thresholds and preregistration are missing. There are no data, no results and no tool."
+       ],
+       "sv": [
+        "Protokollet beskriver vägen men är inte färdigt att köra: datamaterial, exakta gränsvärden och förregistrering saknas. Det finns inga data, inga resultat och inget verktyg."
+       ]
+      }
+     },
+     "related": [
+      "FSRI-LAB-NORMSHIFT",
+      "FSRI-LAB-RIGHTSSHIFT",
+      "FSRI-LAB-POLICYSHIFT"
+     ]
+    },
+    {
+     "module_id": "FSRI-LAB-TRUSTSHIFT",
+     "slug": "trustshift",
+     "lead": {
+      "en": "When does trust in institutions, or between people, begin to change in earnest?",
+      "sv": "När börjar tilliten till institutioner, eller mellan människor, att förändras på allvar?"
+     },
+     "about": {
+      "text": {
+       "en": [
+        "TrustShift is meant to study how trust in institutions and in each other changes over time. It is a planned sub-programme of NormShift, where trust is one of the dimensions intended to describe a normative state.",
+        "The two forms of trust need to be kept apart. Trust in a public agency and trust in a neighbour can move in different directions."
+       ],
+       "sv": [
+        "TrustShift ska studera hur tilliten till institutioner och till varandra förändras över tid. Det är ett planerat delprogram inom NormShift, där tillit är en av de dimensioner som ska beskriva ett normativt tillstånd.",
+        "De två formerna av tillit behöver hållas isär. Tilliten till en myndighet och tilliten till en granne kan röra sig åt olika håll."
+       ]
+      }
+     },
+     "questions": {
+      "text": {
+       "en": [],
+       "sv": []
+      },
+      "items": {
+       "en": [
+        "Can a temporary dip in trust be told apart early from the start of a lasting change?",
+        "Which change comes first: trust in institutions, trust between people or perceived legitimacy?",
+        "Does trust recover in the same way as it falls?"
+       ],
+       "sv": [
+        "Går det att tidigt se skillnad på en tillfällig svacka i tilliten och början på en varaktig förändring?",
+        "Vilken förändring kommer först: tilliten till institutioner, tilliten mellan människor eller den upplevda legitimiteten?",
+        "Återhämtar sig tilliten på samma sätt som den faller?"
+       ]
+      },
+      "ordered": false
+     },
+     "shift": {
+      "text": {
+       "en": [
+        "A shift is a lasting change in how the system works, and it must be statistically distinguishable from ordinary variation. A trust measure that falls after a single event and then returns is not a shift."
+       ],
+       "sv": [
+        "En förskjutning är en varaktig förändring i hur systemet fungerar, och den ska gå att skilja statistiskt från vanliga svängningar. Att ett tillitsmått sjunker efter en enskild händelse och sedan återgår är ingen förskjutning."
+       ]
+      }
+     },
+     "testing": {
+      "text": {
+       "en": [
+        "The programme has no testing protocol of its own. A reasonable order is the one used in the institute's testing protocols for narrow domains (version 1.0):"
+       ],
+       "sv": [
+        "Programmet har inget eget testprotokoll. En rimlig ordning är den som institutets testprotokoll för avgränsade domäner (version 1.0) använder:"
+       ]
+      },
+      "items": {
+       "en": [
+        "Define the concept and what would refute the hypothesis.",
+        "Choose a measure that has already been validated and decide what is measured, in whom and how often.",
+        "Test the method on simulated data, both with and without a real shift.",
+        "Compare with established methods at the same false-alarm rate.",
+        "Freeze the method, preregister the study and run it once on data that nobody has used before.",
+        "Repeat it in another dataset and then test it on future data."
+       ],
+       "sv": [
+        "Definiera begreppet och vad som skulle motbevisa hypotesen.",
+        "Välj ett mått som redan är prövat och bestäm vad som mäts, hos vem och hur ofta.",
+        "Pröva metoden på simulerade data, både med och utan en verklig förskjutning.",
+        "Jämför med etablerade metoder vid samma andel falska larm.",
+        "Lås metoden, förregistrera studien och kör den en gång på data som ingen har använt tidigare.",
+        "Upprepa i ett annat material och pröva sedan på framtida data."
+       ]
+      },
+      "ordered": true
+     },
+     "status": {
+      "text": {
+       "en": [
+        "The programme has been named but not developed. The questions above are starting points, not registered hypotheses. There is no testing protocol, no data and no tool."
+       ],
+       "sv": [
+        "Programmet är namngivet men inte utarbetat. Frågorna ovan är utgångspunkter, inte registrerade hypoteser. Det finns inget testprotokoll, inga data och inget verktyg."
+       ]
+      }
+     },
+     "related": [
+      "FSRI-LAB-NORMSHIFT",
+      "FSRI-LAB-LEGITIMACYSHIFT",
+      "FSRI-LAB-INFOSHIFT"
+     ]
+    },
+    {
+     "module_id": "FSRI-LAB-RIGHTSSHIFT",
+     "slug": "rightsshift",
+     "lead": {
+      "en": "What happens when rights remain on paper but are used or protected differently?",
+      "sv": "Vad händer när rättigheter finns kvar på papperet men används eller skyddas på ett annat sätt?"
+     },
+     "about": {
+      "text": {
+       "en": [
+        "RightsShift is meant to study how the protection and use of rights change in practice. It is a planned sub-programme of NormShift.",
+        "The starting point is the difference between formal rights, that is, what the law says, and how they are protected and used in reality. The text of the law can stay the same while practice changes, and the other way round."
+       ],
+       "sv": [
+        "RightsShift ska studera hur skyddet för och användningen av rättigheter förändras i praktiken. Det är ett planerat delprogram inom NormShift.",
+        "Utgångspunkten är skillnaden mellan formella rättigheter, alltså det som står i lagen, och hur de skyddas och används i verkligheten. Lagtexten kan vara oförändrad medan praktiken förändras, och tvärtom."
+       ]
+      }
+     },
+     "questions": {
+      "text": {
+       "en": [],
+       "sv": []
+      },
+      "items": {
+       "en": [
+        "Where and why does a gap open between formal rights and how they are used?",
+        "Can a lasting change in practice be seen before it shows in legislation?",
+        "Are changes in rights connected with changes in perceived justice?"
+       ],
+       "sv": [
+        "Var och varför uppstår ett glapp mellan formella rättigheter och hur de används?",
+        "Går det att se en varaktig förändring i praktiken innan den syns i lagstiftningen?",
+        "Hänger förändringar i rättigheter ihop med förändringar i upplevd rättvisa?"
+       ]
+      },
+      "ordered": false
+     },
+     "shift": {
+      "text": {
+       "en": [
+        "A shift is a lasting change in how the system works, and it must be statistically distinguishable from ordinary variation. A single judgment or a single change in the law is not enough. What is sought is a new, lasting pattern in how rights are protected and used."
+       ],
+       "sv": [
+        "En förskjutning är en varaktig förändring i hur systemet fungerar, och den ska gå att skilja statistiskt från vanliga svängningar. En enskild dom eller en enskild lagändring räcker inte. Det som söks är ett nytt, bestående mönster i hur rättigheter skyddas och används."
+       ]
+      }
+     },
+     "testing": {
+      "text": {
+       "en": [
+        "The programme has no testing protocol of its own. A reasonable order is the one used in the institute's testing protocols for narrow domains (version 1.0):"
+       ],
+       "sv": [
+        "Programmet har inget eget testprotokoll. En rimlig ordning är den som institutets testprotokoll för avgränsade domäner (version 1.0) använder:"
+       ]
+      },
+      "items": {
+       "en": [
+        "Define the concept and what would refute the hypothesis.",
+        "Choose a measure that has already been validated and decide what is measured, in whom and how often.",
+        "Test the method on simulated data, both with and without a real shift.",
+        "Compare with established methods at the same false-alarm rate.",
+        "Freeze the method, preregister the study and run it once on data that nobody has used before.",
+        "Repeat it in another dataset and then test it on future data."
+       ],
+       "sv": [
+        "Definiera begreppet och vad som skulle motbevisa hypotesen.",
+        "Välj ett mått som redan är prövat och bestäm vad som mäts, hos vem och hur ofta.",
+        "Pröva metoden på simulerade data, både med och utan en verklig förskjutning.",
+        "Jämför med etablerade metoder vid samma andel falska larm.",
+        "Lås metoden, förregistrera studien och kör den en gång på data som ingen har använt tidigare.",
+        "Upprepa i ett annat material och pröva sedan på framtida data."
+       ]
+      },
+      "ordered": true
+     },
+     "status": {
+      "text": {
+       "en": [
+        "The programme has been named but not developed. The questions above are starting points, not registered hypotheses. There is no testing protocol, no data and no tool. This page gives no legal advice."
+       ],
+       "sv": [
+        "Programmet är namngivet men inte utarbetat. Frågorna ovan är utgångspunkter, inte registrerade hypoteser. Det finns inget testprotokoll, inga data och inget verktyg. Sidan ger ingen juridisk rådgivning."
+       ]
+      }
+     },
+     "related": [
+      "FSRI-LAB-NORMSHIFT",
+      "FSRI-LAB-JUSTICESHIFT",
+      "FSRI-LAB-CAPABILITYGAP"
+     ]
+    },
+    {
+     "module_id": "FSRI-LAB-INFOSHIFT",
+     "slug": "infoshift",
+     "lead": {
+      "en": "How does the information environment affect our attention, our trust and our behaviour?",
+      "sv": "Hur påverkar informationsmiljön vår uppmärksamhet, vår tillit och vårt beteende?"
+     },
+     "about": {
+      "text": {
+       "en": [
+        "InfoShift studies how information environments and algorithmic systems may change attention, thinking, social behaviour, trust and resilience, in individuals and in society.",
+        "The field is broad. It covers information influence and disinformation, the competition for attention, digital alienation, that is, a sense of estrangement linked to digital use, and information environments shaped by AI."
+       ],
+       "sv": [
+        "InfoShift studerar hur informationsmiljöer och algoritmstyrda system kan förändra uppmärksamhet, tänkande, socialt beteende, tillit och motståndskraft, hos enskilda och i samhället.",
+        "Området är brett. Det omfattar informationspåverkan och desinformation, kampen om uppmärksamheten, digital alienation, alltså en känsla av främlingskap kopplad till digital användning, och informationsmiljöer som formas av AI."
+       ]
+      }
+     },
+     "questions": {
+      "text": {
+       "en": [],
+       "sv": []
+      },
+      "items": {
+       "en": [
+        "Which signals change first when an information environment is influenced?",
+        "Can changes in trust and behaviour be detected before the effects become visible?",
+        "Does loss of control over one's own use say more about problems than screen time alone?"
+       ],
+       "sv": [
+        "Vilka signaler förändras först när en informationsmiljö påverkas?",
+        "Går förändringar i tillit och beteende att upptäcka innan effekterna blir synliga?",
+        "Säger förlorad kontroll över den egna användningen mer om problem än enbart skärmtid?"
+       ]
+      },
+      "ordered": false
+     },
+     "shift": {
+      "text": {
+       "en": [
+        "A shift is a lasting change in how the system works, and it must be statistically distinguishable from ordinary variation. A news story that spreads widely for a few days is not a shift in itself."
+       ],
+       "sv": [
+        "En förskjutning är en varaktig förändring i hur systemet fungerar, och den ska gå att skilja statistiskt från vanliga svängningar. En nyhet som får stor spridning under några dagar är ingen förskjutning i sig."
+       ]
+      }
+     },
+     "testing": {
+      "text": {
+       "en": [
+        "The institute's programme architecture for InfoShift (version 1.0) proposes that concepts come first and measurement second. For the question of digital alienation, the order is as follows:"
+       ],
+       "sv": [
+        "Institutets programarkitektur för InfoShift (version 1.0) föreslår att begreppen kommer först och mätningen därefter. För frågan om digital alienation ser ordningen ut så här:"
+       ]
+      },
+      "items": {
+       "en": [
+        "Write a programme document and a technical description of the measure.",
+        "Develop a questionnaire.",
+        "Run a first pilot with 50–200 adults.",
+        "Compare with established scales for problematic social media use, sleep and wellbeing.",
+        "Test whether the measure says more than screen time alone, and revise it in the light of the result."
+       ],
+       "sv": [
+        "Skriv ett programdokument och en teknisk beskrivning av måttet.",
+        "Ta fram ett frågeformulär.",
+        "Gör en första pilot med 50–200 vuxna.",
+        "Jämför med etablerade skalor för problematisk användning av sociala medier, sömn och välmående.",
+        "Pröva om måttet säger mer än enbart skärmtid, och revidera det efter resultatet."
+       ]
+      },
+      "ordered": true
+     },
+     "status": {
+      "text": {
+       "en": [
+        "The programme is described in a programme architecture, but the measure has not been validated and the pilot has not been run. No thresholds are empirically established. There are no data and no tool. A future measure is not meant to diagnose."
+       ],
+       "sv": [
+        "Programmet är beskrivet i en programarkitektur, men måttet är inte validerat och piloten är inte genomförd. Inga gränsvärden är empiriskt belagda. Det finns inga data och inget verktyg. Ett framtida mått ska inte ställa diagnos."
+       ]
+      }
+     },
+     "related": [
+      "FSRI-LAB-TRUSTSHIFT",
+      "FSRI-LAB-NORMSHIFT",
+      "FSRI-LAB-HUMANSHIFT"
+     ]
+    },
+    {
+     "module_id": "FSRI-LAB-HUMANSHIFT",
+     "slug": "humanshift",
+     "lead": {
+      "en": "Can the same way of thinking about early warnings work for people and organisations?",
+      "sv": "Kan samma sätt att tänka om tidiga varningar fungera för människor och organisationer?"
+     },
+     "about": {
+      "text": {
+       "en": [
+        "HumanShift is meant to study state changes at the human and organisational level, such as wellbeing, workload and the workforce.",
+        "The institute's working material mentions stress, recovery, sleep, social contact, purpose and focus as possible dimensions. Which of them to include has not been decided."
+       ],
+       "sv": [
+        "HumanShift ska studera tillståndsförändringar på mänsklig och organisatorisk nivå, till exempel välmående, arbetsbelastning och arbetskraft.",
+        "I institutets arbetsmaterial nämns stress, återhämtning, sömn, social kontakt, syfte och fokus som tänkbara dimensioner. Vilka som ska ingå är inte bestämt."
+       ]
+      }
+     },
+     "questions": {
+      "text": {
+       "en": [],
+       "sv": []
+      },
+      "items": {
+       "en": [
+        "Do the early-warning ideas used for institutions also work for people and organisations?",
+        "Can a demanding period be told apart from the start of a lasting decline?",
+        "How are changes in individuals connected with changes in a whole organisation?"
+       ],
+       "sv": [
+        "Fungerar de idéer om tidiga varningar som används för institutioner också för människor och organisationer?",
+        "Går det att skilja en tung period från början på en varaktig försämring?",
+        "Hur hänger förändringar hos enskilda ihop med förändringar i en hel organisation?"
+       ]
+      },
+      "ordered": false
+     },
+     "shift": {
+      "text": {
+       "en": [
+        "A shift is a lasting change in how the system works, and it must be statistically distinguishable from ordinary variation. A stressful month followed by recovery is ordinary variation, not a shift."
+       ],
+       "sv": [
+        "En förskjutning är en varaktig förändring i hur systemet fungerar, och den ska gå att skilja statistiskt från vanliga svängningar. En stressig månad följd av återhämtning är en vanlig svängning, inte en förskjutning."
+       ]
+      }
+     },
+     "testing": {
+      "text": {
+       "en": [
+        "Because information about health and work is sensitive, ethical review and informed consent are required before any data are collected.",
+        "The programme has no testing protocol of its own. A reasonable order is the one used in the institute's testing protocols for narrow domains (version 1.0):"
+       ],
+       "sv": [
+        "Eftersom uppgifter om hälsa och arbete är känsliga krävs etisk prövning och informerat samtycke innan några data samlas in.",
+        "Programmet har inget eget testprotokoll. En rimlig ordning är den som institutets testprotokoll för avgränsade domäner (version 1.0) använder:"
+       ]
+      },
+      "items": {
+       "en": [
+        "Define the concept and what would refute the hypothesis.",
+        "Choose a measure that has already been validated and decide what is measured, in whom and how often.",
+        "Test the method on simulated data, both with and without a real shift.",
+        "Compare with established methods at the same false-alarm rate.",
+        "Freeze the method, preregister the study and run it once on data that nobody has used before.",
+        "Repeat it in another dataset and then test it on future data."
+       ],
+       "sv": [
+        "Definiera begreppet och vad som skulle motbevisa hypotesen.",
+        "Välj ett mått som redan är prövat och bestäm vad som mäts, hos vem och hur ofta.",
+        "Pröva metoden på simulerade data, både med och utan en verklig förskjutning.",
+        "Jämför med etablerade metoder vid samma andel falska larm.",
+        "Lås metoden, förregistrera studien och kör den en gång på data som ingen har använt tidigare.",
+        "Upprepa i ett annat material och pröva sedan på framtida data."
+       ]
+      },
+      "ordered": true
+     },
+     "status": {
+      "text": {
+       "en": [
+        "The programme has been named but not developed. The questions above are starting points, not registered hypotheses. There is no testing protocol, no data and no tool. This page gives no medical advice, and nothing here is intended for assessing individual employees."
+       ],
+       "sv": [
+        "Programmet är namngivet men inte utarbetat. Frågorna ovan är utgångspunkter, inte registrerade hypoteser. Det finns inget testprotokoll, inga data och inget verktyg. Sidan ger inga medicinska råd, och inget här är tänkt för att bedöma enskilda anställda."
+       ]
+      }
+     },
+     "related": [
+      "FSRI-LAB-HEALTHSHIFT",
+      "FSRI-LAB-INFOSHIFT",
+      "FSRI-LAB-EDUSHIFT"
+     ]
+    },
+    {
+     "module_id": "FSRI-LAB-POLICYSHIFT",
+     "slug": "policyshift",
+     "lead": {
+      "en": "When is a policy change just a single reform, and when has the whole direction been replaced?",
+      "sv": "När är en politisk förändring bara en enskild reform, och när har hela inriktningen bytts ut?"
+     },
+     "about": {
+      "text": {
+       "en": [
+        "PolicyShift studies how policy changes and how it interacts with norms, justice and the economy. Policy here means what is decided and carried out: laws, regulations, spending and measures.",
+        "The key distinction is between a single change and a new pattern. A changed tax rate is a policy change, but not necessarily a new policy regime."
+       ],
+       "sv": [
+        "PolicyShift studerar hur politik förändras och hur den samspelar med normer, rättvisa och ekonomi. Med politik menas här det som beslutas och genomförs: lagar, regler, utgifter och åtgärder.",
+        "Den centrala skillnaden går mellan en enskild ändring och ett nytt mönster. En ändrad skattesats är en politisk förändring, men inte nödvändigtvis en ny politisk ordning."
+       ]
+      }
+     },
+     "questions": {
+      "text": {
+       "en": [],
+       "sv": []
+      },
+      "items": {
+       "en": [
+        "Can it be determined when a policy field has moved from one lasting regime to another?",
+        "Can the timing be established without relying on which parties are in government?",
+        "In what order do policy, norms and justice change? Coming first does not prove that something is the cause."
+       ],
+       "sv": [
+        "Går det att avgöra när ett politikområde har gått från en varaktig ordning till en annan?",
+        "Går tidpunkten att fastställa utan att utgå från vilka partier som styr?",
+        "I vilken ordning förändras politik, normer och rättvisa? Att något kommer först bevisar inte att det är orsaken."
+       ]
+      },
+      "ordered": false
+     },
+     "shift": {
+      "text": {
+       "en": [
+        "A shift is a lasting change in how the system works, and it must be statistically distinguishable from ordinary variation. A single legislative change is therefore not automatically a PolicyShift. What is sought is a lasting change in the pattern that policy follows."
+       ],
+       "sv": [
+        "En förskjutning är en varaktig förändring i hur systemet fungerar, och den ska gå att skilja statistiskt från vanliga svängningar. En enskild lagändring är alltså inte automatiskt en PolicyShift. Det som söks är en varaktig förändring i det mönster som politiken följer."
+       ]
+      }
+     },
+     "testing": {
+      "text": {
+       "en": [
+        "The institute's testing protocols for narrow domains (version 1.0) describe the path for the first study, PO-001. In brief:"
+       ],
+       "sv": [
+        "Institutets testprotokoll för avgränsade domäner (version 1.0) beskriver vägen för den första studien, PO-001. I korthet:"
+       ]
+      },
+      "items": {
+       "en": [
+        "Choose one policy field and one country.",
+        "Build a time series of laws, regulations, spending and implementation.",
+        "Freeze the coding rules. Have independent people code the same material and measure how well they agree.",
+        "Simulate stable policy, small steps, a one-off reform, temporary election effects and a real transition.",
+        "Compare with established methods, freeze the method and preregister the study.",
+        "Develop on earlier years and test once on later years. Then repeat in another country and another policy field."
+       ],
+       "sv": [
+        "Välj ett politikområde och ett land.",
+        "Bygg en tidsserie över lagar, regler, utgifter och genomförande.",
+        "Lås kodningsreglerna. Låt oberoende personer koda samma material och mät hur väl de stämmer överens.",
+        "Simulera stabil politik, små steg, en enstaka reform, tillfälliga valeffekter och ett verkligt skifte.",
+        "Jämför med etablerade metoder, lås metoden och förregistrera studien.",
+        "Utveckla på äldre år och pröva en gång på senare år. Upprepa sedan i ett annat land och ett annat politikområde."
+       ]
+      },
+      "ordered": true
+     },
+     "status": {
+      "text": {
+       "en": [
+        "The protocol describes the path but is not ready to run: the policy field, country, dataset and preregistration are missing. There are no data, no results and no tool. The programme takes no position on which policy is best."
+       ],
+       "sv": [
+        "Protokollet beskriver vägen men är inte färdigt att köra: politikområde, land, datamaterial och förregistrering saknas. Det finns inga data, inga resultat och inget verktyg. Programmet tar inte ställning till vilken politik som är bäst."
+       ]
+      }
+     },
+     "related": [
+      "FSRI-LAB-JUSTICESHIFT",
+      "FSRI-LAB-NORMSHIFT"
+     ]
+    }
+   ],
+   "publication_status": "APPROVED_FOR_PUBLICATION",
+   "change_category": "F",
+   "source_refs": [
+    "FSRI-B27",
+    "FSRI-B35"
+   ],
+   "last_verified": "2026-12-30"
+  }
+ ]
+}
